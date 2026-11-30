@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070708">
-<script src="boot.js?v=1"></script>
+<script src="boot.js?v=2"></script>
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -30,8 +30,8 @@
    COLOUR and TYPE: black chassis, lime or amber backlight, orange accents; Share Tech Mono on the LCD, Chakra Petch labels, Audiowide nameplate
    LAYOUT: LCD on top, nameplate row, transport keys, 8 presets, LIGHT / SLEEP / volume; lists as dark rounded cards; mini player docks at the bottom */
 :root{--bg:#070708;--chassis:#111113;--panel:#141417;--edge:#232327;--txt:#ece8e0;--mute:#9a968e;--orange:#ff7a1a;
- --lcd-bg:radial-gradient(120% 90% at 40% 15%,#e6ff92,#c5f058 45%,#a3d437 95%);--ink:#16240a;--glow:#b9ff3d;--halo:rgb(185 255 61/.16)}
-:root[data-light=amber]{--lcd-bg:radial-gradient(120% 90% at 40% 15%,#ffdc92,#f8b648 45%,#e0901d 95%);--ink:#2b1700;--glow:#ffa33a;--halo:rgb(255 163 58/.18)}
+ --lcd-bg:radial-gradient(120% 90% at 40% 15%,#e6ff92,#c5f058 45%,#a3d437 95%);--ink:#16240a;--glow:#b9ff3d;--halo:rgb(185 255 61/.16);--chip-ink:#10160a}
+:root[data-light=amber]{--lcd-bg:radial-gradient(120% 90% at 40% 15%,#ffdc92,#f8b648 45%,#e0901d 95%);--ink:#2b1700;--glow:#ffa33a;--halo:rgb(255 163 58/.18);--chip-ink:#2b1700}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{color-scheme:dark;-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -133,8 +133,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:36px;background-ima
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 12px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;padding:0 15px;border:0;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;color:#d9d6cf;background:linear-gradient(180deg,#26262b,#141416);box-shadow:inset 0 1px 0 rgb(255 255 255/.1),0 2px 0 #000}
-.chip.on{color:#10160a;background:var(--glow);box-shadow:0 0 14px var(--halo)}
-:root[data-light=amber] .chip.on{color:#2b1700}
+.chip.on{color:var(--chip-ink);background:var(--glow);box-shadow:0 0 14px var(--halo)}
 .count{margin:6px 0;color:var(--mute);font-size:14px;min-height:22px}
 .count .lnk{color:var(--orange)}
 .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:8px 14px}
@@ -196,6 +195,25 @@ html{height:100%}
 .sheet-in{width:100%;max-width:620px;max-height:86dvh;overflow:auto;background:linear-gradient(180deg,#1c1c20,#0e0e10);border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgb(0 0 0/.6),inset 0 1px 0 rgb(255 255 255/.1)}
 .sh-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 .sh-head b{font:16px Audiowide,sans-serif;color:var(--orange);text-shadow:0 0 8px rgb(255 122 26/.6)}
+/* backlight colour panel (LIGHT): light backdrop so the display behind stays visible while you choose */
+.sheet.see{background:rgb(0 0 0/.22)}
+#cSheet .sh-head{position:sticky;top:-16px;z-index:1;margin:-16px -16px 4px;padding:16px 16px 10px;background:#1c1c20;border-radius:22px 22px 0 0}
+.ccap{margin:14px 0 8px;font:600 11px/1.2 'Chakra Petch',sans-serif;letter-spacing:.16em;color:#a9a59d;text-transform:uppercase}
+.csw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.csw button{height:44px;border:0;border-radius:12px;box-shadow:0 0 0 1px rgb(255 255 255/.12)}
+.csw button[aria-pressed=true]{box-shadow:0 0 0 2px #050505,0 0 0 4px var(--orange),0 0 14px rgb(255 122 26/.45)}
+.csw button:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.cfine{display:grid;gap:10px}
+.cfine label{display:block;margin:0 0 4px}
+.ctrk{position:relative;height:32px}
+.ctrk i{position:absolute;left:0;right:0;top:9px;height:14px;border-radius:7px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.16)}
+.ctrk input[type=range]{position:absolute;left:0;top:0;width:100%;height:32px;margin:0}
+.ctrk input[type=range]::-webkit-slider-runnable-track{height:32px;border-radius:0;background:transparent;box-shadow:none}
+.ctrk input[type=range]::-webkit-slider-thumb{width:28px;height:28px;margin-top:2px;border-radius:50%;background:linear-gradient(180deg,#3a3a40,#141417);box-shadow:0 0 0 2px var(--orange),0 0 10px rgb(255 122 26/.5),0 3px 6px rgb(0 0 0/.6)}
+.ctrk input[type=range]::-moz-range-track{height:32px;background:transparent}
+.ctrk input[type=range]::-moz-range-progress{background:transparent}
+.ctrk input[type=range]::-moz-range-thumb{width:24px;height:24px;border:2px solid var(--orange);border-radius:50%;background:#18181b}
+.ctrk input[type=range]:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:16px}
 .info{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:var(--lcd-bg);color:var(--ink);font-family:'Share Tech Mono',monospace;text-transform:uppercase;box-shadow:inset 0 0 14px rgb(0 0 0/.25)}
 .info b{font-weight:400;font-size:17px;overflow-wrap:anywhere}
 .info span{font-size:12px;overflow-wrap:anywhere}
@@ -237,7 +255,7 @@ html{height:100%}
   </div>
   <div class="presets" id="presets" aria-label="Presets: your first eight favorites"></div>
   <div class="fn">
-   <div><button class="key" id="kLight" aria-label="Switch backlight colour"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><span class="lbl">Light</span></div>
+   <div><button class="key" id="kLight" aria-label="Backlight colour" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><span class="lbl">Light</span></div>
    <div><button class="key" id="kSleep" aria-label="Sleep timer: off"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/><path d="M15 4h4l-4 4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="lbl" id="sleepLbl">Sleep</span></div>
    <div><button class="key" id="kInfo" aria-label="Station info and settings" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 10.5v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.4" fill="currentColor"/></svg></button><span class="lbl">Info</span></div>
    <label class="fader" id="fader"><span class="lbl">Volume</span><input type="range" id="vol" min="0" max="1" step="0.01" value="1"></label>
@@ -319,8 +337,22 @@ html{height:100%}
   <p class="stat" id="stat">Connecting to the station directory…</p>
  </div>
 </div>
+<div class="sheet see" id="cSheet" hidden>
+ <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="cT">
+  <div class="sh-head"><b id="cT">Backlight colour</b><button class="key sm" id="cX" aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+  <div class="info"><b id="cName">World Radio</b><span id="cRead"></span></div>
+  <p class="ccap">Quick colours</p>
+  <div class="csw" id="csw"></div>
+  <p class="ccap">Fine tune</p>
+  <div class="cfine">
+   <div><label class="ccap" for="cHue">Hue</label><div class="ctrk"><i id="tHue"></i><input type="range" id="cHue" min="0" max="360" step="0.1"></div></div>
+   <div><label class="ccap" for="cStr">Colour strength</label><div class="ctrk"><i id="tStr"></i><input type="range" id="cStr" min="0" max="100" step="0.5"></div></div>
+   <div><label class="ccap" for="cBri">Brightness</label><div class="ctrk"><i id="tBri"></i><input type="range" id="cBri" min="0" max="100" step="0.5"></div></div>
+  </div>
+ </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=20261130a"></script>
+<script src="app.js?v=20261130b"></script>
 </body>
 </html>

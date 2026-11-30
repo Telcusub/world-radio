@@ -454,11 +454,75 @@ function sleepTick(){if(!sleepEnd)return;const left=sleepEnd-Date.now();
  $('#sleepTxt').textContent='Sleep '+Math.ceil(left/60000)+'m'}
 $('#kSleep').onclick=()=>{sleepIdx=(sleepIdx+1)%SLEEPS.length;const m=SLEEPS[sleepIdx];sleepEnd=m?Date.now()+m*60000:0;sleepUI();sleepTick();toast(m?`Sleep timer: ${m} minutes`:'Sleep timer off')};
 
-/* ---------- LIGHT: green or amber backlight ---------- */
-function setLight(v,say){document.documentElement.dataset.light=v;store.set('light',v);
- $('#kLight').setAttribute('aria-label',`Backlight: ${v==='amber'?'amber':'green'}, tap to switch`);if(say)toast(v==='amber'?'Amber backlight':'Green backlight');waveInk()}
-setLight(store.get('light','lime')==='amber'?'amber':'lime');
-$('#kLight').onclick=()=>setLight(document.documentElement.dataset.light==='amber'?'lime':'amber',true);
+/* ---------- LIGHT: backlight colour. Classic green and amber, or any colour from the panel.
+   Colours are worked out in OKLCH so equal slider steps look equal; dark colours become a negative
+   display (light text), and the text always keeps at least 4.5:1 contrast. ---------- */
+const COL=(()=>{
+ const lin=(L,C,h)=>{const a=C*Math.cos(h*Math.PI/180),b=C*Math.sin(h*Math.PI/180),l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+  return[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s]};
+ /* wide-colour screens (iPhone) show Display P3; other screens clip to sRGB, so contrast is checked both ways */
+ const p3=v=>[.8224621*v[0]+.177538*v[1],.0331941*v[0]+.9668058*v[1],.0170827*v[0]+.0723974*v[1]+.9105199*v[2]];
+ const inG=(L,C,h,w)=>{const v=lin(L,C,h);return(w?p3(v):v).every(x=>x>=-.0005&&x<=1.0005)};
+ const fit=(L,C,h,w)=>{if(inG(L,C,h,w))return C;let lo=0,hi=C;for(let i=0;i<18;i++){const m=(lo+hi)/2;if(inG(L,m,h,w))lo=m;else hi=m}return lo};
+ const rgb=(L,C,h)=>lin(L,fit(L,C,h),h).map(x=>Math.min(1,Math.max(0,x)));
+ const Y=v=>.2126*v[0]+.7152*v[1]+.0722*v[2],ratio=(x,y)=>(Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+ const con=(a,b)=>{const A=lin(...a),B=lin(...b),cl=v=>v.map(x=>Math.min(1,Math.max(0,x)));return Math.min(ratio(Y(A),Y(B)),ratio(Y(cl(A)),Y(cl(B))))};
+ const r3=x=>Math.round(x*1000)/1000,enc=x=>{x=x<=.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-.055;return Math.round(Math.min(1,Math.max(0,x))*255)};
+ const hex=c=>'#'+rgb(...c).map(v=>enc(v).toString(16).padStart(2,'0')).join('');
+ const wide=!!(window.CSS&&CSS.supports&&CSS.supports('color','oklch(0.5 0.1 100)'));
+ const col=(c,a)=>wide?`oklch(${r3(c[0])} ${r3(c[1])} ${Math.round(c[2]*10)/10}${a==null?'':' / '+a})`:(a==null?hex(c):`rgb(${rgb(...c).map(enc).join(' ')} / ${a})`);
+ const fitc=(c,w)=>[c[0],fit(c[0],c[1],c[2],w),c[2]];
+ function palette(h,s,b){
+  let L=.3+.64*b;const C=.2*s,mk=L=>[[Math.min(.985,L+.07),C*.75,h],[L,C,h],[Math.max(.15,L-.09),C,h]].map(c=>fitc(c,wide)),w=(i,st)=>Math.min(...st.map(x=>con(i,x)));
+  const dark=fitc([.18,Math.min(C*.45,.05),h]),light=fitc([.975,Math.min(C*.25,.03),h]);
+  let st=mk(L);const neg=w(light,st)>w(dark,st);let ink=neg?light:dark;
+  for(let i=0;i<12&&w(ink,st)<4.6;i++)ink=fitc(neg?[Math.min(1,ink[0]+.01),ink[1]*.6,h]:[Math.max(.04,ink[0]-.02),ink[1],h]);
+  for(let i=0;i<40&&w(ink,st)<4.6;i++){L=neg?L-.01:L+.01;st=mk(L)}
+  const glow=fitc([.86,.18*s,h],wide);
+  return{neg,ratio:w(ink,st),vars:{'--lcd-bg':`radial-gradient(120% 90% at 40% 15%,${col(st[0])},${col(st[1])} 45%,${col(st[2])} 95%)`,
+   '--ink':hex(ink),'--glow':col(glow),'--halo':col(glow,.17),'--chip-ink':hex(fitc([.2,Math.min(C*.4,.05),h]))}};
+ }
+ return{palette,mid:(h,s,b)=>col(fitc([.3+.64*b,.2*s,h],wide))};
+})();
+const CLASSIC={lime:{h:123.6,s:.912,b:.931,bg:'#c5f058'},amber:{h:76.7,s:.721,b:.811,bg:'#f8b648'}};
+const SWATCHES=[['Green','lime'],['Amber','amber'],['Orange',50,.95,.72],['Red',25,1,.62],['Rose',5,.6,.8],['Pink',350,.55,.85],
+ ['Magenta',330,.9,.65],['Violet',300,.7,.7],['Purple',290,.8,.45],['Indigo',275,.8,.35],['Blue',255,.9,.5],['Sky blue',235,.7,.8],
+ ['Ice blue',220,.4,.92],['Cyan',200,.75,.8],['Teal',185,.8,.6],['Mint',160,.6,.88],['Neon green',130,1,.88],['Forest',145,.8,.35],
+ ['Gold',90,.8,.78],['Sand',80,.3,.85],['Peach',45,.5,.88],['White',0,0,.96],['Grey',0,0,.6],['Night blue',260,.5,.2]];
+const LVARS=['--lcd-bg','--ink','--glow','--halo','--chip-ink'];
+let LIGHT={mode:'lime',t:null,neg:false};
+function applyLight(mode,t,save){
+ const R=document.documentElement;
+ if(mode==='custom'&&t){const p=COL.palette(t.h,t.s,t.b);R.dataset.light='custom';for(const k of LVARS)R.style.setProperty(k,p.vars[k]);LIGHT={mode,t,neg:p.neg};if(save)store.set('tintVars',p.vars)}
+ else{mode=mode==='amber'?'amber':'lime';R.dataset.light=mode;for(const k of LVARS)R.style.removeProperty(k);LIGHT={mode,t:LIGHT.t,neg:false}}
+ if(save){store.set('light',mode);if(mode==='custom')store.set('tint',t)}
+ waveInk();colourUI();
+}
+const lightNow=()=>LIGHT.mode==='custom'?LIGHT.t:CLASSIC[LIGHT.mode];
+const same=(a,b)=>Math.abs(a.h-b.h)<.05&&Math.abs(a.s-b.s)<.002&&Math.abs(a.b-b.b)<.002;
+$('#csw').innerHTML=SWATCHES.map((w,i)=>`<button type="button" data-i="${i}" aria-label="${w[0]}" aria-pressed="false" style="background:${w[1]in CLASSIC?CLASSIC[w[1]].bg:COL.mid(w[1],w[2],w[3])}"></button>`).join('');
+function colourUI(){
+ if($('#cSheet').hidden)return;
+ const c=lightNow(),m=(h,s,b)=>COL.mid(h,s,b),st=f=>Array.from({length:13},(_,i)=>f(i/12)).join(',');
+ if(document.activeElement!==$('#cHue'))$('#cHue').value=c.h;if(document.activeElement!==$('#cStr'))$('#cStr').value=c.s*100;if(document.activeElement!==$('#cBri'))$('#cBri').value=c.b*100;
+ $('#tHue').style.background=`linear-gradient(90deg,${st(t=>m(t*360,Math.max(c.s,.35),Math.min(Math.max(c.b,.5),.85)))})`;
+ $('#tStr').style.background=`linear-gradient(90deg,${m(c.h,0,c.b)},${m(c.h,1,c.b)})`;
+ $('#tBri').style.background=`linear-gradient(90deg,${st(t=>m(c.h,c.s,t))})`;
+ $$('#csw button').forEach(b=>{const w=SWATCHES[+b.dataset.i];b.setAttribute('aria-pressed',String(w[1]in CLASSIC?LIGHT.mode===w[1]:LIGHT.mode==='custom'&&same(LIGHT.t,{h:w[1],s:w[2],b:w[3]})))});
+ const n=SWATCHES.find(w=>w[1]in CLASSIC?LIGHT.mode===w[1]:LIGHT.mode==='custom'&&same(LIGHT.t,{h:w[1],s:w[2],b:w[3]}));
+ $('#cName').textContent=n?n[0]:'Your own colour';
+ $('#cRead').textContent=`Hue ${Math.round(c.h)}° · colour ${Math.round(c.s*100)}% · bright ${Math.round(c.b*100)}% · ${LIGHT.neg?'light':'dark'} text`;
+}
+$('#csw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=SWATCHES[+b.dataset.i];
+ if(w[1]in CLASSIC)applyLight(w[1],null,true);else applyLight('custom',{h:w[1],s:w[2],b:w[3]},true)});
+const fromSliders=()=>({h:+$('#cHue').value,s:$('#cStr').value/100,b:$('#cBri').value/100});
+for(const id of['#cHue','#cStr','#cBri']){$(id).addEventListener('input',()=>applyLight('custom',fromSliders(),false));$(id).addEventListener('change',()=>applyLight('custom',fromSliders(),true))}
+function openColour(){$('#cSheet').hidden=false;colourUI();($('#csw [aria-pressed=true]')||$('#cX')).focus({preventScroll:true})}
+const closeColour=()=>{$('#cSheet').hidden=true;applyLight(LIGHT.mode,LIGHT.t,true);$('#kLight').focus({preventScroll:true})};
+$('#kLight').onclick=openColour;$('#cX').onclick=closeColour;
+$('#cSheet').addEventListener('click',e=>{if(e.target.id==='cSheet')closeColour()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cSheet').hidden)closeColour()});
+{const m=store.get('light','lime'),t=store.get('tint',null);applyLight(m==='custom'&&t?'custom':m==='amber'?'amber':'lime',t,m==='custom')}
 
 /* ---------- volume: iPhone keeps volume on its own buttons ---------- */
 const volOK=(()=>{try{const a=new Audio();a.volume=.5;return Math.abs(a.volume-.5)<.01}catch(e){return false}})();
