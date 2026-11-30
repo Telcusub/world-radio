@@ -523,6 +523,9 @@ $('#kLight').onclick=openColour;$('#cX').onclick=closeColour;
 $('#cSheet').addEventListener('click',e=>{if(e.target.id==='cSheet')closeColour()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cSheet').hidden)closeColour()});
 {const m=store.get('light','lime'),t=store.get('tint',null);applyLight(m==='custom'&&t?'custom':m==='amber'?'amber':'lime',t,m==='custom')}
+/* ---------- installed app: keep the app's own files on the phone for a fast start (see sw.js) ---------- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1'||location.hostname==='localhost'))
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ---------- volume: iPhone keeps volume on its own buttons ---------- */
 const volOK=(()=>{try{const a=new Audio();a.volume=.5;return Math.abs(a.volume-.5)<.01}catch(e){return false}})();
