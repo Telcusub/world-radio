@@ -178,7 +178,8 @@ const au=new Audio();au.preload='none';au.volume=+store.get('vol',1);$('#vol').v
 let hls=null,hlsLib=null,switching=false,pending=false,lastT=-1,stuck=0,rt=0,shown='';
 const needHls=()=>hlsLib||(hlsLib=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/hls-1.7.4.min.js';sc.integrity='sha384-p9vgU/7IYJWd3I4STrtqxqR/2cAQlhIX7D/HrTnIMEjjcUox165b7se7sxmm3zDg';sc.onload=()=>ok(window.Hls);sc.onerror=()=>{hlsLib=null;no()};document.head.appendChild(sc)}));
 const streamUrl=s=>{let u=s.url_resolved||s.url||'';if(WEB&&/^http:/i.test(u))u='https:'+u.slice(5);return u};
-async function start(){
+/* auto = a reconnect or a resume the app started by itself, not a tap */
+async function start(auto){
  const s=S.cur;if(!s)return;clearTimeout(rt);pending=false;switching=true;lastT=-1;stuck=0;setStatus('Connecting…','wait');
  if(hls){hls.destroy();hls=null}
  const u=streamUrl(s),isH=s.hls==1||/\.m3u8($|\?)/i.test(u);
@@ -190,14 +191,19 @@ async function start(){
   await au.play();switching=false;if(!S.want)stop();
  }catch(err){
   switching=false;if(S.cur!==s||!S.want)return;
-  if(err&&err.name==='NotAllowedError'){S.want=false;setStatus('Tap play to listen','idle');paint()}
+  if(err&&err.name==='NotAllowedError'){
+   if(document.hidden)park('Signal dropped while in the background · carries on when you come back');
+   else{S.want=false;setStatus(auto?'Tap ▶ to carry on':'Tap play to listen','idle');paint();if(auto)nudge(true)}}
   else if(!(err&&err.name==='AbortError'))fail();
  }
  media();
 }
 function fail(){
  if(!S.want||!S.cur||pending)return;switching=false;S.tries++;
- if(S.tries<=3){pending=true;setStatus(`Signal lost, reconnecting (${S.tries} of 3)…`,'wait');clearTimeout(rt);rt=setTimeout(start,1200*S.tries);return}
+ /* in the background or locked, iPhone pauses the app's timers once the sound stops, so a delayed retry never runs:
+    reconnect straight away, inside this event, and if that is refused keep the station ready for when you're back */
+ if(document.hidden){if(S.tries<=2){start(true);return}park('Signal dropped while in the background · carries on when you come back');return}
+ if(S.tries<=3){pending=true;setStatus(`Signal lost, reconnecting (${S.tries} of 3)…`,'wait');clearTimeout(rt);rt=setTimeout(()=>start(true),1200*S.tries);return}
  if($('#skip').checked&&S.queue.length>1){toast(`${nm(S.cur)} is off air. Moving to the next station.`);step(1);return}
  stop();setStatus('This station is off air right now. Try another one.','err');
 }
@@ -208,18 +214,24 @@ au.addEventListener('error',()=>{if(!switching&&au.getAttribute('src'))fail()});
 au.addEventListener('ended',()=>{if(S.want)fail()});
 au.addEventListener('pause',()=>{if(!switching&&!pending&&S.want&&!au.ended&&!au.error){
  S.want=false;
- if(document.hidden&&$('#resume').checked){resumeAfter=true;setStatus('Paused by another app · resumes when you come back','idle')}
+ if(document.hidden&&$('#resume').checked){resumeAfter=true;store.set('resumeOnOpen',Date.now());setStatus('Paused by another app · resumes when you come back','idle')}
  else setStatus('Paused','idle');
  paint()}});
 /* Another app (video, call, voice note) took the sound while World Radio was in the background:
    phones don't let a web page restart sound from the background, so pick up as soon as you're back. */
 let resumeAfter=false;var waveMode='idle',wv=null;
-function comeBack(){if(document.hidden||!resumeAfter||!S.cur||S.want)return;resumeAfter=false;S.want=true;S.tries=0;pending=false;paint();start()}
+function comeBack(){if(document.hidden||!resumeAfter||!S.cur||S.want)return;resumeAfter=false;store.set('resumeOnOpen',0);S.want=true;S.tries=0;pending=false;paint();start(true)}
+/* keep the station ready: lock-screen controls stay on World Radio (▶ there restarts it), and it carries on when you're back.
+   The time is saved too, in case iPhone closes the app while you're in other apps. */
+function park(msg){S.want=false;pending=false;clearTimeout(rt);switching=false;
+ if($('#resume').checked){resumeAfter=true;store.set('resumeOnOpen',Date.now())}
+ setStatus(msg,'idle');paint();media()}
+const nudge=on=>$$('.js-play').forEach(b=>b.classList.toggle('nudge',!!on));
 document.addEventListener('visibilitychange',comeBack);window.addEventListener('focus',comeBack);window.addEventListener('pageshow',comeBack);
 setInterval(()=>{if(!S.want||switching||pending)return;const t=au.currentTime;if(!au.paused&&t>lastT+.05){lastT=t;stuck=0;return}if(++stuck>=4){stuck=0;fail()}},4000);
 
 function play(s,q,i){
- resumeAfter=false;S.cur=s;S.queue=q&&q.length?q:[s];S.idx=i??S.queue.findIndex(x=>x.stationuuid===s.stationuuid);S.want=true;S.tries=0;pending=false;
+ resumeAfter=false;store.set('resumeOnOpen',0);nudge(false);S.cur=s;S.queue=q&&q.length?q:[s];S.idx=i??S.queue.findIndex(x=>x.stationuuid===s.stationuuid);S.want=true;S.tries=0;pending=false;
  recent=[slim(s),...recent.filter(x=>x.stationuuid!==s.stationuuid)].slice(0,50);store.set('recent',recent);store.set('last',slim(s));
  api('url/'+encodeURIComponent(s.stationuuid)).catch(()=>{});
  paint();start();
@@ -228,7 +240,7 @@ function play(s,q,i){
 }
 function step(d){const q=S.queue;if(!S.cur||!q.length)return toggle();const i=((S.idx<0?0:S.idx)+d+q.length)%q.length;play(q[i],q,i)}
 function toggle(){
- resumeAfter=false;
+ resumeAfter=false;store.set('resumeOnOpen',0);nudge(false);
  if(!S.cur){const r=rows();return r.length?play(r[0],r,0):surprise()}
  if(S.want){stop();setStatus('Paused','idle')}else{S.want=true;S.tries=0;pending=false;paint();start()}
 }
@@ -294,7 +306,7 @@ $('#islBtn').onclick=()=>{const s=S.cur;if(!s)return;
  store.set('islMine',islMine);store.set('islHide',[...islHide]);buildIsl();if(S.tab==='islamic')render();paint()};
 $('#copy').onclick=()=>{const u=S.cur&&(S.cur.url_resolved||S.cur.url);if(!u)return;try{navigator.clipboard.writeText(u).then(()=>toast('Stream link copied'),()=>toast(u))}catch(e){toast(u)}};
 $('#waveMove').checked=store.get('waveMove',true);$('#waveMove').onchange=e=>{store.set('waveMove',e.target.checked);waveKick()};
-$('#resume').checked=store.get('resume',true);$('#resume').onchange=e=>{store.set('resume',e.target.checked);if(!e.target.checked)resumeAfter=false};
+$('#resume').checked=store.get('resume',true);$('#resume').onchange=e=>{store.set('resume',e.target.checked);if(!e.target.checked){resumeAfter=false;store.set('resumeOnOpen',0);nudge(false)}};
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=rows();
  if(b.dataset.f!=null)return fav(r[+b.dataset.f]);
  if(b.dataset.i!=null){const i=+b.dataset.i,s=r[i];if(!s)return;if(S.cur&&S.cur.stationuuid===s.stationuuid&&S.want)return;if(S.cur&&S.cur.stationuuid===s.stationuuid)return toggle();play(s,r,i)}});
@@ -450,7 +462,7 @@ const SLEEPS=[0,15,30,60,90];let sleepIdx=0,sleepEnd=0;
 function sleepUI(){const m=SLEEPS[sleepIdx];$('#sleepLbl').textContent=m?`Sleep ${m}`:'Sleep';$('#kSleep').classList.toggle('lit',!!m);
  $('#kSleep').setAttribute('aria-label',m?`Sleep timer: ${m} minutes, tap to change`:'Sleep timer: off, tap to set');if(!m)$('#sleepTxt').textContent=''}
 function sleepTick(){if(!sleepEnd)return;const left=sleepEnd-Date.now();
- if(left<=0){sleepEnd=0;sleepIdx=0;sleepUI();if(S.want){stop();setStatus('Sleep timer: good night','idle')}toast('Sleep timer ended');return}
+ if(left<=0){sleepEnd=0;sleepIdx=0;sleepUI();resumeAfter=false;store.set('resumeOnOpen',0);if(S.want){stop();setStatus('Sleep timer: good night','idle')}toast('Sleep timer ended');return}
  $('#sleepTxt').textContent='Sleep '+Math.ceil(left/60000)+'m'}
 $('#kSleep').onclick=()=>{sleepIdx=(sleepIdx+1)%SLEEPS.length;const m=SLEEPS[sleepIdx];sleepEnd=m?Date.now()+m*60000:0;sleepUI();sleepTick();toast(m?`Sleep timer: ${m} minutes`:'Sleep timer off')};
 
@@ -575,7 +587,11 @@ $('#kIsl').onclick=()=>setView('islamic');
 setInterval(tick,1000);tick();sleepUI();
 $('#secHint').hidden=!WEB;$('#fc').textContent=favs.length||'';sync();paint();
 const last=store.get('last',null);
-if(last&&last.stationuuid){S.cur=last;S.queue=[last];S.idx=0;paint();setStatus('Tap play to pick up where you left off','idle')}
+if(last&&last.stationuuid){S.cur=last;S.queue=[last];S.idx=0;paint();
+ /* iPhone closed the app while another app had the sound: a phone needs one tap before a page may play again */
+ const cut=store.get('resumeOnOpen',0);
+ if(cut&&$('#resume').checked&&Date.now()-cut<864e5){setStatus('Interrupted · tap ▶ to carry on','idle');nudge(true);media()}
+ else setStatus('Tap play to pick up where you left off','idle')}
 S.tab=store.get('tab','explore');if(!(S.tab in HASH)||S.tab==='radio')S.tab='explore';
 {const h=location.hash.slice(1),v=Object.keys(HASH).find(k=>HASH[k]===h&&h);setView(v||store.get('view','radio'))}
 {const c=store.get('isl2',null);if(c&&c.secure===S.secure&&Array.isArray(c.list))islAuto=c.list;buildIsl();paint()}

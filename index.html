@@ -214,6 +214,9 @@ html{height:100%}
 .sh-head b{font:16px Audiowide,sans-serif;color:var(--orange);text-shadow:0 0 8px rgb(255 122 26/.6)}
 /* backlight colour panel (LIGHT): light backdrop so the display behind stays visible while you choose */
 .sheet.see{background:rgb(0 0 0/.22)}
+/* "tap ▶ to carry on": the play key pulses orange until tapped */
+.js-play.nudge{outline:2px solid var(--orange);outline-offset:2px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{outline-color:rgb(255 122 26/.25)}}
 .move{margin-top:6px;border-top:1px solid var(--edge);padding-top:2px}
 .mvtx{margin:0 0 10px;font-size:13px;line-height:1.4;color:#a9a59d}
 .mvb{display:flex;flex-wrap:wrap;gap:10px}
@@ -381,6 +384,6 @@ html{height:100%}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=20261130d"></script>
+<script src="app.js?v=20261130e"></script>
 </body>
 </html>
