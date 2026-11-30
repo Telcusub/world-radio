@@ -523,6 +523,38 @@ $('#kLight').onclick=openColour;$('#cX').onclick=closeColour;
 $('#cSheet').addEventListener('click',e=>{if(e.target.id==='cSheet')closeColour()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cSheet').hidden)closeColour()});
 {const m=store.get('light','lime'),t=store.get('tint',null);applyLight(m==='custom'&&t?'custom':m==='amber'?'amber':'lime',t,m==='custom')}
+/* ---------- moving favourites & settings to a new home-screen icon: on iPhone each icon keeps its own storage,
+   so the old icon's data is copied as a code and pasted into the new one ---------- */
+const MOVE=['favs','recent','last','islMine','islHide','filters','vol','light','tint','tintVars','waveMove','resume'];
+const okSt=x=>x&&typeof x==='object'&&typeof x.stationuuid==='string'&&x.stationuuid&&typeof x.name==='string'&&typeof(x.url_resolved||x.url)==='string';
+function packUp(){const o={};for(const k of MOVE){const v=store.get(k,null);if(v!=null)o[k]=v}return'WR1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function unpack(t){const m=String(t||'').replace(/\s+/g,'').match(/WR1:([A-Za-z0-9+/=]+)/);if(!m)return null;
+ try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}}
+function restore(o){
+ const list=k=>Array.isArray(o[k])?o[k].filter(okSt).map(slim):[],ids=a=>new Set(a.map(x=>x.stationuuid));
+ const cur=store.get('favs',[]),have=ids(cur),add=list('favs').filter(x=>!have.has(x.stationuuid)&&have.add(x.stationuuid));
+ store.set('favs',[...cur,...add]);
+ const rb=list('recent'),rid=ids(rb);store.set('recent',[...rb,...store.get('recent',[]).filter(x=>!rid.has(x.stationuuid))].slice(0,50));
+ if(okSt(o.last))store.set('last',slim(o.last));
+ const im=store.get('islMine',[]),iid=ids(im);store.set('islMine',[...list('islMine').filter(x=>!iid.has(x.stationuuid)),...im]);
+ if(Array.isArray(o.islHide))store.set('islHide',[...new Set([...store.get('islHide',[]),...o.islHide.filter(x=>typeof x==='string')])]);
+ if(o.filters&&typeof o.filters==='object')store.set('filters',o.filters);
+ if(typeof o.vol==='number'&&o.vol>=0&&o.vol<=1)store.set('vol',o.vol);
+ for(const k of['waveMove','resume'])if(typeof o[k]==='boolean')store.set(k,o[k]);
+ if(['lime','amber','custom'].includes(o.light)){
+  const t=o.tint;if(o.light!=='custom'||(t&&[t.h,t.s,t.b].every(v=>typeof v==='number'&&isFinite(v)))){store.set('light',o.light);if(t)store.set('tint',t);
+   if(o.tintVars&&typeof o.tintVars==='object')store.set('tintVars',Object.fromEntries(Object.entries(o.tintVars).filter(([k,v])=>/^--[a-z-]+$/.test(k)&&typeof v==='string')))}}
+ return add.length;
+}
+function moveIn(text){const o=unpack(text);if(!o){toast('That is not a World Radio code. Copy it again from the old icon.');return}
+ const n=restore(o);toast(`Restored: ${n} new favourite${n===1?'':'s'} and your settings. Reloading…`);setTimeout(()=>location.reload(),1500)}
+$('#mvCopy').onclick=async()=>{const code=packUp();
+ try{await navigator.clipboard.writeText(code);toast(`Copied ${store.get('favs',[]).length} favourites and your settings. Open the new icon › INFO › Paste them here.`)}
+ catch(e){$('#mvBox').hidden=false;$('#mvText').value=code;$('#mvText').focus();$('#mvText').select();toast('Copy the code in the box, then paste it in the new icon.')}};
+$('#mvPaste').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}
+ if(unpack(t))moveIn(t);else{$('#mvBox').hidden=false;$('#mvText').value='';$('#mvText').focus();toast('Paste your code into the box, then tap Restore.')}};
+$('#mvApply').onclick=()=>moveIn($('#mvText').value);
+
 /* ---------- installed app: keep the app's own files on the phone for a fast start (see sw.js) ---------- */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1'||location.hostname==='localhost'))
  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

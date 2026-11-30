@@ -214,6 +214,11 @@ html{height:100%}
 .sh-head b{font:16px Audiowide,sans-serif;color:var(--orange);text-shadow:0 0 8px rgb(255 122 26/.6)}
 /* backlight colour panel (LIGHT): light backdrop so the display behind stays visible while you choose */
 .sheet.see{background:rgb(0 0 0/.22)}
+.move{margin-top:6px;border-top:1px solid var(--edge);padding-top:2px}
+.mvtx{margin:0 0 10px;font-size:13px;line-height:1.4;color:#a9a59d}
+.mvb{display:flex;flex-wrap:wrap;gap:10px}
+#mvBox{display:grid;gap:8px;margin-top:10px}#mvBox[hidden]{display:none}
+#mvText{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid #2a2a2e;background:#0c0c0e;color:#ece8e0;font:12px 'Share Tech Mono',monospace;word-break:break-all}
 #cSheet .sh-head{position:sticky;top:-16px;z-index:1;margin:-16px -16px 4px;padding:16px 16px 10px;background:#1c1c20;border-radius:22px 22px 0 0}
 .ccap{margin:14px 0 8px;font:600 11px/1.2 'Chakra Petch',sans-serif;letter-spacing:.16em;color:#a9a59d;text-transform:uppercase}
 .csw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
@@ -351,6 +356,12 @@ html{height:100%}
    <label class="chk"><input type="checkbox" id="resume" checked>Resume when other apps stop playing</label>
    <label class="chk"><input type="checkbox" id="waveMove" checked>Moving wave on the display, even with Reduce Motion on</label>
   </div>
+  <div class="move">
+   <p class="ccap">Moving to a new home-screen icon?</p>
+   <p class="mvtx">Each home-screen icon keeps its own favourites. Copy them here, then paste them in the new icon's INFO.</p>
+   <div class="mvb"><button class="btn" id="mvCopy" type="button">Copy my favourites &amp; settings</button><button class="btn" id="mvPaste" type="button">Paste them here</button></div>
+   <div id="mvBox" hidden><label class="ccap" for="mvText">Your code</label><textarea id="mvText" rows="3" spellcheck="false" autocomplete="off"></textarea><button class="btn" id="mvApply" type="button">Restore from this code</button></div>
+  </div>
   <p class="stat" id="stat">Connecting to the station directory…</p>
  </div>
 </div>
@@ -370,6 +381,6 @@ html{height:100%}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=20261130c"></script>
+<script src="app.js?v=20261130d"></script>
 </body>
 </html>
