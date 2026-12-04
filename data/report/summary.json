@@ -1,25 +1,26 @@
 {
- "generated": "2026-11-26T05:30:44+00:00",
- "directory_total": 53423,
- "app_before_https": 298,
- "new_total": 565,
- "new_https": 506,
+ "generated": "2026-12-04T06:00:10+00:00",
+ "directory_total": 66961,
+ "app_before_https": 304,
+ "new_total": 586,
+ "new_https": 521,
  "by_source": {
   "mp3quran": 177,
-  "radio-browser": 388
+  "radio-browser": 408,
+  "regional": 1
  },
  "by_category": {
-  "Quran": 419,
-  "Islamic talk": 86,
-  "Lectures & dawah": 47,
-  "Nasheed": 9,
+  "Quran": 423,
+  "Islamic talk": 105,
+  "Lectures & dawah": 43,
+  "Nasheed": 11,
   "Mosque live": 4
  },
  "by_category_https": {
-  "Quran": 401,
-  "Islamic talk": 56,
-  "Lectures & dawah": 39,
-  "Nasheed": 7,
+  "Quran": 405,
+  "Islamic talk": 71,
+  "Lectures & dawah": 34,
+  "Nasheed": 8,
   "Mosque live": 3
  },
  "by_country": {
@@ -34,54 +35,64 @@
    "country": "Online"
   },
   "TR": {
-   "all": 39,
-   "https": 28,
+   "all": 42,
+   "https": 31,
    "country": "Türkiye"
   },
+  "ID": {
+   "all": 28,
+   "https": 21,
+   "country": "Indonesia"
+  },
   "EG": {
-   "all": 24,
-   "https": 20,
+   "all": 16,
+   "https": 12,
    "country": "Egypt"
   },
-  "ID": {
-   "all": 24,
-   "https": 17,
-   "country": "Indonesia"
+  "US": {
+   "all": 10,
+   "https": 4,
+   "country": "The United States Of America"
   },
   "SA": {
    "all": 10,
    "https": 6,
    "country": "Saudi Arabia"
   },
-  "US": {
-   "all": 9,
-   "https": 3,
-   "country": "The United States Of America"
-  },
   "GB": {
-   "all": 8,
+   "all": 9,
    "https": 5,
    "country": "The United Kingdom Of Great Britain And Northern Ireland"
+  },
+  "ZA": {
+   "all": 8,
+   "https": 6,
+   "country": "South Africa"
   },
   "LB": {
    "all": 6,
    "https": 5,
    "country": "Lebanon"
   },
+  "MY": {
+   "all": 5,
+   "https": 2,
+   "country": "Malaysia"
+  },
   "YE": {
    "all": 5,
    "https": 3,
    "country": "Yemen"
   },
+  "IN": {
+   "all": 5,
+   "https": 2,
+   "country": "India"
+  },
   "TN": {
    "all": 5,
    "https": 4,
    "country": "Tunisia"
-  },
-  "ZA": {
-   "all": 4,
-   "https": 3,
-   "country": "South Africa"
   },
   "IQ": {
    "all": 4,
@@ -93,10 +104,15 @@
    "https": 2,
    "country": "Jordan"
   },
-  "MY": {
+  "AU": {
    "all": 4,
-   "https": 2,
-   "country": "Malaysia"
+   "https": 1,
+   "country": "Australia"
+  },
+  "SN": {
+   "all": 4,
+   "https": 4,
+   "country": "Senegal"
   },
   "AE": {
    "all": 3,
@@ -113,11 +129,6 @@
    "https": 2,
    "country": "Algeria"
   },
-  "IN": {
-   "all": 3,
-   "https": 1,
-   "country": "India"
-  },
   "AF": {
    "all": 3,
    "https": 2,
@@ -132,6 +143,11 @@
    "all": 2,
    "https": 1,
    "country": "Bangladesh"
+  },
+  "DE": {
+   "all": 2,
+   "https": 2,
+   "country": "Germany"
   },
   "BE": {
    "all": 2,
@@ -158,6 +174,11 @@
    "https": 2,
    "country": "Coted Ivoire"
   },
+  "TH": {
+   "all": 2,
+   "https": 2,
+   "country": "Thailand"
+  },
   "BN": {
    "all": 1,
    "https": 0,
@@ -173,20 +194,25 @@
    "https": 1,
    "country": "Bahrain"
   },
-  "AU": {
+  "SG": {
    "all": 1,
-   "https": 0,
-   "country": "Australia"
+   "https": 1,
+   "country": "Singapore"
+  },
+  "CA": {
+   "all": 1,
+   "https": 1,
+   "country": "Canada"
   },
   "PH": {
    "all": 1,
    "https": 0,
    "country": "The Philippines"
   },
-  "UZ": {
+  "VN": {
    "all": 1,
    "https": 1,
-   "country": "Uzbekistan"
+   "country": "Vietnam"
   },
   "OM": {
    "all": 1,
@@ -198,11 +224,6 @@
    "https": 0,
    "country": "State Of Palestine"
   },
-  "SN": {
-   "all": 1,
-   "https": 1,
-   "country": "Senegal"
-  },
   "KM": {
    "all": 1,
    "https": 0,
@@ -213,18 +234,24 @@
    "https": 1,
    "country": "Malawi"
   },
-  "TH": {
+  "TZ": {
    "all": 1,
    "https": 1,
-   "country": "Thailand"
+   "country": "Tanzania"
+  },
+  "SD": {
+   "all": 1,
+   "https": 1,
+   "country": "The Sudan"
   }
  },
- "excluded_count": 8,
+ "excluded_count": 10,
  "known_found": {
   "\\bmq ?fm\\b": [
    "102.7 MQFM Bandung"
   ],
   "channel islam": [
+   "Channel Islam",
    "Channel Islam International"
   ],
   "\\berkam\\b": [
@@ -242,6 +269,9 @@
   "\\bikim ?fm\\b": [
    "IKIMfm"
   ],
+  "islamic path": [
+   "Islamic Path Radio Australia"
+  ],
   "lalegül|lalegul": [
    "LALEGÜL FM"
   ],
@@ -251,10 +281,17 @@
    "PeaceRadio Quran"
   ],
   "\\bal.?fayda\\b": [
+   "Radio Al Fayda",
    "Radio Al Fayda 90.1 Kaolack"
   ],
   "\\bradio bir\\b": [
    "Radio Bir"
+  ],
+  "radio islam": [
+   "Radio Islam"
+  ],
+  "kawand": [
+   "Radio Kawandé"
   ],
   "rodja": [
    "Radio Rodja 756 AM",
@@ -267,6 +304,9 @@
   "salaam radio": [
    "Salaam Radio"
   ],
+  "\\bsemerkand\\b": [
+   "Semerkand Radyo"
+  ],
   "sha.?rawi|شعراوي": [
    "Tafsir by Al-Sha'rawi"
   ],
@@ -277,20 +317,19 @@
    "Vav Radyo"
   ],
   "voice of the cape|^voc$": [
-   "VOC"
+   "VOC",
+   "Voice of the Cape"
   ],
   "^zayan$": [
    "Zayan"
   ]
  },
  "known_missing": [
-  "\\bsemerkand\\b",
   "revive ?fm",
   "inspire ?fm",
   "crescent radio",
   "radio dawn",
   "radio salam manchester",
-  "radio islam",
   "al.?ansaar",
   "markaz sahaba",
   "radio rahma",
@@ -305,11 +344,9 @@
   "nida.?al.?islam|نداء الإسلام",
   "muslim community radio",
   "alfalah radio",
-  "islamic path",
   "mouslim ?radio",
   "radio bilal",
   "radyo selam",
-  "kawand",
   "ummah radio",
   "radio islamico",
   "yaqeen radio",

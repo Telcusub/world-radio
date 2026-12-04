@@ -47,6 +47,18 @@
 "cc": "RU",
 "tags": "discography",
 "why": "Магомаев"
+},
+{
+"name": "Radio Ahmadiyya",
+"cc": "TZ",
+"tags": "islamic",
+"why": "Ahmadi"
+},
+{
+"name": "Radio Sauti Ya Qur'an",
+"cc": "TZ",
+"tags": "gospel",
+"why": "gospel"
 }
 ],
 "near_misses": [
@@ -127,12 +139,6 @@
 "cc": "BA",
 "tags": "catholic,religion",
 "id": "058490c3-5a29-11e9-a622-52543be04c81"
-},
-{
-"name": "RADIO MARIA KOSOVO",
-"cc": "XK",
-"tags": "catholic,religion",
-"id": "7b1f7dbb-5a7b-11e9-a622-52543be04c81"
 },
 {
 "name": "Radio Maria Middle East",
