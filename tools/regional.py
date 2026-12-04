@@ -327,10 +327,16 @@ def zeno(web, cc, have):
     lists = [(f"https://zeno.fm/radio/{p}/", "country") for p in COUNTRIES[cc]["zeno"]]
     lists += [(f"https://zeno.fm/radio/?country={n}", "country") for n in names]
     lists += [(f"https://zeno.fm/radio/{p}/", "language") for p in COUNTRIES[cc]["zeno_lang"]]
-    queued, slugs, order = {u for u, _ in lists}, {}, []
+    queued, slugs, order, hints = {u for u, _ in lists}, {}, [], []
     out, debug, skipped, done = [], [], {}, set()
 
     def add_lists(page):
+        for gname in re.findall(r"""[?&](?:amp;)?genre=([^"'&<]+)""", page):
+            for n in names:
+                u = f"https://zeno.fm/radio/?country={n}&genre={gname}"
+                if u not in queued:
+                    queued.add(u)
+                    lists.append((u, "country"))
         for href in re.findall(r"""href=["'](/radio/\?country=[^"']+)["']""", page):
             u = "https://zeno.fm" + H.unescape(href)
             if u not in queued and re.search(r"[?&]country=(?:%s)\b" % "|".join(names), u, re.I):
@@ -356,6 +362,10 @@ def zeno(web, cc, have):
                 add_lists(page)
                 if p == 1:
                     log(f"  zeno {url.split('zeno.fm/radio/')[1]}: {new} new stations")
+                    if not hints:
+                        hints.append(1)
+                        gl = sorted({h for h in re.findall(r"""href=["']([^"']*genre[^"']*)["']""", page, re.I)})
+                        log(f"  zeno genre links seen: {len(gl)} {gl[:25]}")
                 if not new:
                     break
             continue
@@ -398,13 +408,15 @@ def zeno(web, cc, have):
         streams = ([rec["streamURL"]] if isinstance(rec.get("streamURL"), str) and rec["streamURL"].startswith("http") else []) \
             + re.findall(r"https://stream\.zeno\.fm/[A-Za-z0-9_-]{6,}", flat)[:2]
         streams = [zeno_fixed(u) for u in streams] or stream_links(flat, url)
-        if isinstance(rec.get("name"), str) and rec["name"].strip():
-            name = tidy(rec["name"])
+        title = rec.get("title") or rec.get("name")
+        if isinstance(title, str) and title.strip():
+            name = tidy(title)
         lang = re.search(r'"language"\s*:\s*"([^"]{3,30})"', flat)
         g = re.search(r"/radio/\?country=[^&\"']+&(?:amp;)?genre=([^\"'&<]+)", flat)
+        genre = rec.get("genre") if isinstance(rec.get("genre"), str) else (urllib.parse.unquote_plus(g.group(1)) if g else "")
         out.append(new_station(cc, name, "zeno", streams=list(dict.fromkeys(streams)), homepage=url, pages=[url],
                                language=lang.group(1).lower() if lang else "",
-                               tags=[urllib.parse.unquote_plus(g.group(1)).lower()] if g else []))
+                               tags=[t.strip().lower() for t in re.split(r"[/,&]", genre) if t.strip() and t.strip().lower() != "general"][:3]))
     log(f"zeno {cc}: {len(slugs)} listed in {len(queued)} lists, {len(done)} pages read, skipped as elsewhere {skipped}, "
         f"{len(out)} kept, {sum(1 for s in out if s['streams'])} with a stream")
     return out
@@ -444,7 +456,20 @@ def seeds(web):
         for p in s["pages"]:
             if web.time_left() < 40:
                 break
-            s["streams"] += stream_links(web.page(p), p)
+            page = web.page(p)
+            s["streams"] += stream_links(page, p)
+            if not s["streams"] and page:        # the player is often on a "live" / "dhageyso" page of the same site
+                host = urllib.parse.urlparse(p).netloc
+                links = [urllib.parse.urljoin(p, H.unescape(h)) for h in re.findall(r"""href=["']([^"'#]+)["']""", page)]
+                links = [u for u in dict.fromkeys(links) if urllib.parse.urlparse(u).netloc == host and u.rstrip("/") != p.rstrip("/")
+                         and re.search(r"live|listen|dhageyso|toos|stream|player|radio-?live|tooska", u, re.I)
+                         and not re.search(r"\.(?:png|jpe?g|gif|svg|webp|css|js|pdf|mp4)(?:\?|$)|wp-json|feed|/tag/|/category/", u, re.I)]
+                for u in links[:4]:
+                    s["streams"] += stream_links(web.page(u), u)
+                    if s["streams"]:
+                        break
+            if not s.get("homepage") and page:
+                s["homepage"] = p
         out.append(s)
     log(f"hand-added: {len(out)}")
     return out

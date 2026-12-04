@@ -1,0 +1,125 @@
+[
+ {
+  "cc": "SO",
+  "name": "Radio Muqdisho",
+  "pages": [
+   "https://radiomuqdisho.so/"
+  ],
+  "tags": [
+   "news",
+   "public radio"
+  ]
+ },
+ {
+  "cc": "SO",
+  "name": "Radio Dalsan",
+  "pages": [
+   "https://radiodalsan.com/"
+  ],
+  "tags": [
+   "news",
+   "talk"
+  ]
+ },
+ {
+  "cc": "SO",
+  "name": "Radio Banadir",
+  "pages": [
+   "https://radiobanadir.com/"
+  ],
+  "tags": [
+   "news"
+  ]
+ },
+ {
+  "cc": "SO",
+  "name": "Radio Shabelle",
+  "pages": [
+   "https://shabellemedia.com/"
+  ],
+  "tags": [
+   "news"
+  ]
+ },
+ {
+  "cc": "SO",
+  "name": "Goobjoog FM",
+  "pages": [
+   "https://goobjoog.com/"
+  ],
+  "tags": [
+   "news"
+  ]
+ },
+ {
+  "cc": "SO",
+  "name": "Radio Ergo",
+  "pages": [
+   "https://radioergo.org/"
+  ],
+  "tags": [
+   "news",
+   "humanitarian"
+  ]
+ },
+ {
+  "cc": "SO",
+  "name": "Radio Daljir",
+  "pages": [
+   "https://radiodaljir.com/"
+  ],
+  "tags": [
+   "news"
+  ]
+ },
+ {
+  "cc": "SO",
+  "name": "Mustaqbal Radio",
+  "pages": [
+   "https://mustaqbalmedia.net/"
+  ],
+  "tags": [
+   "news"
+  ]
+ },
+ {
+  "cc": "SO",
+  "name": "Radio Kulmiye",
+  "pages": [
+   "https://kulmiye.com/"
+  ],
+  "tags": [
+   "news"
+  ]
+ },
+ {
+  "cc": "SO",
+  "name": "Radio Risaala",
+  "pages": [
+   "https://risaala.so/"
+  ],
+  "tags": [
+   "news"
+  ]
+ },
+ {
+  "cc": "SO",
+  "name": "Radio Garowe",
+  "pages": [
+   "https://radiogarowe.com/"
+  ],
+  "tags": [
+   "news"
+  ]
+ },
+ {
+  "cc": "SO",
+  "name": "Radio Gaalkacyo",
+  "pages": [
+   "https://www.radiogaalkacyo.com/"
+  ],
+  "tags": [
+   "news"
+  ]
+ }
+]
