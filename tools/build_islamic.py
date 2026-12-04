@@ -135,7 +135,8 @@ def all_stations():
             return data
         except Exception as e:
             print(f"{host} failed: {e}")
-    sys.exit("could not download the station directory")
+    print("could not download the station directory")
+    return None
 
 
 def mp3quran():
@@ -241,6 +242,10 @@ def regional_stations(stations):
 
 def main():
     stations = all_stations()
+    if stations is None:
+        print("keeping the last Islamic list; checking the Tanzanian and Somali stations anyway")
+        regional_stations(None)
+        return
     regional = regional_stations(stations)
     report = {"generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
               "directory_total": len(stations)}

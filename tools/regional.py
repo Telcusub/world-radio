@@ -37,7 +37,8 @@ UA = "Mozilla/5.0 (compatible; WorldRadio/1.0; +https://github.com/Telcusub/worl
 BOT = "WorldRadio"
 PAGE_GAP = 1.2          # seconds between two pages of one site
 STREAM_GAP = 0.25       # seconds between two stream tests on one stream server
-KEEP_DAYS = 3           # a station that stops answering stays listed this long
+KEEP_DAYS = 3           # a station whose stream fails stays listed this long after it last played
+QUIET_DAYS = 21         # ... and this long when its stream still answers but is silent (off air at check time)
 
 COUNTRIES = {
     "TZ": {"name": "Tanzania", "language": "swahili", "orb": "tz",
@@ -576,6 +577,11 @@ def run(directory=None, budget=None):
             if u.lower().startswith("https://"):
                 rb_names.add(c + ":" + norm(s.get("name")))
 
+    if directory is None:                   # directory unreachable today: trust what it had last time
+        for p in prev:
+            if p.get("status", "").startswith("already"):
+                rb_names.add(p["cc"] + ":" + norm(p["name"]))
+                rb_urls.update(url_key(u) for u in p.get("streams", []))
     found, per_source = [], {}
     if full:
         found += radio_browser_misfiled(directory)
@@ -630,7 +636,7 @@ def run(directory=None, budget=None):
     for p in prev:
         p = dict(p, name=tidy(p["name"]))
         p["streams"] = [u for u in dict.fromkeys(zeno_fixed(x) for x in ([p["play"]] if p.get("play") else []) + p.get("streams", [])) if not SKIP.search(u)][:5]
-        if full and p.get("source", "").startswith("radio-browser") and p["cc"] + ":" + norm(p["name"]) not in refound:
+        if full and directory is not None and p.get("source", "").startswith("radio-browser") and p["cc"] + ":" + norm(p["name"]) not in refound:
             continue                      # the directory entry changed or no longer qualifies
         if placed(p) and norm(p["name"]):
             pool.setdefault(p["cc"] + ":" + norm(p["name"]), p)
@@ -734,7 +740,8 @@ def run(directory=None, budget=None):
         else:
             s["fails"] = s.get("fails", 0) + 1
             s["why"] = info["fail"]
-            recent = s.get("last_ok") and (now.date() - datetime.date.fromisoformat(s["last_ok"])).days <= KEEP_DAYS
+            quiet = any("read operation timed out" in w for w in info["fail"])   # connected, but no sound yet
+            recent = s.get("last_ok") and (now.date() - datetime.date.fromisoformat(s["last_ok"])).days <= (QUIET_DAYS if quiet else KEEP_DAYS)
             s["status"] = "not answering today (kept for now)" if recent else ("http only" if any("plain http" in w for w in info["fail"]) else "no working stream")
         report.append(s)
         if s.get("play") and owner.get(url_key(s["play"]), k) != k:
