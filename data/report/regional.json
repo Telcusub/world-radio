@@ -1,28 +1,20 @@
 {
-"generated": "2026-12-04T06:07:54+00:00",
+"generated": "2026-12-04T06:24:03+00:00",
 "mode": "full",
 "by_country": {
 "TZ": {
-"plays": 147,
-"found": 421
+"plays": 154,
+"found": 420
 },
 "SO": {
-"plays": 19,
+"plays": 26,
 "found": 40
 }
 },
 "sources": {
-"radio-browser (country corrected)": {
-"listed": 1,
-"with_stream_address": 1
-},
 "onlineradiobox": {
-"listed": 386,
-"with_stream_address": 386
-},
-"newsmedialists": {
-"listed": 30,
-"with_stream_address": 3
+"listed": 389,
+"with_stream_address": 389
 },
 "zeno": {
 "listed": 117,
@@ -30,9 +22,9 @@
 }
 },
 "web": {
-"pages": 220,
+"pages": 223,
 "refused_by_robots": 0,
-"errors": 3
+"errors": 34
 },
 "stations": [
 {
@@ -50,7 +42,7 @@
 "adult_contemporary"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused>"
 ],
@@ -124,7 +116,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: File Not Found (https: URLError: <urlopen error _ssl.c:1063: The handshake operation timed ou)"
 ],
@@ -149,8 +141,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -201,7 +194,7 @@
 "talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not found"
 ],
@@ -225,11 +218,16 @@
 "religious"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
-"why": [
-"TimeoutError: The read operation timed out"
+"fails": 0,
+"status": "plays",
+"sources": [
+"zeno"
 ],
-"status": "no working stream"
+"play": "https://stream.zeno.fm/zpbn3xhp168uv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "TZ",
@@ -246,11 +244,16 @@
 "religious"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
-"why": [
-"TimeoutError: The read operation timed out"
+"fails": 0,
+"status": "plays",
+"sources": [
+"zeno"
 ],
-"status": "no working stream"
+"play": "https://stream.zeno.fm/nsa4ncjcjbouv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "TZ",
@@ -267,11 +270,16 @@
 "religious"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
-"why": [
-"TimeoutError: The read operation timed out"
+"fails": 0,
+"status": "plays",
+"sources": [
+"zeno"
 ],
-"status": "no working stream"
+"play": "https://stream.zeno.fm/xs8ij7vk8vuvv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "TZ",
@@ -291,7 +299,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -316,7 +324,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Found"
 ],
@@ -341,7 +349,7 @@
 "adult_contemporary"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -359,10 +367,7 @@
 "https://www.newsmedialists.com/radio/live/3588",
 "https://www.newsmedialists.com/radio/live/5022",
 "https://www.newsmedialists.com/radio/live/18983",
-"https://www.newsmedialists.com/radio/live/19034",
-"https://www.newsmedialists.com/radio/live/19059",
-"https://www.newsmedialists.com/radio/live/19061",
-"https://www.newsmedialists.com/radio/live/19078"
+"https://www.newsmedialists.com/radio/live/19034"
 ],
 "pages": [
 "https://www.newsmedialists.com/radio/continent/africa"
@@ -370,7 +375,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "text/html; charset=utf-8",
 "text/html; charset=utf-8",
@@ -387,10 +392,7 @@
 "https://www.newsmedialists.com/radio/live/3588",
 "https://www.newsmedialists.com/radio/live/5022",
 "https://www.newsmedialists.com/radio/live/18983",
-"https://www.newsmedialists.com/radio/live/19034",
-"https://www.newsmedialists.com/radio/live/19059",
-"https://www.newsmedialists.com/radio/live/19061",
-"https://www.newsmedialists.com/radio/live/19078"
+"https://www.newsmedialists.com/radio/live/19034"
 ],
 "pages": [
 "https://www.newsmedialists.com/radio/continent/africa"
@@ -398,7 +400,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "text/html; charset=utf-8",
 "text/html; charset=utf-8",
@@ -505,7 +507,7 @@
 "afropop"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno -2] Name or service not known>"
 ],
@@ -534,10 +536,13 @@
 "bitrate": 96,
 "hls": 0,
 "last_ok": "2026-12-04",
-"status": "plays",
-"fails": 0,
+"status": "not answering today (kept for now)",
+"fails": 1,
 "sources": [
 "onlineradiobox"
+],
+"why": [
+"HTTPError: HTTP Error 404: File Not Found"
 ]
 },
 {
@@ -557,7 +562,7 @@
 "christian_contemporary"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -676,7 +681,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: File Not Found (https: URLError: <urlopen error _ssl.c:1063: The handshake operation timed ou)"
 ],
@@ -749,7 +754,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -834,7 +839,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -856,7 +861,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -880,8 +885,9 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -938,9 +944,10 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
-"HTTPError: HTTP Error 404: Not Found"
+"HTTPError: HTTP Error 404: Not Found",
+"HTTPError: HTTP Error 503: Service Unavailable"
 ],
 "status": "no working stream",
 "sources": [
@@ -966,7 +973,7 @@
 "sources": [
 "onlineradiobox"
 ],
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)",
 "HTTPError: HTTP Error 404: File Not Found"
@@ -996,7 +1003,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"onlineradiobox"
+]
 },
 {
 "cc": "TZ",
@@ -1016,7 +1026,7 @@
 "african"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error timed out> (https: URLError: <urlopen error timed out>)"
 ],
@@ -1030,10 +1040,9 @@
 "name": "Bongo Radio - Zilipendwa Channel",
 "source": "zeno",
 "streams": [
-"https://stream.zeno.fm",
+"http://bongoradio.com:8000/zilipendwa.mp3",
 "https://yield-op-idsync.live.streamtheworld.com",
-"https://stream-tools.zenomedia.com",
-"http://bongoradio.com:8000/zilipendwa.mp3"
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://zeno.fm/radio/bongo-radio-zilipendwa-channel/"
@@ -1043,13 +1052,16 @@
 "music"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
-"text/html",
+"URLError: <urlopen error [Errno -3] Temporary failure in name resoluti (https: URLError: <urlopen error [Errno -3] Temporary failure in name resoluti)",
 "application/json",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
-"status": "no working stream"
+"status": "no working stream",
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -1068,7 +1080,7 @@
 "afro_beat"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno -2] Name or service not known>"
 ],
@@ -1092,7 +1104,7 @@
 "african"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Found"
 ],
@@ -1139,7 +1151,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -1165,7 +1177,7 @@
 "culture"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "TimeoutError: The read operation timed out"
 ],
@@ -1192,7 +1204,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not found"
 ],
@@ -1216,7 +1228,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -1236,7 +1248,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -1261,9 +1273,9 @@
 "sources": [
 "onlineradiobox"
 ],
-"fails": 2,
+"fails": 3,
 "why": [
-"HTTPError: HTTP Error 503: Service Unavailable",
+"TimeoutError: The read operation timed out",
 "TimeoutError: The read operation timed out"
 ],
 "status": "no working stream"
@@ -1310,7 +1322,7 @@
 "hits"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Found"
 ],
@@ -1389,7 +1401,7 @@
 "community"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno -2] Name or service not known>"
 ],
@@ -1414,7 +1426,7 @@
 "talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused>"
 ],
@@ -1459,7 +1471,7 @@
 "christian"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "BadStatusLine: ICY 401 Service Unavailable\r\n (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -1479,7 +1491,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -1501,8 +1513,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -1527,9 +1540,10 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
-"HTTPError: HTTP Error 404: Not Found"
+"HTTPError: HTTP Error 404: Not Found",
+"TimeoutError: The read operation timed out"
 ],
 "status": "no working stream",
 "sources": [
@@ -1571,7 +1585,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Authentication Required"
 ],
@@ -1613,7 +1627,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -1656,7 +1670,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -1678,7 +1692,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Found"
 ],
@@ -1692,11 +1706,10 @@
 "name": "Crown FM",
 "source": "onlineradiobox",
 "streams": [
-"https://stream.zeno.fm",
-"https://yield-op-idsync.live.streamtheworld.com",
-"https://stream-tools.zenomedia.com",
 "http://radio.crownmedia.co.tz:8000/crown",
-"https://radio.crownmedia.co.tz:8443/crown"
+"https://radio.crownmedia.co.tz:8443/crown",
+"https://yield-op-idsync.live.streamtheworld.com",
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://onlineradiobox.com/tz/crown/"
@@ -1730,11 +1743,14 @@
 "religious"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "TimeoutError: The read operation timed out"
 ],
-"status": "no working stream"
+"status": "no working stream",
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -1745,10 +1761,7 @@
 "https://www.newsmedialists.com/radio/live/25097",
 "https://www.newsmedialists.com/radio/live/25115",
 "https://www.newsmedialists.com/radio/live/25098",
-"https://www.newsmedialists.com/radio/live/25099",
-"https://www.newsmedialists.com/radio/live/25117",
-"https://www.newsmedialists.com/radio/live/25118",
-"https://www.newsmedialists.com/radio/live/25100"
+"https://www.newsmedialists.com/radio/live/25099"
 ],
 "pages": [
 "https://www.newsmedialists.com/radio/tanzania/dar-es-salaam"
@@ -1756,7 +1769,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "text/html; charset=utf-8",
 "text/html; charset=utf-8",
@@ -1862,8 +1875,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -1887,9 +1901,10 @@
 "talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
-"HTTPError: HTTP Error 401: Unauthorized"
+"HTTPError: HTTP Error 401: Unauthorized",
+"TimeoutError: The read operation timed out"
 ],
 "status": "no working stream",
 "sources": [
@@ -1933,7 +1948,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "TimeoutError: The read operation timed out"
 ],
@@ -2005,7 +2020,7 @@
 "christian"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: File Not Found"
 ],
@@ -2029,7 +2044,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -2083,7 +2098,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Found"
 ],
@@ -2107,7 +2122,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno -2] Name or service not known>"
 ],
@@ -2133,11 +2148,11 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
-"plays only over plain http"
+"HTTPError: HTTP Error 503: Server limit reached (https: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate )"
 ],
-"status": "http only",
+"status": "no working stream",
 "sources": [
 "onlineradiobox"
 ]
@@ -2155,11 +2170,14 @@
 "homepage": "https://zeno.fm/radio/duruusmasjidhidaaya/",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "TimeoutError: The read operation timed out"
 ],
-"status": "no working stream"
+"status": "no working stream",
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -2174,7 +2192,7 @@
 "homepage": "https://zeno.fm/radio/duruusmasjidirshaad/",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 503: Service Unavailable"
 ],
@@ -2200,7 +2218,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -2226,8 +2244,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -2268,7 +2287,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -2279,12 +2298,11 @@
 "name": "East Africa Radio",
 "source": "onlineradiobox",
 "streams": [
-"https://stream.zeno.fm",
+"https://eatv.radioca.st/stream?type=http&nocache=36/;",
+"https://eatv.radioca.st/stream",
 "https://yield-op-idsync.live.streamtheworld.com",
 "https://eatv.radioca.st",
-"https://stream-tools.zenomedia.com",
-"https://eatv.radioca.st/stream?type=http&nocache=36/;",
-"https://eatv.radioca.st/stream"
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://onlineradiobox.com/tz/eastafrica/"
@@ -2370,7 +2388,7 @@
 "adult_contemporary"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 403: Forbidden"
 ],
@@ -2395,7 +2413,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -2500,11 +2518,16 @@
 "news/talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
-"why": [
-"TimeoutError: The read operation timed out"
+"fails": 0,
+"status": "plays",
+"sources": [
+"zeno"
 ],
-"status": "no working stream"
+"play": "https://stream.zeno.fm/2so1qh5b4uuuv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "TZ",
@@ -2550,7 +2573,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno -2] Name or service not known>"
 ],
@@ -2574,8 +2597,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -2600,7 +2624,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized (https: HTTPError: HTTP Error 401: Unauthorized)"
 ],
@@ -2648,7 +2672,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -2700,7 +2724,7 @@
 "islamic"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -2754,8 +2778,9 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -2855,7 +2880,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -2895,10 +2920,9 @@
 "name": "GOLD FM",
 "source": "onlineradiobox",
 "streams": [
-"https://stream.zeno.fm",
+"http://uk6freenew.listen2myradio.com:11576/;",
 "https://yield-op-idsync.live.streamtheworld.com",
-"https://stream-tools.zenomedia.com",
-"http://uk6freenew.listen2myradio.com:11576/;"
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://onlineradiobox.com/tz/gold/"
@@ -2910,9 +2934,9 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
-"text/html",
+"BadStatusLine: ICY 401 Service Unavailable\r\n (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)",
 "application/json",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -2994,7 +3018,7 @@
 "sports"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 403: Station config not found (Redis)"
 ],
@@ -3019,7 +3043,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 502: Bad Gateway"
 ],
@@ -3066,7 +3090,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 403: Station config not found (Redis)"
 ],
@@ -3113,7 +3137,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno -2] Name or service not known>"
 ],
@@ -3138,7 +3162,7 @@
 "education"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Available"
 ],
@@ -3162,7 +3186,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -3189,7 +3213,7 @@
 "spiritual"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -3216,8 +3240,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -3267,7 +3292,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: File Not Found (https: URLError: <urlopen error _ssl.c:1063: The handshake operation timed ou)"
 ],
@@ -3292,7 +3317,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused>"
 ],
@@ -3346,7 +3371,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -3425,7 +3453,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -3433,7 +3464,8 @@
 "source": "onlineradiobox",
 "streams": [
 "http://streamlive1.hearthis.at:8080/10899101.ogg",
-"https://s38.myradiostream.com/15892/listen.mp3"
+"https://s38.myradiostream.com/15892/listen.mp3",
+"https://streamlive1.hearthis.at:8080/10899101.ogg"
 ],
 "pages": [
 "https://onlineradiobox.com/tz/h1017/"
@@ -3497,7 +3529,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -3548,7 +3580,7 @@
 "christian"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused>"
 ],
@@ -3572,8 +3604,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -3596,7 +3629,7 @@
 "christian"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -3648,8 +3681,9 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -3672,7 +3706,7 @@
 "community"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error timed out> (https: URLError: <urlopen error timed out>)"
 ],
@@ -3733,11 +3767,10 @@
 "name": "IFIYE Radio",
 "source": "zeno",
 "streams": [
-"https://stream.zeno.fm",
-"https://yield-op-idsync.live.streamtheworld.com",
-"https://stream-tools.zenomedia.com",
 "http://155.248.227.95/radio/8000/radio.mp3",
-"https://api.spreaker.com/listen/show/1494267/episode/latest/shoutcast.mp3"
+"https://api.spreaker.com/listen/show/1494267/episode/latest/shoutcast.mp3",
+"https://yield-op-idsync.live.streamtheworld.com",
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://zeno.fm/radio/ifiye-radio-bth-hy/"
@@ -3774,7 +3807,7 @@
 "talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -3971,12 +4004,11 @@
 "name": "Jambo FM",
 "source": "onlineradiobox",
 "streams": [
-"https://stream.zeno.fm",
+"http://cast3.asurahosting.com:9368/stream",
+"https://cast3.asurahosting.com/proxy/jambocom/stream",
 "https://yield-op-idsync.live.streamtheworld.com",
 "https://stream-tools.zenomedia.com",
-"http://cast3.asurahosting.com:9368",
-"http://cast3.asurahosting.com:9368/stream",
-"https://cast3.asurahosting.com/proxy/jambocom/stream"
+"http://cast3.asurahosting.com:9368"
 ],
 "pages": [
 "https://onlineradiobox.com/tz/jambo/"
@@ -4034,7 +4066,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -4087,7 +4119,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Found"
 ],
@@ -4117,7 +4149,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -4134,8 +4169,9 @@
 "talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -4220,7 +4256,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -4237,7 +4276,7 @@
 "r_n_b"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Found"
 ],
@@ -4292,7 +4331,7 @@
 "sports"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error timed out> (https: URLError: <urlopen error timed out>)"
 ],
@@ -4322,7 +4361,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -4339,8 +4381,9 @@
 "news"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -4364,7 +4407,7 @@
 "talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized (https: HTTPError: HTTP Error 401: Unauthorized)"
 ],
@@ -4384,7 +4427,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -4407,7 +4450,7 @@
 "hits"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -4431,7 +4474,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not found"
 ],
@@ -4451,7 +4494,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -4552,7 +4595,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -4579,7 +4622,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 502: Bad Gateway"
 ],
@@ -4604,7 +4647,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -4649,7 +4692,7 @@
 "talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not found"
 ],
@@ -4727,8 +4770,14 @@
 "bitrate": 96,
 "hls": 0,
 "last_ok": "2026-12-04",
-"status": "plays",
-"fails": 0
+"status": "not answering today (kept for now)",
+"fails": 1,
+"sources": [
+"zeno"
+],
+"why": [
+"HTTPError: HTTP Error 503: Service Unavailable"
+]
 },
 {
 "cc": "SO",
@@ -4745,38 +4794,16 @@
 "general"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
-"why": [
-"TimeoutError: The read operation timed out"
-],
-"status": "no working stream",
+"fails": 0,
+"status": "plays",
 "sources": [
 "zeno"
-]
-},
-{
-"cc": "TZ",
-"name": "KRISTALfm",
-"source": "radio-browser (country corrected)",
-"streams": [
-"https://play.thestreamtech.com:7038/index.html"
 ],
-"pages": [],
-"homepage": "https://www.kristal.fm/",
-"tags": [],
-"favicon": "https://images.squarespace-cdn.com/content/v1/5cc110ca7a1fbd0a3d2e824d/c14d6a3a-a7dd-413a-b54a-25df559c3ae5/KRISTALfm+Logo+%282023%29+144x600.png",
-"was": "BN",
-"first_seen": "2026-12-04",
-"play": "https://play.thestreamtech.com:7038/index.html",
-"codec": "AAC",
-"bitrate": 64,
+"play": "https://stream.zeno.fm/of15q7j5na6tv",
+"codec": "MP3",
+"bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-04",
-"status": "plays",
-"fails": 0,
-"sources": [
-"radio-browser (country corrected)"
-]
+"last_ok": "2026-12-04"
 },
 {
 "cc": "TZ",
@@ -4816,7 +4843,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -4915,7 +4942,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -4960,7 +4987,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 502: Bad Gateway"
 ],
@@ -4984,7 +5011,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused>"
 ],
@@ -5010,7 +5037,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -5063,7 +5090,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -5087,7 +5114,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -5129,11 +5156,10 @@
 "name": "Magic FM Tanzania",
 "source": "zeno",
 "streams": [
-"https://stream.zeno.fm",
+"https://stream.rcast.net/69241/;",
 "https://yield-op-idsync.live.streamtheworld.com",
 "https://stream.rcast.net",
-"https://stream-tools.zenomedia.com",
-"https://stream.rcast.net/69241/;"
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://zeno.fm/radio/magic-fm-tanzania/"
@@ -5143,13 +5169,16 @@
 "music"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
-"text/html",
+"HTTPError: HTTP Error 403: Forbidden",
 "application/json",
 "HTTPError: HTTP Error 403: Forbidden"
 ],
-"status": "no working stream"
+"status": "no working stream",
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -5217,7 +5246,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -5234,7 +5266,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "TimeoutError: The read operation timed out"
 ],
@@ -5258,7 +5290,7 @@
 "news"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: File Not Found"
 ],
@@ -5384,11 +5416,14 @@
 "religious"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "TimeoutError: The read operation timed out"
 ],
-"status": "no working stream"
+"status": "no working stream",
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -5407,7 +5442,7 @@
 "hits"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -5431,9 +5466,9 @@
 "religious"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
-"TimeoutError: The read operation timed out"
+"HTTPError: HTTP Error 503: Service Unavailable"
 ],
 "status": "no working stream",
 "sources": [
@@ -5461,7 +5496,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -5489,12 +5527,11 @@
 "name": "Mbeya Fm",
 "source": "onlineradiobox",
 "streams": [
-"https://stream.zeno.fm",
-"https://yield-op-idsync.live.streamtheworld.com",
-"https://stream-tools.zenomedia.com",
 "http://uk24freenew.listen2myradio.com:9442/stream",
 "http://uk6freenew.listen2myradio.com:8115/stream",
-"http://uk4freenew.listen2myradio.com:10080/;"
+"http://uk4freenew.listen2myradio.com:10080/;",
+"https://yield-op-idsync.live.streamtheworld.com",
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://onlineradiobox.com/tz/mbeya893/"
@@ -5510,13 +5547,13 @@
 "onlineradiobox",
 "zeno"
 ],
-"fails": 2,
+"fails": 3,
 "why": [
-"text/html",
-"application/json",
-"HTTPError: HTTP Error 401: Unauthorized"
+"URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)",
+"plays only over plain http",
+"URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
-"status": "no working stream"
+"status": "http only"
 },
 {
 "cc": "TZ",
@@ -5554,7 +5591,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -5584,7 +5621,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -5607,7 +5647,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -5625,7 +5668,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused>"
 ],
@@ -5650,7 +5693,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused>"
 ],
@@ -5701,7 +5744,7 @@
 "african"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: File Not Found (https: URLError: <urlopen error _ssl.c:1063: The handshake operation timed ou)"
 ],
@@ -5753,7 +5796,7 @@
 "afropop"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 502: Bad Gateway"
 ],
@@ -5780,7 +5823,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -5794,12 +5837,13 @@
 "name": "Mji Mkuu FM Radio",
 "source": "onlineradiobox",
 "streams": [
+"https://stream.zeno.fm/vbiucd0s7u5tv",
 "https://stream.zeno.fm/w0wxhdvhoi8tv"
 ],
 "pages": [
 "https://onlineradiobox.com/tz/mjimkuu/"
 ],
-"homepage": "",
+"homepage": "https://zeno.fm/radio/mji-mkuu-fm-radio/",
 "tags": [
 "news",
 "talk",
@@ -5807,14 +5851,16 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
-"why": [
-"HTTPError: HTTP Error 404: Not Found"
-],
-"status": "no working stream",
+"fails": 0,
+"status": "plays",
 "sources": [
 "onlineradiobox"
-]
+],
+"play": "https://stream.zeno.fm/vbiucd0s7u5tv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "TZ",
@@ -5884,7 +5930,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -5934,11 +5980,14 @@
 "news/talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "TimeoutError: The read operation timed out"
 ],
-"status": "no working stream"
+"status": "no working stream",
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -5993,11 +6042,10 @@
 "name": "Moshi FM Radio",
 "source": "onlineradiobox",
 "streams": [
-"https://stream.zeno.fm",
-"https://yield-op-idsync.live.streamtheworld.com",
-"https://stream-tools.zenomedia.com",
 "http://uk21freenew.listen2myradio.com:19751/;",
-"http://uk16freenew.listen2myradio.com:11568/stream"
+"http://uk16freenew.listen2myradio.com:11568/stream",
+"https://yield-op-idsync.live.streamtheworld.com",
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://onlineradiobox.com/tz/moshi/"
@@ -6009,13 +6057,13 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
-"text/html",
-"application/json",
-"HTTPError: HTTP Error 401: Unauthorized"
+"URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)",
+"plays only over plain http",
+"application/json"
 ],
-"status": "no working stream",
+"status": "http only",
 "sources": [
 "onlineradiobox",
 "zeno"
@@ -6118,7 +6166,7 @@
 "community"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -6132,12 +6180,11 @@
 "name": "Mungu Kwanza",
 "source": "onlineradiobox",
 "streams": [
-"https://stream.zeno.fm",
+"http://mungukwanza.radioca.st:8596/stream",
+"https://mungukwanza.radioca.st/;",
 "https://yield-op-idsync.live.streamtheworld.com",
 "https://stream-tools.zenomedia.com",
-"http://mungukwanza.radioca.st:8596",
-"http://mungukwanza.radioca.st:8596/stream",
-"https://mungukwanza.radioca.st/;"
+"http://mungukwanza.radioca.st:8596"
 ],
 "pages": [
 "https://onlineradiobox.com/tz/mungukwanza/"
@@ -6169,7 +6216,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -6272,7 +6319,7 @@
 "politics"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 502: Bad Gateway"
 ],
@@ -6296,7 +6343,7 @@
 "adult_contemporary"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 400: Bad Request (https: HTTPError: HTTP Error 400: Bad Request)"
 ],
@@ -6318,7 +6365,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -6342,7 +6389,7 @@
 "spiritual"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 502: Bad Gateway"
 ],
@@ -6366,11 +6413,16 @@
 "religious"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
-"why": [
-"TimeoutError: The read operation timed out"
+"fails": 0,
+"status": "plays",
+"sources": [
+"zeno"
 ],
-"status": "no working stream"
+"play": "https://stream.zeno.fm/bbpymz1trfhvv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "TZ",
@@ -6460,7 +6512,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -6485,8 +6537,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -6537,7 +6590,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -6564,7 +6617,7 @@
 "jazz"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -6616,7 +6669,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: File Not Found"
 ],
@@ -6665,7 +6718,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -6768,7 +6821,7 @@
 "adult_contemporary"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error timed out> (https: URLError: <urlopen error timed out>)"
 ],
@@ -6794,8 +6847,9 @@
 "spiritual"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -6867,7 +6921,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Found"
 ],
@@ -6920,7 +6974,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: File Not Found"
 ],
@@ -7002,7 +7056,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Found"
 ],
@@ -7028,9 +7082,10 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
-"HTTPError: HTTP Error 401: Unauthorized"
+"HTTPError: HTTP Error 401: Unauthorized",
+"TimeoutError: The read operation timed out"
 ],
 "status": "no working stream",
 "sources": [
@@ -7054,7 +7109,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 403: Station config not found (Redis)"
 ],
@@ -7081,7 +7136,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -7161,7 +7216,7 @@
 "talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno -2] Name or service not known>"
 ],
@@ -7181,7 +7236,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -7228,7 +7283,7 @@
 "islamic"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused>"
 ],
@@ -7284,7 +7339,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -7303,7 +7361,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -7327,14 +7385,16 @@
 "general"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
-"why": [
-"TimeoutError: The read operation timed out"
-],
-"status": "no working stream",
+"fails": 0,
+"status": "plays",
 "sources": [
 "zeno"
-]
+],
+"play": "https://stream.zeno.fm/wcqruqfxzuhvv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "TZ",
@@ -7368,10 +7428,9 @@
 "name": "Radio Al-Misbaax FM 93.3",
 "source": "zeno",
 "streams": [
-"https://stream.zeno.fm",
+"https://radio.serversom.com:9330/stream",
 "https://yield-op-idsync.live.streamtheworld.com",
-"https://stream-tools.zenomedia.com",
-"https://radio.serversom.com:9330/stream"
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://zeno.fm/radio/radio-al-misbaax-fm-93-3/"
@@ -7407,14 +7466,16 @@
 "religious"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
-"why": [
-"TimeoutError: The read operation timed out"
-],
-"status": "no working stream",
+"fails": 0,
+"status": "plays",
 "sources": [
 "zeno"
-]
+],
+"play": "https://stream.zeno.fm/zghpktkqfbvuv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "SO",
@@ -7432,7 +7493,7 @@
 "sports"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -7456,14 +7517,16 @@
 "general"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
-"why": [
-"TimeoutError: The read operation timed out"
-],
-"status": "no working stream",
+"fails": 0,
+"status": "plays",
 "sources": [
 "zeno"
-]
+],
+"play": "https://stream.zeno.fm/3bf77ar73hhvv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "SO",
@@ -7480,14 +7543,16 @@
 "general"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
-"why": [
-"TimeoutError: The read operation timed out"
-],
-"status": "no working stream",
+"fails": 0,
+"status": "plays",
 "sources": [
 "zeno"
-]
+],
+"play": "https://stream.zeno.fm/yex322qag0hvv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "SO",
@@ -7504,14 +7569,16 @@
 "general"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
-"why": [
-"TimeoutError: The read operation timed out"
-],
-"status": "no working stream",
+"fails": 0,
+"status": "plays",
 "sources": [
 "zeno"
-]
+],
+"play": "https://stream.zeno.fm/qrgug85nws8uv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "SO",
@@ -7582,7 +7649,7 @@
 "news"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Found"
 ],
@@ -7596,10 +7663,9 @@
 "name": "Radio Free Africa",
 "source": "zeno",
 "streams": [
-"https://stream.zeno.fm",
+"https://s3.radio.co/s8df0149e0/listen",
 "https://yield-op-idsync.live.streamtheworld.com",
-"https://stream-tools.zenomedia.com",
-"https://s3.radio.co/s8df0149e0/listen"
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://zeno.fm/radio/radio-free-africa/"
@@ -7615,7 +7681,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -7688,8 +7757,9 @@
 "islamic"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -7702,12 +7772,11 @@
 "name": "Radio Joy Fm",
 "source": "onlineradiobox",
 "streams": [
-"https://stream.zeno.fm",
+"https://radiotadio.co.tz/joy-fm-stream",
+"https://stream.zeno.fm/jhy1xrshlbyvv",
 "https://yield-op-idsync.live.streamtheworld.com",
 "https://radiotadio.co.tz",
-"https://stream-tools.zenomedia.com",
-"https://radiotadio.co.tz/joy-fm-stream",
-"https://stream.zeno.fm/jhy1xrshlbyvv"
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://onlineradiobox.com/tz/joy/"
@@ -7747,7 +7816,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -7767,7 +7836,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -7802,9 +7871,8 @@
 "name": "Radio Kulmiye",
 "source": "zeno",
 "streams": [
+"https://stream.zeno.fm/s0ux5u97h0hvv",
 "https://stream-150.zeno.fm",
-"https://stream.zeno.fm",
-"https://stream-150.zeno.fm/s0ux5u97h0hvv?zs=3cBbO0TkSiqBRY9cfIcGnA",
 "https://yield-op-idsync.live.streamtheworld.com",
 "https://stream-tools.zenomedia.com"
 ],
@@ -7821,7 +7889,7 @@
 "sources": [
 "zeno"
 ],
-"play": "https://stream-150.zeno.fm/s0ux5u97h0hvv?zs=3cBbO0TkSiqBRY9cfIcGnA",
+"play": "https://stream.zeno.fm/s0ux5u97h0hvv",
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
@@ -7869,7 +7937,7 @@
 ],
 "first_seen": "2026-12-04",
 "fails": 0,
-"status": "plays",
+"status": "same stream as Radio Kulmiye",
 "sources": [
 "zeno"
 ],
@@ -7931,7 +7999,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -7958,7 +8026,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "SO",
@@ -8002,7 +8073,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -8026,7 +8097,7 @@
 "news"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 503: Service Unavailable"
 ],
@@ -8046,7 +8117,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -8073,7 +8144,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"onlineradiobox"
+]
 },
 {
 "cc": "TZ",
@@ -8096,7 +8170,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "SO",
@@ -8113,14 +8190,16 @@
 "general"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
-"why": [
-"TimeoutError: The read operation timed out"
-],
-"status": "no working stream",
+"fails": 0,
+"status": "plays",
 "sources": [
 "zeno"
-]
+],
+"play": "https://stream.zeno.fm/h6z7ads48reuv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "SO",
@@ -8140,7 +8219,7 @@
 "sports"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 503: Service Unavailable"
 ],
@@ -8154,10 +8233,9 @@
 "name": "Radio Royal FM 92.3",
 "source": "zeno",
 "streams": [
-"https://stream.zeno.fm",
+"https://radio.serversom.com:9230/stream",
 "https://yield-op-idsync.live.streamtheworld.com",
-"https://stream-tools.zenomedia.com",
-"https://radio.serversom.com:9230/stream"
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://zeno.fm/radio/radio-royal-fm-92-3/"
@@ -8167,13 +8245,16 @@
 "general"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
-"text/html",
+"URLError: <urlopen error [Errno 111] Connection refused>",
 "application/json",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
-"status": "no working stream"
+"status": "no working stream",
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -8245,7 +8326,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -8279,7 +8360,7 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "not answering today (kept for now)",
-"fails": 1,
+"fails": 2,
 "why": [
 "HTTPError: HTTP Error 503: Service Unavailable"
 ]
@@ -8299,14 +8380,16 @@
 "general"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
-"why": [
-"TimeoutError: The read operation timed out"
-],
-"status": "no working stream",
+"fails": 0,
+"status": "plays",
 "sources": [
 "zeno"
-]
+],
+"play": "https://stream.zeno.fm/89g46rr48reuv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "SO",
@@ -8339,11 +8422,10 @@
 "name": "Radio Shifaa 104.7 FM",
 "source": "zeno",
 "streams": [
-"https://stream.zeno.fm",
-"https://yield-op-idsync.live.streamtheworld.com",
-"https://stream-tools.zenomedia.com",
 "https://radio.serversom.com:1030/stream",
-"https://radio.serversom.com:1030/radioshifaa"
+"https://radio.serversom.com:1030/radioshifaa",
+"https://yield-op-idsync.live.streamtheworld.com",
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://zeno.fm/radio/radio-shifaa-104-7-fm-bth-hy/"
@@ -8369,10 +8451,9 @@
 "name": "Radio Siha FM 104.4",
 "source": "zeno",
 "streams": [
-"https://stream.zeno.fm",
+"https://radio.serversom.com:1044/stream",
 "https://yield-op-idsync.live.streamtheworld.com",
-"https://stream-tools.zenomedia.com",
-"https://radio.serversom.com:1044/stream"
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://zeno.fm/radio/radio-siha-fm-104-4/"
@@ -8382,13 +8463,16 @@
 "general"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
-"text/html",
+"URLError: <urlopen error [Errno 111] Connection refused>",
 "application/json",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
-"status": "no working stream"
+"status": "no working stream",
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "SO",
@@ -8511,7 +8595,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"onlineradiobox"
+]
 },
 {
 "cc": "TZ",
@@ -8551,7 +8638,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -8628,7 +8715,7 @@
 "sources": [
 "onlineradiobox"
 ],
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error timed out> (https: URLError: <urlopen error timed out>)",
 "URLError: <urlopen error [Errno -2] Name or service not known>"
@@ -8675,7 +8762,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -8700,8 +8787,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -8752,7 +8840,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -8777,7 +8865,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -8797,7 +8885,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -8819,7 +8907,7 @@
 "talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not found"
 ],
@@ -8863,11 +8951,10 @@
 "name": "Safina Radio Fm",
 "source": "onlineradiobox",
 "streams": [
-"https://stream.zeno.fm",
-"https://yield-op-idsync.live.streamtheworld.com",
-"https://stream-tools.zenomedia.com",
 "http://s9.myradiostream.com:46284/;",
-"https://s9.myradiostream.com:46284/;"
+"https://s9.myradiostream.com:46284/;",
+"https://yield-op-idsync.live.streamtheworld.com",
+"https://stream-tools.zenomedia.com"
 ],
 "pages": [
 "https://onlineradiobox.com/tz/safina925/"
@@ -8957,7 +9044,7 @@
 "news"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -9029,7 +9116,7 @@
 "education"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno -3] Temporary failure in name resoluti"
 ],
@@ -9053,7 +9140,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Authentication Required"
 ],
@@ -9105,7 +9192,7 @@
 "sports"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: File Not Found"
 ],
@@ -9155,7 +9242,7 @@
 "talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -9182,7 +9269,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -9264,7 +9351,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -9338,7 +9425,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not found"
 ],
@@ -9362,11 +9449,16 @@
 "general"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
-"why": [
-"TimeoutError: The read operation timed out"
+"fails": 0,
+"status": "plays",
+"sources": [
+"zeno"
 ],
-"status": "no working stream"
+"play": "https://stream.zeno.fm/4key86yntp8uv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "TZ",
@@ -9415,7 +9507,10 @@
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
-"fails": 0
+"fails": 0,
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -9482,7 +9577,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -9614,7 +9709,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused>"
 ],
@@ -9640,7 +9735,7 @@
 "first_seen": "2026-12-04",
 "play": "https://a7.asurahosting.com/listen/sqf_online_radio/radio.mp3",
 "codec": "MP3",
-"bitrate": 0,
+"bitrate": 128,
 "hls": 0,
 "last_ok": "2026-12-04",
 "status": "plays",
@@ -9664,7 +9759,7 @@
 "christian"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -9684,7 +9779,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -9706,8 +9801,9 @@
 "top40"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -9732,8 +9828,9 @@
 "hits"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -9758,7 +9855,7 @@
 "hits"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -9834,7 +9931,7 @@
 "sports"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -9860,7 +9957,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused>"
 ],
@@ -9884,8 +9981,9 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -9908,11 +10006,16 @@
 "news/talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
-"why": [
-"TimeoutError: The read operation timed out"
+"fails": 0,
+"status": "plays",
+"sources": [
+"zeno"
 ],
-"status": "no working stream"
+"play": "https://stream.zeno.fm/mcbb1sembd0uv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "TZ",
@@ -9932,7 +10035,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Found"
 ],
@@ -10031,7 +10134,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "BadStatusLine: ICY 401 Service Unavailable\r\n (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -10055,7 +10158,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -10132,7 +10235,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -10232,7 +10335,7 @@
 "football"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -10370,7 +10473,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -10394,7 +10497,7 @@
 "hip hop"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -10425,7 +10528,7 @@
 "bitrate": 128,
 "hls": 0,
 "last_ok": "2026-12-04",
-"status": "plays",
+"status": "same stream as MAIS FM",
 "fails": 0,
 "sources": [
 "onlineradiobox"
@@ -10446,7 +10549,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: File Not Found"
 ],
@@ -10497,7 +10600,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: File Not Found"
 ],
@@ -10552,8 +10655,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
@@ -10656,11 +10760,16 @@
 "news/talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
-"why": [
-"TimeoutError: The read operation timed out"
+"fails": 0,
+"status": "plays",
+"sources": [
+"zeno"
 ],
-"status": "no working stream"
+"play": "https://stream.zeno.fm/vcz5owrhikfvv",
+"codec": "MP3",
+"bitrate": 128,
+"hls": 0,
+"last_ok": "2026-12-04"
 },
 {
 "cc": "TZ",
@@ -10751,7 +10860,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -10773,7 +10882,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -10798,7 +10907,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 404: Not Found"
 ],
@@ -10823,8 +10932,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -10847,7 +10957,7 @@
 "spiritual"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -10927,8 +11037,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -10981,7 +11092,7 @@
 "sources": [
 "onlineradiobox"
 ],
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 403: Forbidden",
 "HTTPError: HTTP Error 403: Station config not found (Redis)"
@@ -10993,7 +11104,7 @@
 "name": "VOA Somali",
 "source": "zeno",
 "streams": [
-"https://stream.zeno.fm",
+"https://voa13.akacast.akamaistream.net/7/681/437795/v1/ibb.akacast.akamaistream.net/voa13",
 "https://yield-op-idsync.live.streamtheworld.com",
 "https://stream-tools.zenomedia.com"
 ],
@@ -11005,13 +11116,16 @@
 "general"
 ],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
-"text/html",
+"URLError: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert",
 "application/json",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
-"status": "no working stream"
+"status": "no working stream",
+"sources": [
+"zeno"
+]
 },
 {
 "cc": "TZ",
@@ -11076,9 +11190,9 @@
 "talk"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
-"URLError: <urlopen error [Errno 113] No route to host> (https: URLError: <urlopen error [Errno 113] No route to host>)"
+"URLError: <urlopen error timed out> (https: URLError: <urlopen error timed out>)"
 ],
 "status": "no working stream",
 "sources": [
@@ -11096,7 +11210,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -11119,7 +11233,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
 ],
@@ -11143,7 +11257,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "ICY answer, text/html (https: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur)"
 ],
@@ -11243,7 +11357,7 @@
 "entertainment"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "URLError: <urlopen error timed out>"
 ],
@@ -11342,7 +11456,7 @@
 "urban"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "HTTPError: HTTP Error 403: Station config not found (Redis)"
 ],
@@ -11367,7 +11481,7 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -11387,7 +11501,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -11408,7 +11522,7 @@
 "variety"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
 "plays only over plain http"
 ],
@@ -11428,7 +11542,7 @@
 "homepage": "",
 "tags": [],
 "first_seen": "2026-12-04",
-"fails": 1,
+"fails": 2,
 "why": [
 "no stream address found"
 ],
@@ -11479,8 +11593,9 @@
 "gospel"
 ],
 "first_seen": "2026-12-04",
-"fails": 2,
+"fails": 3,
 "why": [
+"HTTPError: HTTP Error 401: Unauthorized",
 "HTTPError: HTTP Error 401: Unauthorized"
 ],
 "status": "no working stream",
@@ -11518,36 +11633,36 @@
 }
 ],
 "log": [
-"regional: full search; 408 stations known from earlier runs; 360s",
-"radio-browser misfiled: 1 [('KRISTALfm', 'BN', 'TZ')]",
-"  onlineradiobox tz: 25 blocks on first page, 42 with a stream",
+"regional: full search; 461 stations known from earlier runs; 360s",
+"radio-browser misfiled: 0 []",
+"  onlineradiobox tz: 25 blocks on first page, 44 with a stream",
 "  onlineradiobox so: 12 blocks on first page, 12 with a stream",
 "onlineradiobox SO: 12 stations",
-"onlineradiobox TZ: 374 stations",
-"  newsmedialists tanzania: 28 on first page",
+"onlineradiobox TZ: 377 stations",
 "  zeno countries/Tanzania/: 25 new stations",
-"  newsmedialists somalia: 2 on first page",
 "  zeno countries/Somalia/: 25 new stations",
 "  zeno ?country=Tanzania: 0 new stations",
 "  zeno countries/Somaliland/: 0 new stations",
 "  zeno languages/Swahili/: 17 new stations",
-"newsmedialists SO: 2 stations, 1 with a stream address",
 "  zeno ?country=Somalia: 0 new stations",
 "  zeno ?country=Somaliland: 0 new stations",
 "  zeno page busoga-one-fm: countries ['tanzania', 'tanzania']; stream: stream.zeno.fm\"><link rel=\"icon\" href=\"/favicon.ic",
+"  zeno record busoga-one-fm: {\"id\": \"agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgIDwrqb1uwgMCxIOU3Rh\", \"slug\": \"busoga-one-fm\", \"title\": \"Busoga one fm\", \"description\": \"<p>we are number 1</p>\", \"metaDescription\": \"<p>we are number 1</p>\", \"featured\": false, \"sponsored\": false, \"metaLogo\": \"https://pro",
 "  zeno languages/Somali/: 12 new stations",
 "  zeno ?country=Tanzania&genre=General: 15 new stations",
 "  zeno languages/Arabic%20%28Somalia%29/: 1 new stations",
 "  https://zeno.fm/radio/nerima64/: HTTP 404",
 "  zeno page mbinguduniani: countries ['tanzania', 'tanzania']; stream: stream.zeno.fm\"><link rel=\"icon\" href=\"/favicon.ic",
+"  zeno record mbinguduniani: {\"id\": \"a1c53fff-29a7-4541-954b-c629eb5e286b\", \"slug\": \"mbinguduniani\", \"title\": \"MBINGU DUNIANI RADIO\", \"description\": \"<p>Redio hii ni  Redio Iliyopo Chini ya Kanisa La Mbingu Dun\", \"metaDescription\": \"<p>Redio hii ni Redio Iliyopo Chini ya Kanisa La Mbingu Duni\", \"fea",
 "  zeno page radio-shabelle-muqdisho: countries ['somalia', 'somalia']; stream: stream.zeno.fm\"><link rel=\"icon\" href=\"/favicon.ic",
-"  zeno page clouds-fm: countries ['tanzania', 'tanzania']; stream: stream.zeno.fm\"><link rel=\"icon\" href=\"/favicon.ic",
+"  zeno record radio-shabelle-muqdisho: {\"id\": \"agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgICAoKyOmgkMCxIOU3Rh\", \"slug\": \"radio-shabelle-muqdisho\", \"title\": \"Radio Shabelle - Muqdisho\", \"featured\": false, \"sponsored\": false, \"metaLogo\": \"https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyM\", \"g",
+"  zeno record clouds-fm: {\"id\": \"agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgICAgP7KvgoMCxIOU3Rh\", \"slug\": \"clouds-fm\", \"title\": \"Clouds FM\", \"featured\": false, \"sponsored\": false, \"metaLogo\": \"https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyM\", \"genre\": \"General\", \"country\": \"Tanzania\", \"re",
 "  zeno ?country=Somalia&genre=General: 4 new stations",
 "  zeno page raadiyo-baydhabo: countries ['somalia', 'somalia']; stream: stream.zeno.fm\"><link rel=\"icon\" href=\"/favicon.ic",
-"newsmedialists TZ: 28 stations, 2 with a stream address",
+"  zeno record raadiyo-baydhabo: {\"id\": \"agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgIDQs6CcwwkMCxIOU3Rh\", \"slug\": \"raadiyo-baydhabo\", \"title\": \"Raadiyo Baydhabo FM 89.5MHz\", \"featured\": false, \"sponsored\": false, \"metaLogo\": \"https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyM\", \"genre\": \"News",
 "  zeno ?country=Somalia&genre=News/Talk: 0 new stations",
 "  zeno ?country=Tanzania&genre=Religious: 18 new stations",
-"  zeno page radio-kulmiye-knn: countries ['somalia', 'somalia']; stream: stream.zeno.fm\"><link rel=\"icon\" href=\"/favicon.ic",
+"  zeno record radio-kulmiye-knn: {\"id\": \"agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgIDIlbe2xwsMCxIOU3Rh\", \"slug\": \"radio-kulmiye-knn\", \"title\": \"Radio Kulmiye KNN\", \"description\": \"<p>Kulmiye Kulama Jiro Kaamana Jiro</p>\", \"metaDescription\": \"<p>Kulmiye Kulama Jiro Kaamana Jiro</p>\", \"featured\": false",
 "  https://zeno.fm/radio/radiodaljir/: HTTP 404",
 "  zeno ?country=Tanzania&genre=Music: 12 new stations",
 "  zeno ?country=Tanzania&genre=News/Talk: 19 new stations",
@@ -11556,13 +11671,44 @@
 "  https://zeno.fm/radio/ciyaarahafm/: HTTP 404",
 "zeno SO: 43 listed in 10 lists, 43 pages read, skipped as elsewhere {'language': 12}, 29 kept, 29 with a stream",
 "zeno TZ: 106 listed in 7 lists, 106 pages read, skipped as elsewhere {'language': 17}, 88 kept, 88 with a stream",
-"  left out (elsewhere): Busoga one fm (listed under TZ by zeno)",
-"  moved to TZ: Tzgospel (listed under SO by onlineradiobox)",
 "  moved to TZ: Tzgospel (listed under SO by onlineradiobox)",
 "  left out (elsewhere): Busoga one fm (listed under TZ by zeno)",
+"  https://zeno.fm/radio/balozi-radio/: HTTP 404",
+"  https://zeno.fm/radio/balozi/: HTTP 404",
+"  https://zeno.fm/radio/blessings-fm-radio/: HTTP 404",
+"  https://zeno.fm/radio/cajab-radio/: HTTP 404",
+"  https://zeno.fm/radio/christian-fm-radio/: HTTP 404",
+"  https://zeno.fm/radio/cajab/: HTTP 404",
+"  https://zeno.fm/radio/gardan-radio/: HTTP 404",
+"  https://zeno.fm/radio/gardan/: HTTP 404",
+"  https://zeno.fm/radio/ilasi-radio-fm/: HTTP 404",
+"  https://zeno.fm/radio/ilasi/: HTTP 404",
+"  https://zeno.fm/radio/kazi-fm/: HTTP 404",
+"  https://zeno.fm/radio/kipiti-radio/: HTTP 404",
+"  https://zeno.fm/radio/libo-radio/: HTTP 404",
+"  https://zeno.fm/radio/kazi/: HTTP 404",
+"  https://zeno.fm/radio/kipiti/: HTTP 404",
+"  https://zeno.fm/radio/libo/: HTTP 404",
+"  https://zeno.fm/radio/mix-fm-96-5/: HTTP 404",
+"  https://zeno.fm/radio/mix-96-5/: HTTP 404",
+"  current Zeno address found for Mji Mkuu FM Radio",
+"  https://zeno.fm/radio/mbeya-fm/: HTTP 404",
+"  https://zeno.fm/radio/mbeya/: HTTP 404",
+"  https://zeno.fm/radio/peace-fm-radio/: HTTP 404",
+"  https://zeno.fm/radio/radio-asal/: HTTP 404",
+"  https://zeno.fm/radio/asal/: HTTP 404",
+"  https://zeno.fm/radio/radio-ngamia/: HTTP 404",
+"  https://zeno.fm/radio/ngamia/: HTTP 404",
+"  https://zeno.fm/radio/rhumba-music-radio/: HTTP 404",
+"  https://zeno.fm/radio/rhumba-music/: HTTP 404",
+"  https://zeno.fm/radio/suluhu-online/: HTTP 404",
+"  https://zeno.fm/radio/tarime-fm/: HTTP 404",
+"  https://zeno.fm/radio/tarime/: HTTP 404",
+"  https://zeno.fm/radio/zion-impact-radio/: HTTP 404",
+"  slow streams tried again: 19, now playing: 1",
 "  sample: 93.5 Mhz Bariadi Fm TZ https://stream.zeno.fm/tqtur1muie7tv onlineradiobox",
 "  sample: abm radio 91.2 fm Dodoma TZ https://stream.zeno.fm/frt0ofb2rrmuv onlineradiobox",
-"  sample: Afya Radio Fm TZ https://cast4.my-control-panel.com/proxy/afyaradi/stream onlineradiobox",
+"  sample: ABULFADHWL TZ https://stream.zeno.fm/zpbn3xhp168uv zeno",
 "  sample: AINTE RADIO SO https://stream.zeno.fm/gyq5sgf5nwxuv zeno",
 "  sample: CBBRadioStation SO https://stream.zeno.fm/q32pc04e2c9uv zeno",
 "  sample: Gobolada Radio Cadaado SO https://stream.zeno.fm/zjx8trdwcratv zeno"

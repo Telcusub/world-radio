@@ -48,7 +48,7 @@
    "category": "Quran",
    "streams": [
     {
-     "url": "http://n07.radiojar.com/0tpy1h0kxtzuv?rj-ttl=5&rj-tok=AAABoj-5bFUArAyXuPi4-Q248w",
+     "url": "http://n06.radiojar.com/0tpy1h0kxtzuv?rj-ttl=5&rj-tok=AAABoj_KfBwABzQ8cxr_ziQM_w",
      "type": "audio/mpeg",
      "https": false,
      "found_on": "https://makkahlive.net/en/radio/quran-saudi"
@@ -76,13 +76,13 @@
    "category": "Quran",
    "streams": [
     {
-     "url": "http://n0b.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABoj-5go4Aj-Zmn-V8KejFxw",
+     "url": "http://n0c.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABoj_Ko3YAbGcXFK7axMjeag",
      "type": "audio/mpeg",
      "https": false,
      "found_on": "direct test"
     },
     {
-     "url": "http://n0d.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABoj-5hp4AbBgtvgxZ7AWEEQ",
+     "url": "http://n0c.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABoj_Kp-gACnHPUl9zXS7f0A",
      "type": "audio/mpeg",
      "https": false,
      "found_on": "direct test"
@@ -176,8 +176,7 @@
     }
    ],
    "notes": [
-    "tunein match: NOOR AL EMAN FM (s287697) هي إحدى المقاصد العلمية...",
-    "https://streema.com/radios/Radio_Al_Noor: HTTPError"
+    "tunein match: NOOR AL EMAN FM (s287697) هي إحدى المقاصد العلمية..."
    ]
   },
   {
