@@ -2,7 +2,8 @@
 """Build World Radio's Sunni Islamic station list.
 
 Runs on GitHub Actions (see .github/workflows/islamic.yml). It downloads the
-whole Radio Browser directory and the mp3quran.net Quran radios, keeps the
+whole Radio Browser directory, the mp3quran.net Quran radios and the
+Tanzanian and Somali stations found by tools/regional.py, keeps the
 Sunni Islamic stations, sorts each into one category, and writes:
 
   data/islamic.json          the list the app loads
@@ -225,14 +226,28 @@ def old_app_count(stations):
     return len(best)
 
 
+def regional_stations(stations):
+    """Tanzanian and Somali stations the directory lacks (tools/regional.py). A failure there never stops this build."""
+    try:
+        import regional
+        return regional.run(stations)
+    except Exception as e:
+        print("regional stations failed:", repr(e))
+        try:
+            return json.load(open(os.path.join(OUT, "regional.json"), encoding="utf-8")).get("stations", [])
+        except Exception:
+            return []
+
+
 def main():
     stations = all_stations()
+    regional = regional_stations(stations)
     report = {"generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
               "directory_total": len(stations)}
     report["app_before_https"] = old_app_count(stations)
 
     keep, excluded, near, known_hits, kcat = {}, [], [], {}, {}
-    for s in stations:
+    for s in stations + regional:
         txt = text_of(s)
         cc = (s.get("countrycode") or "").upper()
         kn = known(s)
@@ -262,7 +277,7 @@ def main():
         if u in urls:
             continue
         urls.add(u)
-        out.append(slim(s, kcat.get(s.get("stationuuid")) or category(s.get("name"), s.get("tags"))))
+        out.append(slim(s, kcat.get(s.get("stationuuid")) or category(s.get("name"), s.get("tags")), s.get("src") or "radio-browser"))
 
     for r in mp3quran():
         u = r["url"]
