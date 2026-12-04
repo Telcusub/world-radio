@@ -11,7 +11,7 @@ const I={
 };
 const LIM=40,WEB=location.protocol==='https:';
 const LON=Object.fromEntries('US-98 CA-106 MX-102 GT-90 CU-79 JM-77 DO-70 CO-74 VE-66 EC-78 PE-76 BO-64 BR-52 PY-58 UY-56 AR-64 CL-71 GB-2 IE-8 IS-19 FR2 DE10 ES-4 PT-8 IT12 NL5 BE4 LU6 CH8 AT14 PL19 CZ15 SK19 HU19 RO25 MD28 BG25 GR22 AL20 MK21 RS21 ME19 BA18 HR15 SI15 UA31 BY28 LT24 LV25 EE25 FI26 SE16 NO9 DK10 RU60 TR35 CY33 GE43 AM45 AZ48 IL35 PS35 LB36 JO36 SY38 IQ44 IR53 KW48 SA45 BH50 QA51 AE54 OM57 YE48 EG30 LY17 TN9 DZ3 MA-7 MR-11 SN-14 GM-15 ML-4 BF-2 GH-1 CI-5 LR-9 SL-12 GN-11 NG8 NE8 TD19 CM12 CF21 CD24 CG15 GA11 AO18 SD30 SS31 ET40 ER39 DJ43 SO46 KE38 UG32 RW30 BI30 TZ35 MW34 MZ35 ZM28 ZW30 BW24 NA18 ZA24 MG47 MU57 PK69 AF66 IN79 LK81 NP84 BD90 MM96 TH101 LA103 KH105 VN108 MY102 SG104 ID118 PH122 CN104 HK114 TW121 KR128 JP138 MN104 KZ67 UZ64 TM59 KG75 TJ71 AU134 NZ174 FJ178 PG145'.split(' ').map(p=>{const m=p.match(/^([A-Z]{2})(-?\d+)$/);return[m[1],+m[2]]}));
-const CHIPS=[['Top worldwide',{}],['Somalia',{cc:'SO'}],['Kenya',{cc:'KE'}],['United States',{cc:'US'}],['United Kingdom',{cc:'GB'}],['News',{tag:'news'}],['Talk',{tag:'talk'}],['Quran',{tag:'quran'}],['Pop',{tag:'pop'}],['Hip hop',{tag:'hip hop'}],['Afrobeats',{tag:'afrobeat'}],['Jazz',{tag:'jazz'}],['Classical',{tag:'classical'}],['Lo-fi',{tag:'lofi'}],['Sports',{tag:'sport'}],['Somali',{lang:'somali'}],['Swahili',{lang:'swahili'}],['Arabic',{lang:'arabic'}]];
+const CHIPS=[['Top worldwide',{}],['Somalia',{cc:'SO'}],['Kenya',{cc:'KE'}],['Tanzania',{cc:'TZ'}],['United States',{cc:'US'}],['United Kingdom',{cc:'GB'}],['News',{tag:'news'}],['Talk',{tag:'talk'}],['Quran',{tag:'quran'}],['Pop',{tag:'pop'}],['Hip hop',{tag:'hip hop'}],['Afrobeats',{tag:'afrobeat'}],['Jazz',{tag:'jazz'}],['Classical',{tag:'classical'}],['Lo-fi',{tag:'lofi'}],['Sports',{tag:'sport'}],['Somali',{lang:'somali'}],['Swahili',{lang:'swahili'}],['Arabic',{lang:'arabic'}]];
 
 const sv=store.get('filters',{});
 const S={tab:'explore',q:sv.q||'',cc:sv.cc||'',lang:sv.lang||'',tag:sv.tag||'',order:sv.order||'clickcount',secure:sv.secure??WEB,
@@ -88,8 +88,9 @@ function islMeta(){
  else{const nc=new Set(all.map(x=>x.countrycode||'--')).size;count(`${q||islCat||islCC?`${fmt(r.length)} of `:''}${fmt(all.length)} Sunni Islamic stations from ${fmt(nc)} countries, A to Z · ${fmt(r.filter(isFav).length)} starred`)}
 }
 async function load(reset,wide){
- if(reset){S.gen++;S.list=[];S.seen=new Set();S.offset=0;S.done=false;S.busy=false;S.wide=!!wide;if(S.tab==='explore'){$('#list').innerHTML='';$('#more').hidden=true}
-  if(S.q){const q=norm(S.q);for(const s of[...extra.add,...islMine]){if(S.seen.has(s.stationuuid)||!norm([s.name,s.aka].join(' ')).includes(q)||(S.cc&&!S.wide&&s.countrycode!==S.cc))continue;S.seen.add(s.stationuuid);S.seen.add((s.url_resolved||s.url||'').replace(/\/+$/,''));S.list.push(s)}
+ if(reset){S.gen++;S.list=[];S.seen=new Set();S.offset=0;S.done=false;S.busy=false;S.wide=!!wide;S.regDone=!!S.q;if(S.tab==='explore'){$('#list').innerHTML='';$('#more').hidden=true}
+  if(S.q){const q=norm(S.q);for(const s of[...extra.add,...islMine]){if(S.seen.has(s.stationuuid)||!norm([s.name,s.aka].join(' ')).includes(q)||(S.cc&&!S.wide&&s.countrycode!==S.cc))continue;S.seen.add(s.stationuuid);S.seen.add((s.url_resolved||s.url||'').replace(/\/+$/,''));S.seen.add(ukey(s));S.list.push(s)}
+   for(const s of reg){if(!regFit(s)||regSeen(s))continue;S.seen.add(s.stationuuid);S.seen.add(ukey(s));S.list.push(s)}
    if(S.list.length&&S.tab==='explore')$('#list').innerHTML=S.list.map(row).join('')}}
  if(S.busy||S.done)return;
  const g=S.gen;S.busy=true;if(S.tab==='explore'&&!S.list.length)count('Tuning in…');
@@ -99,11 +100,13 @@ async function load(reset,wide){
   const r=await api('stations/search?'+p);if(g!==S.gen)return;
   if(!r.length&&!S.offset&&!S.list.length&&S.q&&!S.wide&&(S.cc||S.lang||S.tag)){S.busy=false;return load(true,true)}
   S.offset+=r.length;if(r.length<LIM)S.done=true;
-  const add=r.filter(s=>{const k=(s.url_resolved||s.url||'').replace(/\/+$/,'');if(!s.stationuuid||S.seen.has(s.stationuuid)||S.seen.has(k))return false;S.seen.add(s.stationuuid);S.seen.add(k);return true}).map(slim);
+  const add=r.filter(s=>{const k=(s.url_resolved||s.url||'').replace(/\/+$/,'');if(!s.stationuuid||S.seen.has(s.stationuuid)||S.seen.has(k)||S.seen.has(ukey(s)))return false;S.seen.add(s.stationuuid);S.seen.add(k);S.seen.add(ukey(s));return true}).map(slim);
   const at=S.list.length;S.list.push(...add);S.busy=false;
-  if(S.tab==='explore'){$('#list').insertAdjacentHTML('beforeend',add.map((s,j)=>row(s,at+j)).join(''));$('#more').hidden=S.done||!S.list.length;countExplore()}
+  if(S.tab==='explore')$('#list').insertAdjacentHTML('beforeend',add.map((s,j)=>row(s,at+j)).join(''));
+  if(S.done)regAdd();
+  if(S.tab==='explore'){$('#more').hidden=S.done||!S.list.length;countExplore()}
   if(!add.length&&!S.done)load(false);
- }catch(e){if(g!==S.gen)return;S.busy=false;if(S.tab==='explore'){count("Couldn't reach the radio directory. Check your connection, then search again.");$('#more').hidden=!S.list.length}}
+ }catch(e){if(g!==S.gen)return;S.busy=false;regAdd();if(S.tab==='explore'){count(S.list.length?`${fmt(S.list.length)} station${S.list.length===1?'':'s'}${describe()}. The main radio directory isn't reachable right now, so some may be missing.`:"Couldn't reach the radio directory. Check your connection, then search again.");$('#more').hidden=!S.list.length}}
 }
 const coll=new Intl.Collator(undefined,{sensitivity:'base',numeric:true});
 const sortKey=s=>nm(s).replace(/^[^\p{L}\p{N}]+/u,'')||nm(s);
@@ -124,6 +127,22 @@ function buildIsl(){
  islAll=out.map(s=>[sortKey(s),s]).sort((a,b)=>coll.compare(a[0],b[0])).map(x=>x[1]);islControls();filterIsl();
 }
 const inIsl=s=>!!s&&(islAll||[]).some(x=>x.stationuuid===s.stationuuid);
+/* Tanzanian and Somali stations the directory lacks, found and test-played every day by tools/regional.py */
+let reg=[];
+async function loadRegional(){try{const r=await fetch('data/regional.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();
+ reg=(Array.isArray(j.stations)?j.stations:[]).filter(x=>x&&typeof x.stationuuid==='string'&&typeof x.name==='string'&&/^https:\/\//i.test(x.url_resolved||x.url||'')&&/^[A-Z]{2}$/.test(x.countrycode||''))}catch(e){}}
+const ukey=s=>(s.url_resolved||s.url||'').replace(/[\/;]+$/,'').replace(/^https?:\/\//i,'').toLowerCase();
+const has=(f,v)=>!f||(v||'').toLowerCase().includes(f.toLowerCase());
+const regFit=s=>(S.wide||!S.cc||s.countrycode===S.cc)&&(S.wide||has(S.lang,s.language))&&(S.wide||has(S.tag,s.tags))&&(!S.q||norm(s.name).includes(norm(S.q)));
+const regSeen=s=>S.seen.has(s.stationuuid)||S.seen.has(ukey(s));
+function regAdd(){
+ if(S.regDone||!(S.cc||S.lang||S.tag))return;S.regDone=true;
+ const add=reg.filter(s=>regFit(s)&&!regSeen(s));if(!add.length)return;
+ for(const s of add){S.seen.add(s.stationuuid);S.seen.add(ukey(s))}
+ const at=S.list.length;S.list.push(...add);
+ if(S.order==='name'){S.list.sort((a,b)=>coll.compare(sortKey(a),sortKey(b)));if(S.tab==='explore')$('#list').innerHTML=S.list.map(row).join('')}
+ else if(S.tab==='explore')$('#list').insertAdjacentHTML('beforeend',add.map((s,j)=>row(s,at+j)).join(''));
+}
 async function loadExtra(){try{const r=await fetch('islamic-extra.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();
  extra={add:(Array.isArray(j.add)?j.add:[]).filter(x=>x&&typeof x.stationuuid==='string'&&/^https:\/\//i.test(x.url||'')),hide:(Array.isArray(j.hide)?j.hide:[]).map(String)};
  buildIsl();if(S.tab==='islamic')render();paint()}catch(e){}}
@@ -161,7 +180,9 @@ async function gatherIsl(force){
 }
 async function meta(){
  api('stats').then(st=>{$('#stat').textContent=`${fmt(st.stations)} stations · ${fmt(st.countries)} countries · ${fmt(st.languages)} languages`}).catch(()=>{$('#stat').textContent='Station directory is not reachable right now'});
- api('countries?hidebroken=true').then(c=>{const m=new Map();for(const x of c){const k=String(x.iso_3166_1||'').toUpperCase();if(!/^[A-Z]{2}$/.test(k)||!x.stationcount)continue;const o=m.get(k);if(o)o.n+=x.stationcount;else m.set(k,{name:x.name||k,n:x.stationcount})}
+ api('countries?hidebroken=true').then(c=>{const m=new Map(),put=(k,name,n)=>{const o=m.get(k);if(o)o.n+=n;else m.set(k,{name:name||k,n})};
+  for(const x of c){const k=String(x.iso_3166_1||'').toUpperCase();if(/^[A-Z]{2}$/.test(k)&&x.stationcount)put(k,x.name,x.stationcount)}
+  for(const s of reg)put(s.countrycode,s.country,1);
   fill('cc','All countries',[...m].sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([k,o])=>[k,o.name,o.n]),S.cc)}).catch(()=>{});
  api('languages?order=stationcount&reverse=true&hidebroken=true&limit=400').then(l=>fill('lang','All languages',l.filter(x=>x.name&&x.stationcount>=3).sort((a,b)=>a.name.localeCompare(b.name)).map(x=>[x.name,cap(x.name),x.stationcount]),S.lang)).catch(()=>{});
  api('tags?order=stationcount&reverse=true&hidebroken=true&limit=300').then(t=>fill('tag','All genres',t.filter(x=>x.name&&x.name.length<30).map(x=>[x.name,cap(x.name),x.stationcount]),S.tag)).catch(()=>{});
@@ -233,7 +254,7 @@ setInterval(()=>{if(!S.want||switching||pending)return;const t=au.currentTime;if
 function play(s,q,i){
  resumeAfter=false;store.set('resumeOnOpen',0);nudge(false);S.cur=s;S.queue=q&&q.length?q:[s];S.idx=i??S.queue.findIndex(x=>x.stationuuid===s.stationuuid);S.want=true;S.tries=0;pending=false;
  recent=[slim(s),...recent.filter(x=>x.stationuuid!==s.stationuuid)].slice(0,50);store.set('recent',recent);store.set('last',slim(s));
- api('url/'+encodeURIComponent(s.stationuuid)).catch(()=>{});
+ if(/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(s.stationuuid))api('url/'+encodeURIComponent(s.stationuuid)).catch(()=>{});   // vote a click in the directory (its own stations only)
  paint();start();
  if(S.tab==='recent')render();
  if(S.queue===S.list&&S.idx>=S.list.length-3)load(false);
@@ -595,5 +616,5 @@ if(last&&last.stationuuid){S.cur=last;S.queue=[last];S.idx=0;paint();
 S.tab=store.get('tab','explore');if(!(S.tab in HASH)||S.tab==='radio')S.tab='explore';
 {const h=location.hash.slice(1),v=Object.keys(HASH).find(k=>HASH[k]===h&&h);setView(v||store.get('view','radio'))}
 {const c=store.get('isl2',null);if(c&&c.secure===S.secure&&Array.isArray(c.list))islAuto=c.list;buildIsl();paint()}
-Promise.all([discover(),loadExtra()]).then(()=>{meta();load(true);refill();loadIsl()});
+Promise.all([discover(),loadExtra(),loadRegional()]).then(()=>{meta();load(true);refill();loadIsl()});
 }
