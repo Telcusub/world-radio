@@ -1,27 +1,27 @@
 {
- "generated": "2026-12-04T06:00:10+00:00",
- "directory_total": 66961,
+ "generated": "2026-12-04T06:13:29+00:00",
+ "directory_total": 66962,
  "app_before_https": 304,
- "new_total": 586,
- "new_https": 521,
+ "new_total": 588,
+ "new_https": 523,
  "by_source": {
   "mp3quran": 177,
   "radio-browser": 408,
-  "regional": 1
+  "regional": 3
  },
  "by_category": {
-  "Quran": 423,
+  "Quran": 424,
   "Islamic talk": 105,
   "Lectures & dawah": 43,
   "Nasheed": 11,
-  "Mosque live": 4
+  "Mosque live": 5
  },
  "by_category_https": {
-  "Quran": 405,
+  "Quran": 406,
   "Islamic talk": 71,
   "Lectures & dawah": 34,
   "Nasheed": 8,
-  "Mosque live": 3
+  "Mosque live": 4
  },
  "by_country": {
   "KW": {
@@ -129,6 +129,11 @@
    "https": 2,
    "country": "Algeria"
   },
+  "TZ": {
+   "all": 3,
+   "https": 3,
+   "country": "Tanzania"
+  },
   "AF": {
    "all": 3,
    "https": 2,
@@ -233,11 +238,6 @@
    "all": 1,
    "https": 1,
    "country": "Malawi"
-  },
-  "TZ": {
-   "all": 1,
-   "https": 1,
-   "country": "Tanzania"
   },
   "SD": {
    "all": 1,
