@@ -6,9 +6,9 @@ The Radio Browser directory (the app's main source) lists only ~20 Tanzanian and
 fills the gap from public station listings, then test-plays every stream:
 
   OnlineRadioBox  country lists (the stream address is in the list page)
-  Streema         country lists, then each station's page and its own website
-  Zeno.fm         country and language pages, then each station's page
+  Zeno.fm         country, language and genre pages, then each station's page
                   (Zeno hosts the streams of many East African stations)
+  NewsMediaLists  country lists, then each station's page
   Radio Browser   stations whose name, place or tags show they are in
                   Tanzania or Somalia but carry another or no country code
   tools/regional-seeds.json   stations added by hand (name, pages, streams)
@@ -27,7 +27,7 @@ Other days: the stations already found are test-played again.
 Writes data/regional.json (what the app loads) and data/report/regional.json
 (every station found, working or not, and what each source gave).
 """
-import concurrent.futures as cf, datetime, html as H, json, os, re, sys, threading, time, unicodedata
+import concurrent.futures as cf, datetime, html as H, json, os, re, socket, ssl, sys, threading, time, unicodedata
 import urllib.error, urllib.parse, urllib.request, urllib.robotparser
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -41,9 +41,9 @@ STREAM_GAP = 0.25       # seconds between two stream tests on one stream server
 KEEP_DAYS = 3           # a station that stops answering stays listed this long
 
 COUNTRIES = {
-    "TZ": {"name": "Tanzania", "language": "swahili", "orb": "tz", "streema": ["Tanzania"],
+    "TZ": {"name": "Tanzania", "language": "swahili", "orb": "tz",
            "zeno": ["countries/Tanzania"], "zeno_lang": ["languages/Swahili"]},
-    "SO": {"name": "Somalia", "language": "somali", "orb": "so", "streema": ["Somalia"],
+    "SO": {"name": "Somalia", "language": "somali", "orb": "so",
            "zeno": ["countries/Somalia", "countries/Somaliland"], "zeno_lang": ["languages/Somali", "languages/Arabic%20%28Somalia%29"]},
 }
 NAME_OF = {"tanzania": "TZ", "united republic of tanzania": "TZ", "tanzania, united republic of": "TZ",
@@ -55,13 +55,18 @@ PLACES = {
           r"baidoa|baydhabo|galkayo|gaalkacyo|beledweyne|beletweyne|burao|burco|berbera|jowhar|dhusamareb|dhuusamareeb|borama|"
           r"laascaanood|las anod|erigavo|ceerigaabo|afgooye|banaadir|benadir",
 }
+# A name that points to the other country moves the station there; one that points elsewhere leaves it out.
+MARK = {"TZ": PLACES["TZ"] + r"|\btz", "SO": PLACES["SO"] + r"|\bsomali|\bsoomaali"}
+FOREIGN = {"TZ": r"uganda|kampala|busoga|jinja|kenya|nairobi|mombasa|kisumu|rwanda|kigali|burundi|bujumbura|congo|\bdrc\b|goma|bukavu|malawi|zambia|mozambique",
+           "SO": r"kenya|nairobi|garissa|wajir|mandera|eastleigh|ethiopia|jigjiga|jijiga|djibouti|minnesota|minneapolis|london|toronto|ohio|seattle|\busa\b|\buk\b"}
+SPEAK = {"TZ": r"swahili|kiswahili", "SO": r"somali|soomaali"}
 # Media arms of armed groups: never listed.
 BANNED = re.compile(r"andalus|al[\s-]?furqan|kata'?ib|shahada\b|mujahid|jihad|shabaab|shabab\b", re.I)
 URL_RX = re.compile(r"""https?://[^\s"'<>\\)]+""", re.I)
-STRONG = re.compile(r"stream\.zeno\.fm|zeno\.fm/[a-z0-9]{8,}|radio\.co/|streamtheworld|icecast|shoutcast|radiojar|mixlr|radioking|"
+STRONG = re.compile(r"stream\.zeno\.fm|zenolive\.com|radio\.co/|streamtheworld|icecast|shoutcast|radiojar|mixlr|radioking|"
                     r"infomaniak|sonicpanel|streamguys|fastcast4u|radioca\.st|asurahosting|citrus3|mixstream|surfernetwork|"
                     r"radiotadio|:\d{4,5}/|/stream\b|/live\b|;stream|;\s*$|/;|\.mp3\b|\.aac\b|\.m3u8\b|\.pls\b|\.m3u\b|/listen\b|/radio\.mp3", re.I)
-SKIP = re.compile(r"\.(?:png|jpe?g|gif|svg|webp|css|js|woff2?|ico|html?|php)(?:\?|$)|facebook|twitter|instagram|youtube|whatsapp|google|"
+SKIP = re.compile(r"\.(?:png|jpe?g|gif|svg|webp|avif|css|js|woff2?|ico|html?|php)(?:\?|$)|images\.|/img/|/images?/|cdn-cgi|facebook|twitter|instagram|youtube|whatsapp|google|"
                   r"apple\.com|tiktok|linkedin|gravatar|schema\.org|w3\.org|onlineradiobox|streema|tunein|radio\.garden|mytuner|"
                   r"zeno\.fm/(?:radio|podcast|static|_next)", re.I)
 AUDIO_CT = re.compile(r"audio/|mpegurl|x-scpls|ogg|aacp|octet-stream", re.I)
@@ -186,11 +191,18 @@ def clean_name(s):
     return re.sub(r"\s+", " ", text(s)).strip(" -|·")
 
 
+def unescape_js(page):
+    return re.sub(r"\\u002[Ff]", "/", (page or "").replace("\\/", "/")).replace("\\u0026", "&").replace("\\u003A", ":")
+
+
 def stream_links(page, base=""):
     """Stream-looking addresses in a page, strongest first, at most 8."""
     found = []
-    for u in URL_RX.findall(page.replace("\\/", "/")):
-        u = H.unescape(u).rstrip(".,;'\"")
+    page = unescape_js(page)
+    for u in URL_RX.findall(page):
+        u = H.unescape(u).rstrip(".,'\"")
+        if u.endswith(";") and not u.endswith("/;"):
+            u = u[:-1]                   # keep SHOUTcast's "/;", drop a sentence's semicolon
         if STRONG.search(u) and not SKIP.search(u):
             found.append(u)
     for m in re.finditer(r"""(?:src|href|data-src|data-url|data-stream|stream|file|streamurl|data-audio)\s*[=:]\s*["']([^"']+)["']""", page, re.I):
@@ -212,8 +224,18 @@ def website_of(page):
     return ""
 
 
+def tidy(name):
+    """'Toos: Radio Hargeysa' -> 'Radio Hargeysa'; 'Radio Kulmiye بث حي' -> 'Radio Kulmiye'; 'Hero Radio (Somalia)' -> 'Hero Radio'."""
+    t = clean_name(name)
+    t = re.sub(r"^(?:toos|live|mubashar)\s*[:\-–]\s*", "", t, flags=re.I)
+    t = re.sub(r"\s*(?:بث\s*حي|مباشر)\s*", " ", t)
+    t = re.sub(r"\s*\((?:somalia|somaliland|tanzania|tz|live)\)\s*$", "", t, flags=re.I)
+    t = re.sub(r"\s*[-|–]\s*(?:live|toos)\s*$", "", t, flags=re.I)
+    return re.sub(r"\s+", " ", t).strip(" -|·") or clean_name(name)
+
+
 def new_station(cc, name, source, **kw):
-    s = {"cc": cc, "name": clean_name(name)[:80], "source": source, "streams": [], "pages": [], "homepage": "", "tags": []}
+    s = {"cc": cc, "name": tidy(name)[:80], "source": source, "streams": [], "pages": [], "homepage": "", "tags": []}
     s.update({k: v for k, v in kw.items() if v})
     return s
 
@@ -235,8 +257,8 @@ def onlineradiobox(web, cc):
                 a = attrs_of(m.group(0))
                 st = a.get("stream") or a.get("data-stream") or ""
                 rid = a.get("radioid") or a.get("data-radioid") or a.get("data-radio-id") or st
-                if not st:
-                    continue
+                if not st or ("." in rid and "/" not in rid and rid.split(".", 1)[0] != code):
+                    continue                  # no stream, or a station from another country shown beside the list
                 if rid in seen:
                     continue
                 seen.add(rid)
@@ -270,53 +292,41 @@ def onlineradiobox(web, cc):
     return out
 
 
-def streema(web, cc, have):
+def newsmedialists(web, cc, have):
+    """newsmedialists.com country lists, then each station's page for its player's stream."""
     out, seen = [], set()
-    for country in COUNTRIES[cc]["streema"]:
-        for p in range(1, 15):
-            url = f"https://streema.com/radios/country/{country}" + (f"?page={p}" if p > 1 else "")
-            page = web.page(url)
-            if not page:
-                break
-            new = 0
-            for m in re.finditer(r"""data-url=["'](/radios/[^"'?#]+)["']""", page):
-                path = m.group(1)
-                if path in seen or re.search(r"/radios/(?:country|genre|region|search|play|main)", path):
-                    continue
-                seen.add(path)
-                new += 1
-                chunk = page[m.end(): m.end() + 2500]
-                h = re.search(r"<h5[^>]*>(.*?)</h5>", chunk, re.S) or re.search(r"""title=["']([^"']+)["']""", chunk)
-                name = clean_name(h.group(1)) if h else path.rsplit("/", 1)[-1].replace("_", " ")
-                g = re.search(r"""class=["'][^"']*genre[^"']*["'][^>]*>(.*?)<""", chunk, re.S)
-                tags = [t.strip().lower() for t in re.split(r"[,/]", text(g.group(1)))][:3] if g else []
-                out.append(new_station(cc, name, "streema", pages=["https://streema.com" + path], tags=[t for t in tags if t]))
-            if p == 1:
-                log(f"  streema {country}: {new} on first page")
-                if not new:
-                    i = page.find("data-url")
-                    log("  sample:", re.sub(r"\s+", " ", page[max(0, i - 200): i + 600]) if i >= 0 else re.sub(r"\s+", " ", page[:400]))
+    slug = COUNTRIES[cc]["name"].lower()
+    for p in range(1, 8):
+        url = f"https://www.newsmedialists.com/radios/{slug}" + (f"?page={p}" if p > 1 else "")
+        page = web.page(url)
+        if not page:
+            break
+        new = 0
+        for m in re.finditer(r"""<a\b[^>]*href=["'](?:https://www\.newsmedialists\.com)?(/radio/[a-z0-9-]+/[a-z0-9-]+/?)["'][^>]*>(.*?)</a>""", page, re.I | re.S):
+            path, label = m.group(1), clean_name(m.group(2))
+            if path in seen or not label or label.lower().startswith(("radio stations", "more", "next")):
+                continue
+            seen.add(path)
+            new += 1
+            out.append(new_station(cc, label, "newsmedialists", pages=["https://www.newsmedialists.com" + path]))
+        if p == 1:
+            log(f"  newsmedialists {slug}: {new} on first page")
             if not new:
-                break
-    # Station pages only for stations no other list has given a stream for.
+                i = page.find("/radio/")
+                log("  sample:", re.sub(r"\s+", " ", page[max(0, i - 200): i + 500]) if i >= 0 else re.sub(r"\s+", " ", page[:300]))
+        if not new:
+            break
     for s in out:
         if web.time_left() < 60:
-            log("  streema: out of time for station pages")
+            log("  newsmedialists: out of time for station pages")
             break
         if norm(s["name"]) in have:
             continue
         page = web.page(s["pages"][0])
-        if not page:
-            continue
-        s["homepage"] = website_of(page)
-        s["streams"] = stream_links(page, s["pages"][0])
-        if not s["streams"]:
-            pm = re.search(r"""["'](/radios/play/\d+)["']""", page)
-            if pm:
-                s["streams"] = stream_links(web.page("https://streema.com" + pm.group(1)), "https://streema.com")
-        if not s["streams"] and s["homepage"]:
-            s["streams"] = stream_links(web.page(s["homepage"]), s["homepage"])
-    log(f"streema {cc}: {len(out)} stations, {sum(1 for s in out if s['streams'])} with a stream address")
+        if page:
+            s["streams"] = stream_links(page.replace("\\/", "/"), s["pages"][0])
+            s["homepage"] = website_of(page)
+    log(f"newsmedialists {cc}: {len(out)} stations, {sum(1 for s in out if s['streams'])} with a stream address")
     return out
 
 
@@ -324,12 +334,27 @@ ZENO_SKIP = {"countries", "languages", "genres", "search", "categories", "podcas
 
 
 def zeno(web, cc, have):
-    slugs = {}
-    for kind, paths in (("country", COUNTRIES[cc]["zeno"]), ("language", COUNTRIES[cc]["zeno_lang"])):
-        for path in paths:
-            for p in range(1, 12):
-                url = f"https://zeno.fm/radio/{path}/" + (f"?page={p}" if p > 1 else "")
-                page = web.page(url)
+    """Zeno.fm shows ~25 stations per list, so walk the country, language and per-genre lists, then each station page."""
+    names = [p.split("/", 1)[1] for p in COUNTRIES[cc]["zeno"]]
+    lists = [(f"https://zeno.fm/radio/{p}/", "country") for p in COUNTRIES[cc]["zeno"]]
+    lists += [(f"https://zeno.fm/radio/?country={n}", "country") for n in names]
+    lists += [(f"https://zeno.fm/radio/{p}/", "language") for p in COUNTRIES[cc]["zeno_lang"]]
+    queued, slugs, order = {u for u, _ in lists}, {}, []
+    out, debug, skipped, done = [], [], {}, set()
+
+    def add_lists(page):
+        for href in re.findall(r"""href=["'](/radio/\?country=[^"']+)["']""", page):
+            u = "https://zeno.fm" + H.unescape(href)
+            if u not in queued and re.search(r"[?&]country=(?:%s)\b" % "|".join(names), u, re.I):
+                queued.add(u)
+                lists.append((u, "country"))
+
+    while web.time_left() > 45:
+        if lists:
+            url, kind = lists.pop(0)
+            for p in range(1, 10):
+                pu = url if p == 1 else url + ("&" if "?" in url else "?") + f"page={p}"
+                page = web.page(pu)
                 if not page:
                     break
                 new = 0
@@ -338,42 +363,49 @@ def zeno(web, cc, have):
                     if sl in ZENO_SKIP or sl in slugs:
                         continue
                     slugs[sl] = kind
+                    order.append(sl)
                     new += 1
+                add_lists(page)
                 if p == 1:
-                    log(f"  zeno {path}: {new} stations on first page")
+                    log(f"  zeno {url.split('zeno.fm/radio/')[1]}: {new} new stations")
                 if not new:
                     break
-    out, debug, skipped = [], [], {}
-    for sl, kind in slugs.items():
-        if web.time_left() < 45:
-            log("  zeno: out of time for station pages")
+            continue
+        todo = [x for x in order if x not in done]
+        if not todo:
             break
+        sl = todo[0]
+        done.add(sl)
+        kind = slugs[sl]
         url = f"https://zeno.fm/radio/{sl}/"
         page = web.page(url)
         if not page:
             continue
-        flat = page.replace("\\/", "/").replace('\\"', '"')
-        names = [urllib.parse.unquote(x).replace("-", " ").strip().lower() for x in
-                 re.findall(r'"country(?:Name)?"\s*:\s*"([^"]{2,40})"', flat) + re.findall(r"/radio/countries/([^/\"'?]+)/", flat)]
-        codes = {NAME_OF.get(x) or (x.upper() if len(x) == 2 else "?") for x in names}
-        if len(debug) < 4:
+        add_lists(page)
+        flat = unescape_js(page).replace('\\"', '"')
+        seen_c = [urllib.parse.unquote_plus(x).replace("-", " ").strip().lower() for x in
+                  re.findall(r'"country(?:Name)?"\s*:\s*"([^"]{2,40})"', flat) + re.findall(r"/radio/countries/([^/\"'?]+)/", flat)
+                  + re.findall(r"/radio/\?country=([^&\"']+)", flat)]
+        codes = {NAME_OF.get(x) or (x.upper() if len(x) == 2 else "?") for x in seen_c}
+        if len(debug) < 3:
             debug.append(sl)
-            i = flat.find("ountry")
-            near = re.sub(r"\s+", " ", flat[max(0, i - 80): i + 160]) if i >= 0 else "-"
-            log(f"  zeno page {sl}: countries seen {names[:6]}; near: {near}")
-        if cc not in codes:
-            if names or kind == "language":
-                skipped[kind] = skipped.get(kind, 0) + 1
-                continue                  # listed under this country or language, but the station is elsewhere
+            i = flat.find("stream.zeno.fm")
+            log(f"  zeno page {sl}: countries {seen_c[:4]}; stream: {flat[i:i + 50] if i >= 0 else 'none'}")
+        if cc not in codes and (seen_c or kind == "language"):
+            skipped[kind] = skipped.get(kind, 0) + 1
+            continue                      # listed under this country or language, but the station is elsewhere
         n = re.search(r"""<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)""", page) or re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S) \
             or re.search(r"<title>(.*?)</title>", page, re.S)
         name = re.sub(r"\s*[|\-–]\s*(?:Zeno\.?FM|Listen.*|Free Internet Radio.*)$", "", clean_name(n.group(1)) if n else sl, flags=re.I)
         name = re.sub(r"^Listen to\s+", "", name, flags=re.I)
-        streams = [u for u in re.findall(r"https://stream\.zeno\.fm/[a-z0-9]+", flat)][:2] or stream_links(flat, url)
+        streams = re.findall(r"https://stream\.zeno\.fm/[a-z0-9]+", flat)[:2] or stream_links(flat, url)
         lang = re.search(r'"language"\s*:\s*"([^"]{3,30})"', flat)
+        g = re.search(r"/radio/\?country=[^&\"']+&(?:amp;)?genre=([^\"'&<]+)", flat)
         out.append(new_station(cc, name, "zeno", streams=list(dict.fromkeys(streams)), homepage=url, pages=[url],
-                               language=lang.group(1).lower() if lang else ""))
-    log(f"zeno {cc}: {len(slugs)} listed, skipped as elsewhere {skipped}, {len(out)} kept in {cc}, {sum(1 for s in out if s['streams'])} with a stream")
+                               language=lang.group(1).lower() if lang else "",
+                               tags=[urllib.parse.unquote_plus(g.group(1)).lower()] if g else []))
+    log(f"zeno {cc}: {len(slugs)} listed in {len(queued)} lists, {len(done)} pages read, skipped as elsewhere {skipped}, "
+        f"{len(out)} kept, {sum(1 for s in out if s['streams'])} with a stream")
     return out
 
 
@@ -386,16 +418,16 @@ def radio_browser_misfiled(stations):
             c = (s.get("countrycode") or "").upper()
             if c in ("TZ", "SO"):
                 continue
-            txt = " ".join([s.get("name") or "", s.get("state") or "", s.get("country") or "", s.get("tags") or ""])
-            if not prx.search(txt):
+            name, state, tags = s.get("name") or "", s.get("state") or "", s.get("tags") or ""
+            if not prx.search(" ".join([name, state, s.get("country") or "", tags])):
                 continue
-            if c and prx.search(s.get("tags") or "") and not prx.search((s.get("name") or "") + " " + (s.get("state") or "")):
-                continue                  # e.g. a Kenyan station tagged "tanzania" for its audience
+            if c and not (prx.search(state) or (prx.search(name) and re.search(SPEAK[cc], (s.get("language") or "") + " " + tags, re.I))):
+                continue                  # a station elsewhere that only mentions the place, e.g. tagged "tanzania" for its audience
             u = (s.get("url_resolved") or s.get("url") or "").strip()
             out.append(new_station(cc, s.get("name"), "radio-browser (country corrected)", streams=[u], homepage=s.get("homepage") or "",
                                    tags=[t for t in (s.get("tags") or "").split(",") if t][:4], language=(s.get("language") or "").split(",")[0],
                                    favicon=s.get("favicon") or "", was=c or "none"))
-    log(f"radio-browser misfiled: {len(out)}", [(s['name'], s['was'], s['cc']) for s in out][:20])
+    log(f"radio-browser misfiled: {len(out)}", [(s['name'], s['was'], s['cc']) for s in out][:30])
     return out
 
 
@@ -432,6 +464,8 @@ class Tester:
         try:
             final, st, hd, body = self._open(u)
         except Exception as e:
+            if "ICY 200" in str(e):
+                return self.icy(u)
             return False, {"why": f"{type(e).__name__}: {str(e)[:60]}"}
         ct = hd.get("content-type", "").lower()
         if u.startswith("https://") and final.startswith("http://"):
@@ -455,6 +489,34 @@ class Tester:
             return True, {"play": u, "codec": codec, "bitrate": int(br.group(0)) if br else 0}
         return False, {"why": ct or "not audio"}
 
+    def icy(self, u):
+        """Old SHOUTcast servers answer 'ICY 200 OK' instead of HTTP; browsers play these, Python's HTTP client refuses them."""
+        p = urllib.parse.urlparse(u)
+        try:
+            self.web._wait(p.netloc.lower(), STREAM_GAP)
+            sock = socket.create_connection((p.hostname, p.port or (443 if p.scheme == "https" else 80)), timeout=10)
+            if p.scheme == "https":
+                sock = ssl.create_default_context().wrap_socket(sock, server_hostname=p.hostname)
+            path = (p.path or "/") + ("?" + p.query if p.query else "")
+            sock.sendall(f"GET {path} HTTP/1.0\r\nHost: {p.netloc}\r\nUser-Agent: {UA}\r\nIcy-MetaData: 0\r\n\r\n".encode())
+            data = b""
+            while len(data) < 12000 and (b"\r\n\r\n" not in data or len(data.split(b"\r\n\r\n", 1)[1]) < 64):
+                chunk = sock.recv(4096)
+                if not chunk:
+                    break
+                data += chunk
+            sock.close()
+        except Exception as e:
+            return False, {"why": f"ICY {type(e).__name__}"}
+        head, _, body = data.partition(b"\r\n\r\n")
+        head = head.decode("latin-1", "ignore")
+        ct = (re.search(r"content-type:\s*([^\r\n]+)", head, re.I) or [None, ""])[1].lower()
+        mp3 = len(body) > 1 and (body[:3] == b"ID3" or (body[0] == 0xFF and body[1] & 0xE0 == 0xE0))
+        if head.startswith("ICY 200") and (re.search(r"audio/(?!x-mpegurl|mpegurl|x-scpls)", ct) or mp3):
+            br = re.search(r"icy-br:\s*(\d+)", head, re.I)
+            return True, {"play": u, "codec": "AAC" if "aac" in ct else "MP3", "bitrate": int(br.group(1)) if br else 0}
+        return False, {"why": f"ICY answer, {ct or 'no type'}"}
+
     def best(self, u, depth=0):
         """Prefer an HTTPS address; try a plain-http stream over HTTPS too."""
         u = H.unescape(u.strip())
@@ -464,10 +526,11 @@ class Tester:
             ok, info = self.check("https://" + u[7:], depth)
             if ok:
                 return ok, dict(info, https=True)
+            why_https = info.get("why", "?")
             ok, info = self.check(u, depth)
             if ok:
                 return ok, dict(info, https=False, why="plays only over plain http")
-            return False, info
+            return False, dict(info, why=f"{info.get('why', '?')} (https: {why_https})")
         ok, info = self.check(u, depth)
         return ok, dict(info, https=ok)
 
@@ -531,7 +594,7 @@ def run(directory=None, budget=None):
             have = {norm(s["name"]) for lst in orb.values() for s in lst if s["streams"]} | {n.split(":", 1)[1] for n in rb_names}
             jobs = {}
             for cc in COUNTRIES:
-                jobs[ex.submit(streema, web, cc, have)] = ("streema", cc)
+                jobs[ex.submit(newsmedialists, web, cc, have)] = ("newsmedialists", cc)
                 jobs[ex.submit(zeno, web, cc, have)] = ("zeno", cc)
             jobs[ex.submit(seeds, web)] = ("hand-added", "")
             rest = []
@@ -547,24 +610,40 @@ def run(directory=None, budget=None):
             per_source[s["source"]]["listed"] += 1
             per_source[s["source"]]["with_stream_address"] += bool(s["streams"])
 
-    # Merge with earlier runs: one entry per country + name.
-    pool = {}
-    for p in prev:
-        p = dict(p)
-        p["streams"] = list(dict.fromkeys(([p["play"]] if p.get("play") else []) + p.get("streams", [])))[:5]
-        pool[p["cc"] + ":" + norm(p["name"])] = p
-    for s in found:
+    # Merge with earlier runs: one entry per country + name. Earlier finds pass the same checks again.
+    def placed(s):
         if BANNED.search(s["name"] + " " + " ".join(s.get("pages", [])) + " " + s.get("homepage", "")):
             log("  left out (armed group outlet):", s["name"])
+            return None
+        other = "SO" if s["cc"] == "TZ" else "TZ"
+        if s["source"].startswith("radio-browser"):
+            return s
+        if re.search(MARK[other], s["name"], re.I) and not re.search(MARK[s["cc"]], s["name"], re.I):
+            log(f"  moved to {other}: {s['name']} (listed under {s['cc']} by {s['source']})")
+            s["cc"] = other
+        elif re.search(FOREIGN[s["cc"]], s["name"], re.I) and not re.search(MARK[s["cc"]], s["name"], re.I):
+            log(f"  left out (elsewhere): {s['name']} (listed under {s['cc']} by {s['source']})")
+            return None
+        return s
+
+    refound = {s["cc"] + ":" + norm(tidy(s["name"])) for s in found}
+    pool = {}
+    for p in prev:
+        p = dict(p, name=tidy(p["name"]))
+        p["streams"] = [u for u in dict.fromkeys(([p["play"]] if p.get("play") else []) + p.get("streams", [])) if not SKIP.search(u)][:5]
+        if full and p.get("source", "").startswith("radio-browser") and p["cc"] + ":" + norm(p["name"]) not in refound:
+            continue                      # the directory entry changed or no longer qualifies
+        if placed(p) and norm(p["name"]):
+            pool.setdefault(p["cc"] + ":" + norm(p["name"]), p)
+    for s in found:
+        if not placed(s) or not norm(s["name"]):
             continue
         k = s["cc"] + ":" + norm(s["name"])
-        if not norm(s["name"]):
-            continue
         o = pool.get(k)
         if o is None:
             pool[k] = dict(s, first_seen=now.date().isoformat())
             continue
-        o["streams"] = list(dict.fromkeys(o.get("streams", []) + s["streams"]))[:6]
+        o["streams"] = list(dict.fromkeys(s["streams"] + o.get("streams", [])))[:6]   # this run's addresses first
         for f in ("homepage", "language", "favicon"):
             if not o.get(f) and s.get(f):
                 o[f] = s[f]
