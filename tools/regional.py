@@ -68,7 +68,8 @@ STRONG = re.compile(r"stream\.zeno\.fm|zenolive\.com|radio\.co/|streamtheworld|i
                     r"radiotadio|:\d{4,5}/|/stream\b|/live\b|;stream|;\s*$|/;|\.mp3\b|\.aac\b|\.m3u8\b|\.pls\b|\.m3u\b|/listen\b|/radio\.mp3", re.I)
 SKIP = re.compile(r"\.(?:png|jpe?g|gif|svg|webp|avif|css|js|woff2?|ico|html?|php)(?:\?|$)|images\.|/img/|/images?/|cdn-cgi|facebook|twitter|instagram|youtube|whatsapp|google|"
                   r"apple\.com|tiktok|linkedin|gravatar|schema\.org|w3\.org|onlineradiobox|streema|tunein|radio\.garden|mytuner|"
-                  r"zeno\.fm/(?:radio|podcast|static|_next)|^https?://stream\.zeno\.fm/?$|spreaker|soundcloud|podcast|/episodes?/|anchor\.fm", re.I)
+                  r"zeno\.fm/(?:radio|podcast|static|_next)|^https?://stream\.zeno\.fm/?$|spreaker|soundcloud|podcast|/episodes?/|anchor\.fm|idsync|stream-tools|zenomedia\.com|adswizz|doubleclick|googletag|/vast|"
+                  r"^https?://[^/]+/?$", re.I)              # ad servers, and bare site addresses (a stream has a path, or SHOUTcast's "/;")
 AUDIO_CT = re.compile(r"audio/|mpegurl|x-scpls|ogg|aacp|octet-stream", re.I)
 
 
@@ -570,7 +571,7 @@ def slug(t):
 def to_app(s, uid):
     cc = s["cc"]
     d = {"stationuuid": uid, "name": s["name"], "url": s["play"], "url_resolved": s["play"], "homepage": s.get("homepage", ""),
-         "favicon": s.get("favicon", ""), "tags": ",".join(t.lower() for t in s.get("tags", []) if t)[:80],
+         "favicon": s.get("favicon", ""), "tags": ",".join(dict.fromkeys(t for x in s.get("tags", []) for t in re.split(r"[/,]", (x or "").lower().replace("r_n_b", "r&b").replace("_", " ")) if t.strip() and t.strip() != "general"))[:80],
          "country": COUNTRIES[cc]["name"], "countrycode": cc, "language": (s.get("language") or COUNTRIES[cc]["language"]).lower(),
          "codec": s.get("codec", ""), "bitrate": s.get("bitrate", 0), "hls": s.get("hls", 0), "src": "regional"}
     return {k: v for k, v in d.items() if v not in ("", 0, None) or k in ("name", "url")}
@@ -606,7 +607,7 @@ def run(directory=None, budget=None):
         for p in prev:
             if p.get("status", "").startswith("already"):
                 rb_names.add(p["cc"] + ":" + norm(p["name"]))
-                rb_urls.update(url_key(u) for u in p.get("streams", []))
+                rb_urls.update(url_key(u) for u in p.get("streams", []) if not SKIP.search(u))
     found, per_source = [], {}
     if full:
         found += radio_browser_misfiled(directory)
@@ -765,7 +766,7 @@ def run(directory=None, budget=None):
         else:
             s["fails"] = s.get("fails", 0) + 1
             s["why"] = info["fail"]
-            quiet = any("read operation timed out" in w for w in info["fail"])   # connected, but no sound yet
+            quiet = any("read operation timed out" in w or "503" in w for w in info["fail"])   # answering but silent, or the station's encoder is off
             recent = s.get("last_ok") and (now.date() - datetime.date.fromisoformat(s["last_ok"])).days <= (QUIET_DAYS if quiet else KEEP_DAYS)
             s["status"] = "not answering today (kept for now)" if recent else ("http only" if any("plain http" in w for w in info["fail"]) else "no working stream")
         report.append(s)
