@@ -48,6 +48,50 @@ def probe(url):
     return False, ct or "not audio", url
 
 
+def hls_check(url):
+    """An HLS (.m3u8) stream, e.g. a TV channel's live feed: reachable from abroad? allowed in web pages (CORS)?
+    an audio-only version? does a piece of the broadcast actually download?"""
+    out = {"url": url}
+    hd = {"User-Agent": UA, "Origin": "https://telcusub.github.io"}
+
+    def get(u, n):
+        with urllib.request.urlopen(urllib.request.Request(u, headers=hd), timeout=15) as r:
+            return r.geturl(), r.status, r.headers.get("Access-Control-Allow-Origin"), r.headers.get("Content-Type", ""), r.read(n)
+    try:
+        final, st, cors, ct, body = get(url, 300_000)
+    except Exception as e:
+        out["error"] = f"{type(e).__name__}: {str(e)[:100]}"
+        return out
+    text = body.decode("utf-8", "ignore")
+    out.update(status=st, cors=cors, final=final, head=text[:400])
+    lines = text.splitlines()
+    variants = []
+    for i, line in enumerate(lines):
+        if line.startswith("#EXT-X-STREAM-INF"):
+            nxt = next((x.strip() for x in lines[i + 1:] if x.strip() and not x.startswith("#")), "")
+            bw = re.search(r"BANDWIDTH=(\d+)", line)
+            variants.append({"info": line[18:220], "bandwidth": int(bw.group(1)) if bw else 0, "uri": urllib.parse.urljoin(final, nxt)})
+    out["variants"] = variants
+    out["audio_renditions"] = [x[:220] for x in lines if x.startswith("#EXT-X-MEDIA") and "TYPE=AUDIO" in x]
+    media = min(variants, key=lambda v: v["bandwidth"] or 10**12)["uri"] if variants else final
+    try:
+        mfinal, st2, cors2, _, mbody = get(media, 300_000) if variants else (final, st, cors, ct, body)
+        mlines = [x.strip() for x in mbody.decode("utf-8", "ignore").splitlines()]
+        seg = next((x for x in reversed(mlines) if x and not x.startswith("#")), "")
+        out["media_playlist"] = {"url": mfinal, "status": st2, "cors": cors2, "segments": sum(1 for x in mlines if x.startswith("#EXTINF"))}
+        if seg:
+            su = urllib.parse.urljoin(mfinal, seg)
+            _, st3, cors3, ct3, sbody = get(su, 400_000)
+            out["segment"] = {"url": su[:160], "status": st3, "cors": cors3, "type": ct3, "bytes": len(sbody)}
+    except Exception as e:
+        out["media_error"] = f"{type(e).__name__}: {str(e)[:100]}"
+    seg = out.get("segment", {})
+    out["plays_abroad"] = bool(seg.get("bytes", 0) > 2000)
+    out["https"] = url.startswith("https://") and str(out.get("final", "")).startswith("https://")
+    out["android_ok"] = out["plays_abroad"] and out["https"] and bool(out.get("cors")) and bool(seg.get("cors"))
+    return out
+
+
 def candidates_in(html, base):
     found = set()
     for u in URL_RX.findall(html):
@@ -161,8 +205,22 @@ def main():
     extra = json.load(open(os.path.join(ROOT, "islamic-extra.json"), encoding="utf-8")).get("add", [])
     checks = []
     for s in extra:
+        if re.search(r"\.m3u8(?:$|\?)", s["url"]) or s.get("hls"):
+            h = hls_check(s["url"])
+            checks.append({"name": s["name"], "url": s["url"], "ok": h.get("plays_abroad", False) and h.get("https", False), "type": "hls", "hls": h})
+            continue
         ok, ct, f = probe(s["url"])
         checks.append({"name": s["name"], "url": s["url"], "ok": ok, "type": ct})
+    # HLS feeds being considered (TV channels heard as radio): tools/hls-candidates.json
+    try:
+        tries = json.load(open(os.path.join(ROOT, "tools", "hls-candidates.json"), encoding="utf-8"))
+    except FileNotFoundError:
+        tries = []
+    for t in tries:
+        h = hls_check(t["url"])
+        h["name"] = t["name"]
+        checks.append({"name": t["name"], "url": t["url"], "ok": h.get("plays_abroad", False) and h.get("https", False), "type": "hls candidate", "hls": h})
+        print("HLS", json.dumps(h, ensure_ascii=False)[:1500])
     os.makedirs(os.path.join(ROOT, "data", "report"), exist_ok=True)
     with open(os.path.join(ROOT, "data", "report", "streams.json"), "w", encoding="utf-8") as f:
         json.dump({"candidates": results, "extra_checks": checks}, f, ensure_ascii=False, indent=1)
