@@ -80,6 +80,26 @@
       "homepage": "https://crescentradio.net/",
       "country": "United Kingdom", "countrycode": "GB", "language": "english",
       "tags": "islamic,community", "category": "Islamic talk"
+    },
+    {
+      "stationuuid": "aya-sunnah-tv-madinah",
+      "name": "Qanat as-Sunnah an-Nabawiyyah · قناة السنة النبوية",
+      "aka": "Qanat Sunna Nabawi, Qanat al-Sunnah al-Nabawiyah, Sunna Nabawi, Sunnah Nabawiyah, Al Sunnah Al Nabawiyah TV, Saudi Sunnah TV, Sunnah TV, KSA Sunnah Madinah, Madinah live, Madina live, Masjid an-Nabawi, Masjid Nabawi, Masjid-e-Nabwi, Prophet's Mosque, قناة السنة, السنة النبوية, المسجد النبوي, المدينة المنورة",
+      "about": "Live from Masjid an-Nabawi, Madinah · prayers, with hadith between them · TV channel heard as radio",
+      "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
+      "homepage": "https://www.sba.sa/",
+      "country": "Saudi Arabia", "countrycode": "SA", "language": "arabic",
+      "tags": "islamic,hadith,prayers,madinah", "codec": "AAC", "bitrate": 450, "hls": 1, "category": "Mosque live"
+    },
+    {
+      "stationuuid": "aya-quran-tv-makkah",
+      "name": "Qanat al-Quran al-Kareem · قناة القرآن الكريم",
+      "aka": "Quran TV, Saudi Quran TV, Al Quran Al Kareem TV, Qanat Quran Kareem, Makkah live, Mecca live, Masjid al-Haram, Haram live, Kaaba live, قناة القرآن, المسجد الحرام, الحرم المكي, مكة المكرمة",
+      "about": "Live from Masjid al-Haram, Makkah · prayers, with Quran recitation between them · TV channel heard as radio",
+      "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
+      "homepage": "https://www.sba.sa/",
+      "country": "Saudi Arabia", "countrycode": "SA", "language": "arabic",
+      "tags": "islamic,quran,prayers,makkah", "codec": "AAC", "bitrate": 450, "hls": 1, "category": "Mosque live"
     }
   ],
   "hide": []
