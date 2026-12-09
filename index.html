@@ -180,6 +180,8 @@ select{-webkit-appearance:none;appearance:none;padding-right:36px;background-ima
 .dock .key{width:44px;height:44px;border-radius:12px}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:8;transform:translateX(-50%);max-width:min(92vw,480px);padding:10px 16px;border-radius:12px;background:var(--lcd-bg);color:var(--ink);font:14px 'Share Tech Mono',monospace;text-transform:uppercase;box-shadow:0 8px 24px rgb(0 0 0/.5),0 0 24px var(--halo);opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
+.toast.act{display:flex;align-items:center;gap:14px;pointer-events:auto}
+.tact{flex:none;min-height:40px;padding:0 14px;border:1.5px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
 
 /* app shell: one screen, no page scroll */
 html{height:100%}
@@ -292,7 +294,7 @@ html{height:100%}
   <div class="bhead">
    <section id="finder">
     <form class="search" id="form" role="search">
-     <input type="search" id="q" placeholder="Station name, e.g. BBC or Capital FM" autocomplete="off" enterkeyhint="search" aria-label="Search stations by name">
+     <input type="search" id="q" placeholder="Station name" autocomplete="off" enterkeyhint="search" aria-label="Search stations by name">
      <button class="btn" type="submit">Search</button>
      <button class="key fk" type="button" id="kFilt" aria-expanded="false" aria-controls="fpanel" aria-label="Filters: country, language, genre, sort"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h11M19 7h1M4 17h3M11 17h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="17" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span class="badge" id="fbadge" hidden></span></button>
     </form>
@@ -310,14 +312,14 @@ html{height:100%}
     <option value="random">Random mix</option>
    </select></label>
   </div>
-     <label class="chk"><input type="checkbox" id="secure">HTTPS streams only</label>
+     <label class="chk"><input type="checkbox" id="secure">Only secure streams (most reliable on phones)</label>
      <p class="hint" id="secHint" hidden>Opened from a web link, your browser can only play HTTPS streams. Turn this off to see every station; some of them may not play.</p>
     </div>
     <div class="chips" id="chips"></div>
    </section>
    <section id="isl" hidden>
     <div class="islbar">
-   <input type="search" id="iq" placeholder="Filter by name, country or language" autocomplete="off" enterkeyhint="search" aria-label="Filter Islamic stations">
+   <input type="search" id="iq" placeholder="Name or country" autocomplete="off" enterkeyhint="search" aria-label="Filter Islamic stations">
    <button class="btn" id="starAll" type="button">Star all</button>
   </div>
     <div class="irow"><label>Country<select id="icc"><option value="">All countries</option></select></label></div>
@@ -384,6 +386,6 @@ html{height:100%}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=20261204a"></script>
+<script src="app.js?v=20261209a"></script>
 </body>
 </html>
