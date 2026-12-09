@@ -1,0 +1,21 @@
+{
+  "name": "world-radio-native",
+  "private": true,
+  "description": "World Radio for iPhone and Android: the web app in a Capacitor shell, with native audio.",
+  "scripts": {
+    "web": "node scripts/copy-web.mjs",
+    "sync": "node scripts/copy-web.mjs && cap sync",
+    "sync:ios": "node scripts/copy-web.mjs && cap sync ios",
+    "sync:android": "node scripts/copy-web.mjs && cap sync android",
+    "images": "node scripts/make-images.mjs && capacitor-assets generate --ios --android --iconBackgroundColor '#070708' --iconBackgroundColorDark '#070708' --splashBackgroundColor '#050506' --splashBackgroundColorDark '#050506'"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/ios": "^9.1.1"
+  }
+}
