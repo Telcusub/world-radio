@@ -22,3 +22,15 @@ Open the app: https://telcusub.github.io/world-radio/
 - The HLS playback add-on ([hls.js](https://github.com/video-dev/hls.js) 1.7.4, Apache-2.0) and the Archivo font (SIL OFL 1.1) are served from this repository, not from outside sites. The add-on is loaded with an integrity check, so a changed file is refused.
 - No referrer is sent to stations or the directory.
 - Outside services the app talks to: [Radio Browser](https://www.radio-browser.info) for the station list, and each station's own server for its audio and logo.
+
+## Tests
+
+The web app has Playwright tests in `tests/web`. They fake the station directory and the streams, so they run offline and never depend on a station being on air (the Islamic tab uses the real daily `data/islamic.json`).
+
+```
+npm install
+npx playwright install chromium   # once
+npm run test:web
+```
+
+They also run on every pull request (`.github/workflows/web-tests.yml`).
