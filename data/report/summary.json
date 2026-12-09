@@ -1,24 +1,24 @@
 {
- "generated": "2026-12-04T06:56:51+00:00",
- "directory_total": 66966,
- "app_before_https": 304,
- "new_total": 588,
- "new_https": 523,
+ "generated": "2026-12-09T00:09:38+00:00",
+ "directory_total": 67347,
+ "app_before_https": 305,
+ "new_total": 589,
+ "new_https": 524,
  "by_source": {
   "mp3quran": 177,
-  "radio-browser": 408,
+  "radio-browser": 409,
   "regional": 3
  },
  "by_category": {
   "Quran": 424,
-  "Islamic talk": 105,
+  "Islamic talk": 106,
   "Lectures & dawah": 43,
   "Nasheed": 11,
   "Mosque live": 5
  },
  "by_category_https": {
   "Quran": 406,
-  "Islamic talk": 71,
+  "Islamic talk": 72,
   "Lectures & dawah": 34,
   "Nasheed": 8,
   "Mosque live": 4
@@ -238,6 +238,11 @@
    "all": 1,
    "https": 1,
    "country": "Malawi"
+  },
+  "DK": {
+   "all": 1,
+   "https": 1,
+   "country": "Denmark"
   },
   "SD": {
    "all": 1,

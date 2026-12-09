@@ -48,7 +48,7 @@
    "category": "Quran",
    "streams": [
     {
-     "url": "http://n02.radiojar.com/0tpy1h0kxtzuv?rj-ttl=5&rj-tok=AAABoj_hOOUA3PheGusQZ5KOtA",
+     "url": "http://n0b.radiojar.com/0tpy1h0kxtzuv?rj-ttl=5&rj-tok=AAABolgsG5sAM2kQAm9SOuqvVw",
      "type": "audio/mpeg",
      "https": false,
      "found_on": "https://makkahlive.net/en/radio/quran-saudi"
@@ -76,13 +76,13 @@
    "category": "Quran",
    "streams": [
     {
-     "url": "http://n08.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABoj_hVxkANu19svnmwrH6Hg",
+     "url": "http://n08.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABolgsNgIAMtDgygRgwhM26g",
      "type": "audio/mpeg",
      "https": false,
      "found_on": "direct test"
     },
     {
-     "url": "http://n08.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABoj_hXb8AwrOO_H3L_Cz_yA",
+     "url": "http://n01.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABolgsOgMA2fdUly7aQU1M6w",
      "type": "audio/mpeg",
      "https": false,
      "found_on": "direct test"
@@ -129,20 +129,29 @@
    "name": "Qiblaten FM 103.6",
    "countrycode": "TZ",
    "category": "Islamic talk",
-   "streams": [],
-   "notes": [
-    "tunein match: Qiblaten FM (s145818) Sauti ya Hekima",
-    "tunein s145818 http://s36.myradiostream.com:20772/: error: URLError"
-   ]
+   "streams": [
+    {
+     "url": "http://cdn-cms.tunein.com/service/Audio/nostream.enUS.mp3",
+     "type": "audio/mpeg",
+     "https": false,
+     "found_on": "tunein s145818"
+    }
+   ],
+   "notes": []
   },
   {
    "name": "Radio Nuur FM 94",
    "countrycode": "TZ",
    "category": "Islamic talk",
-   "streams": [],
-   "notes": [
-    "tunein s341746 https://s2.myradiostream.com:5626/listen.mp3: error: URLError"
-   ]
+   "streams": [
+    {
+     "url": "http://cdn-cms.tunein.com/service/Audio/nostream.enUS.mp3",
+     "type": "audio/mpeg",
+     "https": false,
+     "found_on": "tunein s341746"
+    }
+   ],
+   "notes": []
   },
   {
    "name": "Sauti ya Quran FM",
@@ -150,7 +159,7 @@
    "category": "Quran",
    "streams": [
     {
-     "url": "https://stream-177.surfernetwork.com/igtk1anecmcvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJpZ3RrMWFuZWNtY3Z2IiwiaG9zdCI6InN0cmVhbS0xNzcuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6IlZ0MjZXMzM5UVl1c2kxQ0RvS0pwcEEiLCJpYXQiOjE3OTYzNjc0OTQsImV4cCI6MTc5NjM2NzU1NH0.CmmuQarayWpFChW9OEs3GMHvUQ6UnaCqv8ecsNDGcHw",
+     "url": "https://stream-177.surfernetwork.com/igtk1anecmcvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJpZ3RrMWFuZWNtY3Z2IiwiaG9zdCI6InN0cmVhbS0xNzcuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6ImNZVDFZVHlkUUJtTFRhQUZJWlljbmciLCJpYXQiOjE3OTY3NzUwNTQsImV4cCI6MTc5Njc3NTExNH0.Xf5GWyxeodHsi8055116UULnWELSmkXJlDsZAkSoyb0",
      "type": "audio/mpeg",
      "https": true,
      "found_on": "tunein s349660"
@@ -262,6 +271,125 @@
    "url": "https://radio.canstream.co.uk:8152/live.mp3",
    "ok": true,
    "type": "audio/mpeg"
+  },
+  {
+   "name": "Al Sunnah Al Nabawiyah TV (Globecast)",
+   "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
+   "ok": true,
+   "type": "hls candidate",
+   "hls": {
+    "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
+    "status": 200,
+    "cors": "*",
+    "final": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
+    "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=453241,AVERAGE-BANDWIDTH=412039,CODECS=\"avc1.4d400d,mp4a.40.2\",RESOLUTION=320x256,FRAME-RATE=25.000\nsaudi_sunnah-avc1_249984=1-mp4a_145600_ara=3.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=861360,AVERAGE-BANDWIDTH=783055,CODECS=\"avc1.4d4015,mp4a.40.2\",RESOLUTION=480x384,FRAME-RATE=25.000\nsaudi_sunnah-avc1_600000=2-mp4a_145600_ara=3.m3u8\n",
+    "variants": [
+     {
+      "info": "BANDWIDTH=453241,AVERAGE-BANDWIDTH=412039,CODECS=\"avc1.4d400d,mp4a.40.2\",RESOLUTION=320x256,FRAME-RATE=25.000",
+      "bandwidth": 453241,
+      "uri": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/saudi_sunnah-avc1_249984=1-mp4a_145600_ara=3.m3u8"
+     },
+     {
+      "info": "BANDWIDTH=861360,AVERAGE-BANDWIDTH=783055,CODECS=\"avc1.4d4015,mp4a.40.2\",RESOLUTION=480x384,FRAME-RATE=25.000",
+      "bandwidth": 861360,
+      "uri": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/saudi_sunnah-avc1_600000=2-mp4a_145600_ara=3.m3u8"
+     }
+    ],
+    "audio_renditions": [],
+    "media_playlist": {
+     "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/saudi_sunnah-avc1_249984=1-mp4a_145600_ara=3.m3u8",
+     "status": 200,
+     "cors": "*",
+     "segments": 40
+    },
+    "segment": {
+     "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/saudi_sunnah-avc1_249984=1-mp4a_145600_ara=3-begin=3767046552000000-dur=57600000-seq=62784110",
+     "status": 200,
+     "cors": "*",
+     "type": "video/MP2T",
+     "bytes": 268088
+    },
+    "plays_abroad": true,
+    "https": true,
+    "android_ok": true,
+    "name": "Al Sunnah Al Nabawiyah TV (Globecast)"
+   }
+  },
+  {
+   "name": "Al Sunnah Al Nabawiyah TV (live.net.sa, https)",
+   "url": "https://m.live.net.sa:1935/live/sunnah/playlist.m3u8",
+   "ok": false,
+   "type": "hls candidate",
+   "hls": {
+    "url": "https://m.live.net.sa:1935/live/sunnah/playlist.m3u8",
+    "error": "URLError: <urlopen error [SSL: RECORD_LAYER_FAILURE] record layer failure (_ssl.c:1081)>",
+    "name": "Al Sunnah Al Nabawiyah TV (live.net.sa, https)"
+   }
+  },
+  {
+   "name": "Al Sunnah Al Nabawiyah TV (live.net.sa, http)",
+   "url": "http://m.live.net.sa:1935/live/sunnah/playlist.m3u8",
+   "ok": false,
+   "type": "hls candidate",
+   "hls": {
+    "url": "http://m.live.net.sa:1935/live/sunnah/playlist.m3u8",
+    "error": "HTTPError: HTTP Error 404: Not Found",
+    "name": "Al Sunnah Al Nabawiyah TV (live.net.sa, http)"
+   }
+  },
+  {
+   "name": "Al Quran Al Kareem TV (Globecast)",
+   "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
+   "ok": true,
+   "type": "hls candidate",
+   "hls": {
+    "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
+    "status": 200,
+    "cors": "*",
+    "final": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
+    "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=453241,AVERAGE-BANDWIDTH=412039,CODECS=\"avc1.4d400d,mp4a.40.2\",RESOLUTION=320x256,FRAME-RATE=25.000\nsaudi_quran-avc1_249984=1-mp4a_145600_ara=3.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=861360,AVERAGE-BANDWIDTH=783055,CODECS=\"avc1.4d4015,mp4a.40.2\",RESOLUTION=480x384,FRAME-RATE=25.000\nsaudi_quran-avc1_600000=2-mp4a_145600_ara=3.m3u8\n",
+    "variants": [
+     {
+      "info": "BANDWIDTH=453241,AVERAGE-BANDWIDTH=412039,CODECS=\"avc1.4d400d,mp4a.40.2\",RESOLUTION=320x256,FRAME-RATE=25.000",
+      "bandwidth": 453241,
+      "uri": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/saudi_quran-avc1_249984=1-mp4a_145600_ara=3.m3u8"
+     },
+     {
+      "info": "BANDWIDTH=861360,AVERAGE-BANDWIDTH=783055,CODECS=\"avc1.4d4015,mp4a.40.2\",RESOLUTION=480x384,FRAME-RATE=25.000",
+      "bandwidth": 861360,
+      "uri": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/saudi_quran-avc1_600000=2-mp4a_145600_ara=3.m3u8"
+     }
+    ],
+    "audio_renditions": [],
+    "media_playlist": {
+     "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/saudi_quran-avc1_249984=1-mp4a_145600_ara=3.m3u8",
+     "status": 200,
+     "cors": "*",
+     "segments": 40
+    },
+    "segment": {
+     "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/saudi_quran-avc1_249984=1-mp4a_145600_ara=3-begin=3767046782400000-dur=57600000-seq=62784114.t",
+     "status": 200,
+     "cors": "*",
+     "type": "video/MP2T",
+     "bytes": 241016
+    },
+    "plays_abroad": true,
+    "https": true,
+    "android_ok": true,
+    "name": "Al Quran Al Kareem TV (Globecast)"
+   }
+  },
+  {
+   "name": "Al Quran Al Kareem TV (live.net.sa, https)",
+   "url": "https://m.live.net.sa:1935/live/quran/playlist.m3u8",
+   "ok": false,
+   "type": "hls candidate",
+   "hls": {
+    "url": "https://m.live.net.sa:1935/live/quran/playlist.m3u8",
+    "error": "URLError: <urlopen error [SSL: RECORD_LAYER_FAILURE] record layer failure (_ssl.c:1081)>",
+    "name": "Al Quran Al Kareem TV (live.net.sa, https)"
+   }
   }
  ]
 }
