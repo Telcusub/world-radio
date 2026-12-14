@@ -32,7 +32,7 @@ def screen():
             m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', n.get('bounds') or '')
             if label and m:
                 x1, y1, x2, y2 = map(int, m.groups())
-                items.append((label.strip(), (x1 + x2) // 2, (y1 + y2) // 2))
+                items.append((label.strip(), (x1 + x2) // 2, (y1 + y2) // 2, y1))
     except (ValueError, ET.ParseError):
         pass
     return items
@@ -47,7 +47,7 @@ def wait_for(label, timeout=40):
                 return item
         time.sleep(2)
     # not found: show what was on screen, so the log explains the failure
-    print(f'      "{label}" not found; on screen: ' + '; '.join(f'{t!r}@{x},{y}' for t, x, y in seen[:80]), flush=True)
+    print(f'      "{label}" not found; on screen: ' + '; '.join(f'{t!r}@{x},{y}' for t, x, y, _ in seen[:80]), flush=True)
     return None
 
 
@@ -77,13 +77,22 @@ adb('shell', 'am', 'start', '-W', '-n', APP + '/.MainActivity')
 
 radio = wait_for('Previous station')            # the Prev key's label on the Radio screen
 shot('1-radio')
+bars = adb('shell', 'dumpsys', 'window', check=False)
+m = re.search(r'statusBars[^\n]*?frame=\[\d+,\d+\]\[\d+,(\d+)\]', bars)
+status_bottom = int(m.group(1)) if m else None
+tops = [(t, top) for t, x, y, top in screen() if top > 0]
+if tops:
+    first = min(tops, key=lambda i: i[1])
+    print(f'      status bar ends at y={status_bottom}; highest item on the Radio screen: {first[0]!r}, top edge at y={first[1]}', flush=True)
+    if status_bottom is not None:
+        check(first[1] > status_bottom, 'the Radio screen starts below the status bar')
 check(running(), 'the app starts and keeps running')
 check(radio is not None, 'the Radio screen is drawn inside the app')
 
 explore = wait_for('Explore', 10)
 if explore:
     adb('shell', 'input', 'tap', str(explore[1]), str(explore[2]))
-    found = wait_for('Search stations by name', 20) or wait_for('Station name', 5)
+    found = wait_for('Top worldwide', 20)                 # the first chip, only on the Explore screen
     shot('2-explore')
     check(found is not None, 'tapping Explore opens the Explore screen')
 else:
