@@ -56,7 +56,9 @@ const info=s=>[s.countrycode||s.country,cap(lang1(s)),quality(s)].filter(Boolean
 const isFav=s=>!!s&&favSet.has(s.stationuuid);
 const slim=s=>({stationuuid:s.stationuuid,name:s.name,aka:s.aka,about:s.about,category:s.category,url:s.url,url_resolved:s.url_resolved,homepage:s.homepage,favicon:s.favicon,tags:s.tags,country:s.country,countrycode:s.countrycode,language:s.language,codec:s.codec,bitrate:s.bitrate,hls:s.hls,geo_long:s.geo_long});
 const rows=()=>S.tab==='explore'?S.list:S.tab==='islamic'?islView:S.tab==='favs'?favs:recent;
-let tt=0;const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2800)};
+let tt=0,tAct=null;const toast=(t,act)=>{const el=$('#toast');el.textContent=t;tAct=act||null;
+ if(act){const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=act.label;el.append(b)}
+ el.classList.toggle('act',!!act);el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>{el.classList.remove('show','act');tAct=null},act?7000:2800)};
 const count=t=>{$('#count').textContent=t};
 const setStatus=(t,k)=>{for(const el of[$('#nStatus'),$('#dStatus')]){el.className='sig '+k;el.querySelector('.t').textContent=t}$('#lamp').classList.toggle('on',k==='live');waveMode=k==='live'?'live':k==='wait'?'tune':'idle';waveKick()};
 
@@ -88,7 +90,7 @@ function islMeta(){
  else{const nc=new Set(all.map(x=>x.countrycode||'--')).size;count(`${q||islCat||islCC?`${fmt(r.length)} of `:''}${fmt(all.length)} Sunni Islamic stations from ${fmt(nc)} countries, A to Z · ${fmt(r.filter(isFav).length)} starred`)}
 }
 async function load(reset,wide){
- if(reset){S.gen++;S.list=[];S.seen=new Set();S.offset=0;S.done=false;S.busy=false;S.wide=!!wide;S.regDone=!!S.q;if(S.tab==='explore'){$('#list').innerHTML='';$('#more').hidden=true}
+ if(reset){S.gen++;S.list=[];S.seen=new Set();S.offset=0;S.done=false;S.busy=false;S.wide=!!wide;S.regDone=!!S.q;$('#more').textContent='Load more stations';if(S.tab==='explore'){$('#list').innerHTML='';$('#more').hidden=true}
   if(S.q){const q=norm(S.q);for(const s of[...extra.add,...islMine]){if(S.seen.has(s.stationuuid)||!norm([s.name,s.aka].join(' ')).includes(q)||(S.cc&&!S.wide&&s.countrycode!==S.cc))continue;S.seen.add(s.stationuuid);S.seen.add((s.url_resolved||s.url||'').replace(/\/+$/,''));S.seen.add(ukey(s));S.list.push(s)}
    for(const s of reg){if(!regFit(s)||regSeen(s))continue;S.seen.add(s.stationuuid);S.seen.add(ukey(s));S.list.push(s)}
    if(S.list.length&&S.tab==='explore')$('#list').innerHTML=S.list.map(row).join('')}}
@@ -106,7 +108,7 @@ async function load(reset,wide){
   if(S.done)regAdd();
   if(S.tab==='explore'){$('#more').hidden=S.done||!S.list.length;countExplore()}
   if(!add.length&&!S.done)load(false);
- }catch(e){if(g!==S.gen)return;S.busy=false;regAdd();if(S.tab==='explore'){count(S.list.length?`${fmt(S.list.length)} station${S.list.length===1?'':'s'}${describe()}. The main radio directory isn't reachable right now, so some may be missing.`:"Couldn't reach the radio directory. Check your connection, then search again.");$('#more').hidden=!S.list.length}}
+ }catch(e){if(g!==S.gen)return;S.busy=false;regAdd();$('#more').textContent='Try again';if(S.tab==='explore'){count(S.list.length?`${fmt(S.list.length)} station${S.list.length===1?'':'s'}${describe()}. The main radio directory isn't reachable right now, so some may be missing.`:"Couldn't reach the radio directory. Check your connection, then search again.");$('#more').hidden=!S.list.length}}
 }
 const coll=new Intl.Collator(undefined,{sensitivity:'base',numeric:true});
 const sortKey=s=>nm(s).replace(/^[^\p{L}\p{N}]+/u,'')||nm(s);
@@ -333,7 +335,10 @@ $('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(b.dataset.i!=null){const i=+b.dataset.i,s=r[i];if(!s)return;if(S.cur&&S.cur.stationuuid===s.stationuuid&&S.want)return;if(S.cur&&S.cur.stationuuid===s.stationuuid)return toggle();play(s,r,i)}});
 $('#count').addEventListener('click',e=>{if(e.target.id==='clear')apply({});
  if(e.target.id==='allq'){S.q=$('#iq').value.trim();sync();saveF();setView('explore');load(true)}});
-$('#form').addEventListener('submit',e=>{e.preventDefault();S.q=$('#q').value.trim();saveF();markChips();load(true);$('#q').blur()});
+$('#form').addEventListener('submit',e=>{e.preventDefault();clearTimeout(qt);S.q=$('#q').value.trim();saveF();markChips();load(true);$('#q').blur()});
+/* results follow your typing, like the Islamic filter: a search starts once you pause */
+let qt=0;$('#q').addEventListener('input',()=>{clearTimeout(qt);const v=$('#q').value.trim();if(v===S.q||(v.length>0&&v.length<2))return;
+ qt=setTimeout(()=>{if($('#q').value.trim()!==v||v===S.q)return;S.q=v;saveF();markChips();load(true)},650)});
 $('#q').addEventListener('search',()=>{if(!$('#q').value&&S.q){S.q='';saveF();markChips();load(true)}});
 for(const k of['cc','lang','tag'])$('#'+k).addEventListener('change',e=>{S[k]=e.target.value;saveF();markChips();load(true)});
 $('#order').addEventListener('change',e=>{S.order=e.target.value;saveF();load(true)});
@@ -342,17 +347,34 @@ $('#chips').innerHTML=CHIPS.map(([l],i)=>`<button class="chip" type="button" dat
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const f=CHIPS[+b.dataset.c][1],k=Object.keys(f)[0];
  if(!k)return apply({});S[k]=S[k]===f[k]?'':f[k];sync();saveF();load(true)});
 const HASH={radio:'',explore:'explore',islamic:'islamic',favs:'favorites',recent:'recent'};
-function setView(v){
+/* Back (Android button, swipe back) works inside the app: Radio is home, every other tab is one step away,
+   and an open panel closes first. Only Back on the Radio screen leaves the app. */
+const hurl=v=>location.pathname+location.search+(HASH[v]?'#'+HASH[v]:'');
+const hst=()=>(history.state&&history.state.wr)||'';
+function histView(v){try{
+ if(v==='radio'){if(hst()==='tab')history.back();else history.replaceState({wr:'base'},'',hurl(v))}
+ else if(hst()==='tab')history.replaceState({wr:'tab'},'',hurl(v));
+ else{if(hst()!=='base')history.replaceState({wr:'base'},'',hurl('radio'));history.pushState({wr:'tab'},'',hurl(v))}
+}catch(e){}}
+function histPanel(){try{history.pushState({wr:'panel',v:view},'',location.href)}catch(e){}}
+function histPanelDone(){try{if(hst()==='panel')history.back()}catch(e){}}
+function setView(v,fromHistory){
  if(!(v in HASH))v='radio';const changed=v!==view;view=v;store.set('view',v);
  $$('.nav').forEach(x=>x.setAttribute('aria-current',String(x.dataset.v===v)));
  $('#vRadio').hidden=v!=='radio';$('#vBrowse').hidden=v==='radio';
  if(v!=='radio'){S.tab=v;store.set('tab',v);$('#finder').hidden=v!=='explore';$('#isl').hidden=v!=='islamic';$('#islHint').hidden=v!=='islamic';
   render();if(v==='islamic')loadIsl();if(changed)$('#scroller').scrollTop=0}
- try{history.replaceState(null,'',location.pathname+location.search+(HASH[v]?'#'+HASH[v]:''))}catch(e){}
+ if(!fromHistory)histView(v);
  dockShow();if(v==='radio')requestAnimationFrame(fitRadio);waveKick();
 }
 $$('.nav').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);const v=Object.keys(HASH).find(k=>HASH[k]===h);if(v&&v!==view)setView(v)});
+const hashView=()=>{const h=location.hash.slice(1);return Object.keys(HASH).find(k=>HASH[k]===h)||'radio'};
+window.addEventListener('popstate',()=>{
+ if(!$('#sheet').hidden){closeSheet(true);return}
+ if(!$('#cSheet').hidden){closeColour(true);return}
+ const v=hashView();if(v!==view)setView(v,true);
+});
+window.addEventListener('hashchange',()=>{const v=hashView();if(v!==view)setView(v,true)});
 $('.dtx').onclick=$('#dLogo').onclick=()=>setView('radio');
 
 /* the radio screen always fits the phone exactly: taller phones get a taller display, shorter ones a slightly smaller radio */
@@ -376,19 +398,21 @@ function openSheet(){const s=S.cur;
  $('#infoName').textContent=s?nm(s):'No station playing yet';
  $('#infoMeta').textContent=s?[s.country,cap(lang1(s)),quality(s),s.category,tagsOf(s).join(', ')].filter(Boolean).join(' · '):'Pick a preset or a station to see its details here.';
  $('#sheet').hidden=false;$('#sheetX').focus()}
-const closeSheet=()=>{$('#sheet').hidden=true;$('#kInfo').focus({preventScroll:true})};
-$('#kInfo').onclick=openSheet;$('#sheetX').onclick=closeSheet;
+const closeSheet=fromHistory=>{if($('#sheet').hidden)return;$('#sheet').hidden=true;if(fromHistory!==true)histPanelDone();$('#kInfo').focus({preventScroll:true})};
+$('#kInfo').onclick=()=>{openSheet();histPanel()};$('#sheetX').onclick=()=>closeSheet();
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 $('#iq').addEventListener('input',()=>{filterIsl();render()});
 $('#icats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;islCat=b.dataset.v;$$('#icats .chip').forEach(x=>x.classList.toggle('on',x===b));filterIsl();render()});
 $('#icc').addEventListener('change',e=>{islCC=e.target.value;filterIsl();render()});
 $('#starAll').addEventListener('click',()=>{
- const v=islView;if(!v.length)return;const on=v.every(isFav);
- if(on){const drop=new Set(v.map(s=>s.stationuuid));setFavs(favs.filter(f=>!drop.has(f.stationuuid)));toast(`Removed ${fmt(v.length)} stations from favorites`)}
- else{const add=v.filter(s=>!isFav(s)).map(slim);setFavs([...favs,...add]);toast(`Starred ${fmt(add.length)} stations`)}
+ const v=islView;if(!v.length)return;const on=v.every(isFav),before=favs.slice();
+ const undo={label:'Undo',fn:()=>{setFavs(before);render();paint();toast('Favorites put back as they were')}};
+ if(on){const drop=new Set(v.map(s=>s.stationuuid));setFavs(favs.filter(f=>!drop.has(f.stationuuid)));toast(`Removed ${fmt(v.length)} station${v.length===1?'':'s'} from favorites`,undo)}
+ else{const add=v.filter(s=>!isFav(s)).map(slim);setFavs([...favs,...add]);toast(`Starred ${fmt(add.length)} station${add.length===1?'':'s'}`,undo)}
  render();paint();
 });
+$('#toast').addEventListener('click',e=>{if(e.target.closest('.tact')&&tAct){const f=tAct.fn;tAct=null;$('#toast').classList.remove('show','act');f()}});
 $('#more').onclick=()=>load(false);
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&S.tab==='explore'&&view==='explore')load(false)},{root:$('#scroller'),rootMargin:'700px 0px'});io.observe($('#more'));
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
@@ -551,8 +575,8 @@ $('#csw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 const fromSliders=()=>({h:+$('#cHue').value,s:$('#cStr').value/100,b:$('#cBri').value/100});
 for(const id of['#cHue','#cStr','#cBri']){$(id).addEventListener('input',()=>applyLight('custom',fromSliders(),false));$(id).addEventListener('change',()=>applyLight('custom',fromSliders(),true))}
 function openColour(){$('#cSheet').hidden=false;colourUI();($('#csw [aria-pressed=true]')||$('#cX')).focus({preventScroll:true})}
-const closeColour=()=>{$('#cSheet').hidden=true;applyLight(LIGHT.mode,LIGHT.t,true);$('#kLight').focus({preventScroll:true})};
-$('#kLight').onclick=openColour;$('#cX').onclick=closeColour;
+const closeColour=fromHistory=>{if($('#cSheet').hidden)return;$('#cSheet').hidden=true;if(fromHistory!==true)histPanelDone();applyLight(LIGHT.mode,LIGHT.t,true);$('#kLight').focus({preventScroll:true})};
+$('#kLight').onclick=()=>{openColour();histPanel()};$('#cX').onclick=()=>closeColour();
 $('#cSheet').addEventListener('click',e=>{if(e.target.id==='cSheet')closeColour()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cSheet').hidden)closeColour()});
 {const m=store.get('light','lime'),t=store.get('tint',null);applyLight(m==='custom'&&t?'custom':m==='amber'?'amber':'lime',t,m==='custom')}
@@ -614,7 +638,9 @@ if(last&&last.stationuuid){S.cur=last;S.queue=[last];S.idx=0;paint();
  if(cut&&$('#resume').checked&&Date.now()-cut<864e5){setStatus('Interrupted · tap ▶ to carry on','idle');nudge(true);media()}
  else setStatus('Tap play to pick up where you left off','idle')}
 S.tab=store.get('tab','explore');if(!(S.tab in HASH)||S.tab==='radio')S.tab='explore';
-{const h=location.hash.slice(1),v=Object.keys(HASH).find(k=>HASH[k]===h&&h);setView(v||store.get('view','radio'))}
+{const h=location.hash.slice(1),v=Object.keys(HASH).find(k=>HASH[k]===h&&h),want=v||store.get('view','radio');
+ if(hst()==='tab'&&want!=='radio')setView(want,true);   // reloaded inside a tab: its history step is already there
+ else{try{history.replaceState({wr:'base'},'',hurl('radio'))}catch(e){}setView(want)}}
 {const c=store.get('isl2',null);if(c&&c.secure===S.secure&&Array.isArray(c.list))islAuto=c.list;buildIsl();paint()}
 Promise.all([discover(),loadExtra(),loadRegional()]).then(()=>{meta();load(true);refill();loadIsl()});
 }
