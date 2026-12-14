@@ -39,12 +39,15 @@ def screen():
 
 
 def wait_for(label, timeout=40):
-    end = time.time() + timeout
+    end, seen = time.time() + timeout, []
     while time.time() < end:
-        for item in screen():
+        seen = screen()
+        for item in seen:
             if item[0] == label or item[0].startswith(label):
                 return item
         time.sleep(2)
+    # not found: show what was on screen, so the log explains the failure
+    print(f'      "{label}" not found; on screen: ' + '; '.join(f'{t!r}@{x},{y}' for t, x, y in seen[:80]), flush=True)
     return None
 
 
@@ -68,6 +71,7 @@ def check(ok, what):
 
 
 adb('install', '-r', apk)
+print('Screen: ' + adb('shell', 'wm', 'size').strip(), flush=True)
 adb('logcat', '-c')
 adb('shell', 'am', 'start', '-W', '-n', APP + '/.MainActivity')
 
