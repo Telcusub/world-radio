@@ -80,6 +80,7 @@ jobs:
           api-level: 35
           arch: x86_64
           target: google_apis
+          profile: pixel_7
           disable-animations: true
           script: python3 native/scripts/smoke-android.py "$(ls apk/*.apk | head -n 1)" launch-android
       - uses: actions/upload-artifact@v4

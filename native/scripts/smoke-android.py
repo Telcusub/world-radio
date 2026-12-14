@@ -43,7 +43,7 @@ def wait_for(label, timeout=40):
     while time.time() < end:
         seen = screen()
         for item in seen:
-            if item[0] == label or item[0].startswith(label):
+            if item[0].casefold().startswith(label.casefold()):   # labels may be shown in capitals (CSS uppercase)
                 return item
         time.sleep(2)
     # not found: show what was on screen, so the log explains the failure
