@@ -85,7 +85,7 @@ if tops:
     first = min(tops, key=lambda i: i[1])
     print(f'      status bar ends at y={status_bottom}; highest item on the Radio screen: {first[0]!r}, top edge at y={first[1]}', flush=True)
     if status_bottom is not None:
-        check(first[1] > status_bottom, 'the Radio screen starts below the status bar')
+        check(first[1] >= status_bottom, 'the Radio screen starts below the status bar, not under it')
 check(running(), 'the app starts and keeps running')
 check(radio is not None, 'the Radio screen is drawn inside the app')
 
