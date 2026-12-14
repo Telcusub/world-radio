@@ -42,6 +42,15 @@ def wait_for(label, timeout=40):
     end, seen = time.time() + timeout, []
     while time.time() < end:
         seen = screen()
+        # a system "… isn't responding" box (often the emulator's own home screen just after boot) covers
+        # everything: choose Wait and look again
+        if any("isn't responding" in t for t, *_ in seen):
+            wait = next((i for i in seen if i[0].casefold() == 'wait'), None)
+            print('      closing a system "isn\'t responding" message', flush=True)
+            if wait:
+                adb('shell', 'input', 'tap', str(wait[1]), str(wait[2]))
+            time.sleep(2)
+            continue
         for item in seen:
             if item[0].casefold().startswith(label.casefold()):   # labels may be shown in capitals (CSS uppercase)
                 return item
@@ -70,6 +79,7 @@ def check(ok, what):
         failures.append(what)
 
 
+time.sleep(15)                                  # let a freshly booted emulator settle before starting
 adb('install', '-r', apk)
 print('Screen: ' + adb('shell', 'wm', 'size').strip(), flush=True)
 adb('logcat', '-c')
@@ -81,7 +91,7 @@ bars = adb('shell', 'dumpsys', 'window', check=False)
 m = re.search(r'statusBars[^\n]*?frame=\[\d+,\d+\]\[\d+,(\d+)\]', bars)
 status_bottom = int(m.group(1)) if m else None
 tops = [(t, top) for t, x, y, top in screen() if top > 0]
-if tops:
+if radio and tops:
     first = min(tops, key=lambda i: i[1])
     print(f'      status bar ends at y={status_bottom}; highest item on the Radio screen: {first[0]!r}, top edge at y={first[1]}', flush=True)
     if status_bottom is not None:

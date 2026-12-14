@@ -32,11 +32,32 @@ xcrun simctl io "$UDID" screenshot "$OUT/1-radio.png" >/dev/null
 if xcrun simctl spawn "$UDID" launchctl list | grep -q "UIKitApplication:$BUNDLE"; then pass "the app starts and keeps running for 25 s"
 else bad "the app is not running (crashed?)"; fi
 
-cat "$OUT/app-stdout.txt" "$OUT/app-stderr.txt" > "$OUT/app-log.txt" 2>/dev/null || true
+# Capacitor writes the web page's console to the system log
+xcrun simctl spawn "$UDID" log show --last 5m --style compact --predicate 'process == "App"' > "$OUT/system-log.txt" 2>/dev/null || true
+cat "$OUT/app-stdout.txt" "$OUT/app-stderr.txt" "$OUT/system-log.txt" > "$OUT/app-log.txt" 2>/dev/null || true
+echo "      log: $(wc -l < "$OUT/app-log.txt") lines"
 if grep -qE '\[error\]|ERROR MESSAGE|Uncaught' "$OUT/app-log.txt"; then
   bad "JavaScript errors from the web app:"; grep -E '\[error\]|ERROR MESSAGE|Uncaught' "$OUT/app-log.txt" | head -20
 else pass "no JavaScript errors from the web app"; fi
-if grep -q 'Loading app at' "$OUT/app-log.txt"; then pass "the web app was loaded"; else echo "NOTE  the log does not show the web app loading; check $OUT/1-radio.png"; fi
+if grep -q 'Loading app at' "$OUT/app-log.txt"; then pass "the log shows the web app loading"; else echo "NOTE  the log does not show the web app loading"; fi
+
+# The screenshot must show the Radio screen: its LCD has a lime-green backlight (the default colour) that a blank
+# or broken page would not have
+python3 -m pip install --quiet --disable-pip-version-check --user --break-system-packages pillow >/dev/null 2>&1 \
+  || python3 -m pip install --quiet --disable-pip-version-check pillow >/dev/null 2>&1 || true
+lime=$(python3 - "$OUT/1-radio.png" <<'PY'
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert('RGB').resize((200, 430))
+d = im.tobytes()
+px = list(zip(d[0::3], d[1::3], d[2::3]))
+n = sum(1 for r, g, b in px if g > 170 and 130 < r < 240 and b < 150 and g > r + 10)
+print(round(100 * n / len(px), 1))
+PY
+) || lime=0
+echo "      lime LCD backlight covers ${lime}% of the screenshot"
+if python3 -c "import sys; sys.exit(0 if float('${lime:-0}') >= 3 else 1)"; then pass "the Radio screen (lime LCD) is drawn"
+else bad "the screenshot does not show the Radio screen's lime LCD"; fi
 
 xcrun simctl shutdown "$UDID" || true
 [ $fail = 0 ] && echo && echo "All launch checks passed"
