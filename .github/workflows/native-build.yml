@@ -1,0 +1,132 @@
+name: Native apps (build)
+
+# Builds both apps from the web app's files on every pull request that could change them.
+# Android: a debug APK you can install on a phone (download it from the run's Artifacts).
+# iOS: a Simulator build (no Apple account or signing needed). Signed builds for TestFlight come in a later step.
+on:
+  pull_request:
+    paths:
+      - "native/**"
+      - "index.html"
+      - "app.js"
+      - "boot.js"
+      - "vendor/**"
+      - "fonts/**"
+      - "icons/**"
+      - ".github/workflows/native-build.yml"
+  push:
+    branches: [main]
+    paths:
+      - "native/**"
+      - ".github/workflows/native-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: native/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run sync:android
+      - name: Build the debug app and run the unit tests
+        working-directory: native/android
+        run: ./gradlew --no-daemon assembleDebug testDebugUnitTest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: world-radio-android-debug
+          path: native/android/app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+
+  android-launch:
+    # Starts the built app on an Android emulator: opens, draws its screens, Explore tab, Back key, no JS errors
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: world-radio-android-debug
+          path: apk
+      - name: Let the emulator use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Start the app on an Android 15 emulator and check it
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          disable-animations: true
+          script: python3 native/scripts/smoke-android.py "$(ls apk/*.apk | head -n 1)" launch-android
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: launch-check-android
+          path: launch-android
+          retention-days: 14
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: native/package-lock.json
+      - run: npm ci
+      - run: npm run sync:ios
+      - name: Build for the iOS Simulator
+        working-directory: native/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 40
+          test -d build/Build/Products/Debug-iphonesimulator/App.app
+      - name: Start the app in the iOS Simulator and check it
+        run: ./scripts/smoke-ios.sh ios/App/build/Build/Products/Debug-iphonesimulator/App.app "$GITHUB_WORKSPACE/launch-ios"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: launch-check-ios
+          path: launch-ios
+          retention-days: 14
+      - name: Pack the Simulator app
+        working-directory: native/ios/App/build/Build/Products/Debug-iphonesimulator
+        run: zip -qry "$GITHUB_WORKSPACE/world-radio-ios-simulator.zip" App.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: world-radio-ios-simulator
+          path: world-radio-ios-simulator.zip
+          retention-days: 14

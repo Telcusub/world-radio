@@ -1,0 +1,14 @@
+{
+  "appId": "io.github.telcusub.worldradio",
+  "appName": "World Radio",
+  "webDir": "www",
+  "backgroundColor": "#070708",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#070708",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "android": {
+    "backgroundColor": "#070708"
+  }
+}
