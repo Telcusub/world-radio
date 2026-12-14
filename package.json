@@ -1,0 +1,11 @@
+{
+  "name": "world-radio",
+  "private": true,
+  "description": "Test tooling for the World Radio web app. The web app itself has no build step.",
+  "scripts": {
+    "test:web": "playwright test --trace off"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
