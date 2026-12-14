@@ -203,31 +203,49 @@ test.describe('colour themes', () => {
 });
 
 test.describe('moving favourites (WR1 code)', () => {
-  test('a copied code restores favourites and settings on a fresh install', async ({ page, context }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
+  test('Copy and Paste carry favourites, the colour and settings to a fresh install', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await open(page, 'explore');
     await page.locator('#list .st').nth(0).locator('.star').click();
     await page.locator('#list .st').nth(3).locator('.star').click();
     await page.locator('.nav[data-v="radio"]').click();
+    await page.locator('#kLight').click();
+    await page.locator('#csw button[aria-label="Amber"]').click();
+    await page.locator('#cX').click();
     await page.locator('#kInfo').click();
-    const code = await page.evaluate(() => {
-      // the same packing the Copy button uses
-      const o = {};
-      for (const k of ['favs', 'recent', 'last', 'islMine', 'islHide', 'filters', 'vol', 'light', 'tint', 'tintVars', 'waveMove', 'resume']) {
-        const v = localStorage.getItem('wr.' + k); if (v != null) o[k] = JSON.parse(v);
-      }
-      return 'WR1:' + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-    });
+    await page.locator('#mvCopy').click();                       // the real button: packs the code and copies it
+    await expect(page.locator('#toast')).toContainText('Copied 2 favourites');
+    const code = await page.evaluate(() => navigator.clipboard.readText());
     expect(code).toMatch(/^WR1:[A-Za-z0-9+/=]+$/);
-    await page.evaluate(() => localStorage.clear());
+    await page.evaluate(() => localStorage.clear());              // a fresh install
     await page.reload();
+    await expect(page.locator('#fc')).toHaveText('');
+    await expect(page.locator('html')).toHaveAttribute('data-light', 'lime');
     await page.locator('#kInfo').click();
-    await page.locator('#mvPaste').click();
-    await page.locator('#mvText').fill('Here is my code: ' + code);
-    await page.locator('#mvApply').click();
+    await page.locator('#mvPaste').click();                      // reads the clipboard and restores at once
     await expect(page.locator('#toast')).toContainText('Restored: 2 new favourites');
     await page.waitForEvent('load');
     await expect(page.locator('#fc')).toHaveText('2');
+    await expect(page.locator('html')).toHaveAttribute('data-light', 'amber');
+  });
+
+  test('a code pasted by hand, inside other text, also works', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await open(page, 'explore');
+    await page.locator('#list .st').nth(1).locator('.star').click();
+    const code = await page.evaluate(() => 'WR1:' + btoa(JSON.stringify({ favs: JSON.parse(localStorage.getItem('wr.favs')) })));
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.evaluate(() => navigator.clipboard.writeText('no code on the clipboard'));
+    await page.locator('.nav[data-v="radio"]').click();
+    await page.locator('#kInfo').click();
+    await page.locator('#mvPaste').click();                      // nothing usable copied: the box opens for typing
+    await expect(page.locator('#mvBox')).toBeVisible();
+    await page.locator('#mvText').fill('Here is my code:\n' + code.slice(0, 20) + '\n' + code.slice(20));
+    await page.locator('#mvApply').click();
+    await expect(page.locator('#toast')).toContainText('Restored: 1 new favourite');
+    await page.waitForEvent('load');
+    await expect(page.locator('#fc')).toHaveText('1');
   });
 
   test('a wrong code is refused without changing anything', async ({ page }) => {
@@ -266,5 +284,81 @@ test.describe('waveform and motion', () => {
     const pixels = () => page.locator('#wave').evaluate((c) => c.toDataURL());
     const a = await pixels(); await frames(page); const b = await pixels();
     expect(a).not.toBe(b);
+  });
+});
+
+test.describe('Back button (Android Back key, swipe back)', () => {
+  test('Back from any tab returns to the Radio screen, and Back closes a panel first', async ({ page }) => {
+    await open(page);
+    await page.locator('.nav[data-v="explore"]').click();
+    await page.locator('.nav[data-v="favs"]').click();         // tab to tab: still one step from Radio
+    await page.goBack();
+    await expect(page.locator('#vRadio')).toBeVisible();
+    await expect(page.locator('.nav[data-v="radio"]')).toHaveAttribute('aria-current', 'true');
+    await page.locator('.nav[data-v="islamic"]').click();
+    await page.goBack();
+    await expect(page.locator('#vRadio')).toBeVisible();
+    await page.locator('#kInfo').click();
+    await expect(page.locator('#sheet')).toBeVisible();
+    await page.goBack();                                       // closes the panel, stays on Radio
+    await expect(page.locator('#sheet')).toBeHidden();
+    await expect(page.locator('#vRadio')).toBeVisible();
+    await page.locator('#kLight').click();
+    await expect(page.locator('#cSheet')).toBeVisible();
+    await page.goBack();
+    await expect(page.locator('#cSheet')).toBeHidden();
+    await expect(page.locator('#vRadio')).toBeVisible();
+  });
+
+  test('reloading inside a tab keeps Back working', async ({ page }) => {
+    await open(page);
+    await page.locator('.nav[data-v="recent"]').click();
+    await page.reload();
+    await expect(page.locator('.nav[data-v="recent"]')).toHaveAttribute('aria-current', 'true');
+    await page.goBack();
+    await expect(page.locator('#vRadio')).toBeVisible();
+  });
+});
+
+test.describe('newer Explore and Islamic behaviour', () => {
+  test('search follows your typing after a short pause, from two letters', async ({ page }) => {
+    await open(page, 'explore');
+    await expect(page.locator('#list .st')).toHaveCount(STATIONS.length);
+    await page.locator('#q').pressSequentially('j');
+    await page.waitForTimeout(900);
+    await expect(page.locator('#list .st')).toHaveCount(STATIONS.length);   // one letter: no search yet
+    await page.locator('#q').pressSequentially('azz');
+    await expect(page.locator('#list .st b')).toHaveText(['Charlie Jazz']);
+  });
+
+  test('Undo after Star all puts the favourites back', async ({ page }) => {
+    await open(page, 'islamic');
+    await expect(page.locator('#count')).toContainText('Sunni Islamic stations from');
+    await page.locator('#icats .chip', { hasText: /^Nasheed \(/ }).click();
+    await page.locator('#starAll').click();
+    await expect(page.locator('#toast .tact')).toHaveText('Undo');
+    await expect(page.locator('#fc')).not.toHaveText('');
+    await page.locator('#toast .tact').click();
+    await expect(page.locator('#toast')).toHaveText('Favorites put back as they were');
+    await expect(page.locator('#fc')).toHaveText('');
+    await expect(page.locator('#starAll')).toHaveText('Star all');
+  });
+
+  test('when the directory drops out mid-list, Try again loads the rest', async ({ page }) => {
+    const many = Array.from({ length: 60 }, (_, i) => ({ ...STATIONS[i % 5], stationuuid: `aaaaaaaa-0000-4000-8000-${String(i).padStart(12, '0')}`, name: `Station ${String(i).padStart(2, '0')}`, url: `https://stream.test/m${i}`, url_resolved: `https://stream.test/m${i}` }));
+    let down = true;                                           // the first page loads; the next one fails
+    await page.route(/radio-browser\.info\/json\/stations\/search/, (r) => {
+      const off = Number(new URL(r.request().url()).searchParams.get('offset') || 0);
+      if (off > 0 && down) return r.abort();
+      return r.fulfill({ json: many.slice(off, off + 40), headers: { 'access-control-allow-origin': '*' } });
+    });
+    await open(page, 'explore');
+    await expect(page.locator('#list .st')).toHaveCount(40);
+    await page.locator('#more').scrollIntoViewIfNeeded();      // scrolling down asks for more by itself
+    await expect(page.locator('#more')).toHaveText('Try again');
+    await expect(page.locator('#count')).toContainText("isn't reachable right now");
+    down = false;
+    await page.locator('#more').click();
+    await expect(page.locator('#list .st')).toHaveCount(60);
   });
 });
