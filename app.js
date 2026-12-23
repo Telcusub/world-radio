@@ -16,7 +16,9 @@ const CHIPS=[['Top worldwide',{}],['Somalia',{cc:'SO'}],['Kenya',{cc:'KE'}],['Ta
 const sv=store.get('filters',{});
 const S={tab:'explore',q:sv.q||'',cc:sv.cc||'',lang:sv.lang||'',tag:sv.tag||'',order:sv.order||'clickcount',secure:sv.secure??WEB,
  list:[],seen:new Set(),offset:0,busy:false,done:false,gen:0,cur:null,queue:[],idx:-1,want:false,tries:0};
-let favs=store.get('favs',[]),recent=store.get('recent',[]),pool=[],favSet=new Set(favs.map(f=>f.stationuuid));
+/* a saved list, minus anything damaged: one bad entry must never stop the app from opening */
+const stList=k=>{const v=store.get(k,[]);return Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&typeof x.stationuuid==='string'&&typeof x.name==='string'):[]};
+let favs=stList('favs'),recent=stList('recent'),pool=[],favSet=new Set(favs.map(f=>f.stationuuid));
 const setFavs=a=>{favs=a;favSet=new Set(a.map(f=>f.stationuuid));store.set('favs',a);$('#fc').textContent=a.length||''};
 
 /* Sunni Islamic collection: gathered from the directory's tags and names, Shia/Ahmadi-marked and Iranian stations left out */
@@ -29,7 +31,7 @@ const ISL_RX=new RegExp(["qur'?a+n","koran","coran","kuran","islam(?!abad)","mus
  "قرآن","القران","اسلام","إسلام","اسلامی","السلف","دار الحديث","السنة النبوية","أهل السنة","اهل السنة","الإيمان","الايمان","الشيخ","تلاوة","تلاوات","تفسير","دعوة","التوحيد","فتاوى","مصحف","الأذان","رقية","ابن القيم","ابن باز","ابن عثيمين","الألباني","الهدى","الفرقان"].join('|'),'i');
 const SHIA_RX=/shi'?a\b|shia|shiite|shi'ite|ahl.?(?:ul|e|al).?ba[iy]t|hussain|husain|hussein|husayn|hossein|karbala|ashura|noha|nauha|marsiya|zahra|imam.?(?:ali|reza|riza|husain|mahdi)|mahdi|ahmadi|al.?kawthar|ja'?fari|twelver|عاشوراء|الحسين|كربلاء|أهل البيت|اهل البيت|شيعة|الكوثر/i;
 let islCat='',islCC='',islFrom='',islAuto=null,islAll=null,islView=[],islBusy=false,islErr=false,extra={add:[],hide:[]};
-let islMine=store.get('islMine',[]),islHide=new Set(store.get('islHide',[]));
+let islMine=stList('islMine'),islHide=new Set([].concat(store.get('islHide',[])).filter(x=>typeof x==='string'));
 const norm=t=>String(t||'').toLowerCase().replace(/[\s'’`\-_.·,()]+/g,'');
 
 /* ---------- directory API (Radio Browser, with mirror fallback) ---------- */
@@ -589,12 +591,12 @@ function unpack(t){const m=String(t||'').replace(/\s+/g,'').match(/WR1:([A-Za-z0
  try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}}
 function restore(o){
  const list=k=>Array.isArray(o[k])?o[k].filter(okSt).map(slim):[],ids=a=>new Set(a.map(x=>x.stationuuid));
- const cur=store.get('favs',[]),have=ids(cur),add=list('favs').filter(x=>!have.has(x.stationuuid)&&have.add(x.stationuuid));
+ const cur=stList('favs'),have=ids(cur),add=list('favs').filter(x=>!have.has(x.stationuuid)&&have.add(x.stationuuid));
  store.set('favs',[...cur,...add]);
- const rb=list('recent'),rid=ids(rb);store.set('recent',[...rb,...store.get('recent',[]).filter(x=>!rid.has(x.stationuuid))].slice(0,50));
+ const rb=list('recent'),rid=ids(rb);store.set('recent',[...rb,...stList('recent').filter(x=>!rid.has(x.stationuuid))].slice(0,50));
  if(okSt(o.last))store.set('last',slim(o.last));
- const im=store.get('islMine',[]),iid=ids(im);store.set('islMine',[...list('islMine').filter(x=>!iid.has(x.stationuuid)),...im]);
- if(Array.isArray(o.islHide))store.set('islHide',[...new Set([...store.get('islHide',[]),...o.islHide.filter(x=>typeof x==='string')])]);
+ const im=stList('islMine'),iid=ids(im);store.set('islMine',[...list('islMine').filter(x=>!iid.has(x.stationuuid)),...im]);
+ if(Array.isArray(o.islHide))store.set('islHide',[...new Set([...[].concat(store.get('islHide',[])),...o.islHide.filter(x=>typeof x==='string')])]);
  if(o.filters&&typeof o.filters==='object')store.set('filters',o.filters);
  if(typeof o.vol==='number'&&o.vol>=0&&o.vol<=1)store.set('vol',o.vol);
  for(const k of['waveMove','resume'])if(typeof o[k]==='boolean')store.set(k,o[k]);
