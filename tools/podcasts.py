@@ -86,7 +86,7 @@ def playable(ep):
     try:
         final, st, hd, body, hops = get(ep["url"], n=4096, timeout=30, headers={"Range": "bytes=0-4095"})
     except Exception as e:
-        return f"{type(e).__name__}: {str(e)[:80]}"
+        return f"{type(e).__name__}: {str(e)[:80]} at {urllib.parse.urlsplit(getattr(e, 'url', '') or ep['url']).netloc} ({ep['url'][:200]})"
     if any(h.startswith("http://") for h in hops):
         return "passes through plain http"
     ct = hd.get("content-type", "")
