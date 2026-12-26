@@ -89,7 +89,7 @@
 {
 "name": "Christian Mezmur Ethiopia",
 "cc": "ET",
-"tags": "christian,ethiopia,religious",
+"tags": "christian,religious",
 "id": "ce7d2197-eca5-4188-b8d2-c550992160e5"
 },
 {
@@ -111,6 +111,12 @@
 "id": "063ba485-300c-4625-aaa0-81c5e1091ec7"
 },
 {
+"name": "Netfirms Radio Live",
+"cc": "NG",
+"tags": "business,education,entertainment,markets,news,religious",
+"id": "6ac45ba4-971d-4ff5-9616-eb1426f79d7a"
+},
+{
 "name": "Nigerian Gospel Music Radio (MP3)",
 "cc": "NG",
 "tags": "christian,gospel,gospel music,religious",
@@ -125,7 +131,7 @@
 {
 "name": "RADIO MARIA ALBANIA",
 "cc": "AL",
-"tags": "catholic,religion",
+"tags": "catholic,religious",
 "id": "3524ac56-5970-11e9-a622-52543be04c81"
 },
 {
@@ -137,7 +143,7 @@
 {
 "name": "RADIO MARIA BOSNIA",
 "cc": "BA",
-"tags": "catholic,religion",
+"tags": "catholic,religious",
 "id": "058490c3-5a29-11e9-a622-52543be04c81"
 },
 {
@@ -149,7 +155,7 @@
 {
 "name": "RADIO MARIA TANZANIA",
 "cc": "TZ",
-"tags": "catholic,religion,talk",
+"tags": "catholic,religious,talk",
 "id": "88083d75-5aa8-11e9-a622-52543be04c81"
 },
 {
@@ -157,12 +163,6 @@
 "cc": "AL",
 "tags": "christian,gospel,religious,talk",
 "id": "c82c8533-a3a2-4a6c-99d6-58a2f87fe236"
-},
-{
-"name": "Radio One FM 91",
-"cc": "PK",
-"tags": "islamabad,karachi,lahore,pakistan fm radio,radio one fm91",
-"id": "47efdce4-809f-4cd3-8e3c-85a2eabce1ef"
 },
 {
 "name": "Radio Pakistan Islamabad",
@@ -179,7 +179,7 @@
 {
 "name": "RADIO SALVATOR",
 "cc": "ID",
-"tags": "oldies,pop,religion",
+"tags": "oldies,pop,religious",
 "id": "d68bfc9a-4394-4499-9ac6-228572b21551"
 },
 {
@@ -213,6 +213,12 @@
 "id": "rg-tz-acc-tanzania"
 },
 {
+"name": "DuruusMasjidIrshaad",
+"cc": "TZ",
+"tags": "religious",
+"id": "rg-tz-duruusmasjidirshaad"
+},
+{
 "name": "NASRUN MINALLAH RADIO",
 "cc": "TZ",
 "tags": "religious",
@@ -229,6 +235,12 @@
 "cc": "TZ",
 "tags": "religious",
 "id": "rg-tz-radio-mawaidha-24x7"
+},
+{
+"name": "RGCM RADIO",
+"cc": "TZ",
+"tags": "religious",
+"id": "rg-tz-rgcm-radio"
 }
 ]
 }

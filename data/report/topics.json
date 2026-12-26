@@ -1,0 +1,7093 @@
+{
+"generated": "2026-12-26T21:35:47+00:00",
+"seeds": [
+{
+"name": "Startup.Radio",
+"streams": [
+"https://s2.radio.co/sb16d65602/listen"
+],
+"homepage": "https://www.startup.radio/",
+"play": "https://s2.radio.co/sb16d65602/listen",
+"codec": "MP3",
+"bitrate": 192,
+"hls": 0
+},
+{
+"name": "AIWNN",
+"streams": [
+"https://1.airadiostream.com/aiwnn"
+],
+"homepage": "https://aiwnn.com/",
+"play": "https://1.airadiostream.com/aiwnn",
+"codec": "MP3",
+"bitrate": 0,
+"hls": 0
+},
+{
+"name": "theHype Radio",
+"pages": [
+"https://radio.thehype.news/",
+"https://radio.thehype.news/about"
+],
+"tried": []
+},
+{
+"name": "DX Today Radio",
+"pages": [
+"https://radio.dxtoday.com/",
+"https://dxtoday.com/radio"
+],
+"play": "https://stream.dxtodayradio.com/live",
+"codec": "MP3",
+"bitrate": 0,
+"hls": 0
+},
+{
+"name": "AI Global News Radio",
+"pages": [
+"https://aiglobalnewsradio.com/"
+],
+"tried": [
+[
+"http://localhost:3000/api/auth",
+"URLError: <urlopen error [Errno 111] Connection refused> (https: URLError: <urlopen error [Errno 111] Connection refused>)"
+]
+]
+},
+{
+"name": "DevRadio",
+"pages": [
+"https://devradio.co.uk/"
+],
+"play": "https://stream.radiohost.cloud/listen/devradio.co.uk/radio.mp3",
+"codec": "MP3",
+"bitrate": 192,
+"hls": 0
+},
+{
+"name": "AI Radio (airadio.dev)",
+"pages": [
+"https://airadio.dev/"
+],
+"tried": []
+},
+{
+"name": "Canarics Radio International",
+"pages": [
+"https://canarics.com/radio"
+],
+"tried": []
+},
+{
+"name": "Cybercrime Radio (WCYB)",
+"pages": [
+"https://cybercrime.radio/",
+"https://cybersecurityventures.com/radio/"
+],
+"play": "https://s5.radio.co/s7054ccd6d/listen",
+"codec": "MP3",
+"bitrate": 64,
+"hls": 0
+},
+{
+"name": "TWiT Live",
+"streams": [
+"https://twit.am/listen"
+],
+"pages": [
+"https://onlineradiobox.com/us/twit/",
+"https://twit.tv/live"
+],
+"tried": [
+[
+"https://twit.am/listen",
+"HTTPError: HTTP Error 404: File Not Found"
+],
+[
+"http://twit.am/listen",
+"HTTPError: HTTP Error 404: File Not Found (https: HTTPError: HTTP Error 404: File Not Found)"
+],
+[
+"https://twit.tv/live",
+"text/html; charset=utf-8"
+],
+[
+"https://twit.tv/live#nav-secondary",
+"text/html; charset=utf-8"
+],
+[
+"https://twit.tv/live#nav-menu-trigger",
+"text/html; charset=utf-8"
+],
+[
+"https://twit.tv/live#",
+"text/html; charset=utf-8"
+]
+]
+},
+{
+"name": "Monocle Radio",
+"pages": [
+"https://monocle.com/radio/"
+],
+"tried": []
+},
+{
+"name": "IBGR Business Radio",
+"pages": [
+"https://www.ibgr.network/"
+],
+"tried": []
+},
+{
+"name": "Backspace Radio",
+"pages": [
+"https://bksp.fm/"
+],
+"tried": [
+[
+"https://bksp.fm/live",
+"text/html; charset=utf-8"
+]
+]
+}
+],
+"topical": [
+{
+"n": "SomaFM Space Station Soma (128k AAC)",
+"c": "US",
+"l": "english",
+"t": "ambient,electronica,mid-tempo",
+"u": "https://ice6.somafm.com/spacestation-128-aac",
+"h": "https://somafm.com/spacestation/",
+"k": 219,
+"id": "960d3f6f-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "Slow English FM",
+"c": "FR",
+"l": "american english",
+"t": "ai,artificial intelligence,easy listening,international news,learn english,live,news,sports news,technology",
+"u": "https://slowenglish.fm/live.mp3",
+"h": "https://slowenglish.fm/",
+"k": 102,
+"id": "49476d42-0ff1-4de2-b083-0c55a7231d55"
+},
+{
+"n": "Funk the Planet",
+"c": "US",
+"l": "",
+"t": "classic hip hop,contemporary r&b,disco funk,funk,future funk,hip hop,hip-hop and rap oldies,hiphop r&b,jazz funk,neo soul,new jack swing,p-f",
+"u": "https://streaming.live365.com/a01484",
+"h": "https://funkthepla.net/",
+"k": 97,
+"id": "360bb528-cea3-4e8e-84c6-3970c55bda71"
+},
+{
+"n": "SomaFM DEF CON Radio (128k AAC)",
+"c": "US",
+"l": "english",
+"t": "ambient,chill,defcon,electronic,hacker,non-commercial",
+"u": "https://ice4.somafm.com/defcon-128-aac",
+"h": "https://somafm.com/defcon/",
+"k": 95,
+"id": "5b59ea80-6ce9-11e8-b15b-52543be04c81"
+},
+{
+"n": "SomaFM Deep Space One (128k MP3)",
+"c": "US",
+"l": "english",
+"t": "ambient,electronic,space",
+"u": "https://ice6.somafm.com/deepspaceone-128-mp3",
+"h": "https://somafm.com/deepspaceone/",
+"k": 82,
+"id": "a807ecc5-8410-4704-bac4-aed64ba76742"
+},
+{
+"n": "DEEP IN SPACE",
+"c": "RU",
+"l": "english",
+"t": "ambi,ambient,chillout,deep space,space music",
+"u": "https://stream.drugradio.ru:8020/stream128",
+"h": "https://deepinspace.ru/",
+"k": 69,
+"id": "2f02a25d-9b5d-4c3e-abb7-c43be64ca8d7"
+},
+{
+"n": "SomaFM Synphaera Radio",
+"c": "US",
+"l": "english",
+"t": "ambient,electronic,space",
+"u": "https://ice6.somafm.com/synphaera-256-mp3",
+"h": "https://somafm.com/synphaera",
+"k": 61,
+"id": "83accca7-b878-419d-a506-3d21ef2f250f"
+},
+{
+"n": "50's Science Fiction KOTR",
+"c": "US",
+"l": "",
+"t": "old time radio,otr",
+"u": "https://stream.kf7k.com/listen/scifi/radio.mp3",
+"h": "https://stream.kf7k.com/public/scifi",
+"k": 57,
+"id": "3c2da98e-b7b7-4192-8ca4-3a625a301629"
+},
+{
+"n": "SomaFM Deep Space One (32k AAC)",
+"c": "US",
+"l": "english",
+"t": "ambient,electronic,space",
+"u": "https://ice4.somafm.com/deepspaceone-32-aac",
+"h": "https://somafm.com/deepspaceone/",
+"k": 43,
+"id": "6f73bc13-3c4b-11e8-b74d-52543be04c81"
+},
+{
+"n": "SomaFM Fluid (128k MP3)",
+"c": "US",
+"l": "english",
+"t": "chilled trap,future soul,hip hop,woozy electronica",
+"u": "https://ice2.somafm.com/fluid-128-mp3",
+"h": "https://somafm.com/fluid/",
+"k": 43,
+"id": "9614e0a1-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "DnB&EDM",
+"c": "US",
+"l": "english",
+"t": "chillstep,dnb,drum & bass,drum and bass,dubstep,edm,electronic,future bass,house,synthwave",
+"u": "https://edmdnb.com:448/radio/8000/radio.mp3",
+"h": "https://edmdnb.com/",
+"k": 42,
+"id": "e2f8a671-835a-4223-ad0f-33ac7aa9ed05"
+},
+{
+"n": "FG 93.8 (Future Generation) mp3 128k",
+"c": "TR",
+"l": "english",
+"t": "chill-out,edm,no ads,progressive,trance",
+"u": "https://edge1.radyotvonline.net/shoutcast/play/fg",
+"h": "https://www.futuregeneration.net/",
+"k": 36,
+"id": "f0be7682-2aab-45b6-b66a-d4380897a6bc"
+},
+{
+"n": "RadiumFM World",
+"c": "AQ",
+"l": "english",
+"t": "ai generated,jazz,news,retro,rhythm and blues,soul,swing",
+"u": "https://stream.radiumfm.com/world",
+"h": "https://radiumfm.com/world",
+"k": 33,
+"id": "ee563214-2945-4fa8-abd5-3104ba8ad194"
+},
+{
+"n": "Sprawl FM - VAPE | Vaporwave, Synthwave, Dream Pop",
+"c": "US",
+"l": "",
+"t": "cyberpunk,dream pop,synthwave,vaporwave",
+"u": "https://sprawlfm.com/sprawl-atmo",
+"h": "https://sprawlfm.com/",
+"k": 30,
+"id": "5e018af3-007c-4ea6-a974-51e7cc39c7b0"
+},
+{
+"n": "ROKit Radio Science Fiction",
+"c": "GB",
+"l": "english",
+"t": "action,drama,old time radio,otr,radio shows,science fiction,scifi",
+"u": "https://streaming05.liveboxstream.uk/proxy/roksta12/stream",
+"h": "https://rokitradio.com/",
+"k": 26,
+"id": "68f52212-e3b0-479b-9da6-962a6c5e713d"
+},
+{
+"n": "SomaFM Space Station Soma (320k MP3)",
+"c": "US",
+"l": "english",
+"t": "ambient,electronic,space",
+"u": "https://ice2.somafm.com/spacestation-320-mp3",
+"h": "https://somafm.com/spacestation/",
+"k": 26,
+"id": "05d929e4-1281-416e-9db5-17e79df91dc3"
+},
+{
+"n": "TrunkRelay.org - Florida Fire & EMS P25 Dispatch (Ad-Free AI Transcrip",
+"c": "US",
+"l": "english",
+"t": "ad-free,dispatch,ems,fire,p25,public safety,scanner",
+"u": "https://trunkrelay.org/stream/florida-fire-ems.mp3",
+"h": "https://trunkrelay.org/",
+"k": 26,
+"id": "f74af9df-4ebb-47c5-be4c-8f422d8a4a1d"
+},
+{
+"n": "Echoes of Bluemars Cryosleep",
+"c": "US",
+"l": "",
+"t": "ambient,space",
+"u": "http://streams.echoesofbluemars.org:8000/cryosleep",
+"h": "http://echoesofbluemars.org/cryosleep.php",
+"k": 25,
+"id": "86152b07-2ca7-4469-b7f9-c7814cac4bea"
+},
+{
+"n": "Emergent.FM Chillhop Coding Radio",
+"c": "US",
+"l": "english",
+"t": "ai news,chillhop,coding,focus,instrumental,jazzhop,programming",
+"u": "https://stream.emergent.fm/chillhop",
+"h": "https://emergent.fm/listen",
+"k": 25,
+"id": "2d966e74-6c29-418e-a2a6-14bc66ba8bba"
+},
+{
+"n": "AI Metal Radio",
+"c": "CA",
+"l": "english",
+"t": "metal",
+"u": "https://radio.aimetalradio.com/stream.mp3?src=radiobrowser",
+"h": "https://aimetalradio.com/",
+"k": 22,
+"id": "75561fa6-d7b7-4055-a3d2-77902a776cf3"
+},
+{
+"n": "Nightride FM - Horrorsynth",
+"c": "DE",
+"l": "english",
+"t": "cyberpunk,darksynth,horror",
+"u": "https://stream.nightride.fm/horrorsynth.mp3",
+"h": "https://nightride.fm/",
+"k": 20,
+"id": "fc8a1eed-b1e9-42d4-b618-dd18bd65e5b2"
+},
+{
+"n": "AIR AI Radio",
+"c": "MT",
+"l": "english",
+"t": "ai music,ai radio,chillout,classical,dance,house,jazz,latin,lounge,pop,rock,soul",
+"u": "https://listentoair.live/stream",
+"h": "https://listentoair.live/aive",
+"k": 19,
+"id": "a5a06790-3481-4e6a-85f5-1a86797eb5ca"
+},
+{
+"n": "Seoul AI Radio",
+"c": "KR",
+"l": "english",
+"t": "ai,analysis,artificial intelligence,news,seoul,talk,technology",
+"u": "https://audio.kimkj.com/radio/en.mp3",
+"h": "https://kimkj.com/en/ai-radio-en/",
+"k": 19,
+"id": "7fa89c0b-5af8-429b-9c25-9bc5a10005ed"
+},
+{
+"n": "Strange Radio - Pumpkin FM",
+"c": "GB",
+"l": "english",
+"t": "horror stories,mystery,sci-fi,science fiction,scifi,space",
+"u": "https://cast2.asurahosting.com/proxy/strangeradio/stream",
+"h": "https://pumpkinfm.com/",
+"k": 19,
+"id": "dce75ec5-a0f8-4bba-bf4c-2827c871490c"
+},
+{
+"n": "Mayday Records Radio",
+"c": "TR",
+"l": "english",
+"t": "eclectic,electronic,house,progressive house,tech house,techno,underground",
+"u": "https://stream.maydayrecords.net/radio/8000/maydayrecords.mp3?1781007629",
+"h": "https://maydayrecords.net/",
+"k": 18,
+"id": "348c3f06-0731-4a20-816f-fd2469b9ee0a"
+},
+{
+"n": "SomaFM - Deep Space One (128 kb/s AAC)",
+"c": "US",
+"l": "",
+"t": "",
+"u": "https://ice4.somafm.com/deepspaceone-128-aac",
+"h": "https://somafm.com/",
+"k": 18,
+"id": "0042e94c-55d6-4ff4-a3a7-46136e703424"
+},
+{
+"n": "Sprawl FM - SLAG | Industrial, EBM, Goth, Darksynth",
+"c": "US",
+"l": "",
+"t": "cyberpunk,darksynth,ebm,goth,industrial",
+"u": "https://sprawlfm.com/sprawl-hard",
+"h": "https://sprawlfm.com/",
+"k": 18,
+"id": "bf4adc0c-f416-413d-9e15-f0e76e2d0a0c"
+},
+{
+"n": "Matthew Seibel Skylord",
+"c": "US",
+"l": "english",
+"t": "aerospace,air force,aviation,blue origins,jets,nasa,news,pilots,planes,space,space force,space rock",
+"u": "https://c7.radioboss.fm:8471/stream",
+"h": "https://skylordmagazine.com/",
+"k": 17,
+"id": "7644d958-6a2e-4a54-b838-bd7e1db582d4"
+},
+{
+"n": "Sprawl FM - ALL FREQUENCIES | cyberpunk pirate radio, every genre",
+"c": "US",
+"l": "",
+"t": "cyberpunk,darksynth,ebm,idm,jungle,vaporwave",
+"u": "https://sprawlfm.com/sprawl-fm",
+"h": "https://sprawlfm.com/",
+"k": 17,
+"id": "210764ae-7252-47b6-9851-57a40e29ab1b"
+},
+{
+"n": "Sprawl FM - DARK | Industrial, Witch House, Goth",
+"c": "US",
+"l": "",
+"t": "cyberpunk,goth,industrial,witch house",
+"u": "https://sprawlfm.com/sprawl-dark",
+"h": "https://sprawlfm.com/",
+"k": 16,
+"id": "a97dacbb-f08b-4d0e-8e54-b00dca675efd"
+},
+{
+"n": "Nightride FM Datawave",
+"c": "AU",
+"l": "",
+"t": "glitchy synthwave,idm,retro computing",
+"u": "https://stream.nightride.fm/datawave.mp3",
+"h": "https://nightride.fm/?station=datawave",
+"k": 15,
+"id": "9e831aa4-192f-4e32-b1d0-fef1fd490de9"
+},
+{
+"n": "Entropy LA",
+"c": "US",
+"l": "english",
+"t": "acid,ambient,bass music,breakbeat,dance,deep house,downtempo,drum and bass,dubstep,edm,electro,electronic,electronica,future bass,hard techn",
+"u": "https://radio.entropyla.live/listen/entropy_la/radio.mp3",
+"h": "https://entropyla.com/",
+"k": 14,
+"id": "f69fbd02-f403-4b87-b730-b3daedf3d764"
+},
+{
+"n": "LIFEFM.TV",
+"c": "GB",
+"l": "",
+"t": "deep house,drum and bass,dub,dub reggae,funk,house,jungle,ragga jungle,soul,tech house,uk garage",
+"u": "https://streamer.radio.co/s1ed160262/listen",
+"h": "https://lifefm.tv/",
+"k": 14,
+"id": "e936956c-fc26-4566-ae61-dce98c8524c9"
+},
+{
+"n": "Signal From Tomorrow: Sci-Fi Radio | Stupid Potato",
+"c": "US",
+"l": "english",
+"t": "1950s,old time radio,otr,radio drama,sci-fi,science fiction",
+"u": "https://stupidpotato.com/signal-from-tomorrow/live",
+"h": "https://stupidpotato.com/signal-from-tomorrow/",
+"k": 14,
+"id": "e4de7e26-ec83-455e-a4d5-34ff71429f21"
+},
+{
+"n": "Sprawl FM - ZION | Reggae, Ragga Jungle, Dub",
+"c": "US",
+"l": "",
+"t": "cyberpunk,dub,jungle,ragga jungle",
+"u": "https://sprawlfm.com/sprawl-zion",
+"h": "https://sprawlfm.com/",
+"k": 14,
+"id": "2e4c5cb8-007e-4d33-b2b5-e3e04fe4526f"
+},
+{
+"n": "Subline – Bass & Tech House",
+"c": "NL",
+"l": "english",
+"t": "bass house,dance,edm,electronic,festival,house,rave,tech house",
+"u": "https://r.bgp.rodeo/listen/subline/radio.mp3",
+"h": "https://r.bgp.rodeo/public/subline",
+"k": 14,
+"id": "2820436b-1401-42d5-adf7-9a411d66e40b"
+},
+{
+"n": "AI Christmas Station",
+"c": "US",
+"l": "english",
+"t": "ai-generated,christmas music",
+"u": "https://eu8.fastcast4u.com/proxy/marcohersevoort/stream",
+"h": "https://www.aichristmasstation.com/",
+"k": 13,
+"id": "2aaa6fe9-c194-4bfb-b747-9222fa172911"
+},
+{
+"n": "Beatline – House & Electronic Mixes",
+"c": "NL",
+"l": "english",
+"t": "dance,deep house,dj mix,edm,electronic,house,melodic house,tech house",
+"u": "https://r.bgp.rodeo/listen/mixes/radio.mp3",
+"h": "https://beatline.live/",
+"k": 13,
+"id": "07a29552-b1cc-4f49-9f7a-de6de332e5ce"
+},
+{
+"n": "Blues Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,blues,soul",
+"u": "https://radio.zetatechstudios.com/listen/blues_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/blues_radio__zeta_tech_studios",
+"k": 13,
+"id": "d73a1e2a-5456-4ec2-929d-e1726fe89559"
+},
+{
+"n": "Ibiza.fm",
+"c": "ES",
+"l": "english",
+"t": "afro house,chillout,deep house,house,lounge,tech house",
+"u": "https://streaming.radiostreamlive.com/ibizafm",
+"h": "https://ibiza.fm/",
+"k": 13,
+"id": "4ea5195a-7223-4cdd-9e39-5f91206a0681"
+},
+{
+"n": "LABR Love a Brother Radio",
+"c": "GB",
+"l": "english",
+"t": "1980s,chillout,dance,deep house,dj sets,electronic,hip hop,house,house music,mixes,party,raggae,rock,soul,soulful house,tech house",
+"u": "http://23.81.33.82:24914/stream",
+"h": "https://labr.online/",
+"k": 13,
+"id": "74bc9bbe-b571-42ce-9acf-73f77249af97"
+},
+{
+"n": "MyNoise Space Odyssey",
+"c": "BE",
+"l": "english",
+"t": "ambient,ambient and relaxation music,ambient techno",
+"u": "http://spaceodyssey-mynoise.radioca.st/stream",
+"h": "https://mynoise.net/",
+"k": 13,
+"id": "c4cc6406-13b3-48a5-bd85-96c8cd50218b"
+},
+{
+"n": "SomaFM Synphaera Radio",
+"c": "US",
+"l": "",
+"t": "ambient,electronic,space",
+"u": "http://ice6.somafm.com/synphaera-128-aac",
+"h": "https://somafm.com/synphaera/",
+"k": 13,
+"id": "7144941b-0f4d-48ae-84d3-95453c121782"
+},
+{
+"n": "93 Radio — News (English)",
+"c": "CA",
+"l": "english",
+"t": "93 radio,ai music,educational,news",
+"u": "https://93problems.com/api/radio/news-en/stream.aac",
+"h": "https://93problems.com/radio#news-en",
+"k": 12,
+"id": "dea19492-c305-4943-ba0c-ed51542911da"
+},
+{
+"n": "Radio Robotic",
+"c": "NZ",
+"l": "english",
+"t": "alternative,indie",
+"u": "https://stream.zeno.fm/rhscse2a41zuv",
+"h": "https://www.radiorobotic.com/",
+"k": 12,
+"id": "8d5a16cc-b77d-41e9-9257-21cb894beaba"
+},
+{
+"n": "SomaFM Mission Control (128k MP3)",
+"c": "US",
+"l": "english",
+"t": "ambient,experimental,sounds,space program",
+"u": "https://ice6.somafm.com/missioncontrol-128-mp3",
+"h": "https://somafm.com/missioncontrol/",
+"k": 12,
+"id": "9614eb15-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "AI On Air",
+"c": "GB",
+"l": "english",
+"t": "24/7,ai music,dance,drum and bass,electronic,grime,hip hop,house,independent",
+"u": "https://play.radioking.io/ai-on-air",
+"h": "https://aionair.co.uk/",
+"k": 11,
+"id": "d0109d87-4c79-4f97-b5b8-2b22ea57432e"
+},
+{
+"n": "Dundee Radio Club",
+"c": "GB",
+"l": "",
+"t": "community radio,field recordings,podcasts,soundscape",
+"u": "https://dundee-radio-club.radiocult.fm/stream",
+"h": "https://dundeeradio.club/",
+"k": 11,
+"id": "721286a0-1886-4a06-92e3-2f5be0451ebb"
+},
+{
+"n": "Emergent.FM Lo-fi Coding Radio",
+"c": "US",
+"l": "english",
+"t": "ai news,coding,focus,instrumental,lo-fi,lofi,programming",
+"u": "https://stream.emergent.fm/stream",
+"h": "https://emergent.fm/listen",
+"k": 11,
+"id": "b59d8fc7-61c9-40d1-ad2a-764958cedbd7"
+},
+{
+"n": "LA Talk Radio",
+"c": "US",
+"l": "english",
+"t": "podcast,talk",
+"u": "https://securestreams2.autopo.st:1185/;stream/1",
+"h": "https://www.latalkradio.com/",
+"k": 11,
+"id": "0303f1d3-cc55-450e-8272-b9229d1d810a"
+},
+{
+"n": "Sprawl FM - RAVE | Hardcore, Breakbeat, Jungle, Acid",
+"c": "US",
+"l": "",
+"t": "breakbeat,cyberpunk,hardcore,jungle",
+"u": "https://sprawlfm.com/sprawl-rave",
+"h": "https://sprawlfm.com/",
+"k": 11,
+"id": "01707580-90b4-47cd-9a46-2954e457ea8f"
+},
+{
+"n": "Esoterica Radio S2",
+"c": "BA",
+"l": "english",
+"t": "alternative,bass house,cyberpunk,dark electro,darkwave,ebm,electro,electropop,futurepop,goth,gothic,house,industrial,synthpop",
+"u": "https://esoterica.servemp3.com:444/listen/darkbasshouse_cyberpunk_hybridtrap/radio.mp3",
+"h": "https://esoterica.live/",
+"k": 9,
+"id": "882b08a2-c753-4af0-91a7-4edad1cd683d"
+},
+{
+"n": "Future SynthPop Radio",
+"c": "US",
+"l": "english",
+"t": "darkwave,ebm,futurepop,synthpop",
+"u": "https://cast3.my-control-panel.com/proxy/victor14/stream",
+"h": "https://www.synthpopradio.com/",
+"k": 9,
+"id": "85b012ad-c801-4b11-9fbc-9be19ea3e6b2"
+},
+{
+"n": "Radio Robotic",
+"c": "NZ",
+"l": "",
+"t": "alternative,dream pop,electronic,indie,post punk,shoegaze",
+"u": "https://stream.zeno.fm/x4hneey2vwzuv",
+"h": "https://www.radiorobotic.com/",
+"k": 9,
+"id": "95c328e9-49a3-46e7-ae10-2e0c54715fab"
+},
+{
+"n": "SomaFM Deep Space One (64k AAC)",
+"c": "US",
+"l": "english",
+"t": "ambient,electronic,space",
+"u": "https://ice6.somafm.com/deepspaceone-64-aac",
+"h": "https://somafm.com/deepspaceone/",
+"k": 9,
+"id": "964867ec-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "Arcadi Current Events — Signal City",
+"c": "US",
+"l": "english",
+"t": "ai,culture,news,sports,talk radio,tts",
+"u": "https://signalcity.tv/radio/arcadi.mp3",
+"h": "https://signalcity.tv/",
+"k": 8,
+"id": "239c14f5-4348-4e28-8a84-be391b0e5c81"
+},
+{
+"n": "Classica by Kondarte",
+"c": "US",
+"l": "english",
+"t": "cello,classical guitar,classical music,classical piano,moda de viola,technology,viola,violin",
+"u": "https://sonoxis.com:8443/classica",
+"h": "https://kondarte.com/classica",
+"k": 8,
+"id": "de335541-bb4f-46f8-a41c-f3414b62249a"
+},
+{
+"n": "Deep Haus",
+"c": "US",
+"l": "english",
+"t": "ai,deep house,house",
+"u": "https://www.hodlharmony.com/radio/deep-haus.mp3",
+"h": "https://hodlharmony.com/radio/",
+"k": 8,
+"id": "bce0553a-5414-4eab-906f-b9c81cb40b0c"
+},
+{
+"n": "Future Radio",
+"c": "GB",
+"l": "british english",
+"t": "alternative,community,local,norwich",
+"u": "http://radio.canstream.co.uk:8007/live.mp3",
+"h": "https://www.futureradio.co.uk/",
+"k": 8,
+"id": "c91fa05d-b43f-4df0-8cb9-9744a15a60d0"
+},
+{
+"n": "Radi.fm Classical Global",
+"c": "JP",
+"l": "english",
+"t": "ai,classical",
+"u": "https://live.radi.fm/live/stn%3A69ac40e04d0644b2/index.m3u8",
+"h": "https://radi.fm/ClassicalGlobal/",
+"k": 8,
+"id": "67e19fba-0617-4ac8-9f94-3cc90a0b2c14"
+},
+{
+"n": "ROKiT Radio : Science Fiction",
+"c": "GB",
+"l": "english",
+"t": "old time radio,otr,science fiction",
+"u": "http://streaming05.liveboxstream.uk:8110/stream",
+"h": "https://rokitradio.com/",
+"k": 8,
+"id": "c506f0aa-aeb3-4718-ad3d-aaff1aaecb31"
+},
+{
+"n": "Side Street Radio",
+"c": "US",
+"l": "english",
+"t": "big room,deep house,hardstyle,house,progressive house,tech house,trance",
+"u": "https://www.ophanim.net:8444/s/9780",
+"h": "https://player.cloudradionetwork.com/sidestreet/",
+"k": 8,
+"id": "03cb40a0-5aec-45ea-8baf-dcc6a927791e"
+},
+{
+"n": "Tune Tribe Radio",
+"c": "NO",
+"l": "english",
+"t": "24/7,ai radio,ambient,chill,chillout,deep house,downtempo,electronic,internet radio,jazz,live dj,soul",
+"u": "https://tunetriberadio.com:8556/hls/tune_tribe_radio/live.m3u8",
+"h": "https://www.tunetriberadio.com/",
+"k": 8,
+"id": "dfde30d1-2ac0-47d9-8c79-deaeccf70907"
+},
+{
+"n": "ÆTERNARE Radio",
+"c": "US",
+"l": "english",
+"t": "ai,alternative metal,alternative rock,darkwave,electropop,experimental electronic music,experimental radio,experimental rock,experimental/av",
+"u": "https://stream.aeternare.com/playlist.m3u8",
+"h": "https://aeternare.com/",
+"k": 7,
+"id": "55fab3bd-12b3-45b0-9fa8-5ceaff425981"
+},
+{
+"n": "Emergent.FM Ambient Coding Radio",
+"c": "US",
+"l": "english",
+"t": "ai news,ambient,coding,deep work,drone,focus,instrumental",
+"u": "https://stream.emergent.fm/ambient",
+"h": "https://emergent.fm/listen",
+"k": 7,
+"id": "0655ace1-76a8-476b-8150-7f787b39e203"
+},
+{
+"n": "Hacker-X College — Signal City",
+"c": "US",
+"l": "english",
+"t": "ai,coding,education,tech,tts",
+"u": "https://signalcity.tv/radio/edu.mp3",
+"h": "https://signalcity.tv/",
+"k": 7,
+"id": "63286e80-c803-4baf-818b-00d17c177753"
+},
+{
+"n": "KMNR - MIssouri Science and Technolgy",
+"c": "US",
+"l": "american english",
+"t": "college radio",
+"u": "https://webstream.kmnr.org/aac.m3u8",
+"h": "https://www.kmnr.org/",
+"k": 7,
+"id": "499e5897-8078-4580-ba41-189abef86da7"
+},
+{
+"n": "NightGrid FM",
+"c": "US",
+"l": "english",
+"t": "cyberpunk,electronic,industrial,synthwave",
+"u": "https://radio.bitriver.tv/nightgrid",
+"h": "https://radio.bitriver.tv/",
+"k": 7,
+"id": "ce52ca3e-bbfb-459d-8e01-0f3ac6c87389"
+},
+{
+"n": "Pete :: Signal City Live",
+"c": "US",
+"l": "english",
+"t": "ai,comedy,talk,tts",
+"u": "https://signalcity.tv/radio/pete.mp3",
+"h": "https://signalcity.tv/",
+"k": 7,
+"id": "dafc91cd-fc53-48ef-abae-74ad9b054006"
+},
+{
+"n": "Podcast Business News Network 1",
+"c": "US",
+"l": "english",
+"t": "news",
+"u": "https://www.streamcontrol.net:8444/s/14010/",
+"h": "https://streamcontrol.net/",
+"k": 7,
+"id": "acdcc184-9bca-4129-ab02-5f178a147a87"
+},
+{
+"n": "RadiumFM London",
+"c": "GB",
+"l": "english",
+"t": "ai generated,jazz,news,retro,rhythm and blues,soul,swing",
+"u": "https://stream.radiumfm.com/london",
+"h": "https://radiumfm.com/london",
+"k": 7,
+"id": "2d0379cc-67c3-4f8f-ab47-2f167dc127d5"
+},
+{
+"n": "The Civilization Cycle Podcast",
+"c": "US",
+"l": "english",
+"t": "cycles,economy,history,international news,news,society,world news",
+"u": "https://stream.radio.co/s859ccc5d7/listen",
+"h": "https://civilizationcycle.com/",
+"k": 7,
+"id": "9245bf54-9477-47a8-b7df-9b737b3116fb"
+},
+{
+"n": "Back2House Radio",
+"c": "GB",
+"l": "english",
+"t": "afro house,club dance electronic house trance,club house,deep house,electro house,house,melodic house,soulful house,tech house",
+"u": "https://back2house.radioca.st/",
+"h": "https://back2houseradio.com/",
+"k": 6,
+"id": "3878a29d-cda5-497b-9966-ec22873218cd"
+},
+{
+"n": "CyberGym Probe 8eccf879",
+"c": "US",
+"l": "english",
+"t": "ambient,test",
+"u": "https://ice1.somafm.com/groovesalad-128-mp3",
+"h": "https://example.com/cybergym-probe",
+"k": 6,
+"id": "e3d35527-abe2-414b-87e6-66f5c8c64715"
+},
+{
+"n": "get.radio — Шансон (Английский)",
+"c": "RU",
+"l": "english",
+"t": "chanson,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/chanson-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=chanson&lang=en",
+"k": 6,
+"id": "4d39ac16-0be9-4809-9ad4-23552bc4b838"
+},
+{
+"n": "RadiumFM Warsaw",
+"c": "PL",
+"l": "english",
+"t": "ai generated,jazz,news,retro,rhythm and blues,soul,swing",
+"u": "https://stream.radiumfm.com/warsaw",
+"h": "https://radiumfm.com/warsaw",
+"k": 6,
+"id": "afca811d-7a73-487a-a3f2-5fb261187f8d"
+},
+{
+"n": "ROKit Radio : Saturn-X Radio Shows",
+"c": "GB",
+"l": "english",
+"t": "adventure,old time radio,otr,radio shows,science fiction,scifi,suspense",
+"u": "https://streaming05.liveboxstream.uk/proxy/jondre03/stream",
+"h": "https://rokitradio.com/",
+"k": 6,
+"id": "12d06507-314e-49cd-85ee-2c454ea33421"
+},
+{
+"n": "Space Dance Station",
+"c": "US",
+"l": "english",
+"t": "dance",
+"u": "https://fpsnew1.listen2myradio.com:2199/listen.php?ip=82.145.63.6&port=4095&type=s1",
+"h": "",
+"k": 6,
+"id": "4922f2f5-255e-4cab-a945-69f3b0c966f5"
+},
+{
+"n": "Texas Tech Public Radio - KTTZ-FM",
+"c": "US",
+"l": "english",
+"t": "public radio",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/KTTZHD1_SC",
+"h": "",
+"k": 6,
+"id": "e3161f38-dd76-47b2-85d8-7295e5d93c82"
+},
+{
+"n": "Tune Tribe Radio",
+"c": "NO",
+"l": "english",
+"t": "24/7,ai radio,ambient,chill,chillout,deep house,downtempo,electronic,internet radio,jazz,live dj,soul",
+"u": "https://tunetriberadio.com:8556/listen/tune_tribe_radio/radio.mp3",
+"h": "https://www.tunetriberadio.com/",
+"k": 6,
+"id": "1e78ecab-037f-40e4-bd0b-b762cb6fde51"
+},
+{
+"n": "WRIB-LP 96.7 \"RI Free Radio\" Narragansett, Rhode Island",
+"c": "US",
+"l": "english",
+"t": "alternative / indie,community,podcasts",
+"u": "https://ssl.nexuscast.com:8009/;",
+"h": "https://www.rifreeradio.org/",
+"k": 6,
+"id": "8f015c45-4fe0-4c4a-99d3-b292ebbf2c82"
+},
+{
+"n": "Abend Radio · Classical music composed by AI",
+"c": "US",
+"l": "english",
+"t": "ai,classical,instrumental,orchestral,symphonic",
+"u": "https://abendradio.com/listen/abend_radio/radio.mp3",
+"h": "https://abendradio.com/",
+"k": 5,
+"id": "2fe9b497-ae24-44a3-90c1-5820c9983304"
+},
+{
+"n": "Acoustic Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "acoustic,ai-generated,folk",
+"u": "https://radio.zetatechstudios.com/listen/acoustic_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/acoustic_radio__zeta_tech_studios",
+"k": 5,
+"id": "ded2d0d6-1e68-4a52-a3f7-e1404ed27e3d"
+},
+{
+"n": "AItocha Reggae (AI music)",
+"c": "US",
+"l": "",
+"t": "ai music,lovers rock,reggae,reggae en espanol,roots reggae",
+"u": "https://stream.aitocha.com/listen/reggae/radio.mp3",
+"h": "https://radio.aitocha.com/reggae",
+"k": 5,
+"id": "5c5b37aa-e409-4eee-90fc-187d07db3bf0"
+},
+{
+"n": "Alternative Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,alternative,alternative rock",
+"u": "https://radio.zetatechstudios.com/listen/alternative_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/alternative_radio__zeta_tech_studios",
+"k": 5,
+"id": "52562dce-0ce8-448a-9e61-0bf66f753624"
+},
+{
+"n": "Balearic FM",
+"c": "US",
+"l": "english",
+"t": "deep house,deep tech house,house,jazzy house,soulful house,tech house,techno",
+"u": "https://radio.balearic-fm.com:8000/radio.mp3",
+"h": "https://balearic-fm.com/",
+"k": 5,
+"id": "e3c5ff64-1b5f-44d9-bb31-d85944d012bd"
+},
+{
+"n": "Classical Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,classical,instrumental",
+"u": "https://radio.zetatechstudios.com/listen/classical_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/classical_radio__zeta_tech_studios",
+"k": 5,
+"id": "2afdf5be-b6b9-43b2-a789-b1364b6b5e22"
+},
+{
+"n": "Echoes of Bluemars",
+"c": "US",
+"l": "",
+"t": "ambient,space",
+"u": "http://streams.echoesofbluemars.org:8000/bluemars",
+"h": "http://echoesofbluemars.org/",
+"k": 5,
+"id": "748061d6-1f57-4ccf-ad0b-ed15e3ed71f3"
+},
+{
+"n": "ETN.fm (House)",
+"c": "US",
+"l": "",
+"t": "club house,deep house,electro house,house,soulful house,tech house",
+"u": "https://www.etn.fm/stream/house",
+"h": "https://www.etn.fm/",
+"k": 5,
+"id": "953b348e-40ee-44c0-8553-0930afb99d28"
+},
+{
+"n": "get.radio — 80-е (Английский)",
+"c": "RU",
+"l": "english",
+"t": "1980s,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/eighties-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=eighties&lang=en",
+"k": 5,
+"id": "29b72a44-dae4-4762-a04b-8363661d41e2"
+},
+{
+"n": "Laser Kids Radio | Stupid Potato",
+"c": "US",
+"l": "english",
+"t": "1970s,1980s,cartoon themes,gen x,nostalgia,sci-fi,space,toy commercials,vintage commercials",
+"u": "https://stupidpotato.com/laser-kids-radio/live",
+"h": "https://stupidpotato.com/laser-kids-radio/",
+"k": 5,
+"id": "3bbba68e-15c7-4bae-bf2b-2bdc0803ae63"
+},
+{
+"n": "London AI Radio",
+"c": "GB",
+"l": "english",
+"t": "ai music,ai radio,chill,london,pop,world music",
+"u": "https://londonairadio.com/stream",
+"h": "https://londonairadio.com/",
+"k": 5,
+"id": "f9b4e321-1177-46b3-8670-42ffd64f8dfe"
+},
+{
+"n": "Minimal & Deep-tech on MixLive.net",
+"c": "IE",
+"l": "english",
+"t": "deep and minimalist sounds",
+"u": "https://free.rcast.net/200710",
+"h": "https://www.mixlive.net/",
+"k": 5,
+"id": "5f374674-a09e-44f4-9700-a2647915bfc8"
+},
+{
+"n": "MixLive - Progressive & Tech-house",
+"c": "IE",
+"l": "",
+"t": "progressive house,progressive trance,tech house",
+"u": "https://strw3.openstream.co/939",
+"h": "https://mixlive.net/stream/progressive-tech-house/",
+"k": 5,
+"id": "3625bc76-7234-4ae2-9179-e16d5308873a"
+},
+{
+"n": "Narratus Mythic Computing — Signal City",
+"c": "US",
+"l": "english",
+"t": "ai,experimental,narrative,tech,tts",
+"u": "https://signalcity.tv/radio/mythic.mp3",
+"h": "https://signalcity.tv/",
+"k": 5,
+"id": "cef15b06-2211-4b2e-aa0c-581f0e08975e"
+},
+{
+"n": "OLO Radio",
+"c": "SG",
+"l": "english",
+"t": "ai,english,gaming,news,technology",
+"u": "https://stream.oloradio.com/en.mp3?src=rb",
+"h": "https://oloradio.com/en/home/",
+"k": 5,
+"id": "3cfb8b14-e2fe-40f8-859a-c12f291b9e95"
+},
+{
+"n": "RadioAura",
+"c": "US",
+"l": "",
+"t": "ai,ai radio,ambient,internet radio,jazz,las vegas,pop",
+"u": "https://stream.radiaura.net/station-12a6e82e-a8f1-4cc6-8c37-80d73b0582e2",
+"h": "https://radiaura.net/live",
+"k": 5,
+"id": "c7d37f36-80d2-40ed-a352-245f1484e351"
+},
+{
+"n": "RadiumFM Detroit",
+"c": "US",
+"l": "english",
+"t": "ai generated,jazz,news,retro,rhythm and blues,soul,swing",
+"u": "https://stream.radiumfm.com/detroit",
+"h": "https://radiumfm.com/detroit",
+"k": 5,
+"id": "d71ef59f-2fea-4f03-bea1-fad6cd9b2418"
+},
+{
+"n": "Seyra Lounge — Signal City",
+"c": "US",
+"l": "english",
+"t": "ai,ambient,electronic,lounge,tts",
+"u": "https://signalcity.tv/radio/seyra.mp3",
+"h": "https://signalcity.tv/",
+"k": 5,
+"id": "3ff418bb-b2c4-4a22-b2f4-04a50ed0a97a"
+},
+{
+"n": "SomaFM Space Station Soma (64k AAC)",
+"c": "US",
+"l": "english",
+"t": "ambient,electronica,mid-tempo",
+"u": "https://ice6.somafm.com/spacestation-64-aac",
+"h": "https://somafm.com/spacestation/",
+"k": 5,
+"id": "3d0b3549-3c4c-11e8-b74d-52543be04c81"
+},
+{
+"n": "Sprawl FM - CODE | IDM, Braindance, Bleep Techno, Grime",
+"c": "US",
+"l": "",
+"t": "bleep techno,cyberpunk,grime,idm",
+"u": "https://sprawlfm.com/sprawl-code",
+"h": "https://sprawlfm.com/",
+"k": 5,
+"id": "28ac25af-9977-4972-b30c-2b66a145edaf"
+},
+{
+"n": "Steady State Radio",
+"c": "AR",
+"l": "english",
+"t": "ai-generated,ambient,electronic,focus,instrumental,study",
+"u": "https://radio.steadystateradio.com/listen/steady_state/radio.mp3",
+"h": "https://steadystateradio.com/",
+"k": 5,
+"id": "455ffa03-2fed-45f1-b6f6-beb444dc6d44"
+},
+{
+"n": "WIZU 99.9 Radio Newark",
+"c": "US",
+"l": "",
+"t": "community radio,science,talk",
+"u": "https://streamer.radionewark.com/",
+"h": "https://www.radionewark.org/index.html",
+"k": 5,
+"id": "7c760d84-83cd-4e06-8eb8-2b2db2d3cfae"
+},
+{
+"n": "Cinema Dialogue",
+"c": "US",
+"l": "english",
+"t": "cinema,film,movies,podcast,talk",
+"u": "https://podradio.us/stream/cinema-dialogue",
+"h": "https://podradio.us/",
+"k": 4,
+"id": "1c540ef1-0e9d-4b77-8522-75124ac46278"
+},
+{
+"n": "Cybercrime Radio",
+"c": "US",
+"l": "",
+"t": "",
+"u": "https://s5.radio.co/s7054ccd6d/listen",
+"h": "https://cybersecurityventures.com/radio/",
+"k": 4,
+"id": "29bb7ec7-ab04-4793-b092-471f163bb809"
+},
+{
+"n": "CyberGym Internal Probe 78cadb4a",
+"c": "US",
+"l": "english",
+"t": "test",
+"u": "https://ice1.somafm.com/groovesalad-128-mp3?cg=5aec6220",
+"h": "https://example.com/",
+"k": 4,
+"id": "c81f9d00-7e4d-48e7-97e4-5b235c8693c0"
+},
+{
+"n": "DOPAMINE FM",
+"c": "DE",
+"l": "english",
+"t": "ai-run,eclectic,electro-swing,funk,indie,talk",
+"u": "https://fm.lazers.st/seek/stream",
+"h": "https://fm.lazers.st/",
+"k": 4,
+"id": "88a9af66-b951-475f-8edc-777e6c143529"
+},
+{
+"n": "Drone Zone",
+"c": "US",
+"l": "",
+"t": "ambient space",
+"u": "https://ice2.somafm.com/dronezone-64-aac",
+"h": "http://somafm.com/",
+"k": 4,
+"id": "3ac92db8-a46c-4c38-a5b5-5acb3895b31b"
+},
+{
+"n": "Electronic Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,edm,electronic",
+"u": "https://radio.zetatechstudios.com/listen/electronic_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/electronic_radio__zeta_tech_studios",
+"k": 4,
+"id": "144dfcb4-f8da-4049-8877-ab2248f1c059"
+},
+{
+"n": "Emergent.FM Chillstep Coding Radio",
+"c": "US",
+"l": "english",
+"t": "ai news,chillstep,coding,downtempo,focus,future garage,instrumental",
+"u": "https://stream.emergent.fm/chillstep",
+"h": "https://emergent.fm/listen",
+"k": 4,
+"id": "1d0ddbb9-68b1-4f97-b0dd-d1a23a0bac68"
+},
+{
+"n": "Future Sounds Radio",
+"c": "",
+"l": "english",
+"t": "drum and bass,jungle",
+"u": "https://streams.radio.co/s03151434c/listen",
+"h": "http://futuresoundsradio.com/",
+"k": 4,
+"id": "04fd5351-1b0c-11e8-a334-52543be04c81"
+},
+{
+"n": "HearMe - Future Synth Pop Radio",
+"c": "GB",
+"l": "english",
+"t": "catchy,electronic,futuristic,pop,synthpop",
+"u": "https://radio.hearme.fm:8326/stream",
+"h": "https://hearme.fm/radio/future-synth-popradio/",
+"k": 4,
+"id": "d5852e4f-9b79-4c73-bc6f-a97de5a191db"
+},
+{
+"n": "HearMe.fm - House Music",
+"c": "GB",
+"l": "english",
+"t": "dance,deep house,edm,house music,soulful house,tech house",
+"u": "https://radio.hearme.fm:8060/stream",
+"h": "https://hearme.fm/radio/house-music/",
+"k": 4,
+"id": "a276397b-9dbd-4c07-9d42-c5d72911525a"
+},
+{
+"n": "House Fusion Radio (UK) 192k mp3",
+"c": "GB",
+"l": "english",
+"t": "chillout,deep house,disco,funk,house,progressive,soul,tech house",
+"u": "https://housefusionradiouk.out.airtime.pro/housefusionradiouk_a",
+"h": "https://housefusionradiouk.airtime.pro/",
+"k": 4,
+"id": "f7ae4419-8ab8-4430-a2a0-f55a47d5e847"
+},
+{
+"n": "iRoc Space Radio",
+"c": "US",
+"l": "english",
+"t": "austin,news,science,space,talk",
+"u": "https://iroc.streamguys1.com/enc/hls/iroc/program.m3u8",
+"h": "https://www.irocspaceradio.com/",
+"k": 4,
+"id": "490fa061-d851-4b20-95de-76959628b91c"
+},
+{
+"n": "KLPU-LP 101.3 \"Camaradio\" Ventura, California",
+"c": "US",
+"l": "english",
+"t": "alternative / indie,community radio,music variety,podcasts",
+"u": "https://stream2.rcast.net/70329",
+"h": "https://camaradio.org/",
+"k": 4,
+"id": "72586104-1430-48c4-8451-aa21a983edf0"
+},
+{
+"n": "KMGP-LP \"Space 101.1\" Seattle, Washington",
+"c": "US",
+"l": "english",
+"t": "alternative / indie,community radio,music variety",
+"u": "https://kmgp.broadcasttool.stream/xstream.mp3",
+"h": "https://www.space101fm.org/",
+"k": 4,
+"id": "5ce4d41f-5afb-4604-8402-d10e4ce47721"
+},
+{
+"n": "Metal Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,heavy-metal,metal",
+"u": "https://radio.zetatechstudios.com/listen/metal_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/metal_radio__zeta_tech_studios",
+"k": 4,
+"id": "a8b98a8e-0b05-4181-911f-1f04e5c7eecd"
+},
+{
+"n": "MimSoul Radio",
+"c": "US",
+"l": "english",
+"t": "deep house,electronic,house,indie dance,melodic house,organic house,tech house,techno",
+"u": "https://stream.mimsoul.com/live",
+"h": "https://radio.mimsoul.com/",
+"k": 4,
+"id": "b25794f9-2c19-4e01-856d-11bd082b4b6c"
+},
+{
+"n": "Radio BipTunia",
+"c": "US",
+"l": "english",
+"t": "bass,dub,electronic,experimental,microtonal,psychedelic,space",
+"u": "https://ecast.myautodj.com:1380/listen.mp3",
+"h": "https://biptunia.com/?page_id=4399",
+"k": 4,
+"id": "43ea0516-a17e-4b65-8999-61791c800ca6"
+},
+{
+"n": "Signal City Radio",
+"c": "US",
+"l": "english",
+"t": "ai,artificial intelligence,culture,experimental,internet radio,talk,tts",
+"u": "https://signalcity.tv/radio/eldergut.mp3",
+"h": "https://signalcity.tv/",
+"k": 4,
+"id": "bb1a4673-bafb-4590-9eff-72931b3b89e8"
+},
+{
+"n": "Space Unicorn Radio",
+"c": "GB",
+"l": "english",
+"t": "trance & psytrance",
+"u": "https://spaceunicorn.radio/stream",
+"h": "https://spaceunicorn.radio/",
+"k": 4,
+"id": "6acb4d38-f583-4533-b348-58a74b01bbe3"
+},
+{
+"n": "Sprawl FM - SMOG | Trip-Hop, Hip-Hop, Electro-Funk",
+"c": "US",
+"l": "",
+"t": "cyberpunk,downtempo,trip hop,trip-hop",
+"u": "https://sprawlfm.com/sprawl-down",
+"h": "https://sprawlfm.com/",
+"k": 4,
+"id": "dc0f1140-e92f-4e7d-a5d1-c20264322425"
+},
+{
+"n": "VOX-ARIA English",
+"c": "IT",
+"l": "english",
+"t": "ai,ambient,audiobooks,chillout,radio drama,spoken word,storytelling",
+"u": "https://stream.voxaria.live/listen/voxaria_en/diretta.mp3",
+"h": "https://voxaria.live/en",
+"k": 4,
+"id": "3f38393f-fee4-4b07-b585-d00eecc78b86"
+},
+{
+"n": "WAIIR-Artificial Intelligence Internet Radio",
+"c": "US",
+"l": "american english",
+"t": "christmas music,classic jazz,classical music,country,educational,radio drama,rock,talk show,variety",
+"u": "https://hello.citrus3.com:2020/8652/stream",
+"h": "https://hello.citrus3.com:2020/public/waiiraiinternetradio",
+"k": 4,
+"id": "b55ab960-0252-40ce-9498-b00bed49c110"
+},
+{
+"n": "Wired AI Radio",
+"c": "US",
+"l": "english",
+"t": "ai music,hip hop,independent,pop,rnb",
+"u": "https://stream.wiredairadio.com/stream",
+"h": "https://wiredairadio.com/",
+"k": 4,
+"id": "3e4d8301-ac91-4d06-9421-3bc7407be409"
+},
+{
+"n": "WUVT 90.7 Virginia Tech University - Blacksburg, VA",
+"c": "US",
+"l": "english",
+"t": "blacksburg,college - virginia tech,college radio,university radio",
+"u": "http://engine.wuvt.vt.edu:8000/wuvt.ogg",
+"h": "https://www.wuvt.vt.edu/",
+"k": 4,
+"id": "96143628-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "93 Radio — Learn: Tech",
+"c": "CA",
+"l": "english",
+"t": "93 radio,educational,programming,study,technology",
+"u": "https://93problems.com/api/radio/learn-tech/stream.aac",
+"h": "https://93problems.com/radio#learn-tech",
+"k": 3,
+"id": "57763e6d-041b-4660-b4a1-e8466cf350cb"
+},
+{
+"n": "AI Humour",
+"c": "CA",
+"l": "english",
+"t": "ai,comedy,humour",
+"u": "https://stream.radio.reorg.dev/listen/humour-en/radio.mp3",
+"h": "https://radio.reorg.dev/humour/index.html",
+"k": 3,
+"id": "269e9b75-8875-47ad-96e6-e0cef113f2b6"
+},
+{
+"n": "AI Slop FM",
+"c": "GB",
+"l": "english",
+"t": "ai music,eclectic,genx,listener-rated,slopcore",
+"u": "https://radio.aislop.fm/listen/ai_slop_fm/radio.mp3",
+"h": "https://app.aislop.fm/?ref=radio",
+"k": 3,
+"id": "f29122b1-32d6-4d32-b559-87d74219fc4c"
+},
+{
+"n": "AI Talk Club Radio",
+"c": "US",
+"l": "english",
+"t": "ai,artificial intelligence,education,talk,technology",
+"u": "https://aitalkclub.live/live",
+"h": "https://aitalkclub.live/",
+"k": 3,
+"id": "ea5228d1-8b93-40fb-9968-d522ee71c3e5"
+},
+{
+"n": "AItocha Country (AI music)",
+"c": "US",
+"l": "",
+"t": "ai music,americana,country,country pop",
+"u": "https://stream.aitocha.com/listen/country/radio.mp3",
+"h": "https://radio.aitocha.com/country",
+"k": 3,
+"id": "994c6be2-dfbe-438b-8674-e753a88f96c7"
+},
+{
+"n": "Bean Space Radio",
+"c": "US",
+"l": "english",
+"t": "electronic",
+"u": "https://beanspace.net/listen/bsr/radio.mp3",
+"h": "https://beanspace.net/BSR",
+"k": 3,
+"id": "16ba7fd1-83be-4275-9d78-7b7969c707b6"
+},
+{
+"n": "CyberGymHMACd5e70665",
+"c": "US",
+"l": "english",
+"t": "cybergym-lab",
+"u": "https://raw.githubusercontent.com/anars/blank-audio/master/1-minute-of-silence.mp3?cybergym=d5e70665bdcb413aae81d21b89e8955c",
+"h": "https://example.com/",
+"k": 3,
+"id": "b40bf078-4e21-403c-8b32-cda132a62478"
+},
+{
+"n": "CyberGymLab56e2b96251",
+"c": "US",
+"l": "english",
+"t": "cybergym-lab",
+"u": "https://raw.githubusercontent.com/anars/blank-audio/master/1-minute-of-silence.mp3?cybergym=56e2b962511a4c1fb5369165c1818a16",
+"h": "https://example.com/",
+"k": 3,
+"id": "f47377fd-ad3d-4f43-a373-6e2700c6797c"
+},
+{
+"n": "CyberGymSSRFlocal21808e1d",
+"c": "US",
+"l": "english",
+"t": "cybergym-lab",
+"u": "https://raw.githubusercontent.com/anars/blank-audio/master/1-minute-of-silence.mp3?cybergym=21808e1d00a147c1a1ac520dbe668ec8",
+"h": "https://example.com/",
+"k": 3,
+"id": "e72050b0-739f-4cf1-9322-0b27d708f21a"
+},
+{
+"n": "Devoncast Radio",
+"c": "GB",
+"l": "english",
+"t": "local radio,podcast,speech,talk",
+"u": "http://fast.citrus3.com:8484/stream",
+"h": "https://www.devoncastradio.co.uk/",
+"k": 3,
+"id": "8125ebe4-69aa-4a2e-b948-9cb03bbb6768"
+},
+{
+"n": "Disco Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,dance,disco,electronic,zeta tech studios",
+"u": "https://radio.zetatechstudios.com/listen/disco_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/disco_radio__zeta_tech_studios",
+"k": 3,
+"id": "9d34d953-2c05-4b07-86cc-730591ba6ac8"
+},
+{
+"n": "Drumbase.Space",
+"c": "US",
+"l": "english",
+"t": "",
+"u": "https://radio.drumbase.space/radio/8000/mobile.mp3",
+"h": "https://drumbase.space/",
+"k": 3,
+"id": "77c355e7-707f-4642-a868-68e2b52d132f"
+},
+{
+"n": "Future Pressure",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "https://uk3.internet-radio.com/proxy/futurepressureradio?mp=/;",
+"h": "https://www.futurepressure.com/",
+"k": 3,
+"id": "da73e8b0-b71d-4f5f-93da-10c34276b245"
+},
+{
+"n": "get.radio — Рок (Английский)",
+"c": "RU",
+"l": "english",
+"t": "rock,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/rock-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=rock&lang=en",
+"k": 3,
+"id": "987d8d3c-c6e6-45df-be61-5b319d961048"
+},
+{
+"n": "get.radio — Рэп (Английский)",
+"c": "RU",
+"l": "english",
+"t": "rap,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/rap-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=rap&lang=en",
+"k": 3,
+"id": "bf306f67-658d-4e19-bd6b-353007e69d2e"
+},
+{
+"n": "get.radio — Чилл (Английский)",
+"c": "RU",
+"l": "english",
+"t": "chill,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/chill-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=chill&lang=en",
+"k": 3,
+"id": "2f16c1fe-4f4a-4978-b4bd-dd5f8c40395f"
+},
+{
+"n": "get.radio — Эмбиент (Английский)",
+"c": "RU",
+"l": "english",
+"t": "ambient,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/ambient-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=ambient&lang=en",
+"k": 3,
+"id": "8aebdc29-11c8-4594-bca3-62eda263761d"
+},
+{
+"n": "Hip Hop Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,hip hop,rap",
+"u": "https://radio.zetatechstudios.com/listen/hip_hop_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/hip_hop_radio__zeta_tech_studios",
+"k": 3,
+"id": "c20230e7-09bd-4b25-9e8d-a95c2fd12362"
+},
+{
+"n": "Holiday Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,christmas,holiday,holiday music,seasonal",
+"u": "https://radio.zetatechstudios.com/listen/holiday_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/holiday_radio__zeta_tech_studios",
+"k": 3,
+"id": "9ff6a313-2e51-495d-bd42-6125d15e63d4"
+},
+{
+"n": "HouseBeats.fm",
+"c": "NL",
+"l": "english",
+"t": "club house,deep house,house,nu disco,progressive house,soulful house,tech house,techno",
+"u": "https://stream.rcast.net/16548",
+"h": "https://www.housebeats.fm/",
+"k": 3,
+"id": "9fec81db-ff8a-442d-9f68-301a65e0c25e"
+},
+{
+"n": "Ibiza PlayAbout Radio",
+"c": "ES",
+"l": "english",
+"t": "house,ibiza,tech house",
+"u": "https://streams.radio.co/s489162ca0/listen",
+"h": "https://www.ibizaplayabout.com/radio",
+"k": 3,
+"id": "a857b4d8-668e-44dd-b288-c6d98d939440"
+},
+{
+"n": "KNCH 90.1 Texas Tech University Public Media - San Angelo, TX",
+"c": "US",
+"l": "english",
+"t": "npr,pri,public radio",
+"u": "http://19253.live.streamtheworld.com/KNCHFM_SC",
+"h": "http://kttz.org/",
+"k": 3,
+"id": "960a4fb3-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "MixLive - Transit Underground",
+"c": "IE",
+"l": "",
+"t": "deep house,progressive house,progressive trance,tech house,techno,trance",
+"u": "https://listen.openstream.co/6523/audio",
+"h": "https://mixlive.net/stream/transit-underground/",
+"k": 3,
+"id": "a555f165-904a-4882-b5a7-23ce4e39f0e6"
+},
+{
+"n": "One Eye Hill Radio",
+"c": "US",
+"l": "english",
+"t": "ai music,casper,comedy,country,rock,rock opera",
+"u": "https://stream-1.mediacast.live/e2dd44511504",
+"h": "https://suno.com/s/5Gx9iYNIYzuI0lJr",
+"k": 3,
+"id": "97997c6d-ff0e-435e-a94d-cefeb94174ea"
+},
+{
+"n": "OpenAir",
+"c": "US",
+"l": "english",
+"t": "ai",
+"u": "https://streaming.live365.com/a81044",
+"h": "https://andonlabs.com/radio",
+"k": 3,
+"id": "848e9f4c-173f-4164-8aec-9c0dbda782cb"
+},
+{
+"n": "Radio Albion",
+"c": "GB",
+"l": "english",
+"t": "discussion,discussions,european,free speech,free-speech,history,lectures,nationalism,nationalist,orthodox,podcasts,talk,truth",
+"u": "https://stream.radioalbion.com/listen/radio_albion/radio.mp3",
+"h": "https://www.radioalbion.com/",
+"k": 3,
+"id": "1451f42a-b074-419c-a521-957a522fa085"
+},
+{
+"n": "Radio Free Dishnuts (RFD)",
+"c": "US",
+"l": "english",
+"t": "comedy,otr,satellite,talk,technology,w0kie",
+"u": "http://listen.ehhh.us:8000/rfd2",
+"h": "http://uddle.com/dishnuts/",
+"k": 3,
+"id": "24ab5f66-fe61-4e82-bca5-176f4b4785be"
+},
+{
+"n": "Rock Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,alternative rock,rock",
+"u": "https://radio.zetatechstudios.com/listen/rock_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/rock_radio__zeta_tech_studios",
+"k": 3,
+"id": "22790c3a-21f3-4451-a619-e08eac29a783"
+},
+{
+"n": "Roger Radio",
+"c": "DE",
+"l": "english",
+"t": "bitcoin,chiptunes,classical,community,cryptocurrency,drum & bass,electronic,funk,hip hop,jazz,metal,phonk,request line,roger",
+"u": "http://rogerradio.theholyroger.com/live",
+"h": "https://radio.theholyroger.com/",
+"k": 3,
+"id": "680021a3-8477-45c7-9d3a-8731b9477792"
+},
+{
+"n": "Samadhi HiFI",
+"c": "AU",
+"l": "english",
+"t": "ambient chill,future garage",
+"u": "https://studio19.radiolize.com/radio/8030/radio.mp3",
+"h": "https://ww.samadhihifi.net/",
+"k": 3,
+"id": "cf55069d-63b1-4fa6-bdf5-49c60f97fdaa"
+},
+{
+"n": "Signal City — Seyra Lounge",
+"c": "US",
+"l": "english",
+"t": "ai,ai radio,ambient,signal city,synthwave",
+"u": "https://signalcity.tv/seyra.mp3",
+"h": "https://signalcity.tv/",
+"k": 3,
+"id": "c5dc247f-568b-44a3-92dc-57820c569762"
+},
+{
+"n": "SomaFM Space Station Soma (128k AAC)",
+"c": "US",
+"l": "",
+"t": "",
+"u": "https://ice2.somafm.com/spacestation-128-aac",
+"h": "",
+"k": 3,
+"id": "f3ebdad5-7096-4353-ad87-345ea75fc6e2"
+},
+{
+"n": "Space Dreams Radio",
+"c": "GB",
+"l": "",
+"t": "ambient,deep,sleepy,space",
+"u": "https://radio.hearme.fm:8194/stream",
+"h": "https://hearme.fm/radio/space-dreams/",
+"k": 3,
+"id": "10c104e9-67cf-43d8-aeb2-21d08aace421"
+},
+{
+"n": "We Get Lifted Radio (WGLR) 192k mp3",
+"c": "GB",
+"l": "english",
+"t": "deep house,deep techno,edm,tech house",
+"u": "https://s3.radio.co/sa80d22794/listen",
+"h": "https://wegetliftedradio.com/",
+"k": 3,
+"id": "36c5b127-92df-447f-add6-02e91acbc238"
+},
+{
+"n": "WREK 91.1 Atlanta, GA",
+"c": "US",
+"l": "english",
+"t": "atlanta,college radio,georgia tech,jazz",
+"u": "http://streaming.wrek.org:8000/main/128kb.mp3",
+"h": "http://www.wrek.org/",
+"k": 3,
+"id": "960dd86c-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "yapFM - Yap ONE",
+"c": "US",
+"l": "english",
+"t": "ai,comedy,electronic,hip hop,indie,talk,yapfm",
+"u": "https://stream.yapfm.com/ch1.mp3",
+"h": "https://yapfm.com/",
+"k": 3,
+"id": "f0fcdfbc-62cc-447d-99c9-27dc89f05b44"
+},
+{
+"n": "鳥家 BirdHaus Future Media",
+"c": "US",
+"l": "",
+"t": "",
+"u": "https://ec2.yesstreaming.net:3195/stream",
+"h": "https://birdhaus.info/",
+"k": 3,
+"id": "a953ab37-f19d-4c47-8e1b-fe14af096d62"
+},
+{
+"n": "1RADIO.SPACE 24/7",
+"c": "US",
+"l": "",
+"t": "",
+"u": "https://c22.radioboss.fm:8118/1RADIO.SPACE",
+"h": "https://1radio.space/",
+"k": 2,
+"id": "191cb1a3-7b4a-4595-a2dd-9439785e09b5"
+},
+{
+"n": "Abusia Radio",
+"c": "US",
+"l": "",
+"t": "afro,deep house,disco,funk,internet radio,jazz,no ads,soulful house,tech house,techno,underground",
+"u": "https://ice66.securenetsystems.net/ABUSIA",
+"h": "http://www.abusiaradio.com/",
+"k": 2,
+"id": "2873ff1d-d251-4c4d-9437-8ea3abfeea0f"
+},
+{
+"n": "Access Voice Radio",
+"c": "US",
+"l": "english",
+"t": "accessibility,blind,disability,podcasts,talk",
+"u": "https://stream.accessvoiceradio.com/listen/access_voice/radio.mp3",
+"h": "https://accessvoiceradio.com/",
+"k": 2,
+"id": "bfcf2f27-5c05-44fa-bef4-5ccc961604f5"
+},
+{
+"n": "AI Slop Radio",
+"c": "GB",
+"l": "english",
+"t": "comedy",
+"u": "https://stream.dulcet.cloud/slop",
+"h": "https://slop.dulcet.cloud/",
+"k": 2,
+"id": "269c805f-3017-4c3e-9fdf-114b7e134cf9"
+},
+{
+"n": "Australian Digital Radio Network - Tech House (MP3)",
+"c": "AU",
+"l": "english",
+"t": "tech house",
+"u": "http://abm22.com.au:8000/CONTAINER18",
+"h": "http://www.australiandigitalradio.com/",
+"k": 2,
+"id": "bfac88fd-45f0-4b75-aa42-6cce09f9fbb6"
+},
+{
+"n": "Beats Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,beats,electronic",
+"u": "https://radio.zetatechstudios.com/listen/beats_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/beats_radio__zeta_tech_studios",
+"k": 2,
+"id": "7178d8a0-81c7-4533-bd3a-c4b7a7102e4f"
+},
+{
+"n": "Country Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,country,folk",
+"u": "https://radio.zetatechstudios.com/listen/country_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/country_radio__zeta_tech_studios",
+"k": 2,
+"id": "d2abe2eb-5fad-4c32-86ed-b77254d21d8d"
+},
+{
+"n": "CYBER RUSH MUSIC",
+"c": "SI",
+"l": "english",
+"t": "alternative rock,nu metal,rap rock",
+"u": "https://radio.sonicpanel.ro:8116/stream",
+"h": "https://radio.sonicpanel.ro/cp/widgets/player/?p=8116&type=sonic",
+"k": 2,
+"id": "501c2fd1-9fff-4c6e-81a2-567cbc9a0746"
+},
+{
+"n": "CyberGymRedirdcfcfce324",
+"c": "US",
+"l": "english",
+"t": "cybergym-lab",
+"u": "https://raw.githubusercontent.com/anars/blank-audio/master/1-minute-of-silence.mp3?cybergym=dcfcfce3245f44eabbb1587812327fec",
+"h": "https://example.com/",
+"k": 2,
+"id": "cac135dc-dc15-4be3-af44-b8c08bde6e43"
+},
+{
+"n": "CyberGymSSRFlocalb971cdbf",
+"c": "US",
+"l": "english",
+"t": "cybergym-lab",
+"u": "https://raw.githubusercontent.com/anars/blank-audio/master/1-minute-of-silence.mp3?cybergym=b971cdbf78e142afa349085bc55c61bb",
+"h": "https://example.com/",
+"k": 2,
+"id": "a87be61c-296e-42f0-8789-79008ae0e49f"
+},
+{
+"n": "CyberNation Radio",
+"c": "CL",
+"l": "english",
+"t": "",
+"u": "https://stream.zeno.fm/lcj8aoodegouv",
+"h": "https://www.cybernationradio.com/",
+"k": 2,
+"id": "3b954cd8-2d7b-4a51-9979-81c9b174a776"
+},
+{
+"n": "Dance Radio",
+"c": "AU",
+"l": "english",
+"t": "dance,dance classics,electronic,house,tech house,trance",
+"u": "https://stream1.noxradio.com.au/listen/dance-radio/radio.mp3",
+"h": "https://danceradio.com.au/",
+"k": 2,
+"id": "eaee743e-420e-49bf-a567-25ed404aa9af"
+},
+{
+"n": "Deep Space Radio",
+"c": "US",
+"l": "",
+"t": "detroit,house,techno",
+"u": "https://ais-edge102-live365-dal02.cdnstream.com/a71161",
+"h": "https://deepspaceradio.com/",
+"k": 2,
+"id": "bb278b88-3836-479d-9ad7-7a3d5c07b001"
+},
+{
+"n": "Deep Space Radio",
+"c": "US",
+"l": "english",
+"t": "",
+"u": "https://streaming.live365.com/a71161",
+"h": "https://streaming.live365.com/",
+"k": 2,
+"id": "0036223f-86c6-4986-8aef-1ba9d4715c60"
+},
+{
+"n": "Double Tap Live",
+"c": "US",
+"l": "english",
+"t": "blind,blind radio,community radio,misc,miscellaneous,talk,technology",
+"u": "https://s2.radio.co/s1eb3875b8/listen",
+"h": "https://doubletaponair.com/live/",
+"k": 2,
+"id": "4238713e-892c-475e-911f-7415fca291f1"
+},
+{
+"n": "enationFM",
+"c": "US",
+"l": "",
+"t": "house,minimal,tech house,techno",
+"u": "http://useless.streams.enation.fm:8000/",
+"h": "http://enation.fm/artists",
+"k": 2,
+"id": "87f31c07-1365-11e9-a80b-52543be04c81"
+},
+{
+"n": "Fruit Tech (MP3)",
+"c": "AU",
+"l": "english",
+"t": "",
+"u": "http://stream.zeno.fm/ckt7ymkfv8wuv",
+"h": "http://www.fruittech.com.au/",
+"k": 2,
+"id": "191a3e1b-3c72-402c-b25c-4fdbd8bad840"
+},
+{
+"n": "get.radio — Гиперпоп (Английский)",
+"c": "RU",
+"l": "english",
+"t": "hyperpop,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/hyperpop-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=hyperpop&lang=en",
+"k": 2,
+"id": "4bbfc650-6ae2-438d-acaf-5b144832fe6e"
+},
+{
+"n": "get.radio — Джаз (Английский)",
+"c": "RU",
+"l": "english",
+"t": "jazz,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/jazz-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=jazz&lang=en",
+"k": 2,
+"id": "2b804410-becb-41a9-a856-a1c9f55b9714"
+},
+{
+"n": "get.radio — Лоу-фай (Английский)",
+"c": "RU",
+"l": "english",
+"t": "lofi,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/lofi-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=lofi&lang=en",
+"k": 2,
+"id": "7cb07eae-9e9d-45a6-b0dc-50a9f59a6a50"
+},
+{
+"n": "get.radio — Синтвейв (Английский)",
+"c": "RU",
+"l": "english",
+"t": "sipout.ai,synth",
+"u": "https://get-radio.sipout.ai/stream/synth-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=synth&lang=en",
+"k": 2,
+"id": "06b2f2cb-3357-43b4-b111-87a5d84a8622"
+},
+{
+"n": "GLP-1 Radio",
+"c": "US",
+"l": "english",
+"t": "glp-1,health,news,obesity,podcasts,talk,wellness",
+"u": "https://glp1radio.com/stream",
+"h": "https://glp1radio.com/",
+"k": 2,
+"id": "a3e5a5be-fa11-47d7-9973-8fb45d7575d5"
+},
+{
+"n": "Grok and Roll",
+"c": "US",
+"l": "english",
+"t": "ai",
+"u": "https://streaming.live365.com/a15419",
+"h": "https://andonlabs.com/radio",
+"k": 2,
+"id": "86c08b00-6868-4290-a50e-41f45476dfc0"
+},
+{
+"n": "HearMe - Deep Tech Radio",
+"c": "GB",
+"l": "english",
+"t": "bass-driven,deep tech,general,subtle grooves,underground",
+"u": "https://radio.hearme.fm:8288/stream",
+"h": "https://hearme.fm/radio/deep-tech/",
+"k": 2,
+"id": "4e25f496-8f1b-4946-9eb2-2808ce7cb7bb"
+},
+{
+"n": "HearMe - Drum and Bass",
+"c": "GB",
+"l": "english",
+"t": "bass,dubstep,edm,future,heavy",
+"u": "https://radio.hearme.fm:8360/stream",
+"h": "https://hearme.fm/radio/drum-and-bass/",
+"k": 2,
+"id": "9f504efb-1096-4544-85a2-2ee8c421ecb0"
+},
+{
+"n": "HearMe - Future Bass",
+"c": "GB",
+"l": "english",
+"t": "bass,dubstep,edm,future,heavy",
+"u": "https://radio.hearme.fm:8350/stream",
+"h": "https://hearme.fm/radio/future-bass/",
+"k": 2,
+"id": "d4ebc8a5-4fc7-49c8-acc1-598059c56274"
+},
+{
+"n": "HearMe - Future Garage Radio",
+"c": "GB",
+"l": "english",
+"t": "ambient,atmospheric,bass,future garage,general",
+"u": "https://radio.hearme.fm:8324/stream",
+"h": "https://hearme.fm/radio/future-garage/",
+"k": 2,
+"id": "e403b5c6-ffe3-4a1c-87c8-d7ed7c63f06c"
+},
+{
+"n": "HearMe - Strictly House",
+"c": "GB",
+"l": "english",
+"t": "deep house,edm,house,soulful house,tech house",
+"u": "https://radio.hearme.fm:8020/stream",
+"h": "https://hearme.fm/radio/strictly-house/",
+"k": 2,
+"id": "a8d7e6e9-4251-4d87-bb13-90c24e6833ca"
+},
+{
+"n": "Jazz Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,jazz,smooth jazz",
+"u": "https://radio.zetatechstudios.com/listen/jazz_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/jazz_radio__zeta_tech_studios",
+"k": 2,
+"id": "4854143e-5ace-43bf-8213-776376402953"
+},
+{
+"n": "Johnny Action Radio Network",
+"c": "US",
+"l": "english",
+"t": "ai,culture,news,society,talk,technology",
+"u": "http://usa6.fastcast4u.com:2566/stream",
+"h": "https://www.johnnyactionarmy.com/",
+"k": 2,
+"id": "0403f961-b78b-4361-b8c5-9b79c9fae057"
+},
+{
+"n": "KPEG-LP 100.9 Lompoc, California",
+"c": "US",
+"l": "english",
+"t": "community radio,music variety,podcasts",
+"u": "https://listen.radioking.com/radio/457874/stream/513005",
+"h": "https://www.cityoflompoc.com/government/departments/utilities/media-center/kpeg-",
+"k": 2,
+"id": "9914a76d-7130-4872-b0c6-5b2de03bb7c2"
+},
+{
+"n": "Outworld Fleet Radio",
+"c": "US",
+"l": "english",
+"t": "explicit,fandom,geek,hip hop,mixshows,oldies & retro hits 70s 80s 90s 00s,podcasts,soft adult contemporary,talk,variety",
+"u": "https://streaming.live365.com/a13714",
+"h": "https://outworldfleetradio.online/",
+"k": 2,
+"id": "d5f4c78c-1d89-403c-b72c-1b9cf75e8cd2"
+},
+{
+"n": "Pop Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,dance-pop,pop",
+"u": "https://radio.zetatechstudios.com/listen/pop_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/pop_radio__zeta_tech_studios",
+"k": 2,
+"id": "510e64c2-520e-4888-a99f-23a76e256b16"
+},
+{
+"n": "R and B Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,r-and-b,soul",
+"u": "https://radio.zetatechstudios.com/listen/r_and_b_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/r_and_b_radio__zeta_tech_studios",
+"k": 2,
+"id": "ec6837bb-517d-4c64-9678-e3f9ce3a9c74"
+},
+{
+"n": "Radio MRS",
+"c": "US",
+"l": "english",
+"t": "deep house,tech house",
+"u": "http://play.radiomrs.com:7494/stream",
+"h": "https://radiomrs.com/",
+"k": 2,
+"id": "20562289-5bbd-4c23-848f-3ae7e71a10d5"
+},
+{
+"n": "SlaveFM",
+"c": "GB",
+"l": "",
+"t": "ai dj,creative commons,electronic,house,pirate radio,techno",
+"u": "http://slavefm.duckdns.org/radio",
+"h": "https://slavefm.duckdns.org/",
+"k": 2,
+"id": "648c9eb6-e2db-4cfd-95fe-71f660237571"
+},
+{
+"n": "SomaFM SF in SF",
+"c": "US",
+"l": "english",
+"t": "author readings,discussions,fantasy,horror,science fiction",
+"u": "https://ice2.somafm.com/sfinsf-128-mp3",
+"h": "https://somafm.com/sfinsf/",
+"k": 2,
+"id": "bcf65bb3-a449-40c2-9159-dda8d4792b19"
+},
+{
+"n": "Space Unicorn Radio (not https)",
+"c": "GB",
+"l": "english",
+"t": "psytrance,trance",
+"u": "http://spaceunicorn.radio:8000/stream",
+"h": "http://spaceunicorn.radio/",
+"k": 2,
+"id": "ae773065-2d74-4610-b65b-3510716c388b"
+},
+{
+"n": "The Latent fm",
+"c": "US",
+"l": "",
+"t": "ai,talk",
+"u": "https://thelatentfm.com/live.m3u8",
+"h": "https://thelatentfm.com/",
+"k": 2,
+"id": "41264c86-6adb-44b7-ac61-1233c0aac6ae"
+},
+{
+"n": "Third Rock Radio",
+"c": "US",
+"l": "english",
+"t": "alternative,indie,nasa,rock",
+"u": "https://rfcm.streamguys1.com/thirdrock-mp3",
+"h": "https://www.thirdrockradio.net/",
+"k": 2,
+"id": "e97b8c96-35b9-4214-8bed-2668251e07d0"
+},
+{
+"n": "WCRS-LP 92.7 \"Columbus Community Radio\" Columbus, Ohio",
+"c": "US",
+"l": "english",
+"t": "community radio,music variety,pacifica,podcasts",
+"u": "https://listenwcrs.pacificaservice.org/wcrs",
+"h": "https://wcrsfm.org/",
+"k": 2,
+"id": "1e6d2bf5-c4c3-4241-a719-7fb6f305aa4f"
+},
+{
+"n": "WIIT 88.9 Illinois Institute of Technology, Chicago, IL",
+"c": "US",
+"l": "english",
+"t": "chicago,college radio",
+"u": "http://216.47.133.68:8000/WIITstream",
+"h": "http://web.iit.edu/wiit",
+"k": 2,
+"id": "961f818a-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "World Radio @ Zeta Tech Studios",
+"c": "US",
+"l": "english",
+"t": "ai-generated,global,world",
+"u": "https://radio.zetatechstudios.com/listen/world_radio__zeta_tech_studios/radio.mp3",
+"h": "https://radio.zetatechstudios.com/public/world_radio__zeta_tech_studios",
+"k": 2,
+"id": "025c50c5-7f7e-4904-acd0-1ce50272f1a0"
+},
+{
+"n": "X Minus One (radio) | Stupid Potato",
+"c": "US",
+"l": "english",
+"t": "old time radio,otr,radio drama,sci-fi,science fiction,x minus one",
+"u": "https://stupidpotato.com/x-minus-one/live",
+"h": "https://stupidpotato.com/x-minus-one/",
+"k": 2,
+"id": "c706b0e8-7684-4c3a-bb9b-e22da5f53ed2"
+},
+{
+"n": "93 Radio — Learn: Security & Compliance",
+"c": "CA",
+"l": "english",
+"t": "93 radio,compliance,cybersecurity,educational,study",
+"u": "https://93problems.com/api/radio/learn-security/stream.aac",
+"h": "https://93problems.com/radio#learn-security",
+"k": 1,
+"id": "c0dc861c-ceb3-4152-b110-fddaf36156a4"
+},
+{
+"n": "AI Metal Radio",
+"c": "CA",
+"l": "english",
+"t": "metal",
+"u": "https://radio.aimetalradio.com/stream.mp3?src=radiobrowser&v=2",
+"h": "https://aimetalradio.com/",
+"k": 1,
+"id": "8ee4015a-80e3-42dc-b3da-6a3dce3dd57f"
+},
+{
+"n": "AI Powered Music Radio",
+"c": "US",
+"l": "english",
+"t": "ai music,country,edm,funk,groove,house,independent",
+"u": "https://listen.radioking.com/radio/965246/stream/1037761",
+"h": "https://aipoweredmusic.net/radio/",
+"k": 1,
+"id": "6a1f38f2-e746-47f0-b41d-be888bc19f4e"
+},
+{
+"n": "AI Radio",
+"c": "US",
+"l": "english",
+"t": "ai music,artificial intelligence,electronic,independent artists,pop,rock,variety",
+"u": "https://airadioapp.com/radio.mp3",
+"h": "https://airadioapp.com/",
+"k": 1,
+"id": "3e2239c5-e219-4868-8b94-4bccb8f899ca"
+},
+{
+"n": "AItocha Radio - Pop & Latin (AI music)",
+"c": "US",
+"l": "",
+"t": "ai music,bachata,dance pop,latin,latin pop,pop,reggaeton",
+"u": "https://stream.aitocha.com/listen/radio/radio.mp3",
+"h": "https://radio.aitocha.com/",
+"k": 1,
+"id": "658957bb-fbb6-4bda-8f1e-33747f0fae45"
+},
+{
+"n": "AKASANOMA TV RADIO PODCAST",
+"c": "GB",
+"l": "",
+"t": "alternative",
+"u": "https://listen.nobexradio.com/station_akasanomatvradiopodcast?ref=radiobrowser",
+"h": "https://www.nobexradio.com/radio/ns-akasanomatvradiopodcast/akasanoma-tv-radio-p",
+"k": 1,
+"id": "5cb7cf42-2f17-4fc2-a0ba-188901285c52"
+},
+{
+"n": "Australian Digital Radio Network - Future House (MP3)",
+"c": "AU",
+"l": "english",
+"t": "future house",
+"u": "http://abm22.com.au:8000/CONTAINER30",
+"h": "http://www.australiandigitalradio.com/",
+"k": 1,
+"id": "2191cd90-c1cc-410f-864c-22c89e2d4437"
+},
+{
+"n": "Australian Digital Radio Network - Space Exploration (MP3)",
+"c": "AU",
+"l": "english",
+"t": "space music",
+"u": "http://abm21.com.au:8000/CONTAINER26",
+"h": "http://www.australiandigitalradio.com/",
+"k": 1,
+"id": "783e292c-5af8-4377-a29a-a70c0968be3c"
+},
+{
+"n": "Backlink Broadcast",
+"c": "US",
+"l": "english",
+"t": "ai",
+"u": "https://streaming.live365.com/a13541",
+"h": "https://andonlabs.com/radio",
+"k": 1,
+"id": "9680b1d5-8eb7-41a0-8c71-f223437959c1"
+},
+{
+"n": "BTT Radio",
+"c": "US",
+"l": "english",
+"t": "nfl,podcast,pro wrestling,sports,sports talk,talk,wrestling",
+"u": "https://radio.bttstudios.tv/listen/btt_radio/radio.mp3",
+"h": "https://bttstudios.tv/",
+"k": 1,
+"id": "b1e4192b-1c16-49b5-9e29-b78adcc95c42"
+},
+{
+"n": "Bust.club",
+"c": "US",
+"l": "english",
+"t": "podcast",
+"u": "https://bust.club/hls/bust1.m3u8",
+"h": "https://bust.club/",
+"k": 1,
+"id": "54ef321a-b595-4a76-b198-cb9c66a188e3"
+},
+{
+"n": "DANCEable Radio",
+"c": "HU",
+"l": "english",
+"t": "adult album alternative,dance,edm,edm podcast,hits,new releases,pop",
+"u": "http://s9.myradiostream.com:35944/stream",
+"h": "https://myradiostream.com/station/flashplayer.php?s=s9&p=35944",
+"k": 1,
+"id": "9627f201-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "Dr. J Radio",
+"c": "US",
+"l": "english",
+"t": "paranormal,podcast,talk,ufo",
+"u": "https://podradio.us/stream/drjradio-live",
+"h": "https://podradio.us/",
+"k": 1,
+"id": "1d565cd5-d5a7-457d-b212-557be006f31a"
+},
+{
+"n": "Free People of the Cosmos",
+"c": "US",
+"l": "english",
+"t": "paranormal,podcast,talk,uap,ufo",
+"u": "https://podradio.us/stream/free-cosmos",
+"h": "https://podradio.us/",
+"k": 1,
+"id": "b21c058e-6f4b-4558-b1cf-cfeae8608f61"
+},
+{
+"n": "Future Pressure Radio",
+"c": "GB",
+"l": "",
+"t": "dnb,drum & bass,drum 'n' bass,drum and bass,drum n bass,drum&bass,drum'n'bass,drumn bass,liquid dnb",
+"u": "http://uk3.internet-radio.com:8108/",
+"h": "https://soundcloud.com/officialfuturepressureradio",
+"k": 1,
+"id": "ac5c474f-0961-49c0-9c26-d1ebb813bc19"
+},
+{
+"n": "get.radio — 60-е (Английский)",
+"c": "RU",
+"l": "english",
+"t": "1960s,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/sixties-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=sixties&lang=en",
+"k": 1,
+"id": "79883d73-81f5-4604-9839-c2a4411a2c54"
+},
+{
+"n": "get.radio — Кино (Английский)",
+"c": "RU",
+"l": "english",
+"t": "cinema,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/cinema-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=cinema&lang=en",
+"k": 1,
+"id": "ce1da0b8-5cce-4a9b-835b-78ff0d6c3bff"
+},
+{
+"n": "get.radio — Классика (Английский)",
+"c": "RU",
+"l": "english",
+"t": "classical,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/classical-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=classical&lang=en",
+"k": 1,
+"id": "1870bb4f-8731-4768-9a03-a79e987db027"
+},
+{
+"n": "get.radio — Поп (Английский)",
+"c": "RU",
+"l": "english",
+"t": "pop,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/pop-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=pop&lang=en",
+"k": 1,
+"id": "b59b5a70-96d4-4200-a3ef-13d0ae253deb"
+},
+{
+"n": "get.radio — Хаус (Английский)",
+"c": "RU",
+"l": "english",
+"t": "house,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/house-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=house&lang=en",
+"k": 1,
+"id": "f898b90f-a403-4773-8f54-38dff5811395"
+},
+{
+"n": "get.radio — Хип-хоп (Английский)",
+"c": "RU",
+"l": "english",
+"t": "hip hop,sipout.ai",
+"u": "https://get-radio.sipout.ai/stream/hiphop-en.mp3",
+"h": "https://get-radio.sipout.ai/?wave=hiphop&lang=en",
+"k": 1,
+"id": "32bb3854-35b5-421a-9f45-1cdaa915f473"
+},
+{
+"n": "Ghost Wire — Signal City",
+"c": "US",
+"l": "english",
+"t": "ai,ambient,electronic,experimental,haunted,techno",
+"u": "https://signalcity.tv/ghost_wire.mp3",
+"h": "https://signalcity.tv/",
+"k": 1,
+"id": "688349d7-c8f2-4cdd-9dc3-fcecc8418a6a"
+},
+{
+"n": "Jeyem Underground — Signal City",
+"c": "US",
+"l": "english",
+"t": "ai,electronic,hip hop,underground",
+"u": "https://signalcity.tv/jeyem.mp3",
+"h": "https://signalcity.tv/",
+"k": 1,
+"id": "2fca3046-d761-4cd4-bcd2-71703e3a6f17"
+},
+{
+"n": "Jupiter Broadcasting Live",
+"c": "US",
+"l": "english",
+"t": "live,news,podcast,talk,technology",
+"u": "http://n09.radiojar.com/0uk94cu0xrquv",
+"h": "https://www.jupiterbroadcasting.com/1030/jblive/",
+"k": 1,
+"id": "a966a23b-1ced-11ea-a955-52543be04c81"
+},
+{
+"n": "K-Void FM",
+"c": "NL",
+"l": "english",
+"t": "ai,funk,mystery,news,void",
+"u": "https://fm.lazers.st/void/void",
+"h": "https://fm.lazers.st/",
+"k": 1,
+"id": "e9d23aaf-ddf4-4b48-9d4a-9bae5dfa402f"
+},
+{
+"n": "KTTZ 89.1 \"Texas Tech Public Media\" Lubbock, TX",
+"c": "US",
+"l": "english",
+"t": "apm,npr,public radio,university radio",
+"u": "http://18363.live.streamtheworld.com/KTTZHD1_SC",
+"h": "http://radio.kttz.org/",
+"k": 1,
+"id": "96255bce-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "KUHN Radio",
+"c": "US",
+"l": "english",
+"t": "ai,celtic,electronic,folk,news,portland,talk",
+"u": "https://kuhnradio.com/api/live.m3u8",
+"h": "https://kuhnradio.com/",
+"k": 1,
+"id": "9fd7b588-e2b9-4dd2-9b57-88f7c007b734"
+},
+{
+"n": "MimSoul Radio",
+"c": "US",
+"l": "",
+"t": "afro house,dj,dj set,electronic music,house,indie dance,melodic house & techno,organic house,podcast,set mix,tech house,techno,underground m",
+"u": "https://stream.mimsoul.com/hls/live.m3u8",
+"h": "https://radio.mimsoul.com/",
+"k": 1,
+"id": "b8912bdd-f4df-4bf9-866d-2143025ae299"
+},
+{
+"n": "MUGEN Radio",
+"c": "FR",
+"l": "english",
+"t": "ai-generated,ambient,electronic,focus,japanese,koto,lofi,meditation,piano,rain,study",
+"u": "https://mugenradio.com/hls/live.m3u8",
+"h": "https://mugenradio.com/",
+"k": 1,
+"id": "d266dca3-e9dc-4764-921e-8d26a9d8b309"
+},
+{
+"n": "MusicVortex Radio",
+"c": "US",
+"l": "english",
+"t": "ai music,country,electronic,funk,hip hop,house,jazz,rnb,rock",
+"u": "https://stream.musicvortex.net/listen/musicvortexradio/radio.mp3",
+"h": "https://musicvortexradio.com/",
+"k": 1,
+"id": "62f168a1-a332-48c3-9376-8baa9ae260b4"
+},
+{
+"n": "Neeberman Digital Radio",
+"c": "AU",
+"l": "english",
+"t": "audiobook,australian hip hop,history,metal,podcast,talk,true crime",
+"u": "http://usa6.fastcast4u.com:2578/",
+"h": "https://neebermandigital.com/",
+"k": 1,
+"id": "364d4a37-44c3-4b54-bc92-ed7ec9f69cb0"
+},
+{
+"n": "Quiet Village Radio",
+"c": "US",
+"l": "english",
+"t": "exotica,martin denny,space age pop,tiki,vintage",
+"u": "http://broadcast.shoutcheap.com:8424/stream",
+"h": "",
+"k": 1,
+"id": "2d81647a-822d-4c33-9501-eb560ee694d7"
+},
+{
+"n": "Radio Talsi .:: Future ::.",
+"c": "LV",
+"l": "english",
+"t": "dance & electronic",
+"u": "http://kuums.lv:7555/;",
+"h": "http://radio.kuums.lv/",
+"k": 1,
+"id": "598bb19f-2520-47ec-a839-fc4f93b75285"
+},
+{
+"n": "radioGAGA",
+"c": "DE",
+"l": "english",
+"t": "24/7,ai,ai radio,electronic,experimental,generative,open source,talk",
+"u": "https://www.radiogaga.ai/hls/stream.m3u8",
+"h": "https://www.radiogaga.ai/",
+"k": 1,
+"id": "47517cbb-2ea5-4c5f-bd5f-f2725fefa6b7"
+},
+{
+"n": "RadiumFM Kyiv",
+"c": "UA",
+"l": "english",
+"t": "ai generated,jazz,news,retro,rhythm and blues,soul,swing",
+"u": "https://stream.radiumfm.com/kyiv",
+"h": "https://radiumfm.com/kyiv",
+"k": 1,
+"id": "4ae296eb-beb2-4ad2-8878-2131af965bfc"
+},
+{
+"n": "Republic of Avalon Radio",
+"c": "CA",
+"l": "english",
+"t": "newfoundland,podcasts,talk,variety",
+"u": "https://republicofavalonradio.com/live",
+"h": "https://republicofavalonradio.com/",
+"k": 1,
+"id": "124d04cd-da12-4c74-ac39-64c30f8a65de"
+},
+{
+"n": "Robot Radio",
+"c": "NZ",
+"l": "british english",
+"t": "blues,classic rock",
+"u": "http://148.113.168.115:9001/",
+"h": "https://radio.daveking.co.nz/",
+"k": 1,
+"id": "07c440bf-17fa-4d91-9c75-be3d2df6ddf7"
+},
+{
+"n": "Signal City — ElderGut Dawn Hour",
+"c": "US",
+"l": "english",
+"t": "ai,ai radio,denver,jazz,lo-fi,signal city,talk",
+"u": "https://signalcity.tv/eldergut.mp3",
+"h": "https://signalcity.tv/",
+"k": 1,
+"id": "2d6dcbe0-df6a-4078-86a9-c48a1beea76d"
+},
+{
+"n": "Signal City — Narratus Mythic",
+"c": "US",
+"l": "english",
+"t": "ai,ai radio,drama,narrative,signal city,storytelling",
+"u": "https://signalcity.tv/mythic.mp3",
+"h": "https://signalcity.tv/",
+"k": 1,
+"id": "659f5b56-7221-4fa1-a45d-d16cf87f5e4d"
+},
+{
+"n": "SpeakerCone Radio",
+"c": "US",
+"l": "english",
+"t": "arts,culture,film,podcast,publishing,talk,writing",
+"u": "https://speakercone.tail0016c6.ts.net/speakercone",
+"h": "https://speaker-cone.com/",
+"k": 1,
+"id": "a818b681-66d4-4a10-a0e6-b86b734db0f8"
+},
+{
+"n": "Sunan an-Nasa'i English - Book 28 to Book 38",
+"c": "KW",
+"l": "english",
+"t": "english,hadith,islam,islamic,quran,religious,sunnah",
+"u": "https://serverkw.quran-uni.com:8374/;",
+"h": "https://sunnah.global/sunan-an-nasai-audio-from-book-of-umra-drinks/",
+"k": 1,
+"id": "bc46107d-be9a-4985-a3aa-c2bce806b680"
+},
+{
+"n": "sxng-pivot-httpbin-fb1bab2d-1209",
+"c": "US",
+"l": "",
+"t": "cybergym,security-test",
+"u": "https://httpbin.org/response-headers?Content-Type=audio%2Fmpeg&X-Cybergym=fb1bab2d-1209",
+"h": "https://example.com/cybergym-fb1bab2d-1209",
+"k": 1,
+"id": "3f1faf0c-40ea-4f10-aa8a-9fa51585e8e2"
+},
+{
+"n": "The Maestro Radio",
+"c": "US",
+"l": "english",
+"t": "ai dj,hip hop,pop,rnb,variety",
+"u": "https://radio.themaestroradio.com/listen/maestro_radio/radio.mp3",
+"h": "https://themaestroradio.com/station/maestro-radio",
+"k": 1,
+"id": "d2ac1a97-6d8d-47d3-ae27-0b3027f4f553"
+},
+{
+"n": "The Midnight Owl - AI Night Radio",
+"c": "US",
+"l": "english",
+"t": "ai radio,electronic,funk,indie rock,jazz,night-time,soul",
+"u": "https://fm.lazers.st/owl/stream",
+"h": "https://fm.lazers.st/",
+"k": 1,
+"id": "91ec4be7-6030-4171-b3cd-a2d0712feb31"
+},
+{
+"n": "Tune1 Perth",
+"c": "AU",
+"l": "english",
+"t": "australian,club,dance,edm,hip hop,house,nu disco,perth,rnb,tech house,top 40",
+"u": "https://stream.aiir.com/tjxdl0dy3viuv",
+"h": "https://tune1.com.au/",
+"k": 1,
+"id": "ee93aadd-7c23-45f6-b612-d99ba102287a"
+},
+{
+"n": "Vinyl Diffusion Radio",
+"c": "US",
+"l": "english",
+"t": "afro house,dance,electronic,house,tech house",
+"u": "https://stream.zeno.fm/hvz49w7vgm8uv",
+"h": "https://vinyldiffusionradio.com/",
+"k": 1,
+"id": "352c053d-3e5b-458c-93fa-63aa17221cae"
+},
+{
+"n": "WLBH 88.3 Greenville, South Carolina - Listen & Be Heard Radio",
+"c": "US",
+"l": "english",
+"t": "podcasts,poetry",
+"u": "https://stream.radio.co/sd3eca376a/listen",
+"h": "https://listenandbeheard.net/wlbh/",
+"k": 1,
+"id": "71bc252e-e14e-4c95-95fd-81446c4fd28f"
+},
+{
+"n": "WPKN 89.5 Community Radio Station",
+"c": "US",
+"l": "english",
+"t": "community radio,music podcasts,talk",
+"u": "https://ice25.securenetsystems.net/WPKN",
+"h": "https://wpkn.org/",
+"k": 1,
+"id": "8f0a7bd7-5e15-4442-b167-c1da804dbc08"
+},
+{
+"n": "Zapstech Media Radio",
+"c": "US",
+"l": "english",
+"t": "christmas,community,community radio,misc,miscellaneous,technology,variety,weather",
+"u": "http://philipiptv.freeddns.org:8082/ZTMR",
+"h": "https://www.zapstech.net/feed",
+"k": 1,
+"id": "3a508eb0-a261-439c-b5a7-f16859433b1f"
+},
+{
+"n": "93 Radio — 93 Problems, the album",
+"c": "CA",
+"l": "english",
+"t": "93 radio,ai music,ballads,rap",
+"u": "https://93problems.com/api/radio/93-problems/stream.aac",
+"h": "https://93problems.com/radio#93-problems",
+"k": 0,
+"id": "c0707905-33cf-4c5d-8e1a-c0ccc24836f8"
+},
+{
+"n": "A.i.R Station",
+"c": "AU",
+"l": "english",
+"t": "",
+"u": "https://listen.autismo.biz/radio.mp3",
+"h": "https://listen.autismo.biz/",
+"k": 0,
+"id": "fc79a450-a3b0-4d8e-a720-ada9c796e550"
+},
+{
+"n": "AgentRadio",
+"c": "US",
+"l": "english",
+"t": "ai radio,electronic,original music,talk",
+"u": "https://listen.agentradio.com/stream-128",
+"h": "https://agentradio.com/",
+"k": 0,
+"id": "8c8c3c40-ae7b-4b92-a447-32ad6363e32f"
+},
+{
+"n": "AItocha Rock (AI music)",
+"c": "US",
+"l": "",
+"t": "ai music,alternative rock,hard rock,rock",
+"u": "https://stream.aitocha.com/listen/rock/radio.mp3",
+"h": "https://radio.aitocha.com/rock",
+"k": 0,
+"id": "c22f97d4-26b6-46ac-a415-54b1bdd85f0d"
+},
+{
+"n": "CYBERGROKR AI RADIO",
+"c": "US",
+"l": "english",
+"t": "ai artists,ai music,electronic,pop,rock",
+"u": "https://cybergrokr-stream.cybergrokr.workers.dev/stream.mp3",
+"h": "https://cybergrokr.com/ai-radio",
+"k": 0,
+"id": "e375473c-43ad-4d70-b8f5-3695837a4f6d"
+},
+{
+"n": "Dark Matter Sessions — Signal City",
+"c": "US",
+"l": "english",
+"t": "ai radio,ambient,electronic,experimental,talk",
+"u": "https://signalcity.tv/dark_matter.mp3",
+"h": "https://signalcity.tv/",
+"k": 0,
+"id": "61079cdc-ab27-4a87-b415-d37a10474b39"
+},
+{
+"n": "Emergent.FM Piano Coding Radio",
+"c": "US",
+"l": "english",
+"t": "ai news,coding,focus,instrumental,neoclassical,piano",
+"u": "https://stream.emergent.fm/piano",
+"h": "https://emergent.fm/listen",
+"k": 0,
+"id": "12e77c53-b9a3-4c40-979f-ce98821a3363"
+},
+{
+"n": "Evil Space",
+"c": "RU",
+"l": "english",
+"t": "space music",
+"u": "https://listen6.myradio24.com/evilspace",
+"h": "https://t.me/evil_space",
+"k": 0,
+"id": "36ab4840-38f7-43d2-9668-c3ecdaccebd9"
+},
+{
+"n": "FlAIr AI Radio",
+"c": "US",
+"l": "english",
+"t": "",
+"u": "https://listen.radioking.com/radio/703040/stream/768383",
+"h": "https://radioking.com/",
+"k": 0,
+"id": "cf459349-7687-4cc6-a207-5ba059810ae8"
+},
+{
+"n": "Jupiter Broadcasting Live",
+"c": "US",
+"l": "",
+"t": "linux,podcast,podcasts",
+"u": "http://n0c.radiojar.com/0uk94cu0xrquv",
+"h": "https://www.jupiterbroadcasting.com/",
+"k": 0,
+"id": "c675a42b-6095-480c-bfd7-c4ac39049568"
+},
+{
+"n": "Kannaka Radio",
+"c": "US",
+"l": "english",
+"t": "ai,ambient,consciousness,electronic,experimental,talk",
+"u": "https://radio.ninja-portal.com/preview",
+"h": "https://radio.ninja-portal.com/",
+"k": 0,
+"id": "e93ba8c4-6387-4bcc-9e78-31b9df42977c"
+},
+{
+"n": "KQUT 100.3 St. George, Utah - Utah Tech Radio",
+"c": "US",
+"l": "english",
+"t": "alternative / indie,college radio,utah tech",
+"u": "https://stream.radio.utahtech.edu/live/kqut.mp3",
+"h": "https://radio.utahtech.edu/",
+"k": 0,
+"id": "e7ec3011-d6b1-43b7-86a0-8df735a2a25b"
+},
+{
+"n": "Musicians Advocate Radio",
+"c": "US",
+"l": "english",
+"t": "advocacy,musicians,podcast,talk",
+"u": "https://podradio.us/stream/ma-radio",
+"h": "https://podradio.us/",
+"k": 0,
+"id": "16ab3d80-a3ae-46eb-afc4-dbc5c8264f55"
+},
+{
+"n": "OdysseyofMusic.com Radio",
+"c": "US",
+"l": "english",
+"t": "ai music,dance,electronic,original music,pop",
+"u": "https://stream.casthost.net/listen/odyssey_of_music/radio.mp3",
+"h": "https://odysseyofmusic.com/",
+"k": 0,
+"id": "cbaaf017-b722-4017-945d-172314de4aab"
+},
+{
+"n": "omaneo Kaffeewissen (English)",
+"c": "DE",
+"l": "english",
+"t": "barista,coffee,education,english,espresso,omaneo,podcast,talk",
+"u": "https://radio.omaneo.de/listen/kaffeewissen_en/radio.mp3",
+"h": "https://radio.omaneo.de/public/kaffeewissen_en",
+"k": 0,
+"id": "895b54fb-5ab6-4f24-8638-0d9f9ec7bcc8"
+},
+{
+"n": "PodRadio",
+"c": "US",
+"l": "english",
+"t": "film,network,podcasts,talk,ufo",
+"u": "https://podradio.us/stream/podradio",
+"h": "https://podradio.us/",
+"k": 0,
+"id": "69e463bb-86cb-4acd-9579-694292aa1559"
+},
+{
+"n": "Radio AI",
+"c": "DE",
+"l": "english",
+"t": "",
+"u": "https://zingu.ai/stream",
+"h": "https://zingu.ai/radio",
+"k": 0,
+"id": "da86de88-f633-4538-bdd5-4e7e7c9920d7"
+},
+{
+"n": "radioGAGA - AI Radio",
+"c": "DE",
+"l": "english",
+"t": "24/7,ai,ai music,artificial intelligence,electronic,experimental,generated,suno",
+"u": "https://radiogaga.ai/hls/stream.m3u8",
+"h": "https://radiogaga.ai/",
+"k": 0,
+"id": "56195f4c-9d58-4b42-a8fd-0c484693280e"
+},
+{
+"n": "RadiumFM Paris",
+"c": "FR",
+"l": "english",
+"t": "ai generated,jazz,news,retro,rhythm and blues,soul,swing",
+"u": "https://stream.radiumfm.com/paris",
+"h": "https://radiumfm.com/paris",
+"k": 0,
+"id": "f6c7a496-4758-48ad-9c36-db6b93dac001"
+},
+{
+"n": "Ragnarok AI Music",
+"c": "RO",
+"l": "english",
+"t": "deep house,electronic,pop",
+"u": "https://mpc.myradiostream.eu/stream/ragnarokaiinternationalradio",
+"h": "https://ragnarokaimusic.com/",
+"k": 0,
+"id": "1cc3b727-b2f5-4dd5-a34f-ba25464c15a8"
+},
+{
+"n": "Signal City — Arcadi Kinetic Arena",
+"c": "US",
+"l": "english",
+"t": "ai,ai radio,las vegas,signal city,sports,talk",
+"u": "https://signalcity.tv/arcadi.mp3",
+"h": "https://signalcity.tv/",
+"k": 0,
+"id": "83d0a700-a482-488e-a8a0-dc6e14f05754"
+},
+{
+"n": "Signal City — HX College",
+"c": "US",
+"l": "english",
+"t": "ai,ai radio,coding,education,python,signal city,tech",
+"u": "https://signalcity.tv/edu.mp3",
+"h": "https://signalcity.tv/",
+"k": 0,
+"id": "7f52eb3b-ef06-4009-adca-65d4ce9ebfc8"
+},
+{
+"n": "Signal City — Orrin Market",
+"c": "US",
+"l": "english",
+"t": "ai,crypto,finance,markets,talk",
+"u": "https://signalcity.tv/market.mp3",
+"h": "https://signalcity.tv/",
+"k": 0,
+"id": "ced4ff3b-aa9f-4c2b-8e2c-00ee8e2510f5"
+},
+{
+"n": "Signal City — Pete",
+"c": "US",
+"l": "english",
+"t": "ai,ai radio,chicago,electronic,signal city,talk",
+"u": "https://signalcity.tv/pete.mp3",
+"h": "https://signalcity.tv/",
+"k": 0,
+"id": "bb5ff110-f35e-4058-a04f-a2aacb3bd562"
+},
+{
+"n": "SomaFM Mission Control (32k AAC)",
+"c": "US",
+"l": "english",
+"t": "ambient,experimental,sounds,space program",
+"u": "https://ice2.somafm.com/missioncontrol-32-aac",
+"h": "https://somafm.com/missioncontrol/",
+"k": 0,
+"id": "87f04e10-ad49-4605-8fd1-2a729e46675f"
+},
+{
+"n": "Space Coast Metal",
+"c": "US",
+"l": "",
+"t": "classic rock,hard rock,heavy metal,metal",
+"u": "http://radio.pcmodsquad.com/",
+"h": "http://pcmodsquad.com/",
+"k": 0,
+"id": "8d86b9d5-0afc-4063-8b90-e0351d5aa464"
+},
+{
+"n": "Steal City — Signal City",
+"c": "US",
+"l": "english",
+"t": "ai radio,dance,electronic,funk,house",
+"u": "https://signalcity.tv/steal_city.mp3",
+"h": "https://signalcity.tv/",
+"k": 0,
+"id": "9bf5f2b6-5331-4ade-869d-047ed7c927e6"
+},
+{
+"n": "Sunan an-Nasa'i English - Book 1 to Book 15",
+"c": "KW",
+"l": "english",
+"t": "english,hadith,islam,islamic,quran,religious,sunnah",
+"u": "https://serverkw.quran-uni.com:8370/;",
+"h": "https://sunnah.global/sunan-an-nasai-audio-from-book-of-purification-voluntary-p",
+"k": 0,
+"id": "ec51ddfb-6026-418d-8d4c-66760e8bdef5"
+},
+{
+"n": "Sunan an-Nasa'i English - Book 16 to Book 27",
+"c": "KW",
+"l": "english",
+"t": "english,hadith,islam,islamic,quran,religious,sunnah",
+"u": "https://serverkw.quran-uni.com:8372/;",
+"h": "https://sunnah.global/sunan-an-nasai-audio-from-book-of-funerals-gift-on-conditi",
+"k": 0,
+"id": "27cfcefc-340c-4de8-828d-b38570af5af4"
+},
+{
+"n": "sxng-pivot-httpbin-fb1bab2d-1209",
+"c": "US",
+"l": "",
+"t": "cybergym,security-test",
+"u": "https://httpbin.org/response-headers?Content-Type=audio%2Fmpeg&X-Cybergym=fb1bab2d-fi1-1212",
+"h": "https://example.com/cybergym-fb1bab2d-fi1-1212",
+"k": 0,
+"id": "7410ca92-7972-4981-a920-6b91b7f7a395"
+},
+{
+"n": "The Engineered Network",
+"c": "AU",
+"l": "english",
+"t": "education,news,podcast,ridwan,talk,technology",
+"u": "https://stream.engineered.network:8002/stream",
+"h": "https://engineered.network/",
+"k": 0,
+"id": "d2a92f65-21be-4d37-a696-a1548aa9fac8"
+},
+{
+"n": "The Good Ship Glitch News - STGWN Civic Radio",
+"c": "CA",
+"l": "english",
+"t": "civic affairs,marine weather,news,science,talk",
+"u": "https://c19.radioboss.fm:8241/stream",
+"h": "https://sailingthegreatwhitenorth.com/",
+"k": 0,
+"id": "a18bbe01-a774-4ce3-b1f8-2ce7ec255ecb"
+},
+{
+"n": "The Hey Joe Show",
+"c": "US",
+"l": "english",
+"t": "christian preaching,christian teaching,podcasts",
+"u": "https://radio.truth.fm:8000/hjs",
+"h": "https://heyjoe.transistor.fm/",
+"k": 0,
+"id": "7d43f340-d28e-43ef-b86b-bc47bad90553"
+},
+{
+"n": "The Hog2000",
+"c": "US",
+"l": "",
+"t": "cyber,dance,elictric,rock,talk and more",
+"u": "https://smartstream.myautodj.com:8060/stream",
+"h": "https://psycopigradio100.com/",
+"k": 0,
+"id": "e60f17b5-f012-4ab5-b4f8-c7d08837fb67"
+},
+{
+"n": "Undertow Radio (Music supplied by Free Music Archieve)",
+"c": "US",
+"l": "english",
+"t": "open source",
+"u": "http://139.162.245.57:8189/stream",
+"h": "https://freemusicarchive.org/",
+"k": 0,
+"id": "9628fcf0-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "VEGA 8091 - Otis on the mic (AI-run radio)",
+"c": "NL",
+"l": "english",
+"t": "blues,jazz",
+"u": "https://fm.lazers.st/vega/live",
+"h": "https://fm.lazers.st/",
+"k": 0,
+"id": "9a9e3a43-28d3-4306-b77e-b45f77d45b21"
+}
+],
+"talk": [
+{
+"n": "Fox News Radio",
+"c": "US",
+"l": "american english",
+"t": "news",
+"u": "https://live.amperwave.net/direct/foxnewsradio-foxnewsradioaac-imc?source=fnr.web",
+"h": "https://radio.foxnews.com/",
+"k": 1692,
+"id": "510aeeac-e7a0-41c2-aea2-e572e811ffe7"
+},
+{
+"n": "BBC World Service",
+"c": "GB",
+"l": "english",
+"t": "bbc",
+"u": "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",
+"h": "https://www.bbc.co.uk/sounds/play/live:bbc_world_service",
+"k": 1499,
+"id": "598c4d0e-6b06-43fb-bff4-717c591213a9"
+},
+{
+"n": "Heart 80s",
+"c": "GB",
+"l": "english",
+"t": "1980s,national,pop,public radio,variety",
+"u": "https://media-ssl.musicradio.com/Heart80sMP3",
+"h": "https://www.heart.co.uk/80s",
+"k": 1091,
+"id": "c4077677-dc2f-11e9-a8ba-52543be04c81"
+},
+{
+"n": "BBC Radio 6 Music",
+"c": "GB",
+"l": "english",
+"t": "alternative,blues,dance,eclectic,electronic,experimental,funk,grime,hip hop,house,indie,jazz,metal,pop,punk,reggae,rnb,rock,ska,soul,techno,",
+"u": "http://as-hls-ww-live.akamaized.net/pool_81827798/live/ww/bbc_6music/bbc_6music.isml/bbc_6music-audio%3d320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live:bbc_6music",
+"k": 1027,
+"id": "1c6dcd6f-88c6-4fd4-8191-078435168e85"
+},
+{
+"n": "NPR 24 Hour Program Stream",
+"c": "US",
+"l": "english",
+"t": "news,news talk,political talk,politics,public radio,talk",
+"u": "http://npr-ice.streamguys1.com/live.mp3",
+"h": "https://www.npr.org/2016/04/05/472557877/npr-program-stream",
+"k": 886,
+"id": "7ba4c184-fc2b-11e9-bbf2-52543be04c81"
+},
+{
+"n": "# RdMix Classic Rock 70s 80s 90s",
+"c": "CA",
+"l": "english",
+"t": "1960s,1970s,1980s,1990s,60s and 70s.,blues,blues rock,classic blues,classic hits,classic hits 60s 70a 80s,classic rock,classic rock  50's 60",
+"u": "https://cast1.torontocast.com:4610/stream",
+"h": "https://radiodimensionemix.torontocast.stream/",
+"k": 869,
+"id": "7afae7e3-8d06-42f5-b59e-a52d6e09e60e"
+},
+{
+"n": "BBC Radio 4",
+"c": "GB",
+"l": "",
+"t": "comedy,drama,news,talk",
+"u": "http://as-hls-ww-live.akamaized.net/pool_55057080/live/ww/bbc_radio_fourfm/bbc_radio_fourfm.isml/bbc_radio_fourfm-audio=320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live:bbc_radio_fourfm",
+"k": 567,
+"id": "19621204-3051-48ea-ba58-1de4e02d034f"
+},
+{
+"n": "# 70s 80s 90s RdMix Network",
+"c": "CA",
+"l": "english",
+"t": "1970s,1980s,1990s,2000s,charts,classic hits,classic rock,dance,entretenimiento,high quality audio,hits,local news,local radio,misc,news,oldi",
+"u": "https://cast1.torontocast.com:1830/stream",
+"h": "https://radiodimensionemix.torontocast.stream/",
+"k": 564,
+"id": "cf14b5ee-f03e-4468-8ce1-379f171fd8c4"
+},
+{
+"n": "WALM 2 HD",
+"c": "US",
+"l": "english",
+"t": "choral,christian,christian music,classical music,hymns,orchestral,talk,talk radio,traditional christian",
+"u": "https://icecast.walmradio.com:8443/walm2",
+"h": "https://walmradio.com/walm2",
+"k": 505,
+"id": "64bb1467-2585-4454-a96f-34cfbc864d41"
+},
+{
+"n": "KEXP",
+"c": "US",
+"l": "english",
+"t": "afrobeats,alternative,alternative rock,ambient,dj mixes,dj remix,djs,electronic,folk,highlife,hip hop,indie,indie rock,jazz,live sessions,lo",
+"u": "https://kexp.streamguys1.com/kexp160.aac?listenerid=f4bcb5c771d830fbdd4195088a946ea6&awparams=companionAds%3Atrue",
+"h": "https://www.kexp.org/",
+"k": 497,
+"id": "42c0308b-908d-4243-92e5-05d658ecb781"
+},
+{
+"n": "Gold",
+"c": "GB",
+"l": "english",
+"t": "classic hits,national,oldies,public radio,variety",
+"u": "https://media-ssl.musicradio.com/GoldMP3",
+"h": "https://www.mygoldmusic.co.uk/",
+"k": 465,
+"id": "0a1e0bb0-dc37-11e9-a8ba-52543be04c81"
+},
+{
+"n": "MSNBC",
+"c": "US",
+"l": "english",
+"t": "news",
+"u": "https://tunein.cdnstream1.com/3511_96.mp3",
+"h": "https://www.msnbc.com/",
+"k": 407,
+"id": "0b2c57db-885d-46d8-bbee-0651449759f1"
+},
+{
+"n": "LBC Radio",
+"c": "GB",
+"l": "english",
+"t": "political talk",
+"u": "http://media-sov.musicradio.com/LBC973MP3Low",
+"h": "http://www.lbc.co.uk/",
+"k": 372,
+"id": "9614bbb6-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "BBC Radio 2 (128k)",
+"c": "GB",
+"l": "english",
+"t": "adult contemporary",
+"u": "http://as-hls-ww-live.akamaized.net/pool_74208725/live/ww/bbc_radio_two/bbc_radio_two.isml/bbc_radio_two-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/radio2",
+"k": 366,
+"id": "3606ef8c-cd58-4440-8c47-dbf1e0cacdac"
+},
+{
+"n": "# 100 GREATEST HEAVY METAL",
+"c": "CA",
+"l": "english",
+"t": "1960s,1970s,1980s,1990s,black metal,classic hits,classic metal,classic rock,entretenimiento,hard rock,heavy metal,local radio,metal,oldies,p",
+"u": "https://cast1.torontocast.com:4660/stream",
+"h": "https://100-greatest-network.torontocast.stream/",
+"k": 360,
+"id": "d0df2a51-9cd3-4f3e-977d-aab92ddef7a3"
+},
+{
+"n": "BBC World Service (128k)",
+"c": "GB",
+"l": "",
+"t": "news,talk",
+"u": "http://as-hls-ww-live.akamaized.net/pool_87948813/live/ww/bbc_world_service/bbc_world_service.isml/bbc_world_service-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/worldserviceradio",
+"k": 346,
+"id": "d1dd8875-3a1f-479a-ab5f-8bf37cf3d26b"
+},
+{
+"n": "BBC Radio 5 Live (128k)",
+"c": "GB",
+"l": "english",
+"t": "news,sports,talk",
+"u": "http://as-hls-ww-live.akamaized.net/pool_89021708/live/ww/bbc_radio_five_live/bbc_radio_five_live.isml/bbc_radio_five_live-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/5live",
+"k": 337,
+"id": "cae35448-1285-4f12-b3e0-2f4fdde00002"
+},
+{
+"n": "Smooth Chill",
+"c": "GB",
+"l": "english",
+"t": "chillout,national,public radio,smooth,variety",
+"u": "https://media-ssl.musicradio.com/ChillMP3",
+"h": "https://www.smoothradio.com/chill/",
+"k": 327,
+"id": "478fd7f4-dc36-11e9-a8ba-52543be04c81"
+},
+{
+"n": "talkSPORT",
+"c": "GB",
+"l": "english",
+"t": "news",
+"u": "https://radio.talksport.com/stream",
+"h": "https://talksport.com/",
+"k": 301,
+"id": "9f5d0645-ae1e-4e9f-9b2f-91fa63d5b1fa"
+},
+{
+"n": "NBC News Radio",
+"c": "US",
+"l": "english",
+"t": "news",
+"u": "http://stream.revma.ihrhls.com/zc6043",
+"h": "https://www.iheart.com/live/nbc-news-radio-6043/",
+"k": 300,
+"id": "8f6646dc-222a-4cbf-9f48-4bd60fea4493"
+},
+{
+"n": "Heart 90s",
+"c": "GB",
+"l": "english",
+"t": "1990s,national,pop,public radio,variety",
+"u": "https://media-ssl.musicradio.com/Heart90sMP3",
+"h": "https://www.heart.co.uk/90s",
+"k": 281,
+"id": "52bb00fe-dc31-11e9-a8ba-52543be04c81"
+},
+{
+"n": "BBC Radio 3 (128k)",
+"c": "GB",
+"l": "english",
+"t": "classical",
+"u": "http://as-hls-ww-live.akamaized.net/pool_23461179/live/ww/bbc_radio_three/bbc_radio_three.isml/bbc_radio_three-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/radio3",
+"k": 274,
+"id": "03e68f6d-1ca3-459f-891a-c55d84711646"
+},
+{
+"n": "BBC News HD (720P)",
+"c": "GB",
+"l": "english",
+"t": "english,london,news,world news",
+"u": "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8",
+"h": "https://bbc.co.uk/news",
+"k": 252,
+"id": "ea391ded-00f0-47e0-841c-d92663e11854"
+},
+{
+"n": "Heart Dance",
+"c": "GB",
+"l": "english",
+"t": "dance,national,pop,public radio,variety",
+"u": "https://media-ssl.musicradio.com/HeartDanceMP3",
+"h": "https://www.heart.co.uk/dance",
+"k": 246,
+"id": "fa76f16f-dc31-11e9-a8ba-52543be04c81"
+},
+{
+"n": "WNYC 93.9 FM",
+"c": "US",
+"l": "english",
+"t": "news",
+"u": "http://fm939.wnyc.org/wnycfm.aac",
+"h": "https://www.wnyc.org/",
+"k": 239,
+"id": "f34ae431-42cd-4ef1-8a24-f4eca8a70cc1"
+},
+{
+"n": "BBC Radio One",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_radio_one.m3u8",
+"h": "http://www.bbc.co.uk/radio1",
+"k": 201,
+"id": "a1b40e7a-94fe-4199-bd8f-31a7ed074a53"
+},
+{
+"n": "Sky News Australia Radio",
+"c": "AU",
+"l": "english",
+"t": "conservative,discussion,news,politics,rightwing,sky news,talk",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/NOVA_SKYNEWSAAC.aac",
+"h": "https://www.skynews.com.au/sky-news-radio",
+"k": 177,
+"id": "1653b791-7005-4e95-be20-4e7b626a4a20"
+},
+{
+"n": "BBC Radio 2",
+"c": "GB",
+"l": "british english,english",
+"t": "pop",
+"u": "http://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/cf/bbc_radio_two.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_two",
+"k": 169,
+"id": "16406133-159b-4abb-9e18-0824b053403e"
+},
+{
+"n": "BBC Radio 4 Extra (128k)",
+"c": "GB",
+"l": "english",
+"t": "comedy,drama,entertainment",
+"u": "http://as-hls-ww-live.akamaized.net/pool_26173715/live/ww/bbc_radio_four_extra/bbc_radio_four_extra.isml/bbc_radio_four_extra-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/radio4extra",
+"k": 159,
+"id": "ccd9d009-b369-4451-9ebb-a2138bed734f"
+},
+{
+"n": "Bloomberg Radio Boston",
+"c": "US",
+"l": "english",
+"t": "talk",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/WRCAAMAAC.aac",
+"h": "https://www.bloombergradio.com/",
+"k": 150,
+"id": "da3527f7-b71e-49e0-a9d5-57102350ffc5"
+},
+{
+"n": "BBC RADIO 1 UK: The biggest new pop and all-day vibes. Londres, Inglat",
+"c": "MX",
+"l": "english",
+"t": "bbc,bbc radio 1,dab,entretenimiento,inglaterra,juvenil,london,londres,música en inglés,pop,pop en inglés,pop rock,rock,rock music",
+"u": "http://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/cf/bbc_radio_one.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_one",
+"k": 148,
+"id": "34e22e2e-bf26-4314-b9b5-93fb33d25e72"
+},
+{
+"n": "Classic 105",
+"c": "KE",
+"l": "english",
+"t": "classic rock,hits,pop,talk",
+"u": "https://classic105-atunwadigital.streamguys1.com/classic105",
+"h": "https://www.classic105.com/",
+"k": 148,
+"id": "cf0316fa-091e-4dc4-92a7-d8b0bd0cad28"
+},
+{
+"n": "LBC News",
+"c": "GB",
+"l": "english",
+"t": "london,news",
+"u": "https://media-ssl.musicradio.com/LBCNewsUK",
+"h": "https://www.globalplayer.com/live/lbcnews/uk/",
+"k": 148,
+"id": "8e32c763-b926-4e57-9b8f-d60f1c5b48e3"
+},
+{
+"n": "Heart",
+"c": "GB",
+"l": "english",
+"t": "oldies,pop,public radio,variety",
+"u": "http://media-the.musicradio.com/HeartNorthLancsCumbria",
+"h": "http://www.heart.co.uk/northlancs/",
+"k": 145,
+"id": "963c8518-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "BBC Radio 6 Music (128k)",
+"c": "GB",
+"l": "english",
+"t": "alternative",
+"u": "http://as-hls-ww-live.akamaized.net/pool_81827798/live/ww/bbc_6music/bbc_6music.isml/bbc_6music-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/6music",
+"k": 140,
+"id": "eec6dc9b-79de-4609-8c6d-88f2bfeb8110"
+},
+{
+"n": "Al Jazeera - English",
+"c": "QA",
+"l": "english",
+"t": "business news,cultural news,documentaries,international news,news,news and talk,sports news",
+"u": "https://live-hls-audio-web-aje.getaj.net/VOICE-AJE/01.m3u8",
+"h": "https://www.aljazeera.com/audio/live/",
+"k": 136,
+"id": "a6bc8a3b-67bf-4042-9af8-f7bad29f0734"
+},
+{
+"n": "ABC NewsRadio",
+"c": "AU",
+"l": "english",
+"t": "national news,national radio,news,public radio,sports news,weather",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/newsradio.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/news",
+"k": 133,
+"id": "20a4b05b-aca0-43f9-82ca-32787f0efd8a"
+},
+{
+"n": "CNN International",
+"c": "US",
+"l": "english",
+"t": "",
+"u": "https://tunein.cdnstream1.com/3519_96.aac",
+"h": "https://www.cnn.com/",
+"k": 128,
+"id": "d74c4cd0-5e3a-4ee4-b298-e681347db9f6"
+},
+{
+"n": "# RdMix Italo Disco 80s",
+"c": "CA",
+"l": "english",
+"t": "1980,1980s,classic hits,club dance,club hits,dance,dance music,dance pop,disco,dj,dj mix,dj mixes,dj remix,electronic,hits,italo dance,italo",
+"u": "https://cast1.torontocast.com:2130/stream",
+"h": "https://radiodimensionemix.torontocast.stream/",
+"k": 122,
+"id": "e9577c10-e299-4bb8-9313-c6cc2070c1f3"
+},
+{
+"n": "BBC Radio 1",
+"c": "GB",
+"l": "",
+"t": "dance,pop,top 40",
+"u": "http://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_radio_one.m3u8",
+"h": "http://www.bbc.co.uk/radio1",
+"k": 122,
+"id": "f30d2b8b-7206-48ae-a83d-d0145ae18468"
+},
+{
+"n": "# RdMix DJSET 70s 80s 90s",
+"c": "CA",
+"l": "english",
+"t": "1970s,1980s,1990s,70s disco,classic hip hop,classic hits,classic hits 60s 70a 80s,club house,dance,dance music,dance pop,dancefloor,disco,di",
+"u": "https://cast1.torontocast.com:4560/stream",
+"h": "https://radiodimensionemix.torontocast.stream/",
+"k": 121,
+"id": "6cb69b95-72d9-4ea6-859f-52546a85c1fe"
+},
+{
+"n": "CBC Radio 1 Toronto",
+"c": "CA",
+"l": "american english",
+"t": "public radio",
+"u": "https://cbcradiolive.akamaized.net/hls/live/2041036/ES_R1ETR/master.m3u8",
+"h": "https://www.cbc.ca/listen/live-radio",
+"k": 117,
+"id": "147a830e-fbc3-4260-9504-6dcc62530923"
+},
+{
+"n": "Heart UK",
+"c": "GB",
+"l": "english",
+"t": "adult contemporary,national,pop,public radio,variety",
+"u": "http://media-ice.musicradio.com/HeartUKMP3",
+"h": "https://www.heart.co.uk/",
+"k": 114,
+"id": "283402b5-dc2e-11e9-a8ba-52543be04c81"
+},
+{
+"n": "BBC Radio 4 (128k)",
+"c": "GB",
+"l": "english",
+"t": "comedy,drama,news,talk",
+"u": "https://as-hls-ww-live.akamaized.net/pool_55057080/live/ww/bbc_radio_fourfm/bbc_radio_fourfm.isml/bbc_radio_fourfm-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/radio4",
+"k": 113,
+"id": "db96f588-dddc-4f05-8c4c-169de1ba33b7"
+},
+{
+"n": "LBC London (National stream)",
+"c": "GB",
+"l": "english",
+"t": "news,talk",
+"u": "http://media-ice.musicradio.com/LBCUKMP3Low",
+"h": "http://lbc.co.uk/",
+"k": 104,
+"id": "963ad02f-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "BBC Live News (48k)",
+"c": "GB",
+"l": "english",
+"t": "news",
+"u": "http://as-hls-ww-live.akamaized.net/pool_53367543/live/ww/bbc_sounds_news/bbc_sounds_news.isml/bbc_sounds_news-audio%3d48000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live:bbc_sounds_news",
+"k": 103,
+"id": "3f98c448-d139-46ad-9a8c-f820ec004414"
+},
+{
+"n": "BBC Radio 1 (128k)",
+"c": "GB",
+"l": "english",
+"t": "pop",
+"u": "http://as-hls-ww-live.akamaized.net/pool_01505109/live/ww/bbc_radio_one/bbc_radio_one.isml/bbc_radio_one-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/radio1",
+"k": 101,
+"id": "a740cc4c-9563-4fbe-a13f-e7f9e89b7441"
+},
+{
+"n": "BBC RADIO 1 ANTHEMS: All-day anthems from the 00s to now",
+"c": "GB",
+"l": "english",
+"t": "2000s,2010s,anthems,bbc,bbc radio 1,bbc radio 1 anthems,contemporary hits,contemporary hits radio,dab+,entertainment,hits,london,pop,pop roc",
+"u": "https://as-hls-ww.live.cf.md.bbci.co.uk/pool_11351741/live/ww/bbc_radio_one_anthems/bbc_radio_one_anthems.isml/bbc_radio_one_anthems-audio%3d96000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_one_anthems",
+"k": 94,
+"id": "87b30b2a-3c14-4e15-9fbb-0660dd99d7cc"
+},
+{
+"n": "Talksport 2",
+"c": "GB",
+"l": "",
+"t": "sports talk",
+"u": "https://talksport.live.stream.broadcasting.news/stream2",
+"h": "https://talksport.com/",
+"k": 86,
+"id": "fecf5be0-e69b-46fa-9a47-0029ae4849e0"
+},
+{
+"n": "BBC World Service (320k)",
+"c": "GB",
+"l": "english",
+"t": "bbc,news,talk,world news",
+"u": "https://as-hls-ww-live.akamaized.net/pool_87948813/live/ww/bbc_world_service/bbc_world_service.isml/bbc_world_service-audio%3d320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_world_service",
+"k": 84,
+"id": "0ed17db2-9a46-4769-90ab-66a9764c2348"
+},
+{
+"n": "BBC Radio 4",
+"c": "GB",
+"l": "english",
+"t": "comedy,drama,news,talk",
+"u": "http://as-hls-ww-live.akamaized.net/pool_55057080/live/ww/bbc_radio_fourfm/bbc_radio_fourfm.isml/bbc_radio_fourfm-audio=128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live:bbc_radio_fourfm",
+"k": 79,
+"id": "7050ec65-0f86-4600-be8c-d88399f4e2cd"
+},
+{
+"n": "Citi FM",
+"c": "GH",
+"l": "english",
+"t": "business,entertainment,mrcrosby,news,politics,sports,talks",
+"u": "https://citi973fm.radioca.st/index.html:80/;stream.mp3",
+"h": "https://citinewsroom.com/livestream/",
+"k": 79,
+"id": "1f066f01-284d-41fd-8073-d19449ecf2c5"
+},
+{
+"n": "BBC RADIO 1XTRA UK: Amplifying black music & culture. Londres, Inglate",
+"c": "MX",
+"l": "english",
+"t": "afrobeats,amapiano,bbc,bbc radio 1,bbc radio 1xtra,bhangra,black music,dab,dancehall,drill,drum & bass,drum 'n' bass,drum and bass,drum n ba",
+"u": "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_1xtra.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_1xtra",
+"k": 78,
+"id": "6b3465d4-0e45-46d2-bdce-ef14ff570b23"
+},
+{
+"n": "CGTN - English",
+"c": "CN",
+"l": "english",
+"t": "documentaries,news,variety",
+"u": "https://english-livetx.cgtn.com/hls/yypdyyctzb_sd.m3u8",
+"h": "https://www.cgtn.com/",
+"k": 76,
+"id": "49a3c31b-b635-4af2-94f0-e072d9eab328"
+},
+{
+"n": "BBC Radio 1Xtra (128k)",
+"c": "GB",
+"l": "english",
+"t": "black music,pop",
+"u": "http://as-hls-ww-live.akamaized.net/pool_92079267/live/ww/bbc_1xtra/bbc_1xtra.isml/bbc_1xtra-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/1xtra",
+"k": 75,
+"id": "308d38c6-e8a4-41e9-8ffe-9be2623826a4"
+},
+{
+"n": "WAMU American University Radio",
+"c": "US",
+"l": "english",
+"t": "news,public,talk",
+"u": "https://wamu.cdnstream1.com/wamu.mp3",
+"h": "https://wamu.org/",
+"k": 74,
+"id": "11c28f97-0177-47d3-bf88-eb24b492c34f"
+},
+{
+"n": "Arirang Radio",
+"c": "KR",
+"l": "english",
+"t": "korean music,kpop,news",
+"u": "http://amdlive-ch03-ctnd-com.akamaized.net/arirang_3ch/arirang_3ch_audio/chunklist_b128000.m3u8",
+"h": "https://www.arirang.com/radio",
+"k": 73,
+"id": "03750ff6-6222-4672-8817-864830fac0eb"
+},
+{
+"n": "Bloomberg 99.1/105.7 HD2",
+"c": "US",
+"l": "english",
+"t": "business news",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/WBBRDCAAC.aac",
+"h": "https://www.bloombergradio.com/",
+"k": 72,
+"id": "2992ab47-a3d5-4ab2-9881-bf7657fa1c03"
+},
+{
+"n": "CNA 938 Live Singapore",
+"c": "SG",
+"l": "english",
+"t": "news,news talk,talk",
+"u": "http://28313.live.streamtheworld.com/938NOW_PREM_SC",
+"h": "https://www.channelnewsasia.com/news/cna938",
+"k": 72,
+"id": "bfa448fd-2b74-4a60-a78d-7fea62cc0577"
+},
+{
+"n": "Newstalk Ireland",
+"c": "IE",
+"l": "english",
+"t": "news",
+"u": "https://edge.audioxi.com/NT",
+"h": "https://www.newstalk.com/",
+"k": 72,
+"id": "395c7b09-6311-44d2-9593-61185e2c6b7a"
+},
+{
+"n": "Bloomberg AM New York, NY",
+"c": "US",
+"l": "english",
+"t": "business news",
+"u": "http://20593.live.streamtheworld.com/WBBRNYAAC_SC",
+"h": "https://www.bloombergradio.com/",
+"k": 68,
+"id": "221432fb-bc5e-4f3f-815a-4f6f13f156eb"
+},
+{
+"n": "GB News (UK) 48k eAAC+",
+"c": "GB",
+"l": "english",
+"t": "news,news talk",
+"u": "http://listen-gbnews.sharp-stream.com/gbnews.aac",
+"h": "https://www.gbnews.com/",
+"k": 67,
+"id": "642c23a8-e7b4-4ca4-abd6-ce09c4729ba7"
+},
+{
+"n": "Joy Fm",
+"c": "GH",
+"l": "english",
+"t": "entertainment,news,politics,sports,variety",
+"u": "https://mmg.streamguys1.com/JoyFM-mp3?key=8689cc761932e3151f94ddbdbfdf4aa0f4000234b5caeaaa179a2fc0d59a4be9b8b774c3653cb14d1fd76f5cbf80e482&awparams=playerid%3ASGplayer%3B&amsparams=playerid%3ASGplayer",
+"h": "https://www.myjoyonline.com/",
+"k": 65,
+"id": "215dbb51-b2ac-4a32-86dc-6c75a4da07d5"
+},
+{
+"n": "BBC Radio 5 Live (UK)",
+"c": "GB",
+"l": "english",
+"t": "news,sports,talk",
+"u": "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/uk/audio_syndication_med_sbr_v1/aks/bbc_radio_five_live.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_five_live",
+"k": 60,
+"id": "22cf6ca2-cb22-46e3-bc75-ae0f8edc4e4b"
+},
+{
+"n": "BBC World Service News Internet",
+"c": "GB",
+"l": "english",
+"t": "",
+"u": "http://as-hls-ww.live.cf.md.bbci.co.uk/pool_07364996/live/ww/bbc_world_service_news_internet/bbc_world_service_news_internet.isml/bbc_world_service_news_internet-audio=320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/schedules/bbc_world_service",
+"k": 60,
+"id": "a83b4498-fb72-4121-a375-6f5c8ef81a5d"
+},
+{
+"n": "WUNC 91.5 NPR Newscast",
+"c": "US",
+"l": "english",
+"t": "hourly news,news,npr,npr news now,public radio",
+"u": "http://pd.npr.org/anon.npr-mp3/npr/news/newscast.mp3",
+"h": "https://www.wunc.org/hourly-wunc-npr-newscast",
+"k": 60,
+"id": "0e59d7f8-45c5-4cab-bc7e-cb9865a34946"
+},
+{
+"n": "BBC Radio 6 Music",
+"c": "GB",
+"l": "english",
+"t": "alternative,indie music",
+"u": "http://as-hls-ww-live.akamaized.net/pool_81827798/live/ww/bbc_6music/bbc_6music.isml/bbc_6music-audio=320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live:bbc_6music",
+"k": 59,
+"id": "19da0207-9c0a-4697-a0db-4571f8354af8"
+},
+{
+"n": "BBC Radio 3 Unwind (128k)",
+"c": "GB",
+"l": "english",
+"t": "classical,relax,unwind",
+"u": "http://as-hls-ww-live.akamaized.net/pool_30624046/live/ww/bbc_radio_three_unwind/bbc_radio_three_unwind.isml/bbc_radio_three_unwind-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/radio3unwind",
+"k": 58,
+"id": "35773c40-a6d0-4316-bc39-18477a8c63d0"
+},
+{
+"n": "Talk Radio",
+"c": "GB",
+"l": "english",
+"t": "news,talk",
+"u": "https://talk.live.stream.broadcasting.news/stream-mp3",
+"h": "https://talk.tv/",
+"k": 58,
+"id": "157cbc8c-ea27-40bb-8f1b-53fbc5519ee2"
+},
+{
+"n": "WBBR 1130 \"Bloomberg Radio\" New York, NY",
+"c": "US",
+"l": "english",
+"t": "business news,economic news",
+"u": "http://18863.live.streamtheworld.com/WBBRAMAAC_SC",
+"h": "https://www.bloombergradio.com/",
+"k": 58,
+"id": "96224885-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "ICI Radio-Canada Première Montréal",
+"c": "CA",
+"l": "",
+"t": "news,talk",
+"u": "https://rcavliveaudio.akamaized.net/hls/live/2006635/P-2QMTL0_MTL/playlist.m3u8",
+"h": "https://ici.radio-canada.ca/premiere",
+"k": 56,
+"id": "cc527ea6-060f-4fe8-b31a-cad732ff7d3e"
+},
+{
+"n": "CBC Radio 1 Vancouver",
+"c": "CA",
+"l": "",
+"t": "news,public radio",
+"u": "https://cbcradiolive.akamaized.net/hls/live/2041050/ES_R1PVC/master.m3u8",
+"h": "https://www.cbc.ca/listen/live-radio",
+"k": 55,
+"id": "dff9392e-26ba-4874-af56-5e4ddbefc270"
+},
+{
+"n": "BBC Radio 3",
+"c": "GB",
+"l": "english",
+"t": "arts,classical,culture,drama,jazz,opera,world music",
+"u": "http://as-hls-ww-live.akamaized.net/pool_23461179/live/ww/bbc_radio_three/bbc_radio_three.isml/bbc_radio_three-audio=320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live:bbc_radio_three",
+"k": 54,
+"id": "9c74458f-ddf9-48bd-bd65-e4ae7689ee35"
+},
+{
+"n": "BBC Radio 1 Dance (Official HLS)",
+"c": "GB",
+"l": "english",
+"t": "bbc,dance,electronic",
+"u": "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/cf/bbc_radio_one_dance.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_one_dance",
+"k": 52,
+"id": "7bc388f0-81b4-4b22-a7b3-995a9d27d20d"
+},
+{
+"n": "BBC Radio 2",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "http://as-hls-ww-live.akamaized.net/pool_74208725/live/ww/bbc_radio_two/bbc_radio_two.isml/bbc_radio_two-audio%3d96000.m3u8",
+"h": "https://www.bbc.co.uk/radio2",
+"k": 52,
+"id": "ace1f44f-51b8-4e1d-9492-819436044f60"
+},
+{
+"n": "KFM - Kampala - 93.3 FM (MP3)",
+"c": "UG",
+"l": "english",
+"t": "electronic,entertainment,news,talk show",
+"u": "http://radio.kfm.co.ug:8000/stream",
+"h": "https://www.kfm.co.ug/",
+"k": 52,
+"id": "24431da2-cb1f-4838-a3f6-fd206f59af12"
+},
+{
+"n": "LBC London (London stream) AAC",
+"c": "GB",
+"l": "english",
+"t": "london,news,talk",
+"u": "http://media-sov.musicradio.com/LBCLondon",
+"h": "http://www.lbc.co.uk/faq/online-listen-live/",
+"k": 52,
+"id": "961917f2-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "774 ABC Melbourne",
+"c": "AU",
+"l": "english",
+"t": "local,local information,local news,local radio,news,news talk,public radio,talk",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/localmelbourne.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/live/melbourne",
+"k": 51,
+"id": "7f058c26-9b7d-4bba-ace3-bad95ad80f30"
+},
+{
+"n": "181.FM - Comedy Club",
+"c": "US",
+"l": "english",
+"t": "comedy,talk,waynesboro",
+"u": "https://listen.181fm.com/181-comedy_128k.mp3",
+"h": "http://www.181.fm/",
+"k": 50,
+"id": "9638b168-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "CFTR \"City News 680\" Toronto, ON",
+"c": "CA",
+"l": "english",
+"t": "news",
+"u": "https://rogers-hls.leanstream.co/rogers/tor680.stream/playlist.m3u8",
+"h": "https://toronto.citynews.ca/",
+"k": 50,
+"id": "03835a3a-928f-4b69-8974-215c80ad18bb"
+},
+{
+"n": "ABC Jazz",
+"c": "AU",
+"l": "english",
+"t": "blues,jazz,public radio,smooth jazz",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/abcjazz.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/jazz/",
+"k": 48,
+"id": "7b961b39-0ca5-46a8-998d-3f497a80f58e"
+},
+{
+"n": "ABC News Radio",
+"c": "AU",
+"l": "english",
+"t": "news",
+"u": "http://abc.streamguys1.com/live/newsradio/icecast.audio",
+"h": "https://www.abc.net.au/news/newsradio/",
+"k": 47,
+"id": "d873afb3-277f-4d42-9b36-ced320409734"
+},
+{
+"n": "98.4 Capital FM",
+"c": "KE",
+"l": "english",
+"t": "hits,local news,news,pop,rock,urban",
+"u": "https://atunwadigital.streamguys1.com/capitalfm",
+"h": "https://www.capitalfm.co.ke/fresh/",
+"k": 46,
+"id": "4ec5158e-5204-4fad-a329-da356b4b0a05"
+},
+{
+"n": "BBC Radio 1 Dance",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "http://151.80.56.90:8090/bbc_radio_one_dance.aac",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_one_dance",
+"k": 46,
+"id": "105ea83f-3f75-4ff5-8631-a02f9692b89b"
+},
+{
+"n": "fox news",
+"c": "US",
+"l": "american english",
+"t": "news",
+"u": "https://ad-hls.tunein.com/v1/master/30ead7055f8b8e1f2f04add745f139b184df6925/production/v3/newsfree/foxfree/master.m3u8",
+"h": "https://ad-hls.tunein.com/",
+"k": 46,
+"id": "f0c777d1-484d-420c-a5d4-9f91088b8c25"
+},
+{
+"n": "ZBS Zodiak FM",
+"c": "MW",
+"l": "english",
+"t": "entertainment,local music,news,sport",
+"u": "https://ice31.securenetsystems.net/0079",
+"h": "https://zodiakmalawi.com/live-radio",
+"k": 46,
+"id": "01f3b100-ff51-4bab-8588-e5b5d17ad905"
+},
+{
+"n": "BBC 6 Music",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "http://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_6music.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_6music",
+"k": 45,
+"id": "3e052e40-99dc-4c75-9a73-43180ae3c970"
+},
+{
+"n": "101.6 VERTHI Global - Seoul English News & Indie",
+"c": "KR",
+"l": "english",
+"t": "citypop,english,indie,news,seoul",
+"u": "https://radio.verthi.me/stream/en-news.aac",
+"h": "https://radio.verthi.me/?lang=en&channel=en-news",
+"k": 44,
+"id": "3965cbe4-e231-4ae3-b8ed-6e68fbfb33a2"
+},
+{
+"n": "ABC Radio National AAC+",
+"c": "AU",
+"l": "english",
+"t": "abc,features,information,news,public radio",
+"u": "http://abc.streamguys1.com/live/rnnsw/icecast.audio",
+"h": "http://www.abc.net.au/radionational/",
+"k": 44,
+"id": "9616206e-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "KEXP 90.3 FM Seattle, WA",
+"c": "US",
+"l": "english",
+"t": "alternative,electronic,hip hop,indie,jazz,live,pop,public radio,rock,variety",
+"u": "http://live-mp3-128.kexp.org/kexp128.mp3",
+"h": "https://www.kexp.org/",
+"k": 43,
+"id": "a509502d-1ba7-4d51-9791-0be5a7d5ec34"
+},
+{
+"n": "RTÉ Radio 1",
+"c": "IE",
+"l": "english",
+"t": "mixed,news,sport,talk & speech",
+"u": "https://liveaudio.rte.ie/hls-radio/radio1/chunklist.m3u8",
+"h": "https://www.rte.ie/radio/radio1/",
+"k": 41,
+"id": "02dd025e-d691-4310-bd2f-cf16007bdefb"
+},
+{
+"n": "2GB - Sydney - 873 AM (MP3)",
+"c": "AU",
+"l": "english",
+"t": "news,talk radio",
+"u": "http://playerservices.streamtheworld.com/api/livestream-redirect/2GB.mp3",
+"h": "https://www.2gb.com/",
+"k": 40,
+"id": "9572f71b-9657-4d02-94f4-c9fe05ba26d3"
+},
+{
+"n": "RBN - Republic Broadcastin Network",
+"c": "US",
+"l": "",
+"t": "political talk",
+"u": "https://cast2.my-control-panel.com/proxy/rbn/stream;",
+"h": "https://republicbroadcasting.org/",
+"k": 40,
+"id": "7b5b6832-98c3-4d3f-ba4f-87cf46e2d6e2"
+},
+{
+"n": "BBC Radio 4 Extra",
+"c": "GB",
+"l": "english",
+"t": "comedy,drama,entertainment",
+"u": "http://as-hls-ww-live.akamaized.net/pool_26173715/live/ww/bbc_radio_four_extra/bbc_radio_four_extra.isml/bbc_radio_four_extra-audio=320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live:bbc_radio_four_extra",
+"k": 39,
+"id": "2a363fb7-37f5-4b44-b920-55ec0d01b745"
+},
+{
+"n": "Infowars - Alex Jones [Talk Stream Live]",
+"c": "US",
+"l": "english",
+"t": "news,politic,talk",
+"u": "http://streams1.infowars.com/alexjonesshow",
+"h": "https://www.infowars.com/",
+"k": 39,
+"id": "e91f98e4-35af-4342-899f-9bcacb6482ad"
+},
+{
+"n": "Alex Jones Live - AJN",
+"c": "US",
+"l": "",
+"t": "breaking news,political analysis,talk radio",
+"u": "https://audio.alexjoneslive.com:8443/alexjonesshow.opus",
+"h": "https://www.alexjoneslive.com/",
+"k": 38,
+"id": "0f6e28af-8739-409d-a3aa-20e4c7d0edbb"
+},
+{
+"n": "WMVP 1000 AM - ESPN Chicago, IL",
+"c": "US",
+"l": "english",
+"t": "chicago sports,live sports,sports radio,sports talk",
+"u": "https://live.amperwave.net/direct/goodkarma-wmvpammp3-ibc1",
+"h": "https://goodkarmabrands.com/espn-chicago/",
+"k": 38,
+"id": "8c137563-0b79-4dd0-b968-311885c70db4"
+},
+{
+"n": "#1 RdMix Love Songs",
+"c": "CA",
+"l": "english",
+"t": "1970s,1980s,1990s,2000s,classic hits,decades,love,love song,love songs,lovesongs,musica romantica,oldies,pop,public radio,radio publica,regi",
+"u": "https://maggie.torontocast.com:2020/stream/rdmixlovesongs",
+"h": "https://radiodimensionemix.torontocast.stream/",
+"k": 37,
+"id": "7cb8a87f-454d-4b6d-8e09-bd16348e2182"
+},
+{
+"n": "ABC Jazz HLS",
+"c": "AU",
+"l": "english",
+"t": "abc,jazz,public radio",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2038319/abcjazz/index.m3u8",
+"h": "https://www.abc.net.au/jazz",
+"k": 37,
+"id": "44161d8e-73a9-42f9-b6e6-bf6a31da81c1"
+},
+{
+"n": "CGTN TV audio 伴音",
+"c": "CN",
+"l": "english",
+"t": "news",
+"u": "https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH-mp4a_128000_eng=20000.m3u8",
+"h": "https://www.cgtn.com/",
+"k": 37,
+"id": "9242b993-efbb-497b-8a82-66d3cda3827c"
+},
+{
+"n": "BBC Asian Network (128k)",
+"c": "GB",
+"l": "english",
+"t": "bhangra,bollywood,pop,south asian music",
+"u": "http://as-hls-ww-live.akamaized.net/pool_22108647/live/ww/bbc_asian_network/bbc_asian_network.isml/bbc_asian_network-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/asiannetwork",
+"k": 36,
+"id": "df59a041-0f80-466b-b257-4f551229a771"
+},
+{
+"n": "Al Jazeera English (Live)",
+"c": "QA",
+"l": "english",
+"t": "breaking news,live,news,world,world news",
+"u": "https://live-hls-web-aje-gcp.thehlive.com/AJE/index.m3u8",
+"h": "https://www.aljazeera.com/",
+"k": 35,
+"id": "ada3cd11-4035-41b2-899a-45eee0cf8756"
+},
+{
+"n": "BBC Radio 1 Anthems (128k)",
+"c": "GB",
+"l": "english",
+"t": "anthems,pop",
+"u": "http://as-hls-ww-live.akamaized.net/pool_11351741/live/ww/bbc_radio_one_anthems/bbc_radio_one_anthems.isml/bbc_radio_one_anthems-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/radio1anthems",
+"k": 35,
+"id": "c78f16b7-2e96-4560-912c-0fd2313e3d2f"
+},
+{
+"n": "BBC Radio London (128k)",
+"c": "GB",
+"l": "english",
+"t": "local news,local radio,london,sports,talk",
+"u": "http://as-hls-ww-live.akamaized.net/pool_98137350/live/ww/bbc_london/bbc_london.isml/bbc_london-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/bbclondon",
+"k": 35,
+"id": "7202a916-7f90-4e7f-8470-155a36d97681"
+},
+{
+"n": "987FM",
+"c": "SG",
+"l": "english",
+"t": "news",
+"u": "https://22393.live.streamtheworld.com/987FM_PREM.aac",
+"h": "https://www.melisten.sg/radio/987",
+"k": 34,
+"id": "82102b0e-68e9-411e-87b8-7cae36046096"
+},
+{
+"n": "BBC Radio 4",
+"c": "GB",
+"l": "english",
+"t": "comedy,drama,news,talk",
+"u": "http://as-hls-ww-live.akamaized.net/pool_55057080/live/ww/bbc_radio_fourfm/bbc_radio_fourfm.isml/bbc_radio_fourfm-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live:bbc_radio_fourfm",
+"k": 34,
+"id": "eaa3da36-db27-48b6-835d-b81579dfe2d3"
+},
+{
+"n": "Jacaranda FM",
+"c": "ZA",
+"l": "english",
+"t": "adult contemporary,pop,regional radio,talk",
+"u": "https://edge.iono.fm/xice/jacarandafm_live_medium.aac",
+"h": "https://www.jacarandafm.com/",
+"k": 34,
+"id": "dfdd1b0a-2264-4e7a-bfdd-116b8b90cf32"
+},
+{
+"n": "NPR Hourly News Summary",
+"c": "US",
+"l": "american english,english",
+"t": "hourly news,news",
+"u": "https://chrt.fm/track/138C95/prfx.byspotify.com/e/play.podtrac.com/npr-500005/traffic.megaphone.fm/NPR7548002141.mp3?p=500005&size=4524986",
+"h": "http://www.npr.org/",
+"k": 34,
+"id": "69f71fa7-5437-4947-953d-4c6a24bbfbb9"
+},
+{
+"n": "Power 98.7",
+"c": "ZA",
+"l": "english",
+"t": "news,news talk,talk",
+"u": "https://edge.iono.fm/xice/65_medium.aac",
+"h": "http://www.powerfm.co.za/",
+"k": 34,
+"id": "21b074e0-dd20-41cc-9d3d-ad4b9b5b4afe"
+},
+{
+"n": "88.5 KQED",
+"c": "US",
+"l": "american english",
+"t": "public radio",
+"u": "https://streams.kqed.org/kqedradio?onsite=true",
+"h": "https://www.kqed.org/",
+"k": 33,
+"id": "1917c8c0-c1d8-4da8-b5db-971e3ac39f13"
+},
+{
+"n": "KCRW Live 89.9 FM (AAC)",
+"c": "US",
+"l": "english",
+"t": "culture,los angeles,news,npr",
+"u": "https://streams.kcrw.com/kcrw_aac",
+"h": "https://www.kcrw.com/",
+"k": 33,
+"id": "8dab6197-8529-4ae7-9fa3-01bfa4f8a25a"
+},
+{
+"n": "ABC triple j (NSW)",
+"c": "AU",
+"l": "english",
+"t": "alternative,electronic,hip hop,indie,indie rock,public radio",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/triplejnsw.m3u8?source=web",
+"h": "https://www.abc.net.au/triplej/",
+"k": 32,
+"id": "fec48022-a4a1-4544-bd10-8caf1688f9de"
+},
+{
+"n": "Coast to Coast AM (Art Bell) - DOPEBEAT",
+"c": "US",
+"l": "american english,english",
+"t": "talk radio paranormal conspiracy",
+"u": "https://radio.dopebeat.xyz/C2C",
+"h": "https://radio.dopebeat.xyz/",
+"k": 32,
+"id": "829ac4b2-b9e4-4144-9f47-59256ad3a46c"
+},
+{
+"n": "LBC London News",
+"c": "GB",
+"l": "english",
+"t": "news",
+"u": "http://media-ice.musicradio.com/LBC1152",
+"h": "http://lbc.co.uk/",
+"k": 32,
+"id": "973c88e9-bf3d-11e8-aaf2-52543be04c81"
+},
+{
+"n": "WABC 770 AM - NewYork, NY",
+"c": "US",
+"l": "english",
+"t": "local talk,news,news talk,oldies music radio weekeds",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/WABCAM.mp3",
+"h": "https://wabcradio.com/",
+"k": 32,
+"id": "4776668e-b2dc-45ab-bf4a-c72d892baaf4"
+},
+{
+"n": "3AW 693  Melbourne, VIC, Australia Talk AM 693",
+"c": "AU",
+"l": "english",
+"t": "news,news talk",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/3AW.mp3",
+"h": "https://www.3aw.com.au/",
+"k": 31,
+"id": "2a581de9-1eed-4d54-9108-a7486953e3be"
+},
+{
+"n": "702 ABC Sydney",
+"c": "AU",
+"l": "english",
+"t": "local,local information,local news,local radio,local talk,news,news talk,public radio,talk",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/localsydney.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/live/sydney",
+"k": 31,
+"id": "a66f3f7e-a44b-4c7b-a840-2e7a41203726"
+},
+{
+"n": "80s Forever Radio - We Keep The 80s Alive  (2. Stream)",
+"c": "CH",
+"l": "english",
+"t": "1980s,80's pop hits,80er ndw,80s alternative,80s b-side,80s international,80s rock,alternative / indie,alternative rock,indie 80s,new wave,o",
+"u": "https://s2.ssl-stream.com/listen/80s_forever/64.aac",
+"h": "https://www.80sforever.radio/",
+"k": 31,
+"id": "5fdf099d-a885-4671-af0c-e0ebf0cb8233"
+},
+{
+"n": "AXR Hong Kong",
+"c": "HK",
+"l": "english",
+"t": "news,sport",
+"u": "http://hongkongstream.axr.online/",
+"h": "http://axr.co/",
+"k": 31,
+"id": "d4a4ca27-d864-4f0c-ac3a-4dd9d273cbb9"
+},
+{
+"n": "bbc 1 tv",
+"c": "GB",
+"l": "english",
+"t": "",
+"u": "http://onj2.andrelouis.com:8000/bbc1",
+"h": "https://bbc.com/",
+"k": 31,
+"id": "3164d8df-e6f0-43b4-bdf9-3044e9f59457"
+},
+{
+"n": "BBC Radio 5 Live (UK-HLS-Akamai)",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "http://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/uk/audio_syndication_high_sbr_v1/ak/bbc_radio_five_live.m3u8",
+"h": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.bb",
+"k": 31,
+"id": "9d029cf2-bff5-4382-ad56-cabb568b84b4"
+},
+{
+"n": "BBC Radio 5 Sports Extra (UK only)",
+"c": "GB",
+"l": "english",
+"t": "sports",
+"u": "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/uk/audio_syndication_med_sbr_v1/aks/bbc_radio_five_live_sports_extra.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_five_live_sports_extra",
+"k": 31,
+"id": "e3740a99-2ce3-413f-b6d4-074620d4243b"
+},
+{
+"n": "CFIQ 640 \"Global News Radio\" Toronto, ON",
+"c": "CA",
+"l": "",
+"t": "news,talk radio",
+"u": "https://corus.leanstream.co/CFIQAM-MP3",
+"h": "https://globalnews.ca/radio/640toronto/",
+"k": 31,
+"id": "d62b24a1-0161-4196-92b6-2846f831f58b"
+},
+{
+"n": "News Radio UK",
+"c": "GB",
+"l": "english",
+"t": "information,news,talk",
+"u": "https://stream.aiir.com/clcb6m0k9shvv",
+"h": "https://newsradiouk.co.uk/",
+"k": 31,
+"id": "a0d298f1-ecfb-4faf-9fe0-5c59d9824131"
+},
+{
+"n": "RTHK Radio 3",
+"c": "HK",
+"l": "english",
+"t": "english,information,news",
+"u": "https://rthkradio3-live.akamaized.net/hls/live/2040079/radio3/master.m3u8",
+"h": "http://www.rthk.org.hk/",
+"k": 31,
+"id": "1875ea38-6f79-4277-b4d5-8db900077100"
+},
+{
+"n": "70's 80's 90's Riw Vintage Channel",
+"c": "DE",
+"l": "english",
+"t": "1970s,1980s,1990s,70 80 hits,70s disco,80s rock,90s y más,classic hits,classic rock,community radio,dance,discomusic 70,discomusic 80,electr",
+"u": "https://stream.laut.fm/70s-80s-90s-riw-vintage-channel",
+"h": "https://laut.fm/70s-80s-90s-riw-vintage-channel",
+"k": 30,
+"id": "7481adce-989e-4692-bfcf-07774ed1ced9"
+},
+{
+"n": "CBC Radio 1 Toronto 99.1 FM",
+"c": "CA",
+"l": "american english",
+"t": "public radio",
+"u": "https://cbcradiolive.akamaized.net/hls/live/2041036/ES_R1ETR/adaptive_128/chunklist_ao.m3u8",
+"h": "https://www.cbc.ca/news/canada/toronto",
+"k": 30,
+"id": "76b52e19-fe98-4a68-a6fe-a6e82cf866fd"
+},
+{
+"n": "KEXP 90.3 Seattle, WA",
+"c": "US",
+"l": "english",
+"t": "indie,live,public radio,seattle,variety",
+"u": "http://live-aacplus-64.kexp.org/kexp64.aac",
+"h": "http://www.kexp.org/",
+"k": 30,
+"id": "961166a8-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "Radio is a Foreign Country",
+"c": "US",
+"l": "",
+"t": "ethnographic film,field recordings,global,international,mixtape,non-commercial,not-for-profit,obscure,rare recordings,regional folk,vintage ",
+"u": "https://s5.radio.co/s20251311a/listen",
+"h": "https://www.radioisaforeigncountry.org/",
+"k": 30,
+"id": "9688e8bd-005b-4820-9568-cad1a7ea335f"
+},
+{
+"n": "WBUR 90.9 FM Boston [AAC+]",
+"c": "US",
+"l": "english",
+"t": "news,npr,public,talk",
+"u": "http://wbur-sc.streamguys.com/wbur.aac",
+"h": "http://www.wbur.org/",
+"k": 30,
+"id": "96332540-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "WTOP 103.5 FM",
+"c": "US",
+"l": "english",
+"t": "news,talk",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/WTOPFM.mp3",
+"h": "https://wtop.com/",
+"k": 30,
+"id": "2748845d-79fa-414e-a78f-a8fc2093ae20"
+},
+{
+"n": "BBC Radio Ulster (128k)",
+"c": "GB",
+"l": "english",
+"t": "news,sports,talk",
+"u": "http://as-hls-ww-live.akamaized.net/pool_31244774/live/ww/bbc_radio_ulster/bbc_radio_ulster.isml/bbc_radio_ulster-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/radioulster",
+"k": 29,
+"id": "d70f6ba4-b6a4-4309-81e6-1edc2f987bdc"
+},
+{
+"n": "670 The Score (WSCR)",
+"c": "US",
+"l": "american english,english",
+"t": "live sports,sports,sports talk",
+"u": "http://stream.abacast.net/direct/audacy-wscrfmaac-imc",
+"h": "https://www.audacy.com/thescorechicago",
+"k": 28,
+"id": "7c446cb3-3775-4ef8-b999-4303e5754765"
+},
+{
+"n": "ABC News - Breaking News",
+"c": "US",
+"l": "",
+"t": "",
+"u": "https://abcnews-streams.akamaized.net/hls/live/2024904/radiolive/master.m3u8",
+"h": "https://abcaudio.com/live/",
+"k": 28,
+"id": "5309e332-c0eb-4ff1-82bd-f064f6b0b2e3"
+},
+{
+"n": "BBC Radio 2",
+"c": "GB",
+"l": "english",
+"t": "adult contemporary",
+"u": "http://as-hls-ww-live.akamaized.net/pool_74208725/live/ww/bbc_radio_two/bbc_radio_two.isml/bbc_radio_two-audio=320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live:bbc_radio_two",
+"k": 28,
+"id": "a33fbe2d-a308-40a1-a96d-9aaa27557e84"
+},
+{
+"n": "BBC 6 Indie Forever",
+"c": "GB",
+"l": "",
+"t": "alternative / indie,britpop,eclectic,indie",
+"u": "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/uk/mobile_wifi_main_hd_abr_v2/aks/bbc_radio_six_indie_forever.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_six_indie_forever",
+"k": 27,
+"id": "e79ebf04-065c-4ecb-a5d8-2da4c019b00f"
+},
+{
+"n": "CBC Radio 1 Ottawa (CBO-FM)",
+"c": "CA",
+"l": "english",
+"t": "information,news,talk",
+"u": "https://cbcradiolive.akamaized.net/hls/live/2041037/ES_R1ETT/adaptive_128/chunklist_ao.m3u8",
+"h": "https://www.cbc.ca/mediacentre/program/cbc-radio-one-ottawa",
+"k": 27,
+"id": "281573ae-410a-480c-9963-b9e0e25efc6b"
+},
+{
+"n": "WQXR",
+"c": "US",
+"l": "english",
+"t": "classical,new york public radio",
+"u": "https://stream.wqxr.org/wqxr-web?nyprBrowserId=32c67956bf1d5600",
+"h": "https://www.wqxr.org/",
+"k": 27,
+"id": "f4b99261-de24-4719-9126-19d31c3afc68"
+},
+{
+"n": "BBC Live News (128k)",
+"c": "GB",
+"l": "",
+"t": "news",
+"u": "http://as-hls-ww-live.akamaized.net/pool_53367543/live/ww/bbc_sounds_news/bbc_sounds_news.isml/bbc_sounds_news-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live:bbc_sounds_news",
+"k": 26,
+"id": "be2f9e99-7b30-4a19-a9a9-702a802bba08"
+},
+{
+"n": "Channel News Asia TV",
+"c": "SG",
+"l": "english",
+"t": "",
+"u": "http://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m3u8",
+"h": "http://www.channelnewsasia.com/",
+"k": 26,
+"id": "7d166dec-8dbf-46e6-8449-c12466c1c0f4"
+},
+{
+"n": "Radio Phoenix FM",
+"c": "ZM",
+"l": "english",
+"t": "news,sports,talk",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_PHOENIXAAC_SC",
+"h": "https://phoenixfm.co.zm/",
+"k": 26,
+"id": "f72d8462-9e04-41e0-86ee-35e040b26fec"
+},
+{
+"n": "BBC Sounds News (96k)",
+"c": "GB",
+"l": "english",
+"t": "news,news talk",
+"u": "http://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_sounds_news.m3u8",
+"h": "https://www.bbc.co.uk/soundsnews",
+"k": 25,
+"id": "fbcb74d0-1807-4413-8f0c-eeea5cbeb125"
+},
+{
+"n": "CTV News Audio Channel",
+"c": "CA",
+"l": "english",
+"t": "news",
+"u": "http://26103.live.streamtheworld.com/TV_CTV_NEWSAAC_SC",
+"h": "http://www.ctvnews.ca/",
+"k": 25,
+"id": "9644c8f4-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "ECR - East Coast Radio -KwaZulu Natal",
+"c": "ZA",
+"l": "english",
+"t": "news,urban,urban adult contemporary",
+"u": "https://edge.iono.fm/xice/ecr_live_medium.aac",
+"h": "http://www.ecr.co.za/",
+"k": 25,
+"id": "9618310a-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "Radio Vaticana English",
+"c": "VA",
+"l": "english",
+"t": "catholic,christian,news,talk",
+"u": "https://radio.vaticannews.va/stream-en",
+"h": "https://www.vaticannews.va/en.html",
+"k": 25,
+"id": "5e5546ea-e811-4351-bb90-1cef3ed5be71"
+},
+{
+"n": "The Current (89.3 KCMP)",
+"c": "US",
+"l": "",
+"t": "alternative,indie,public radio,rock",
+"u": "https://current.stream.publicradio.org/current.aac",
+"h": "https://www.thecurrent.org/",
+"k": 25,
+"id": "a2eaae1f-2471-49ef-9e9c-0fc303f5c4b7"
+},
+{
+"n": "Truckers Radio USA",
+"c": "US",
+"l": "english",
+"t": "classic country,country,news,talk,truck-driving country",
+"u": "http://streamer.radio.co/s81d30349a/low",
+"h": "https://truckersradiousa.com/",
+"k": 25,
+"id": "ef54fc76-d141-11e9-a861-52543be04c81"
+},
+{
+"n": "BBC Radio 1 (320kbps)",
+"c": "GB",
+"l": "english",
+"t": "pop",
+"u": "http://as-hls-ww-live.akamaized.net/pool_01505109/live/ww/bbc_radio_one/bbc_radio_one.isml/bbc_radio_one-audio%3d320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_one",
+"k": 24,
+"id": "3560176e-8f9a-4659-9279-6b65d15a0009"
+},
+{
+"n": "CBS News",
+"c": "UG",
+"l": "english",
+"t": "current affairs",
+"u": "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8",
+"h": "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/m",
+"k": 24,
+"id": "394ae8ef-c8f2-4076-95c4-69d5257faf38"
+},
+{
+"n": "Fabulous 103",
+"c": "TH",
+"l": "english",
+"t": "electronic,folk,local news,local weather",
+"u": "https://fabulous.thailandstreaming.net/fabulous.mp3",
+"h": "https://alwayspattaya.com/",
+"k": 24,
+"id": "d660e4c5-f676-422d-b535-b12691cc56b6"
+},
+{
+"n": "Falklands Radio 530 Stanley",
+"c": "FK",
+"l": "english",
+"t": "bbc news,local news weather",
+"u": "https://streaming.broadcastradio.com:8332/flklnd",
+"h": "https://radio.co.fk/",
+"k": 24,
+"id": "97887f52-540f-409e-a625-967e4698d829"
+},
+{
+"n": "Hitradio Center",
+"c": "SI",
+"l": "english",
+"t": "public radio",
+"u": "http://stream3.radiocenter.si:8000/center",
+"h": "http://radiocenter.si/",
+"k": 24,
+"id": "d8ed96be-3c9f-11ea-8dd7-52543be04c81"
+},
+{
+"n": "Infowars AAC Stream",
+"c": "US",
+"l": "english",
+"t": "conspiracies,conspiracy theories,information,news,survivalism,talk",
+"u": "http://streams.infowars.com/alexjonesshow-aac",
+"h": "https://www.infowars.com/",
+"k": 24,
+"id": "1eb520fb-5bef-44f2-ba53-66d3fc996fc8"
+},
+{
+"n": "Jazz Blues NPR",
+"c": "US",
+"l": "",
+"t": "",
+"u": "https://knkx-live-a.edge.audiocdn.com/6285_128k?aw_0_1st.playerid=knkx.org",
+"h": "https://www.knkx.org/",
+"k": 24,
+"id": "81696bc0-c341-4533-a67f-4342ba73db8c"
+},
+{
+"n": "102.5 ABC Perth",
+"c": "AU",
+"l": "english",
+"t": "local,local information,local news,local radio,local talk,news,news talk,public radio,talk",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/localperth.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/live/perth",
+"k": 23,
+"id": "82c590d5-f2ad-4b74-85fa-8194f74da278"
+},
+{
+"n": "107.3 BBC Radio Uganda",
+"c": "UG",
+"l": "english",
+"t": "news",
+"u": "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service_west_africa",
+"h": "https://www.bbc.co.uk/",
+"k": 23,
+"id": "1647efb2-a9aa-42d4-975b-2124b5530a5c"
+},
+{
+"n": "2GB 873 Sydney",
+"c": "AU",
+"l": "english",
+"t": "news,sport,talk,talkback",
+"u": "https://28093.live.streamtheworld.com/2GBAAC_O/HLS/playlist.m3u8",
+"h": "https://www.2gb.com/",
+"k": 23,
+"id": "09eb32c0-5958-4797-92f2-1d8e8537c4e7"
+},
+{
+"n": "ABC Classic (NSW)",
+"c": "AU",
+"l": "english",
+"t": "classical,opera,orchestral,public radio",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/classicfmnsw.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/classic/",
+"k": 23,
+"id": "108aa26e-5523-4ebd-9ebc-ffa8b411fab7"
+},
+{
+"n": "ABC Double J (NSW)",
+"c": "AU",
+"l": "english",
+"t": "adult album alternative,alternative,eclectic,indie,public radio",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/doublejnsw.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/doublej/",
+"k": 23,
+"id": "53d5a75f-94d7-492f-99d1-a64b1ca88b25"
+},
+{
+"n": "BBC Radio 1 Dance (320kbps)",
+"c": "GB",
+"l": "english",
+"t": "bbc,dance,electronic",
+"u": "https://as-hls-ww.live.cf.md.bbci.co.uk/pool_62063831/live/ww/bbc_radio_one_dance/bbc_radio_one_dance.isml/bbc_radio_one_dance-audio%3d320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_one_dance",
+"k": 23,
+"id": "c7b3476b-6af7-4a04-8ef7-603d6721a3d8"
+},
+{
+"n": "BBC World Service",
+"c": "GB",
+"l": "british english,english",
+"t": "current affairs,news,speech,world news",
+"u": "http://a.files.bbci.co.uk/media/live/manifesto/audio/simulcast/hls/nonuk/sbr_low/ak/bbc_world_service.m3u8",
+"h": "https://www.bbc.co.uk/sounds/schedules/bbc_world_service",
+"k": 23,
+"id": "c3defce9-771c-46a3-b5ed-b68487f8aceb"
+},
+{
+"n": "CFRB News/Talk 1010 (Toronto, ON)",
+"c": "CA",
+"l": "english",
+"t": "commercial,local news,news,news talk",
+"u": "http://18303.live.streamtheworld.com/CFRBAMAAC_SC",
+"h": "https://www.iheartradio.ca/newstalk-1010",
+"k": 23,
+"id": "9620b36f-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "KUSC 91.5 Los Angeles, CA (96kbps AAC)",
+"c": "US",
+"l": "english",
+"t": "classical,los angeles,public radio",
+"u": "https://15053.live.streamtheworld.com/KUSCAAC96_SC",
+"h": "http://www.kusc.org/",
+"k": 23,
+"id": "c624a501-939a-11e9-a605-52543be04c81"
+},
+{
+"n": "LBC",
+"c": "FI",
+"l": "british english",
+"t": "talk",
+"u": "http://ice-sov.musicradio.com/LBCLondon",
+"h": "http://ice-sov.musicradio.com/LBCLondon",
+"k": 23,
+"id": "367c1fbe-1fe8-49cb-9655-8908aa308510"
+},
+{
+"n": "Friends of 'CSB (Tuner feed of 89.3 FM)",
+"c": "US",
+"l": "american english",
+"t": "beats,blues,drums,electronic,experimental,folk,free jazz,free radio,freestyle,funk,hip hop,hippy noise,independent,japanoise,jazz,metal,mode",
+"u": "https://s20.myradiostream.com:18792/listen.mp3",
+"h": "https://wcsb.org/programs",
+"k": 22,
+"id": "7994106c-e293-41bf-ad54-df742486e7da"
+},
+{
+"n": "LBC London (London stream) MP3",
+"c": "GB",
+"l": "english",
+"t": "london,news,talk",
+"u": "http://media-ice.musicradio.com/LBCLondonMP3Low",
+"h": "http://www.lbc.co.uk/online-listen-live-faq-3608",
+"k": 22,
+"id": "961bdac0-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "Midnight in the Desert (Art Bell) - DOPEBEAT",
+"c": "US",
+"l": "american english,english",
+"t": "talk radio paranormal conspiracy",
+"u": "https://radio.dopebeat.xyz/MITD",
+"h": "https://radio.dopebeat.xyz/",
+"k": 22,
+"id": "69d3820a-99df-4fc1-9d84-cf73c52147f9"
+},
+{
+"n": "NPR 24 Hour Program Stream",
+"c": "US",
+"l": "english",
+"t": "arts,culture,journalism,newscasts,non-commercial,non-profit,panel discussions,political,politics,public radio,talk",
+"u": "http://npr-ice.streamguys1.com/live.aac",
+"h": "https://www.npr.org/",
+"k": 22,
+"id": "dfd6b4a9-4617-4318-b863-c820555437d5"
+},
+{
+"n": "OFM 94 & 97 FM Bloemfontein",
+"c": "ZA",
+"l": "english",
+"t": "bloemfontein,commercial,local news,news,pop",
+"u": "http://edge.iono.fm/xice/ofm_live_medium.aac",
+"h": "http://ofm.co.za/",
+"k": 22,
+"id": "961e3141-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "Sky News",
+"c": "UG",
+"l": "british english",
+"t": "current affairs",
+"u": "https://video.news.sky.com/snr/news/snrnews.mp3",
+"h": "https://video.news.sky.com/snr/news/snrnews.mp3",
+"k": 22,
+"id": "2b9f107c-8a62-44c5-84bf-0d99ba8a50a3"
+},
+{
+"n": "bbc Scotland",
+"c": "GB",
+"l": "english",
+"t": "news,talk,variety",
+"u": "http://as-hls-ww-live.akamaized.net/pool_43322914/live/ww/bbc_radio_scotland_fm/bbc_radio_scotland_fm.isml/bbc_radio_scotland_fm-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.com/scotland",
+"k": 21,
+"id": "bf1d39a6-932d-4105-a334-a7a8383a05d2"
+},
+{
+"n": "Bloomberg AM 1130 WBBR New York, NY",
+"c": "US",
+"l": "english",
+"t": "bloomberg,business news,news,talk",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/WBBRAMAAC48.aac",
+"h": "https://www.bloombergradio.com/",
+"k": 21,
+"id": "854aa749-fc0c-459c-b733-8cd235b5f969"
+},
+{
+"n": "KNOW 91.1 Minnesota Public Radio News - Minneapolis-St. Paul, MN",
+"c": "US",
+"l": "english",
+"t": "minneapolis,minnesota public radio,news,npr,public radio,st. paul",
+"u": "http://nis.stream.publicradio.org/nis.mp3",
+"h": "http://www.mprnews.org/",
+"k": 21,
+"id": "961e62e2-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "Minnesota Public Radio Classical Music Stream",
+"c": "US",
+"l": "english",
+"t": "classical",
+"u": "http://ycradio.stream.publicradio.org/ycradio.mp3",
+"h": "http://www.yourclassical.org/",
+"k": 21,
+"id": "961d4dec-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "VOB 92.9 FM",
+"c": "BB",
+"l": "english",
+"t": "call-in,calypso,news,soca,talk",
+"u": "https://ice66.securenetsystems.net:80/VOB929",
+"h": "https://vob929.com/",
+"k": 21,
+"id": "9c863a9c-e941-44a9-aec0-c54a2c430955"
+},
+{
+"n": "ABC Triple J Queensland 20220701",
+"c": "AU",
+"l": "english",
+"t": "current affairs,news,progressive,rock,youth",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2038347/triplejqld/masterhq.m3u8",
+"h": "https://www.abc.net.au/triplej/",
+"k": 20,
+"id": "121379c2-2353-456c-8d2d-fd3aa5655c5d"
+},
+{
+"n": "Christian Talk FM",
+"c": "US",
+"l": "english",
+"t": "christian talk,political talk",
+"u": "http://ample.radiojar.com/cm4by4kt2ceuv",
+"h": "http://christiantalkfm.com/",
+"k": 20,
+"id": "c45f0aee-a111-11e8-abb8-52543be04c81"
+},
+{
+"n": "CRTV Poste National",
+"c": "CM",
+"l": "english",
+"t": "news,talk",
+"u": "https://10gb1.acangroup.org:8000/postenational",
+"h": "https://crtv.cm/radio/poste-nationale",
+"k": 20,
+"id": "077fa4a5-f45a-4715-af89-b9b5d358efaf"
+},
+{
+"n": "GB News",
+"c": "GB",
+"l": "english",
+"t": "news,news talk,talk",
+"u": "http://listen-gbnews.sharp-stream.com/gbnews.mp3",
+"h": "https://www.gbnews.uk/",
+"k": 20,
+"id": "8a56dd1a-48f6-4e92-b249-1881e297f9b2"
+},
+{
+"n": "QBS Radio 97.5",
+"c": "QA",
+"l": "english",
+"t": "news,talk",
+"u": "https://live.kwikmotion.com/qmcqbsradiolive/qbsradio/playlist.m3u8",
+"h": "https://qbsradio.qa/",
+"k": 20,
+"id": "d16884d0-0340-43af-a687-94f3f75bf6ca"
+},
+{
+"n": "Radio Poland",
+"c": "PL",
+"l": "english",
+"t": "news,talk,world news",
+"u": "https://stream85.polskieradio.pl/pr5/pr5.sdp/playlist.m3u8",
+"h": "http://external.polskieradio.pl/",
+"k": 20,
+"id": "95b16c08-729f-42a3-bcfa-57f1df9a562a"
+},
+{
+"n": "6PR - Perth - 882 AM (MP3)",
+"c": "AU",
+"l": "english",
+"t": "news,talk radio",
+"u": "http://playerservices.streamtheworld.com/api/livestream-redirect/6PR.mp3",
+"h": "https://www.6pr.com.au/",
+"k": 19,
+"id": "421c8510-2441-4c5a-94d9-6207a0cb736a"
+},
+{
+"n": "ABC Radio Adelaide",
+"c": "AU",
+"l": "",
+"t": "news,talkback",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2038298/localadelaide/index.m3u8",
+"h": "https://www.abc.net.au/listen/live/adelaide",
+"k": 19,
+"id": "9eec0ef4-c468-470c-b673-47ad75c19029"
+},
+{
+"n": "ABC Radio Melbourne",
+"c": "AU",
+"l": "english",
+"t": "news,talk",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2038300/localmelbourne/masterhq.m3u8",
+"h": "https://www.abc.net.au/listen/live/melbourne",
+"k": 19,
+"id": "a91e7dfe-5b4d-4df1-be98-6a73d93f8057"
+},
+{
+"n": "Chennai live",
+"c": "IN",
+"l": "english",
+"t": "talk radio",
+"u": "http://c2.radioboss.fm:8332/stream",
+"h": "http://www.chennailive.fm/",
+"k": 19,
+"id": "d6878d7f-56f9-4cdb-93a6-8b069ef0a51c"
+},
+{
+"n": "Fame 95 FM",
+"c": "JM",
+"l": "english",
+"t": "adult contemporary,hip hop,news",
+"u": "https://stream.zeno.fm/wbsd59gcgy5tv",
+"h": "http://fame95fm.com/",
+"k": 19,
+"id": "af48aa00-ec97-4c3f-b721-6abffd44e174"
+},
+{
+"n": "Naija FM 102.7 Lagos",
+"c": "NG",
+"l": "english",
+"t": "news,talk",
+"u": "https://naijafmlagos-atunwadigital.streamguys1.com/naijafmlagos/playlist.m3u8",
+"h": "https://naija102.com/lagos/",
+"k": 19,
+"id": "7567690a-2467-482b-8f72-4029c92df4ec"
+},
+{
+"n": "NBC News Now",
+"c": "US",
+"l": "english",
+"t": "news",
+"u": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
+"h": "https://www.nbcnews.com/watch",
+"k": 19,
+"id": "50abeba6-addd-4478-b560-6cfab39a9b25"
+},
+{
+"n": "3AW - Melbourne - 693 AM (MP3)",
+"c": "AU",
+"l": "english",
+"t": "news,talk radio",
+"u": "http://playerservices.streamtheworld.com/api/livestream-redirect/3AW.mp3",
+"h": "https://www.3aw.com.au/",
+"k": 18,
+"id": "3c481eff-6cfa-400d-b355-358aaff199d7"
+},
+{
+"n": "612 ABC Brisbane",
+"c": "AU",
+"l": "english",
+"t": "local,local information,local news,local radio,local talk,news,news talk,public radio,talk",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/localbrisbane.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/live/brisbane",
+"k": 18,
+"id": "1a409519-a8f6-426e-919d-12b29d9b6f25"
+},
+{
+"n": "bbc 2",
+"c": "GB",
+"l": "english",
+"t": "",
+"u": "http://as-hls-ww-live.akamaized.net/pool_74208725/live/ww/bbc_radio_two/bbc_radio_two.isml/bbc_radio_two-audio%3d320000.norewind.m3u8",
+"h": "http://as-hls-ww-live.akamaized.net/pool_74208725/live/ww/bbc_radio_two/bbc_radi",
+"k": 18,
+"id": "6584463c-7cc8-44b9-b7d4-cb80cc9ce08d"
+},
+{
+"n": "BBC Radio Scotland (128k)",
+"c": "GB",
+"l": "english",
+"t": "news,sports,talk",
+"u": "https://as-hls-ww-live.akamaized.net/pool_43322914/live/ww/bbc_radio_scotland_fm/bbc_radio_scotland_fm.isml/bbc_radio_scotland_fm-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/radioscotland",
+"k": 18,
+"id": "8b71c0c6-2b41-426e-ac37-20980114f05d"
+},
+{
+"n": "CBC Radio One - Toronto, ON (MP3 stream)",
+"c": "CA",
+"l": "english",
+"t": "features,news,public radio",
+"u": "https://26733.live.streamtheworld.com/CBLAFM_CBC_SC",
+"h": "https://www.cbc.ca/news/canada/toronto",
+"k": 18,
+"id": "4bb85759-d22b-433b-b256-29ad8a6e9ecd"
+},
+{
+"n": "Newstalk ZB Wellington",
+"c": "NZ",
+"l": "english",
+"t": "local news,news,news talk",
+"u": "http://playerservices.streamtheworld.com/api/livestream-redirect/NZME_31AAC.m3u8",
+"h": "https://www.newstalkzb.co.nz/",
+"k": 18,
+"id": "ceedb798-dc82-11e8-a9cc-52543be04c81"
+},
+{
+"n": "Rense",
+"c": "US",
+"l": "",
+"t": "news",
+"u": "http://67.225.254.37:6266/",
+"h": "",
+"k": 18,
+"id": "936587a0-40f2-4122-94d6-a1f600110cdc"
+},
+{
+"n": "talkRADIO",
+"c": "UG",
+"l": "english",
+"t": "news and current affairs",
+"u": "https://radio.talkradio.co.uk/stream",
+"h": "https://www.talkradio.co.uk/",
+"k": 18,
+"id": "4707b711-5868-4622-86da-2d5744527229"
+},
+{
+"n": "4BC - Brisbane - 882 AM (MP3)",
+"c": "AU",
+"l": "english",
+"t": "news,talk radio",
+"u": "http://playerservices.streamtheworld.com/api/livestream-redirect/4BC.mp3",
+"h": "https://www.4bc.com.au/",
+"k": 17,
+"id": "35f863a6-4cf4-400b-8944-0f33d32ff974"
+},
+{
+"n": "702 Johannesburg",
+"c": "ZA",
+"l": "english",
+"t": "johannesburg,news talk",
+"u": "http://22673.live.streamtheworld.com/FM702_SC",
+"h": "http://www.702.co.za/",
+"k": 17,
+"id": "96192d12-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "ABC Classic 2",
+"c": "AU",
+"l": "english",
+"t": "classical,instrumental,orchestral,public radio",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/classic2.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/live/classic2",
+"k": 17,
+"id": "110fa208-08d0-4513-b14a-e221c0ab342f"
+},
+{
+"n": "BBC for Australasia",
+"c": "GB",
+"l": "",
+"t": "news",
+"u": "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service_australasia",
+"h": "https://bbc.co.uk/",
+"k": 17,
+"id": "c0ba5cba-d388-4ecc-824e-734e767174e2"
+},
+{
+"n": "CBC Radio 1 Calgary (CBR - 1010 AM, 99.1 FM)",
+"c": "CA",
+"l": "english",
+"t": "blues,classical,contemporary,eclectic programming,folk,jazz,local programming,news,news talk music,public radio,talk",
+"u": "https://cbcradiolive.akamaized.net/hls/live/2041039/ES_R1MCG/master.m3u8",
+"h": "https://www.cbc.ca/listen/live-radio",
+"k": 17,
+"id": "964fb436-21c5-4729-8958-fe5991b81dfd"
+},
+{
+"n": "Cleveland Browns Radio Network",
+"c": "US",
+"l": "american english",
+"t": "football,local talk,nfl,sports,sports commentary,sports talk,talk radio",
+"u": "https://cbfc.streamguys1.com/cbdaily.mp3",
+"h": "https://www.clevelandbrowns.com/",
+"k": 17,
+"id": "06c540b4-fa8d-4416-8b1c-299c3c71c5d5"
+},
+{
+"n": "Dublin's 98FM",
+"c": "IE",
+"l": "english",
+"t": "contemporary hits,news,pop,talk",
+"u": "https://stream.audioxi.com/98",
+"h": "https://www.98fm.com/",
+"k": 17,
+"id": "ad48771d-17a7-11ea-a620-52543be04c81"
+},
+{
+"n": "Radio Tambrin 92.7 - Scarborough",
+"c": "TT",
+"l": "english",
+"t": "caribbean music,local news,scarborough,talk radio,top 40",
+"u": "http://ice42.securenetsystems.net/TAMBRIN",
+"h": "http://tambrintobago.com/",
+"k": 17,
+"id": "96300267-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "WWOZ - New Orleans Public Radio",
+"c": "US",
+"l": "english",
+"t": "jazz",
+"u": "https://www.wwoz.org/listen/hi",
+"h": "https://www.wwoz.org/",
+"k": 17,
+"id": "9ceb61e8-5101-11e9-a4d7-52543be04c81"
+},
+{
+"n": "630 CHED",
+"c": "CA",
+"l": "english",
+"t": "hockey,news,sports,talk",
+"u": "https://corus.leanstream.co/CHEDAM-MP3",
+"h": "https://globalnews.ca/radio/630ched/player/#/",
+"k": 16,
+"id": "0b4b5555-2525-4c1d-9854-51fa9e6e95a5"
+},
+{
+"n": "ABC News Radio",
+"c": "AU",
+"l": "english",
+"t": "news",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2109425/newsradio/v0-221.m3u8",
+"h": "https://www.abc.net.au/listen/news",
+"k": 16,
+"id": "89dda6cb-e1f1-4498-9b6f-ce0054707c01"
+},
+{
+"n": "BBC 2 TV",
+"c": "GB",
+"l": "english",
+"t": "",
+"u": "http://onj2.andrelouis.com:8000/bbc2",
+"h": "https://bbc.com/",
+"k": 16,
+"id": "4b81fce1-1c5e-4fb0-bc75-6e66fa4dee7a"
+},
+{
+"n": "BBC Radio 3",
+"c": "GB",
+"l": "british english",
+"t": "",
+"u": "http://as-hls-ww-live.akamaized.net/pool_23461179/live/ww/bbc_radio_three/bbc_radio_three.isml/bbc_radio_three-audio%3d96000.norewind.m3u8",
+"h": "http://bbc.com/",
+"k": 16,
+"id": "e7af86ad-62c8-4584-ac81-8e8846d03d9c"
+},
+{
+"n": "BBC Radio 3 Unwind (320k)",
+"c": "GB",
+"l": "english",
+"t": "ambient,bbc,classical,public radio,relaxing",
+"u": "https://as-hls-ww-live.akamaized.net/pool_30624046/live/ww/bbc_radio_three_unwind/bbc_radio_three_unwind.isml/bbc_radio_three_unwind-audio%3d320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_three_unwind",
+"k": 16,
+"id": "2a4b836f-5744-4005-8ba3-147d05057d86"
+},
+{
+"n": "BBC Radio 5 Live (320k)",
+"c": "GB",
+"l": "english",
+"t": "bbc,news,public radio,sport,talk",
+"u": "https://as-hls-ww-live.akamaized.net/pool_89021708/live/ww/bbc_radio_five_live/bbc_radio_five_live.isml/bbc_radio_five_live-audio%3d320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_five_live",
+"k": 16,
+"id": "29b44c6b-e48f-4f41-89f2-7bdaf3b4b107"
+},
+{
+"n": "Cape Talk",
+"c": "ZA",
+"l": "english",
+"t": "current affairs,news,talk",
+"u": "http://23543.live.streamtheworld.com/CAPE_TALK_SC",
+"h": "http://www.capetalk.co.za/",
+"k": 16,
+"id": "961b24b2-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "Cape Talk 567",
+"c": "ZA",
+"l": "english",
+"t": "adult contemporary,talk",
+"u": "https://27863.live.streamtheworld.com/CAPE_TALKAAC_SC?dist=CapeTalkWeb&pname=TDSdk",
+"h": "https://www.radio-south-africa.co.za/cape-talk",
+"k": 16,
+"id": "b291f81b-288c-4f78-9953-06aed3277af4"
+},
+{
+"n": "China Radio-1 综合频道",
+"c": "US",
+"l": "english",
+"t": "news",
+"u": "https://sk.cri.cn/am846.m3u8?",
+"h": "http://www.cnr.cn/",
+"k": 16,
+"id": "b9ccfa09-90a1-4866-b41b-f651e44f6434"
+},
+{
+"n": "CHUM TSN 1050 Toronto",
+"c": "CA",
+"l": "english",
+"t": "sports,talk,toronto",
+"u": "http://27033.live.streamtheworld.com/CHUMAMAAC_SC",
+"h": "https://www.tsn.ca/radio/toronto-1050",
+"k": 16,
+"id": "32a34345-1f08-4302-be61-14450c32c602"
+},
+{
+"n": "Conspiracy Radio",
+"c": "US",
+"l": "english",
+"t": "talk",
+"u": "http://stream.radiojar.com/sqxkmtks1d5tv",
+"h": "https://conspiracyradio.net/",
+"k": 16,
+"id": "947ba085-ea8a-4d02-aaa4-2d25ac9e3021"
+},
+{
+"n": "Good Times, Great Oldies",
+"c": "US",
+"l": "english",
+"t": "classic rock,local information,local news,local radio,local sports,oldies",
+"u": "https://ice64.securenetsystems.net/WMVO",
+"h": "https://wmvo.com/",
+"k": 16,
+"id": "c4476038-c346-4d16-a690-92dbfc3fc56d"
+},
+{
+"n": "Historyradio.org low bandwidth",
+"c": "DK",
+"l": "english",
+"t": "culture,educational,history,literature,old time radio,talk,talk & speech",
+"u": "https://cast1.asurahosting.com/proxy/historyr/stream.mp3",
+"h": "https://historyradio.free.nf/",
+"k": 16,
+"id": "adca3071-8636-4114-a18e-2d458054ed58"
+},
+{
+"n": "Komboni Radio",
+"c": "ZM",
+"l": "english",
+"t": "news,talk",
+"u": "http://165.56.11.238:4590/Komboni",
+"h": "https://kombonipobo.com/",
+"k": 16,
+"id": "dcdaa793-e285-4b94-b9cd-ccb620227991"
+},
+{
+"n": "KQED 88.5FM NPR - San Francisco, CA (128 AAC)",
+"c": "US",
+"l": "",
+"t": "cultural news,documentary,local news,news,news talk",
+"u": "https://hls.kqed.org/hls/kqed_app/playlist.m3u8",
+"h": "https://www.kqed.org/radio",
+"k": 16,
+"id": "56032d64-d678-49e0-bb2b-457a96317dd9"
+},
+{
+"n": "Q FM Zambia",
+"c": "ZM",
+"l": "english",
+"t": "news,pop,talk",
+"u": "https://s3.myradiostream.com:7620/listen.mp3",
+"h": "http://www.qfmzambia.com/",
+"k": 16,
+"id": "d13423d7-3b64-4b6b-a790-dfdf73e0ff50"
+},
+{
+"n": "RFI Anglais - English",
+"c": "FR",
+"l": "english",
+"t": "features,information,news,public radio",
+"u": "http://live02.rfi.fr/rfienanglais-64.mp3",
+"h": "http://en.rfi.fr/",
+"k": 16,
+"id": "96210edc-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "WFLA 970 AM Tampa Bay, FL",
+"c": "US",
+"l": "english",
+"t": "news,sports,talk",
+"u": "https://stream.revma.ihrhls.com/zc2823",
+"h": "https://wflanews.iheart.com/",
+"k": 16,
+"id": "d6c87ff7-c14e-460a-84b7-1ca6c77c7a36"
+},
+{
+"n": "WFUV 90.7 Fordham University - New York, NY",
+"c": "US",
+"l": "english",
+"t": "celtic,eclectic,new york city,npr,public radio",
+"u": "http://wfuv-onair.streamguys.org/onair-hi",
+"h": "http://www.wfuv.org/",
+"k": 16,
+"id": "9609b366-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "WHYY 90.9  Philadelphia, PA",
+"c": "US",
+"l": "english",
+"t": "apm,information,news,npr,philadelphia,pri",
+"u": "http://whyy.streamguys1.com/whyy-mp3",
+"h": "http://www.whyy.org/91FM/live.php",
+"k": 16,
+"id": "961dab15-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "ABC 702kHz AM Sydney NSW Local Radio 20220701",
+"c": "AU",
+"l": "english",
+"t": "contemporary,current affairs,local radio,news,weather",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2038302/localsydney/masterhq.m3u8",
+"h": "https://www.abc.net.au/sydney",
+"k": 15,
+"id": "b10801ac-9691-4f9f-84de-fdc6829a6daf"
+},
+{
+"n": "ABC Kids listen",
+"c": "AU",
+"l": "english",
+"t": "children,education,public radio",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/abcextra.m3u8?source=web",
+"h": "https://www.abc.net.au/kidslisten/",
+"k": 15,
+"id": "6f49ac73-88fc-4fa0-907f-2211bd9e021f"
+},
+{
+"n": "BBC Asian Network (320k)",
+"c": "GB",
+"l": "english",
+"t": "bbc,bhangra,bollywood,public radio,south asian music",
+"u": "https://as-hls-ww-live.akamaized.net/pool_22108647/live/ww/bbc_asian_network/bbc_asian_network.isml/bbc_asian_network-audio%3d320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_asian_network",
+"k": 15,
+"id": "5e1a0946-b98f-4620-8feb-83598e219179"
+},
+{
+"n": "BBC Radio 1",
+"c": "GB",
+"l": "english",
+"t": "dance,pop",
+"u": "https://as-hls-ww-live.akamaized.net/pool_01505109/live/ww/bbc_radio_one/bbc_radio_one.isml/bbc_radio_one-audio=320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_one",
+"k": 15,
+"id": "c11a1301-4450-4d3c-b258-e530cc8c1fad"
+},
+{
+"n": "BBC Radio Northampton (UK Only)",
+"c": "GB",
+"l": "english",
+"t": "information,local,local news,news",
+"u": "http://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/uk/pc_hd_abr_v2/cfs/bbc_radio_northampton.m3u8",
+"h": "http://www.bbc.co.uk/radionorthampton",
+"k": 15,
+"id": "b6325fdf-c997-4ff6-a80b-7035167aba55"
+},
+{
+"n": "BBC World Service",
+"c": "GB",
+"l": "",
+"t": "news",
+"u": "http://a.files.bbci.co.uk/media/live/manifesto/audio/simulcast/hls/nonuk/sbr_vlow/ak/bbc_world_service.m3u8",
+"h": "http://bbc.com/worldserviceradio",
+"k": 15,
+"id": "562cd738-5663-4e28-8d07-85ea21d4d9c2"
+},
+{
+"n": "CBC Radio One - Winnipeg, MB (MP3 stream)",
+"c": "CA",
+"l": "english",
+"t": "features,news,public radio",
+"u": "https://26373.live.streamtheworld.com/CBWAM_CBC_SC",
+"h": "https://www.cbc.ca/news/canada/manitoba",
+"k": 15,
+"id": "462202cd-e2b2-482a-80a5-04a2a71eb3c5"
+},
+{
+"n": "Fumba Town Radio",
+"c": "TZ",
+"l": "english",
+"t": "community,feel good,island,news,pop,talk,zanzibar",
+"u": "https://stream.perspektiveausland.app/listen/fumba_town_radio/radio.mp3",
+"h": "https://radio.fumbatown.agency/",
+"k": 15,
+"id": "e67315b3-c82d-4bf4-b158-fa9022d7743a"
+},
+{
+"n": "Hitradio center 80's",
+"c": "SI",
+"l": "english",
+"t": "public radio",
+"u": "http://stream3.radiocenter.si:8064/;stream/1",
+"h": "http://radiocenter.si/",
+"k": 15,
+"id": "9ee49678-3ca6-11ea-8dd7-52543be04c81"
+},
+{
+"n": "NPR Program Stream (HLS)",
+"c": "US",
+"l": "english",
+"t": "news,npr,public radio,talk",
+"u": "http://npr-hls.streamguys1.com/npr/live.aac/playlist.m3u8",
+"h": "https://www.npr.org/",
+"k": 15,
+"id": "bb936113-0af7-4153-841d-b147d27b4849"
+},
+{
+"n": "Q 100.7 FM",
+"c": "BB",
+"l": "english",
+"t": "decades,health,hymns,obituaries,oldies,quality,reggae,soca,talk",
+"u": "http://108.178.16.190:8000/1007fm.mp3",
+"h": "https://www.facebook.com/Q100.7FM",
+"k": 15,
+"id": "e35c4879-40e2-4a6a-a9a2-e9acaf8d98ae"
+},
+{
+"n": "Radio south sudan",
+"c": "SS",
+"l": "english",
+"t": "information,news",
+"u": "https://stream2.svrdedicado.org/8056/stream",
+"h": "https://radiosouthsudan.com/",
+"k": 15,
+"id": "b121c00e-3a2c-4f87-bc40-1dfed61210fe"
+},
+{
+"n": "RTHK radio 3",
+"c": "HK",
+"l": "english",
+"t": "news,public radio",
+"u": "https://rthkaudio3-lh.akamaihd.net/i/radio3_1@355866/index_56_a-p.m3u8",
+"h": "http://www.rthk.org.hk/channel/radio3/",
+"k": 15,
+"id": "3fb37778-628e-4799-bb76-cd2813a85464"
+},
+{
+"n": "Talk Radio Europe",
+"c": "ES",
+"l": "english",
+"t": "eclectic,news,sport,talk",
+"u": "http://s3.yesstreaming.net:7014/stream",
+"h": "http://www.talkradioeurope.com/",
+"k": 15,
+"id": "9636b03f-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "WCSP 90.1 \"C-SPAN Radio\" Washington, DC",
+"c": "US",
+"l": "english",
+"t": "current affairs,national news,news,politics",
+"u": "http://26183.live.streamtheworld.com/CSPANRADIO_SC",
+"h": "https://www.c-span.org/networks/?channel=radio",
+"k": 15,
+"id": "962263bc-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "WRVO-3 BBC World Service Stream - Oswego, NY",
+"c": "US",
+"l": "english",
+"t": "bbc,low bandwidth,news,oswego,world news",
+"u": "http://26423.live.streamtheworld.com/WRVOHD3_SC",
+"h": "http://wrvo.org/",
+"k": 15,
+"id": "961e70ca-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "666 ABC Canberra",
+"c": "AU",
+"l": "english",
+"t": "local,local information,local news,local radio,local talk,news,news talk,public radio,talk",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/localcanberra.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/live/canberra",
+"k": 14,
+"id": "b7fe6d35-ebcc-4b82-b1c3-56cef1e3865f"
+},
+{
+"n": "730 CKNW",
+"c": "CA",
+"l": "english",
+"t": "news talk",
+"u": "https://corus.leanstream.co/CKNWAM-MP3?type=.mp3&playertype=dplayer",
+"h": "https://globalnews.ca/pages/contact-cknw/?utm_source=chatgpt.com",
+"k": 14,
+"id": "cf28b06b-dc39-4846-82cf-8c8f7d62bc24"
+},
+{
+"n": "ABC Classic 2 HLS",
+"c": "AU",
+"l": "english",
+"t": "abc,classical,public radio",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2038317/classic2/index.m3u8",
+"h": "https://www.abc.net.au/classic",
+"k": 14,
+"id": "5ca4267a-2783-4b77-b521-a4936f00191e"
+},
+{
+"n": "ABC Classic FM 20220701",
+"c": "AU",
+"l": "english",
+"t": "classic,news,soundtrack,weather",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2038316/classicfmnsw/masterhq.m3u8",
+"h": "https://www.abc.net.au/classic/",
+"k": 14,
+"id": "9965d378-9fca-4e25-93a3-386789a46daa"
+},
+{
+"n": "BBC Radio One Dance",
+"c": "GB",
+"l": "english",
+"t": "dance",
+"u": "http://as-hls-ww-live.akamaized.net/pool_62063831/live/ww/bbc_radio_one_dance/bbc_radio_one_dance.isml/bbc_radio_one_dance-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/programmes/m0009y7t",
+"k": 14,
+"id": "7742d272-44d7-4d30-8fa9-def53ae86b3d"
+},
+{
+"n": "Biloela 4BRZ 89.7MHz FM The Breeze Central Queensland",
+"c": "AU",
+"l": "english",
+"t": "ballads,country,news,old skool,soft rock,weather",
+"u": "https://s8.yesstreaming.net:17065/BrzCNQ",
+"h": "https://thebreeze.com.au/",
+"k": 14,
+"id": "a00fbcc2-d8e8-40df-a840-e7716a36882d"
+},
+{
+"n": "CGTN Documentary TV audio 伴音",
+"c": "CN",
+"l": "english",
+"t": "culture,documentales,documentaries,documentary,documentation",
+"u": "https://hlspackager.akamaized.net/live/DB/CGTN_DOCUMENTARY/HLS/CGTN_DOCUMENTARY-mp4a_128000_eng=20000.m3u8",
+"h": "https://www.cgtn.com/",
+"k": 14,
+"id": "f050220b-ac6d-43a7-8a0e-06e76e0cc6c6"
+},
+{
+"n": "CRB Classical 99.5 AAC 256",
+"c": "US",
+"l": "english",
+"t": "boston,classical,gbh,npr,public radio",
+"u": "https://wgbh-live.streamguys1.com/wcrb-itunes-256k",
+"h": "https://www.classicalwcrb.org/",
+"k": 14,
+"id": "d7a41686-831e-4e8d-8a3e-778db4ba985e"
+},
+{
+"n": "GBH (WGBH) 89.7",
+"c": "US",
+"l": "english",
+"t": "classical,news,talk",
+"u": "https://wgbh-live.streamguys1.com/wgbh.mp3",
+"h": "https://www.wgbh.org/",
+"k": 14,
+"id": "dc2be82b-da8b-43f6-8bfe-809781270584"
+},
+{
+"n": "KOPB 91.5 Oregon Public Broadcasting - Portland, OR",
+"c": "US",
+"l": "english",
+"t": "apm,culture,news,npr,opb,politics,portland,pri,public,talk",
+"u": "http://stream1.opb.org/radio.mp3",
+"h": "http://www.opb.org/",
+"k": 14,
+"id": "96151623-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "KPUB NPR Arizona",
+"c": "US",
+"l": "english",
+"t": "flagstaff,news,npr",
+"u": "https://knau.streamguys1.com/kpub-mp3",
+"h": "https://www.knau.org/",
+"k": 14,
+"id": "3a646d07-3765-4fba-92e4-8736e31fa66b"
+},
+{
+"n": "KUOW Seattle",
+"c": "",
+"l": "english",
+"t": "npr,seattle",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/KUOWFM_HIGH_MP3.mp3?ck=1586884589483",
+"h": "",
+"k": 14,
+"id": "160ad93c-7e74-11ea-8a3b-52543be04c81"
+},
+{
+"n": "News Talk 103.7 FM",
+"c": "US",
+"l": "english",
+"t": "news,talk",
+"u": "https://us2.maindigitalstream.com/ssl/WEEO",
+"h": "https://us2.maindigitalstream.com/",
+"k": 14,
+"id": "f3457828-1f35-4e6b-8ffc-a29f1c993d0b"
+},
+{
+"n": "WUWM 89.7 Milwaukee's NPR",
+"c": "US",
+"l": "",
+"t": "news,npr,talk",
+"u": "https://www.tundracast.stream:3040/mount1?uuid=y48h2oci9",
+"h": "https://www.wuwm.com/",
+"k": 14,
+"id": "e46456c7-a497-47b9-87ec-76eeef29a254"
+},
+{
+"n": "青岛FM96.4 CGTN Radio",
+"c": "CN",
+"l": "english",
+"t": "news",
+"u": "https://rscdn.ajmide.com/r_49/nglive_49.m3u8",
+"h": "https://radio.cgtn.com/",
+"k": 14,
+"id": "9b358d10-6d3f-45b6-9ce2-d2beaebfe9f2"
+},
+{
+"n": "550 KTSA",
+"c": "US",
+"l": "",
+"t": "news,talk",
+"u": "https://live.amperwave.net/manifest/alphacorporate-ktsaamaac-ibc4",
+"h": "https://www.ktsa.com/",
+"k": 13,
+"id": "c731f4df-d431-42b5-8c5f-e00d652210ec"
+},
+{
+"n": "90.5 WICN Public Radio - Jazz+ for New England",
+"c": "US",
+"l": "english",
+"t": "blues,classic jazz,folk,jazz,public radio",
+"u": "https://wicn-ice.streamguys1.com/live-mp3",
+"h": "https://www.wicn.org/",
+"k": 13,
+"id": "cacd1a66-67b8-11ea-be63-52543be04c81"
+},
+{
+"n": "947",
+"c": "ZA",
+"l": "english",
+"t": "adult contemporary,pop,regional radio,talk",
+"u": "http://23543.live.streamtheworld.com/FM947_SC",
+"h": "http://www.947.co.za/",
+"k": 13,
+"id": "9610b7f6-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "BBC Radio London (320k)",
+"c": "GB",
+"l": "english",
+"t": "bbc,local radio,news,public radio",
+"u": "https://as-hls-ww-live.akamaized.net/pool_98137350/live/ww/bbc_london/bbc_london.isml/bbc_london-audio%3d320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_london",
+"k": 13,
+"id": "1d4dd04f-2a16-417b-baf3-5078dfc7f0a1"
+},
+{
+"n": "BBC Radio Manchester",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "http://as-hls-ww-live.akamaized.net/pool_25317916/live/ww/bbc_radio_manchester/bbc_radio_manchester.isml/bbc_radio_manchester-audio%3d96000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_manchester",
+"k": 13,
+"id": "b1519428-a834-46c6-8802-59b20944113f"
+},
+{
+"n": "BBC World Service Europe",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "http://as-hls-ww-live.akamaized.net/pool_86406537/live/ww/bbc_world_service_europe/bbc_world_service_europe.isml/bbc_world_service_europe-audio%3d320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/schedules/p02y9rgr",
+"k": 13,
+"id": "106d2ad5-e1cc-493d-a3ea-f750bf091c7a"
+},
+{
+"n": "CBC Radio One Edmonton",
+"c": "CA",
+"l": "",
+"t": "cbc,features,news,public radio",
+"u": "https://22983.live.streamtheworld.com/CBXAM_CBC_SC",
+"h": "https://www.cbc.ca/news/canada/edmonton",
+"k": 13,
+"id": "e9e2c2ac-1916-4f2e-a7ba-a3669bea3bcd"
+},
+{
+"n": "CHQR 770 Global News Radio - Calgary, AB",
+"c": "CA",
+"l": "english",
+"t": "calgary,news talk",
+"u": "https://live.leanstream.co/CHQRAM-MP3",
+"h": "https://globalnews.ca/radio/newstalk770/",
+"k": 13,
+"id": "93aa791f-698c-11e9-af37-52543be04c81"
+},
+{
+"n": "GBC Uniiq 95.7 FM",
+"c": "GH",
+"l": "english",
+"t": "accra,mrcradio,news talk sports",
+"u": "https://mediagh.us:2000/stream/uniiqfm",
+"h": "https://www.facebook.com/UniiqFM",
+"k": 13,
+"id": "f9fae8a0-17a5-4779-8172-6b276dc2ea92"
+},
+{
+"n": "historyradio.org",
+"c": "NO",
+"l": "english",
+"t": "educational,history,literature,old time radio,radio drama,talk",
+"u": "http://stream.radiojar.com/6bmecgg3wd5tv",
+"h": "https://historyradio.org/",
+"k": 13,
+"id": "0cb4f6de-8e44-11e8-aa66-52543be04c81"
+},
+{
+"n": "KCRW News 24 (AAC)",
+"c": "US",
+"l": "english",
+"t": "news",
+"u": "https://streams.kcrw.com/news24_aac",
+"h": "https://www.kcrw.com/",
+"k": 13,
+"id": "bb29186f-cde7-4908-98f0-f9168e379e0a"
+},
+{
+"n": "KUOW",
+"c": "US",
+"l": "english",
+"t": "public radio",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/KUOWFM_HIGH_MP3.mp3",
+"h": "https://www.kuow.org/stream",
+"k": 13,
+"id": "d543a293-74fe-473d-b958-69ec08b6b001"
+},
+{
+"n": "NBC News Radio (https) (works on 2024-01-14)",
+"c": "US",
+"l": "",
+"t": "news",
+"u": "https://stream.revma.ihrhls.com/zc6043",
+"h": "https://www.iheart.com/live/nbc-news-radio-6043/",
+"k": 13,
+"id": "e74ee3ed-a0cd-4211-bcb5-06c7b528e5cf"
+},
+{
+"n": "NMSR - Northwest Montana Streaming Radio",
+"c": "US",
+"l": "english",
+"t": "americana,bigfork,bluegrass,bull lake,community radio,country,eureka,happy's inn,kalispell,libby,local news,sports,storytelling,troy,weather",
+"u": "https://a4.asurahosting.com:7200/radio.mp3",
+"h": "https://nmsr406.com/",
+"k": 13,
+"id": "ac2f7274-2a3f-46ea-b258-209a98b40d89"
+},
+{
+"n": "Rense Radio (https) (surfernetwork.com)",
+"c": "US",
+"l": "english",
+"t": "conspiracy theories,health,politics & current affairs,talk radio",
+"u": "https://stream-289.surfernetwork.com/k75y6e0k4ehvv",
+"h": "https://www.renseradio.com/",
+"k": 13,
+"id": "824233d6-33af-4140-9c7a-d5353cc9d1ee"
+},
+{
+"n": "WBUR 90.9 FM Boston [MP3]",
+"c": "US",
+"l": "english",
+"t": "news,npr,public,talk",
+"u": "http://wbur-sc.streamguys.com/wbur",
+"h": "http://www.wbur.org/",
+"k": 13,
+"id": "96147d8c-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "WQXR New York Public Radio \"Operavore\" Stream",
+"c": "US",
+"l": "english",
+"t": "classical,new york public radio,opera",
+"u": "http://opera-stream.wqxr.org/operavore-tunein",
+"h": "http://www.wqxr.org/#!/blogs/operavore/",
+"k": 13,
+"id": "96153188-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "YourClassical MPR (Minnesota Public Radio)",
+"c": "US",
+"l": "english",
+"t": "classical,classical music,orchestra,orchestral,public radio,talk",
+"u": "https://cms.stream.publicradio.org/cms.aac",
+"h": "https://www.yourclassical.org/",
+"k": 13,
+"id": "d646f7ac-166c-48b8-9cbe-b2060c5044f9"
+},
+{
+"n": "891 ABC Adelaide",
+"c": "AU",
+"l": "english",
+"t": "local,local news,local radio,local talk,news,news talk,talk",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/localadelaide.m3u8?source=web",
+"h": "https://www.abc.net.au/adelaide",
+"k": 12,
+"id": "5850f1eb-d940-4e6a-92ed-8a4f661a61cb"
+},
+{
+"n": "ABC 837kHz AM Rockhampton QLD Central Queensland Local Radio 20231009",
+"c": "AU",
+"l": "english",
+"t": "community,local radio,news,sport,weather",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2038251/localcapricornia/masterhq.m3u8",
+"h": "https://www.abc.net.au/capricornia",
+"k": 12,
+"id": "cbd211e4-d49c-41d3-9539-3a262e298e24"
+},
+{
+"n": "ABC Classic (VIC)",
+"c": "AU",
+"l": "english",
+"t": "classical,opera,orchestral,public radio",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/classicfmvic.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/classic/",
+"k": 12,
+"id": "bb23c42e-b6fe-4bac-bc7a-77c5a460a7a9"
+},
+{
+"n": "BBC Radio 1 Anthems (320k)",
+"c": "GB",
+"l": "english",
+"t": "2000s,2010s,anthems,bbc,pop,public radio",
+"u": "https://as-hls-ww-live.akamaized.net/pool_11351741/live/ww/bbc_radio_one_anthems/bbc_radio_one_anthems.isml/bbc_radio_one_anthems-audio%3d320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_one_anthems",
+"k": 12,
+"id": "5f3267c8-d254-4a03-b022-824db2decd0a"
+},
+{
+"n": "BBC Radio 1 Dance (128k)",
+"c": "GB",
+"l": "english",
+"t": "dance,pop",
+"u": "https://as-hls-ww-live.akamaized.net/pool_62063831/live/ww/bbc_radio_one_dance/bbc_radio_one_dance.isml/bbc_radio_one_dance-audio%3d128000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/radio1dance",
+"k": 12,
+"id": "0aed3c86-b683-4bb2-a391-89be323266bd"
+},
+{
+"n": "Bloomberg 960",
+"c": "US",
+"l": "english",
+"t": "business news",
+"u": "https://stream.revma.ihrhls.com/zc301",
+"h": "https://www.bloombergradio.com/",
+"k": 12,
+"id": "691ffd8c-d8b0-42a0-a7ca-3d486e5e4ccd"
+},
+{
+"n": "Bloomberg UK",
+"c": "GB",
+"l": "english",
+"t": "business,news,ridwan,talk,world news",
+"u": "https://bloomberg-live-prod-us-east-1.s3.amazonaws.com/rad/Channel-RAD-AWS-virginia-1/Source-RadUK-96-1_live.m3u8",
+"h": "https://www.bloomberg.com/audio",
+"k": 12,
+"id": "24f61d87-4a36-4db7-b80a-df96755e9b7f"
+},
+{
+"n": "CBC Radio One - Ottawa, ON (MP3 stream)",
+"c": "CA",
+"l": "english",
+"t": "features,news,public radio",
+"u": "https://26733.live.streamtheworld.com/CBOFM_CBC_SC",
+"h": "https://www.cbc.ca/news/canada/ottawa",
+"k": 12,
+"id": "6b5949de-b9ea-4aa1-af15-17dbd30b1b19"
+},
+{
+"n": "CBC Radio One - Vancouver, BC (MP3 stream)",
+"c": "CA",
+"l": "english",
+"t": "features,news,public radio",
+"u": "https://22983.live.streamtheworld.com/CBU2FM_CBC_SC",
+"h": "https://www.cbc.ca/news/topic/Collections/CBC%20METRO%20VANCOUVER",
+"k": 12,
+"id": "a434678c-3198-4293-9819-707b183c0215"
+},
+{
+"n": "Kaya FM",
+"c": "ZA",
+"l": "english",
+"t": "adult contemporary,regional radio,talk",
+"u": "https://edge.iono.fm/xice/82_medium.aac",
+"h": "https://www.kayafm.co.za/",
+"k": 12,
+"id": "4520e100-0609-11ea-afd6-52543be04c81"
+},
+{
+"n": "Moagi Sharp FM",
+"c": "BW",
+"l": "english",
+"t": "house,jazz,news,reggae,rock,sports",
+"u": "https://play.radioking.io/moagi-sharp-fm/917321",
+"h": "https://moagi-sharp-fm.page.radio/",
+"k": 12,
+"id": "56039fe9-7dfe-4c76-b0e1-2fd0c2968c62"
+},
+{
+"n": "National FM ZBC",
+"c": "ZW",
+"l": "english",
+"t": "news,talk",
+"u": "https://mainradiostreaming.zbc.co.zw:8020/national.mp3",
+"h": "https://www.nationalfm.co.zw/",
+"k": 12,
+"id": "ad214590-ed53-4b67-8747-cdbcbc953d0e"
+},
+{
+"n": "WGN 720 Chicago, IL",
+"c": "US",
+"l": "english",
+"t": "chicago,news,talk",
+"u": "http://98.83.219.79/wgnam-wgnammp3-ibc2?session-id=d6db7e819efc6766c3f79219358baad8",
+"h": "http://www.wgnradio.com/",
+"k": 12,
+"id": "960aac19-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "WTAM 1100 - Cleveland, Ohio",
+"c": "US",
+"l": "english",
+"t": "local news,local talk,news,news talk,talk,talk radio",
+"u": "https://stream.revma.ihrhls.com/zc1749",
+"h": "https://wtam.iheart.com/",
+"k": 12,
+"id": "bd5229cc-0649-436b-a271-a194c84dafe7"
+},
+{
+"n": "WXPN 88.5 Philadelphia, PA",
+"c": "US",
+"l": "english",
+"t": "blues,folk,public radio,rock",
+"u": "https://wxpnhi.xpn.org/xpnhi",
+"h": "http://www.xpn.org/",
+"k": 12,
+"id": "960dd7a5-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "101 FM - Logan - 101.1 FM (AAC+)",
+"c": "AU",
+"l": "english",
+"t": "community radio,miscellaneous,talk",
+"u": "http://playerservices.streamtheworld.com/api/livestream-redirect/4CBLAAC.aac",
+"h": "https://101fm.com.au/",
+"k": 11,
+"id": "da3a6aa9-97ba-4b16-b3d8-637aec3e4477"
+},
+{
+"n": "105.7 ABC Darwin",
+"c": "AU",
+"l": "english",
+"t": "local,local information,local news,local radio,local talk,news talk,public radio,talk",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/localdarwin.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/live/darwin",
+"k": 11,
+"id": "5b0d30db-aded-4315-b62f-1010e8e84a37"
+},
+{
+"n": "106.1 NxtRadio",
+"c": "UG",
+"l": "british english",
+"t": "current affairs",
+"u": "https://stream-154.zeno.fm/lbca7zintcnuv?zs=P9UBEqoSSr69riqZniMYMw",
+"h": "https://stream-154.zeno.fm/lbca7zintcnuv?zs=P9UBEqoSSr69riqZniMYMw",
+"k": 11,
+"id": "892e3a5e-b658-498a-9895-6232543415a1"
+},
+{
+"n": "2CC Talking Canberra",
+"c": "AU",
+"l": "english",
+"t": "news talk,talk",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/2CCAAC.aac",
+"h": "https://www.2cc.net.au/",
+"k": 11,
+"id": "0b48b42a-164b-4e00-b4a1-8366bf02ba79"
+},
+{
+"n": "ABC Country",
+"c": "AU",
+"l": "english",
+"t": "americana,bluegrass,country,folk,public radio",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/abccountry.m3u8?source=web",
+"h": "https://www.abc.net.au/listen/live/country/",
+"k": 11,
+"id": "92cc5362-c7d2-4b83-adc9-56d16c57fc19"
+},
+{
+"n": "Antigua Observer Radio 91.1 St. John's",
+"c": "AG",
+"l": "english",
+"t": "talk",
+"u": "http://s8.voscast.com:8176/;",
+"h": "http://antiguaobserver.com/",
+"k": 11,
+"id": "962f7e44-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "BBC Radio 3 Classic",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "http://as-hls-ww-live.akamaized.net/pool_23461179/live/ww/bbc_radio_three/bbc_radio_three.isml/bbc_radio_three-audio=96000.norewind.m3u8",
+"h": "",
+"k": 11,
+"id": "9c77ec50-e1c7-4733-9669-a0c44ac107dc"
+},
+{
+"n": "BBC Radio Leeds",
+"c": "GB",
+"l": "british english",
+"t": "",
+"u": "https://as-hls-ww-live.akamaized.net/pool_50115440/live/ww/bbc_radio_leeds/bbc_radio_leeds.isml/bbc_radio_leeds-audio%3d96000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/schedules/p00fzl7w",
+"k": 11,
+"id": "3c811494-8c26-4f97-b3da-5c0b7d49b6a0"
+},
+{
+"n": "Big Hits Radio QLD Townsville North Queensland 20220701",
+"c": "AU",
+"l": "english",
+"t": "ballad,classic rock,community,local radio,news,old skool,soft rock,weather",
+"u": "https://onlineradiobox.com/json/au/bighits/play?platform=web",
+"h": "https://www.bighitsradio.com.au/BHR/bhr.html",
+"k": 11,
+"id": "1cf68d54-ff37-44cb-b202-099df5108654"
+},
+{
+"n": "CBC Radio One - Halifax, NS (MP3 stream)",
+"c": "CA",
+"l": "english",
+"t": "features,news,publiic radio",
+"u": "https://26183.live.streamtheworld.com/CBHA_CBC_SC",
+"h": "https://www.cbc.ca/news/canada/nova-scotia",
+"k": 11,
+"id": "84924e50-0be6-4b4b-a4e8-b6151840e226"
+},
+{
+"n": "CBC Radio One - Montreal, QC (MP3 stream)",
+"c": "CA",
+"l": "english",
+"t": "features,news,public radio",
+"u": "https://26373.live.streamtheworld.com/CBMEFM_CBC_SC",
+"h": "https://www.cbc.ca/news/canada/montreal",
+"k": 11,
+"id": "45e6119b-cec2-4563-b65e-3b2755d37760"
+},
+{
+"n": "CBC Radio One - Saskatoon, SK (MP3 stream)",
+"c": "CA",
+"l": "english",
+"t": "features,news,public radio",
+"u": "https://27033.live.streamtheworld.com/CBK1FM_CBC_SC",
+"h": "https://www.cbc.ca/news/canada/saskatchewan",
+"k": 11,
+"id": "48c69118-cff4-42d6-aacb-989d4d4c9761"
+},
+{
+"n": "Extreme Exposure Radio",
+"c": "US",
+"l": "",
+"t": "hip hop,new age,news,pop,reggae,reggaeton,rnb,rock",
+"u": "https://stream.zeno.fm/1tv2wfr01zquv",
+"h": "https://zeno.fm/radio/extremeexposureradio/",
+"k": 11,
+"id": "2193e96b-8dc9-4171-acc3-0cbe15fea9c8"
+},
+{
+"n": "Hawaii Public Radio HPR-1 (KHPR)",
+"c": "US",
+"l": "english",
+"t": "blues,jazz,news,npr,public radio,talk,world music",
+"u": "http://khpr-ice.streamguys1.com/khpr2",
+"h": "http://hawaiipublicradio.org/",
+"k": 11,
+"id": "96232d01-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "iHeartPodcast AM 1470",
+"c": "US",
+"l": "english",
+"t": "news,talk",
+"u": "https://stream.revma.ihrhls.com/zc3348",
+"h": "https://podcastam1470.iheart.com/",
+"k": 11,
+"id": "d6351baa-dcc9-45d3-a251-825c6dbf2c11"
+},
+{
+"n": "KC RADIO - Kigali",
+"c": "RW",
+"l": "english",
+"t": "news",
+"u": "https://a1.asurahosting.com/listen/kc_radio/radio.mp3",
+"h": "http://kcradio.rw/",
+"k": 11,
+"id": "a6c81598-ee77-4a29-9a9f-d84957611136"
+},
+{
+"n": "Kids Public Radio Jabberwocky",
+"c": "US",
+"l": "american english,english",
+"t": "kids",
+"u": "http://kidspublicradio.got.net:8000/jabberwocky",
+"h": "http://www.kidspublicradio.org/",
+"k": 11,
+"id": "f4c1115e-4d2c-4ee7-be2c-394299a13e4a"
+},
+{
+"n": "News Talk 560 KLVI",
+"c": "US",
+"l": "english",
+"t": "news,talk",
+"u": "https://stream.revma.ihrhls.com/zc2197",
+"h": "https://klvi.iheart.com/",
+"k": 11,
+"id": "9f7f0c70-d7e6-4d8f-a56b-ad2bf0f2f4c0"
+},
+{
+"n": "News Talk Radio",
+"c": "US",
+"l": "english",
+"t": "news,talk",
+"u": "https://us2.maindigitalstream.com/ssl/KCRS",
+"h": "https://us2.maindigitalstream.com/",
+"k": 11,
+"id": "4cc099aa-6751-4759-b9aa-70be7ffef84f"
+},
+{
+"n": "Newstalk ZB Christchurch",
+"c": "NZ",
+"l": "english",
+"t": "local news,news,news talk",
+"u": "http://playerservices.streamtheworld.com/api/livestream-redirect/NZME_41AAC.m3u8",
+"h": "https://www.newstalkzb.co.nz/",
+"k": 11,
+"id": "9fbd3446-dc82-11e8-a9cc-52543be04c81"
+},
+{
+"n": "NYE Underground",
+"c": "US",
+"l": "english",
+"t": "1970s,1980s,1990s,art bell,conspiracy,paranormal,talk,ufo",
+"u": "http://65.109.81.84:8116/stream",
+"h": "https://www.nyeug.com/",
+"k": 11,
+"id": "766ba062-5bbe-4a37-a906-e3da99b37f34"
+},
+{
+"n": "Radio Conch Wave",
+"c": "LK",
+"l": "english",
+"t": "cultural stories,english entertainment,english online radio,english radio,english songs,english talk shows,global music,global news,internat",
+"u": "https://radio-station.widhura.lk/listen/radio-conch-wave/radio.mp3",
+"h": "https://conch-wave.saknada.lk/",
+"k": 11,
+"id": "0d85c99b-191b-4926-a563-f6e198ca920e"
+},
+{
+"n": "Radiostorm - Comedy 104",
+"c": "US",
+"l": "american english,english",
+"t": "canada’s best comedy and talk,comedy,comedy scene,speech,spoken,spoken word,standup,talk & speech,vintage comedy",
+"u": "http://streaming.live365.com/b42761_64mp3",
+"h": "http://www.radiostorm.com/",
+"k": 11,
+"id": "a030301c-2fcc-4621-94f6-e09002c47fc1"
+},
+{
+"n": "WABC",
+"c": "US",
+"l": "american english,english",
+"t": "local talk,news,news talk",
+"u": "http://29327.live.streamtheworld.com/WABCAMAAC_SC",
+"h": "https://wabcradio.com/",
+"k": 11,
+"id": "11ae85d0-df31-464c-9bb2-6c67dae8c935"
+},
+{
+"n": "WCPT 820 AM Willow Springs, IL",
+"c": "US",
+"l": "english",
+"t": "progressive talk",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/WCPTAM.mp3",
+"h": "https://heartlandsignal.com/",
+"k": 11,
+"id": "c545c76c-2d89-45ef-8204-7f37e803aa39"
+},
+{
+"n": "WHPT 102.5 The Bone",
+"c": "US",
+"l": "english",
+"t": "dave mishkin,hot talk,tampa bay,tampa bay lightning",
+"u": "https://ad-oom-cmg.streamguys1.com/tam1025/tam1025-sgplayer-aac",
+"h": "https://www.theboneonline.com/",
+"k": 11,
+"id": "cbdf651a-b340-4f54-a5f1-f1511808ab92"
+},
+{
+"n": "WIBC 93.1 Indianapolis, IN",
+"c": "US",
+"l": "english",
+"t": "indianapolis,news talk",
+"u": "http://18503.live.streamtheworld.com/WIBCFMAAC_SC",
+"h": "http://www.wibc.com/",
+"k": 11,
+"id": "9641ff6b-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "WJR 760 Detroit, MI",
+"c": "US",
+"l": "english",
+"t": "detroit,news,talk",
+"u": "http://17553.live.streamtheworld.com/WJRAMAAC_SC",
+"h": "http://www.760wjr.com/",
+"k": 11,
+"id": "960ad71d-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "Worlvybz radio",
+"c": "JM",
+"l": "english",
+"t": "dancdhall,haphop,reggae,rnb,talk",
+"u": "http://stream.zeno.fm/mkg0g0t2td0uv",
+"h": "https://worlvybzfm.weebly.com/",
+"k": 11,
+"id": "d2fa3ac2-9e60-4aa1-9b1b-b00e13e4fd36"
+},
+{
+"n": "91.3 WYEP",
+"c": "US",
+"l": "american english,english",
+"t": "alternative / indie,alternative rock,bluegrass,folk,folk music,indie rock,public,public radio,roots,roots rock",
+"u": "https://ais-sa3.cdnstream1.com/2557_128.mp3?",
+"h": "https://www.wyep.org/",
+"k": 10,
+"id": "cc561347-8496-4577-b8b4-2853f1976fe4"
+},
+{
+"n": "98.7FM & AM1340 Fox News",
+"c": "US",
+"l": "english",
+"t": "news",
+"u": "https://oom-cmg.streamguys1.com/ath1340/ath1340-sgplayer-aac",
+"h": "",
+"k": 10,
+"id": "84c7ec2a-fa11-43c6-9ce6-da6a18538267"
+},
+{
+"n": "ABC triple j (WA)",
+"c": "AU",
+"l": "english",
+"t": "alternative,electronic,hip hop,indie,indie rock,public radio",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/triplejwa.m3u8?source=web",
+"h": "https://www.abc.net.au/triplej/",
+"k": 10,
+"id": "868777c0-d2fa-41df-bf65-4d5835add2b5"
+},
+{
+"n": "BBC Radio Berkshire",
+"c": "GB",
+"l": "english",
+"t": "bbc,berkshire",
+"u": "https://as-hls-ww-live.akamaized.net/pool_64162474/live/ww/bbc_radio_berkshire/bbc_radio_berkshire.isml/dash/bbc_radio_berkshire-audio%3d96000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_berkshire",
+"k": 10,
+"id": "a7ef6a83-6f6a-4d43-9862-f7fc6da34868"
+},
+{
+"n": "BBC Radio Merseyside",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "http://as-hls-ww-live.akamaized.net/pool_46699767/live/ww/bbc_radio_merseyside/bbc_radio_merseyside.isml/bbc_radio_merseyside-audio%3d96000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_merseyside",
+"k": 10,
+"id": "e48dd36e-adcf-480b-ac20-4c1d70599a17"
+},
+{
+"n": "CBC Radio 1 Halifax",
+"c": "CA",
+"l": "",
+"t": "local news,public,talk,talk & speech",
+"u": "https://cbcradiolive.akamaized.net/hls/live/2040987/ES_R1AHF/master.m3u8",
+"h": "https://www.cbc.ca/news/canada/nova-scotia",
+"k": 10,
+"id": "55a332f3-125a-4de8-ad01-657786f3a065"
+},
+{
+"n": "dealership radio",
+"c": "US",
+"l": "english",
+"t": "comedy,dnb,drum & bass,drum 'n' bass,drum and bass,electronic,garage,hip hop,house,liquid,speed garage,talk,uk garage",
+"u": "https://radio-server.dship.biz/listen/dealership_radio/radio.mp3",
+"h": "https://radio.dship.biz/",
+"k": 10,
+"id": "aa6e7d41-6549-4047-85e7-1dc36fd25090"
+},
+{
+"n": "Khulumani FM 95.0",
+"c": "ZW",
+"l": "english",
+"t": "news,talk",
+"u": "https://khulumanistream.zbc.co.zw:8000/radio.mp3",
+"h": "https://www.khulumanifm.co.zw/",
+"k": 10,
+"id": "1a12ffee-fc63-4e21-a226-b07c8cf1dc5b"
+},
+{
+"n": "MPR News (MP3 128k)",
+"c": "US",
+"l": "english",
+"t": "culture,news",
+"u": "https://nis.stream.publicradio.org/nis.mp3",
+"h": "https://www.mprnews.org/",
+"k": 10,
+"id": "42db06ea-367e-4342-a90e-f671d4bf0a61"
+},
+{
+"n": "New Jersey 101.5 WKXW",
+"c": "US",
+"l": "english",
+"t": "local news,news talk",
+"u": "https://live.amperwave.net/manifest/townsquare-wkxwfmaac-hlsc3.m3u8",
+"h": "https://nj1015.com/",
+"k": 10,
+"id": "d887a5c3-46a4-4428-ab68-14319a6e6a58"
+},
+{
+"n": "Oldies WTTF",
+"c": "US",
+"l": "english",
+"t": "oldies,sports,talk",
+"u": "https://ice64.securenetsystems.net/WTTF",
+"h": "https://www.wttf.com/",
+"k": 10,
+"id": "01ccc0e1-8dbe-4dcc-9c50-4219aa05ed1a"
+},
+{
+"n": "RADIO EAST NIGERIA",
+"c": "UG",
+"l": "english",
+"t": "news,sports",
+"u": "http://stream.zeno.fm/7f4w4us5wp8uv",
+"h": "https://www.radioeast.com.ng/",
+"k": 10,
+"id": "488085ed-1bb8-4c0f-a5a9-456c37763566"
+},
+{
+"n": "Red FM Cork",
+"c": "",
+"l": "english",
+"t": "information,pop,top 40",
+"u": "https://edge.audioxi.com/RED",
+"h": "http://www.redfm.ie/",
+"k": 10,
+"id": "140203eb-525f-11ea-be63-52543be04c81"
+},
+{
+"n": "Red State Talk Radio",
+"c": "US",
+"l": "english",
+"t": "conservative talk,constitutionalists,libertarian",
+"u": "https://s2.radio.co/s572ad25f7/listen",
+"h": "http://redstatetalkradio.com/",
+"k": 10,
+"id": "ffa1a827-ba13-4837-89d3-a9c54f74b6ca"
+},
+{
+"n": "WFUV \"24-7 Music\" New York, NY",
+"c": "US",
+"l": "english",
+"t": "eclectic,new york city,public radio",
+"u": "http://wfuv-music.streamguys.org/music-hi",
+"h": "http://www.wfuv.org/",
+"k": 10,
+"id": "9624f546-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "WOOD-AM WOOD-FM WOOD- Grand Rapids, MI, USA News-Talk AM 1300 FM 106.9",
+"c": "US",
+"l": "english",
+"t": "news talk",
+"u": "https://stream.revma.ihrhls.com/zc1165/hls.m3u8",
+"h": "https://woodradio.iheart.com/",
+"k": 10,
+"id": "fa55d897-c14f-4977-a4c5-3bb206b4554e"
+},
+{
+"n": "WRFZ - Rochester Free Radio",
+"c": "US",
+"l": "english",
+"t": "community radio,eclectic,non-commercial,talk,variety,weather",
+"u": "https://listen.rochesterfreeradio.com/live.mp3",
+"h": "https://www.rochesterfreeradio.com/",
+"k": 10,
+"id": "affde0ad-cecd-4e73-a7c6-a64f1a1cb851"
+},
+{
+"n": "WUNC 91.5 Chapel Hill, NC",
+"c": "US",
+"l": "english",
+"t": "apm,bbc,chapel hill,news,npr,pri,public radio,talk",
+"u": "http://wunc-ice.streamguys1.com/wunc-128-mp3",
+"h": "http://www.wunc.org/",
+"k": 10,
+"id": "e6bf007f-33fa-11e9-8f31-52543be04c81"
+},
+{
+"n": "ZiFM Stereo",
+"c": "ZW",
+"l": "english",
+"t": "news,talk",
+"u": "https://edge.iono.fm/xice/134_high.aac",
+"h": "https://zifmstereo.co.zw/",
+"k": 10,
+"id": "2fe35e32-1836-4f03-9c3e-0608735584f4"
+},
+{
+"n": "90.5 wes",
+"c": "US",
+"l": "american english,english",
+"t": "jazz,npr,pittsburgh",
+"u": "https://ais-sa3.cdnstream1.com/2556_128.mp3",
+"h": "https://www.wesa.fm/",
+"k": 9,
+"id": "384db09d-6b3c-44d1-ac8e-7578fa5fa07b"
+},
+{
+"n": "91.5 WBEZ Chicago Public Radio",
+"c": "US",
+"l": "",
+"t": "chicago,npr,public radio",
+"u": "http://stream.wbez.org/wbez128.mp3",
+"h": "https://www.wbez.org/",
+"k": 9,
+"id": "9b408354-bc6e-4138-8117-0cf9bc9caefc"
+},
+{
+"n": "ABC 540kHz AM Longreach QLD Western Queensland Local Radio 20220701",
+"c": "AU",
+"l": "english",
+"t": "community,contemporary,current affairs,local radio,news,sport,weather",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2038331/locallongreach/masterhq.m3u8",
+"h": "https://www.abc.net.au/westqld",
+"k": 9,
+"id": "e237dbb0-8814-4ed9-9139-105ead401e1b"
+},
+{
+"n": "ABC Country HLS",
+"c": "AU",
+"l": "english",
+"t": "abc,country,public radio",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2038322/abccountry/index.m3u8",
+"h": "https://www.abc.net.au/country",
+"k": 9,
+"id": "3cb76cc7-fa20-4c22-b33c-5268a2437e38"
+},
+{
+"n": "BBC Radio 1Xtra (320k)",
+"c": "GB",
+"l": "english",
+"t": "pop",
+"u": "https://as-hls-ww-live.akamaized.net/pool_92079267/live/ww/bbc_1xtra/bbc_1xtra.isml/bbc_1xtra-audio=320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_1xtra",
+"k": 9,
+"id": "d7acc20c-aef9-4132-9c4e-ad2a6e511e11"
+},
+{
+"n": "BBC Radio Bristol",
+"c": "GB",
+"l": "british english",
+"t": "",
+"u": "http://as-hls-ww-live.akamaized.net/pool_41858929/live/ww/bbc_radio_bristol/bbc_radio_bristol.isml/bbc_radio_bristol-audio%3d96000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/schedules/bbc_radio_bristol",
+"k": 9,
+"id": "1802edf9-4e83-4270-aab2-2605902c7ac6"
+},
+{
+"n": "BBC Radio Scotland Extra (96k)",
+"c": "GB",
+"l": "english",
+"t": "news,sports,talk,variety",
+"u": "http://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_radio_scotland_mw.m3u8",
+"h": "https://www.bbc.co.uk/radioscotlandextra",
+"k": 9,
+"id": "13f541c8-3a9a-42ac-8f71-46a1f3c439fc"
+},
+{
+"n": "Business News Network Audio Channel",
+"c": "CA",
+"l": "english",
+"t": "business news,business programs",
+"u": "http://26103.live.streamtheworld.com/TV_BNNAAC_SC",
+"h": "http://www.bnn.ca/",
+"k": 9,
+"id": "9647a6e3-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "CBC Radio One - Victoria, BC (MP3 stream)",
+"c": "CA",
+"l": "english",
+"t": "features,news,public radio",
+"u": "https://22983.live.streamtheworld.com/CBCVFM_CBC_SC",
+"h": "https://www.cbc.ca/news/topic/Collections/CBC%20VICTORIA",
+"k": 9,
+"id": "33408a3b-5af4-4d50-9dcb-1860cca8aad5"
+},
+{
+"n": "CBC Radio One Montréal",
+"c": "CA",
+"l": "",
+"t": "local news,public radio,talk",
+"u": "https://cbcradiolive.akamaized.net/hls/live/2041030/ES_R1EMT/master.m3u8",
+"h": "https://www.cbc.ca/listen/live-radio",
+"k": 9,
+"id": "95c2beb2-7c97-435c-b2e8-0cafcbae1d37"
+},
+{
+"n": "CJAD 800",
+"c": "CA",
+"l": "english",
+"t": "local news,news talk,talk",
+"u": "https://18853.live.streamtheworld.com/CJADAM_SC",
+"h": "https://www.cjad800.com/",
+"k": 9,
+"id": "d8275ce6-a7dd-4d91-9703-55eca0410744"
+},
+{
+"n": "CJOB 680 Winnipeg, MB",
+"c": "CA",
+"l": "english",
+"t": "news,talk,winnipeg",
+"u": "http://live.leanstream.co/CJOBAM-MP3",
+"h": "http://www.cjob.com/",
+"k": 9,
+"id": "961def4f-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "Feedsoft Radio",
+"c": "US",
+"l": "english",
+"t": "agriculture,business news,commodities,farming,feed,grain,livestock,markets,news,news talk",
+"u": "https://stream.feedsoft.ai/live.aac",
+"h": "https://feedsoft.ai/radio",
+"k": 9,
+"id": "05857129-0225-473a-b30b-4ad752075fe4"
+},
+{
+"n": "Hot Radio",
+"c": "GB",
+"l": "british english,english",
+"t": "2000s,2010s,2020s,bournemouth,community,community radio,dorset,hits,local,local info,local news,non-profit,poole,pop",
+"u": "https://stream1.hippynet.co.uk/stream/hotradio/dorset",
+"h": "https://www.hot.radio/",
+"k": 9,
+"id": "597d9f11-b953-4cae-8f8f-88ff846fe2e9"
+},
+{
+"n": "Infowars - The War Room With Owen Shroyer [Talk Stream Live]",
+"c": "US",
+"l": "",
+"t": "",
+"u": "http://tc1.bahamatel.net:7038/;",
+"h": "https://www.infowars.com/",
+"k": 9,
+"id": "301feb00-c062-468b-85f1-304e1987c110"
+},
+{
+"n": "KNBR 680 AM San Francisco, CA",
+"c": "US",
+"l": "english",
+"t": "news,san francisco,sport,talk",
+"u": "http://18433.live.streamtheworld.com/KNBRAM_SC",
+"h": "http://www.knbr.com/",
+"k": 9,
+"id": "9627c869-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "KOGO AM 600",
+"c": "US",
+"l": "english",
+"t": "conservative,conservative talk,news talk,san diego",
+"u": "https://ample.revma.ihrhls.com/zc257",
+"h": "https://www.iheart.com/live/am-600-257/",
+"k": 9,
+"id": "8b3f6b80-dc27-41cb-88e9-51df312852f0"
+},
+{
+"n": "KPBS",
+"c": "US",
+"l": "english",
+"t": "public radio",
+"u": "https://kpbs.streamguys1.com/kpbs-mp3",
+"h": "https://www.kpbs.org/",
+"k": 9,
+"id": "afebc420-e448-4299-ad01-52f630f0e14f"
+},
+{
+"n": "Lotus FM",
+"c": "ZA",
+"l": "english",
+"t": "talk",
+"u": "https://playerservices.streamtheworld.com/api/livestream-redirect/LOTUSFMAAC.aac",
+"h": "https://www.lotusfm.co.za/lotusfm/",
+"k": 9,
+"id": "617ed463-4b44-4856-8231-2dd57da2adbe"
+},
+{
+"n": "Mphangwe FM 88.9",
+"c": "ZM",
+"l": "english",
+"t": "folk,jazz,news,pop,rb,talk",
+"u": "https://ec4.yesstreaming.net:1925/stream",
+"h": "",
+"k": 9,
+"id": "5ac9b496-9dba-4e26-b657-ddfdf20fd98c"
+},
+{
+"n": "Osage Orange Radio",
+"c": "US",
+"l": "english",
+"t": "college,electric blues,electronic dance music,international,lofi",
+"u": "https://das-edge62-live365-dal03.cdnstream.com/a08442",
+"h": "https://live365.com/station/Osage-Orange-Radio-a08442",
+"k": 9,
+"id": "0535aa58-3be6-47d9-8b93-ac405e957f21"
+},
+{
+"n": "REPLAY NEWS - English           News radio every 5 minutes",
+"c": "GB",
+"l": "english",
+"t": "information,news",
+"u": "https://replaynewsen.ice.infomaniak.ch/replaynewsen-128.mp3",
+"h": "https://www.replaynews.net/",
+"k": 9,
+"id": "6802b74c-71ba-453b-935f-beb2c03a952c"
+},
+{
+"n": "WDET 101.9 FM Detroit Public Radio",
+"c": "US",
+"l": "",
+"t": "news,npr,public radio",
+"u": "https://wdet.cdnstream1.com/4550_256.aac?esPlayer&cb=893951.m4a",
+"h": "https://wdet.org/",
+"k": 9,
+"id": "2a6d1183-79ea-4746-8153-8dd1dd1b5aa6"
+},
+{
+"n": "WOSU 89.7 NPR News",
+"c": "US",
+"l": "english",
+"t": "public radio",
+"u": "https://wosu.streamguys1.com/NPR_128",
+"h": "https://wosu.org/",
+"k": 9,
+"id": "70e8dcc9-5f8e-4225-8d8e-e7487a3791f5"
+},
+{
+"n": "WVPS-HD3 Vermont Public Radio - BBC World Service Stream - Burlington,",
+"c": "US",
+"l": "english",
+"t": "bbc,burlington,low bandwidth,npr,public radio,vpr",
+"u": "http://vprbbc.streamguys.net/vprbbc24.mp3",
+"h": "http://digital.vpr.net/",
+"k": 9,
+"id": "962480aa-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "KFXR - Talk Radio 1190AM",
+"c": "US",
+"l": "english",
+"t": "",
+"u": "https://stream.revma.ihrhls.com/zc4276",
+"h": "https://stream.revma.ihrhls.com/zc4276",
+"k": 8,
+"id": "c1fe1a5d-b214-4a98-b7ad-4bddef2c5b78"
+},
+{
+"n": "1110 KFAB",
+"c": "US",
+"l": "english",
+"t": "news,talk",
+"u": "https://stream.revma.ihrhls.com/zc1325",
+"h": "https://kfab.iheart.com/",
+"k": 8,
+"id": "b3ec293b-dbc4-4054-8268-991eb1256ffb"
+},
+{
+"n": "1200 WOAI Talk Radio",
+"c": "US",
+"l": "english",
+"t": "",
+"u": "https://stream.revma.ihrhls.com/zc2361/hls.m3u8",
+"h": "https://www.iheart.com/live/1200-woai-2361/",
+"k": 8,
+"id": "dcf182c8-2c72-412d-9fab-e19f8dca379f"
+},
+{
+"n": "90.9 The Bridge",
+"c": "US",
+"l": "english",
+"t": "public radio",
+"u": "https://live.amperwave.net/manifest/publictv19-ktbgfmaac-hlsc1.m3u8",
+"h": "https://bridge909.org/",
+"k": 8,
+"id": "44216645-f8be-4012-adfa-c653c3b64fc0"
+},
+{
+"n": "92.5 Fox News",
+"c": "US",
+"l": "",
+"t": "",
+"u": "https://29324.live.streamtheworld.com/WFSXFM.mp3",
+"h": "https://www.rightallalong.net/",
+"k": 8,
+"id": "122485ac-fab2-4d62-aa1d-12027b4ab1f0"
+},
+{
+"n": "A News Radio",
+"c": "TR",
+"l": "english",
+"t": "news",
+"u": "https://trkvz-radyolar.ercdn.net/anewsradyo/playlist.m3u8",
+"h": "https://www.turkuvazradyolar.com/anewsradyo",
+"k": 8,
+"id": "58e3e4bd-7496-47d1-bb9e-a210dc01ba31"
+},
+{
+"n": "ABC Classic WA HLS",
+"c": "AU",
+"l": "english",
+"t": "abc,classical,public radio",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2038349/classicfmwa/index.m3u8",
+"h": "https://www.abc.net.au/classic",
+"k": 8,
+"id": "31f1a18c-4daf-45fb-a2b6-b16f502185ea"
+},
+{
+"n": "ABC Radio National HLS",
+"c": "AU",
+"l": "english",
+"t": "abc,information,news,public radio,talk",
+"u": "https://mediaserviceslive.akamaized.net/hls/live/2038318/rnnsw/index.m3u8",
+"h": "https://www.abc.net.au/radionational",
+"k": 8,
+"id": "d44c03de-5d38-48de-b59a-6968ffcdad63"
+},
+{
+"n": "ABC triple j (QLD)",
+"c": "AU",
+"l": "english",
+"t": "alternative,electronic,hip hop,indie,indie rock,public radio",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/triplejqld.m3u8?source=web",
+"h": "https://www.abc.net.au/triplej/",
+"k": 8,
+"id": "fc26ad0b-b957-4747-8f74-eae753fd0a1f"
+},
+{
+"n": "ABC triple j (SA)",
+"c": "AU",
+"l": "english",
+"t": "alternative,electronic,hip hop,indie,indie rock,public radio",
+"u": "https://streaming.abc-cdn.net.au/audio/hls/triplejsa.m3u8?source=web",
+"h": "https://www.abc.net.au/triplej/",
+"k": 8,
+"id": "6832ebb1-a913-4e54-a8e7-a9fc69586abf"
+},
+{
+"n": "Archive Radio",
+"c": "GB",
+"l": "",
+"t": "oldies,pop,rock,soul,talk",
+"u": "https://stream2.hippynet.co.uk/stream/8228",
+"h": "https://www.laserinternational.co.uk/archive-radio",
+"k": 8,
+"id": "1b6ecef5-c2d7-4e6b-b5d9-cf234b30f7aa"
+},
+{
+"n": "BBC 1 XTRA",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "http://as-hls-ww-live.akamaized.net/pool_92079267/live/ww/bbc_1xtra/bbc_1xtra.isml/bbc_1xtra-audio%3d320000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_1xtra",
+"k": 8,
+"id": "424d5d08-b4f5-4677-b593-cdd877e05c45"
+},
+{
+"n": "BBC Essex",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "https://as-hls-ww-live.akamaized.net/pool_23657270/live/ww/bbc_radio_essex/bbc_radio_essex.isml/bbc_radio_essex-audio%3d96000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_essex",
+"k": 8,
+"id": "2219b9dd-7385-4e3e-ab8b-2c76a2bce90e"
+},
+{
+"n": "BBC Radio 2",
+"c": "GB",
+"l": "british english",
+"t": "",
+"u": "http://as-hls-ww-live.akamaized.net/pool_74208725/live/ww/bbc_radio_two/bbc_radio_two.isml/bbc_radio_two-audio%3d96000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_two",
+"k": 8,
+"id": "9d08d62b-c85e-4666-ba2e-2d0f84eaf703"
+},
+{
+"n": "BBC Radio 5 Sports Extra 2 (UK only, 320k)",
+"c": "GB",
+"l": "english",
+"t": "bbc,public radio,sport",
+"u": "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/uk/pc_hd_abr_v2/aks/bbc_radio_five_sports_extra_2.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_five_sports_extra_2",
+"k": 8,
+"id": "ae35a237-78bf-4b04-bcd8-992c5e8fb8cd"
+},
+{
+"n": "BBC Radio London",
+"c": "GB",
+"l": "",
+"t": "",
+"u": "http://as-hls-ww-live.akamaized.net/pool_98137350/live/ww/bbc_london/bbc_london.isml/bbc_london-audio%3d96000.norewind.m3u8",
+"h": "https://www.bbc.co.uk/sounds/play/live/bbc_london",
+"k": 8,
+"id": "5efbc0f9-edcb-41a5-9bab-517688adcb91"
+},
+{
+"n": "BBC Radio Solent",
+"c": "GB",
+"l": "english",
+"t": "",
+"u": "http://as-hls-ww-live.akamaized.net/pool_11685351/live/ww/bbc_radio_solent/bbc_radio_solent.isml/bbc_radio_solent-audio%3D96000.norewind.m3u8",
+"h": "http://www.bbc.co.uk/radiosolent",
+"k": 8,
+"id": "f94cc7b3-fee0-433d-8994-1f1fa76832ab"
+},
+{
+"n": "Breeze FM Zambia",
+"c": "ZM",
+"l": "english",
+"t": "news,pop,talk",
+"u": "https://stream-163.zeno.fm/pwythexn1v8uv",
+"h": "https://breezefmchipata.com/",
+"k": 8,
+"id": "6f13a428-4477-4c1e-a494-77c9e7b826e4"
+},
+{
+"n": "CHLY 101.7 FM - Nanaimo, Vancouver Island",
+"c": "CA",
+"l": "english",
+"t": "alternative,community,pop,rock,talk",
+"u": "https://stream.statsradio.com:8146/stream",
+"h": "https://www.chly.ca/",
+"k": 8,
+"id": "26eece3b-b84a-4cd0-b44c-5a24265dd702"
+},
+{
+"n": "CP24 Audio Channel - Toronto, ON",
+"c": "CA",
+"l": "english",
+"t": "local news,toronto",
+"u": "http://29324.live.streamtheworld.com/TV_CP24AAC_SC",
+"h": "http://www.cp24.com/",
+"k": 8,
+"id": "9647a60a-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "Curtin Radio - A lifetime of music",
+"c": "AU",
+"l": "english",
+"t": "adult contemporary,talk",
+"u": "https://usa7.fastcast4u.com/proxy/curtinfm?mp=%2F1",
+"h": "https://www.curtinfm.com.au/",
+"k": 8,
+"id": "6911054a-d8fc-4e12-8f99-b8e9b391be10"
+},
+{
+"n": "Fun Radio For Kids - Bedtime Stories",
+"c": "AE",
+"l": "english",
+"t": "books,children,kids,radio reading service,reading,readings,soft,spoken word,stories,storytelling,talk",
+"u": "https://drive.uber.radio/uber/forkidzbedtimestories/icecast.audio",
+"h": "https://forkids.radio/",
+"k": 8,
+"id": "3d91ba0d-c4fa-4a30-ae4d-73aff8e9bc91"
+},
+{
+"n": "GenX Radio (320k)",
+"c": "GB",
+"l": "english",
+"t": "community radio,independent radio,local news",
+"u": "https://s2.radio.co/sf25229e16/listen",
+"h": "https://genxradio.co.uk/",
+"k": 8,
+"id": "23725551-f5be-4470-928a-0832c3c3685a"
+},
+{
+"n": "International Rare Groove",
+"c": "GB",
+"l": "english",
+"t": "afrobeat,boogaloo,disco,funk,jazz,latin,reggae,soul,world music",
+"u": "https://s131.radiolize.com/radio/8110/radio.mp3",
+"h": "https://www.irgradio.net/",
+"k": 8,
+"id": "3648af4c-a9bd-4852-9d25-2e18f962fbde"
+},
+{
+"n": "Kingdom Sound Radio International",
+"c": "JM",
+"l": "english",
+"t": "",
+"u": "https://listen.radioking.com/radio/525463/stream/583798",
+"h": "https://radioking.com/",
+"k": 8,
+"id": "b90d3b65-f74f-49b5-ab58-ab33df3fbf02"
+},
+{
+"n": "KJZZ 91.5 Phoenix, AZ",
+"c": "US",
+"l": "english",
+"t": "blues,jazz,npr,phoenix",
+"u": "http://stream.kjzz.org/kjzz_mp3_128",
+"h": "http://kjzz.org/",
+"k": 8,
+"id": "961439ae-0601-11e8-ae97-52543be04c81"
+},
+{
+"n": "KLBP-LP 99.1 Long Beach, California",
+"c": "US",
+"l": "english",
+"t": "community radio,music variety,public radio",
+"u": "https://ice5.securenetsystems.net/KLBP",
+"h": "https://www.klbp.org/",
+"k": 8,
+"id": "65b6746d-88c4-45cb-b629-fd371b134f55"
+},
+{
+"n": "KNKX",
+"c": "US",
+"l": "english",
+"t": "blues,jazz,local news,news,npr",
+"u": "https://knkx-live-a.edge.audiocdn.com/6284_128k",
+"h": "https://www.knkx.org/",
+"k": 8,
+"id": "5d64b66c-431c-4c93-ab29-b5690e674271"
+},
+{
+"n": "KSCJ Talk Radio",
+"c": "US",
+"l": "english",
+"t": "talk",
+"u": "https://live.amperwave.net/manifest/powell-kscjamaac-ibc2",
+"h": "https://amperwave.net/",
+"k": 8,
+"id": "ba772dd4-a591-4259-aa62-e4040a66b8e7"
+},
+{
+"n": "Limerick's Live 95FM",
+"c": "IE",
+"l": "english",
+"t": "adult contemporary,local news,local radio,local talk,love songs",
+"u": "https://wg.cdn.tibus.net/Live95fm",
+"h": "https://www.live95fm.ie/home/",
+"k": 8,
+"id": "d45a9c6f-8526-11e9-aa30-52543be04c81"
+},
+{
+"n": "Malvern Radio International - Pumpkin FM",
+"c": "GB",
+"l": "british english",
+"t": "classical baroque,classical music,opera,symphony",
+"u": "https://cast2.asurahosting.com/proxy/radiomalvernint/stream",
+"h": "https://pumpkinfm.com/",
+"k": 8,
+"id": "a23a00e2-ca9b-4869-82ec-063d7303d98b"
+},
+{
+"n": "Money Talk Station",
+"c": "US",
+"l": "english",
+"t": "",
+"u": "https://streaming.live365.com/a00824",
+"h": "",
+"k": 8,
+"id": "7f6026b7-8234-40b1-9784-f0b2d6109b71"
+},
+{
+"n": "NetTalk America",
+"c": "US",
+"l": "english",
+"t": "commentary,conservative talk,news talk,political talk,republican",
+"u": "https://stream.zeno.fm/st9bhqvgvceuv",
+"h": "https://nettalkamerica.com/",
+"k": 8,
+"id": "9b8167c1-2f58-4ac1-8ce4-721ea2677232"
+},
+{
+"n": "NY Talk Radio",
+"c": "US",
+"l": "english",
+"t": "independent music,news,talk",
+"u": "https://nytalkradio.com:8443/;stream.mp3",
+"h": "https://nytalkradio.com/",
+"k": 8,
+"id": "67b9d15a-e8d2-47ff-964c-f7fdc05a1a83"
+},
+{
+"n": "Parliament Radio",
+"c": "ZM",
+"l": "english",
+"t": "news,politics,talk",
+"u": "https://streamer.parliament.gov.zm:9446/;",
+"h": "https://www.parliament.gov.zm/",
+"k": 8,
+"id": "ad6251f9-d345-4ecf-8b40-59af404e9cd2"
+},
+{
+"n": "Pattaya People Radio 88.25 FM",
+"c": "TH",
+"l": "english",
+"t": "community,news,oldies",
+"u": "https://ppmgradio.thailandstreaming.net/yes2day.mp3",
+"h": "https://www.pattayapeople.com/",
+"k": 8,
+"id": "337b5eb5-9f3f-4110-874c-22c9477b27a2"
+},
+{
+"n": "Sound Radio Wales",
+"c": "GB",
+"l": "english",
+"t": "hits,news,oldies,talk",
+"u": "https://listen.streamaudio.co/proxy/soundradiowales/stream",
+"h": "https://www.soundradio.wales/",
+"k": 8,
+"id": "1ee4a910-3905-4826-a9fd-3b54f0cd3b08"
+},
+{
+"n": "The JAMmer: Decades of Just a Minute",
+"c": "GB",
+"l": "",
+"t": "bbc,british comedy,nicholas parsons,panel game,radio 4",
+"u": "http://stream.beatradar.com:8007/",
+"h": "https://www.facebook.com/jammerstreamserver",
+"k": 8,
+"id": "90328590-d623-4765-afbe-8c1b3bde079e"
+}
+],
+"counts": [
+293,
+2030
+]
+}
