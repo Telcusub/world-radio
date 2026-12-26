@@ -1,0 +1,10 @@
+{"list": "tech", "shows": [
+ {"id": "adb", "name": "The AI Daily Brief", "author": "Whittemore", "about": "Daily AI news", "ini": "AI"},
+ {"id": "hf", "name": "Hard Fork", "author": "New York Times", "about": "Tech news made easy", "ini": "HF"},
+ {"id": "ls", "name": "Latent Space", "author": "swyx|Latent\\.?\\s?Space|Alessio", "about": "For people who build with AI", "ini": "LS"},
+ {"id": "dw", "name": "Dwarkesh Podcast", "author": "Dwarkesh", "about": "Long interviews on AI, science and history", "ini": "DP"},
+ {"id": "twit", "name": "This Week in Tech", "author": "TWiT", "about": "The week's big tech news", "ini": "TW", "feed": "https://feeds.twit.tv/twit.xml"},
+ {"id": "im", "name": "Intelligent Machines", "author": "TWiT", "about": "AI and what it changes", "ini": "IM"},
+ {"id": "tnw", "name": "Tech News Weekly", "author": "TWiT", "about": "The people behind the tech news", "ini": "TN", "feed": "https://feeds.twit.tv/tnw.xml"},
+ {"id": "hoa", "name": "Hands-On AI", "author": "TWiT", "about": "How to use AI tools", "ini": "HA"}
+]}

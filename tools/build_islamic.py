@@ -249,7 +249,17 @@ def topic_lists(stations):
         print("topic list failed:", repr(e))
 
 
+def podcast_episodes():
+    """New episodes for the Tech & AI list (tools/podcasts.py). A failure there never stops this build."""
+    try:
+        import podcasts
+        podcasts.run()
+    except Exception as e:
+        print("podcasts failed:", repr(e))
+
+
 def main():
+    podcast_episodes()
     stations = all_stations()
     topic_lists(stations)
     if stations is None:
