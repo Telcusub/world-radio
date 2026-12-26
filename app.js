@@ -57,7 +57,7 @@ const quality=s=>[s.bitrate>0?s.bitrate+' kbps':'',s.codec&&s.codec!=='UNKNOWN'?
 const info=s=>[s.countrycode||s.country,cap(lang1(s)),quality(s)].filter(Boolean).join(' · ');
 const isFav=s=>!!s&&favSet.has(s.stationuuid);
 const slim=s=>({stationuuid:s.stationuuid,name:s.name,aka:s.aka,about:s.about,category:s.category,url:s.url,url_resolved:s.url_resolved,homepage:s.homepage,favicon:s.favicon,tags:s.tags,country:s.country,countrycode:s.countrycode,language:s.language,codec:s.codec,bitrate:s.bitrate,hls:s.hls,geo_long:s.geo_long});
-const rows=()=>S.tab==='explore'?S.list:S.tab==='islamic'?islView:S.tab==='favs'?favs:recent;
+const rows=()=>S.tab==='explore'?S.list:S.tab==='islamic'?islView:S.tab==='favs'?(namedOn()?namedView:favs):recent;
 let tt=0,tAct=null;const toast=(t,act)=>{const el=$('#toast');el.textContent=t;tAct=act||null;
  if(act){const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=act.label;el.append(b)}
  el.classList.toggle('act',!!act);el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>{el.classList.remove('show','act');tAct=null},act?7000:2800)};
@@ -80,6 +80,7 @@ function countExplore(){
 function render(){
  const r=rows();$('#list').innerHTML=r.map(row).join('');$('#more').hidden=S.tab!=='explore'||S.done||!r.length;
  if(S.tab==='islamic')islMeta();
+ else if(S.tab==='favs'&&namedOn()){const l=namedOn(),n=namedAll(l).length;$('#count').textContent=n?`${namedCat?`${fmt(r.length)} of `:''}${fmt(n)} English station${n===1?'':'s'} in ${l.name}`:`${l.name} is empty. Open a station, tap INFO, then “Add to ${l.name}”.`}
  else if(S.tab==='favs')count(r.length?`${r.length} favorite station${r.length>1?'s':''}`:'No favorites yet. Tap the star on any station to keep it here.');
  else if(S.tab==='recent')count(r.length?'Recently played on this device':'Stations you play will show up here.');
  else countExplore();
@@ -93,7 +94,7 @@ function islMeta(){
 }
 async function load(reset,wide){
  if(reset){S.gen++;S.list=[];S.seen=new Set();S.offset=0;S.done=false;S.busy=false;S.wide=!!wide;S.regDone=!!S.q;$('#more').textContent='Load more stations';if(S.tab==='explore'){$('#list').innerHTML='';$('#more').hidden=true}
-  if(S.q){const q=norm(S.q);for(const s of[...extra.add,...islMine]){if(S.seen.has(s.stationuuid)||!norm([s.name,s.aka].join(' ')).includes(q)||(S.cc&&!S.wide&&s.countrycode!==S.cc))continue;S.seen.add(s.stationuuid);S.seen.add((s.url_resolved||s.url||'').replace(/\/+$/,''));S.seen.add(ukey(s));S.list.push(s)}
+  if(S.q){const q=norm(S.q);for(const s of[...extra.add,...islMine,...named.flatMap(l=>l.stations)]){if(S.seen.has(s.stationuuid)||!norm([s.name,s.aka].join(' ')).includes(q)||(S.cc&&!S.wide&&s.countrycode!==S.cc))continue;S.seen.add(s.stationuuid);S.seen.add((s.url_resolved||s.url||'').replace(/\/+$/,''));S.seen.add(ukey(s));S.list.push(s)}
    for(const s of reg){if(!regFit(s)||regSeen(s))continue;S.seen.add(s.stationuuid);S.seen.add(ukey(s));S.list.push(s)}
    if(S.list.length&&S.tab==='explore')$('#list').innerHTML=S.list.map(row).join('')}}
  if(S.busy||S.done)return;
@@ -131,6 +132,26 @@ function buildIsl(){
  islAll=out.map(s=>[sortKey(s),s]).sort((a,b)=>coll.compare(a[0],b[0])).map(x=>x[1]);islControls();filterIsl();
 }
 const inIsl=s=>!!s&&(islAll||[]).some(x=>x.stationuuid===s.stationuuid);
+/* Favourite lists with a name of their own (Favs tab), e.g. "Tech & AI": the stations come from data/topics.json, found and
+   test-played daily by tools/topics.py; what you add or remove yourself is kept on this phone */
+let named=[],namedId=store.get('favList',''),namedCat='',namedView=[];
+const okList=l=>l&&typeof l.id==='string'&&/^[a-z0-9-]{1,30}$/.test(l.id)&&typeof l.name==='string'&&Array.isArray(l.stations);
+const goodSt=x=>x&&typeof x==='object'&&typeof x.stationuuid==='string'&&typeof x.name==='string'&&/^https:\/\//i.test(x.url_resolved||x.url||'');
+function mineOf(id){const m=store.get('lists',{}),o=m&&typeof m==='object'&&m[id]||{};return{add:(Array.isArray(o.add)?o.add:[]).filter(x=>x&&typeof x==='object'&&typeof x.stationuuid==='string'&&typeof x.name==='string'),hide:(Array.isArray(o.hide)?o.hide:[]).filter(x=>typeof x==='string')}}
+function saveMine(id,o){let m=store.get('lists',{});if(!m||typeof m!=='object'||Array.isArray(m))m={};m[id]=o;store.set('lists',m)}
+const namedOn=()=>named.find(l=>l.id===namedId)||null;
+function namedAll(l){const m=mineOf(l.id),hide=new Set(m.hide),ids=new Set();return[...m.add,...l.stations].filter(x=>!hide.has(x.stationuuid)&&!ids.has(x.stationuuid)&&ids.add(x.stationuuid))}
+function namedUI(){
+ const l=namedOn(),all=l?namedAll(l):[],cats=l?[...new Set([...(l.categories||[]),...all.map(x=>x.category||'Added by you')])].filter(c=>all.some(x=>(x.category||'Added by you')===c)):[];
+ if(!cats.includes(namedCat))namedCat='';namedView=all.filter(x=>!namedCat||(x.category||'Added by you')===namedCat);
+ const chip=(on,at,v,t)=>`<button class="chip${on?' on':''}" type="button" aria-pressed="${on}" data-${at}="${esc(v)}">${esc(t)}</button>`;
+ $('#flists').innerHTML=chip(!l,'l','','My favorites')+named.map(x=>chip(l===x,'l',x.id,`${x.name} (${fmt(namedAll(x).length)})`)).join('');
+ $('#fcats').hidden=cats.length<2;$('#fcats').innerHTML=cats.length<2?'':chip(!namedCat,'c','','All')+cats.map(c=>chip(namedCat===c,'c',c,`${c} (${fmt(all.filter(x=>(x.category||'Added by you')===c).length)})`)).join('');
+ $('#favLists').hidden=S.tab!=='favs'||!named.length;
+}
+const namedShow=()=>{namedUI();if(S.tab==='favs')render()};
+function setNamed(j){named=(j&&Array.isArray(j.lists)?j.lists:[]).filter(okList).map(l=>({id:l.id,name:l.name,categories:(Array.isArray(l.categories)?l.categories:[]).filter(x=>typeof x==='string'),stations:l.stations.filter(goodSt)}));namedShow();if(S.cur)paint()}
+async function loadNamed(){try{const r=await fetch('data/topics.json',{cache:'no-cache'});if(r.ok)setNamed(await r.json())}catch(e){}}
 /* Tanzanian and Somali stations the directory lacks, found and test-played every day by tools/regional.py */
 let reg=[];
 async function loadRegional(){try{const r=await fetch('data/regional.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();
@@ -296,7 +317,7 @@ function paint(){
  $('#playLbl').textContent=on?'Pause':'Play';$('#lcd').classList.toggle('idle',!on);renderPresets();
  $$('.js-fav').forEach(b=>{b.innerHTML=I.star;b.classList.toggle('is',f);b.setAttribute('aria-label',f?'Remove from favorites':'Add to favorites')});
  try{if('mediaSession' in navigator)navigator.mediaSession.playbackState=on?'playing':'paused'}catch(e){}
- dockShow();$('#islBtn').hidden=!s;if(!s)return;
+ dockShow();$('#islBtn').hidden=!s;$('#listBtns').innerHTML=s?named.map(l=>`<button class="lnk" type="button" data-l="${esc(l.id)}">${namedAll(l).some(x=>x.stationuuid===s.stationuuid)?'Remove from':'Add to'} ${esc(l.name)}</button>`).join(''):'';if(!s)return;
  $('#islBtn').textContent=inIsl(s)?'Remove from Islamic list':'Add to Islamic list';
  if(shown!==s.stationuuid){shown=s.stationuuid;
   const n=nm(s),mq=$('#nName');mq.textContent=`${n} · ${n} · `;mq.style.animationDuration=Math.max(10,n.length*.5)+'s';$('#dName').textContent=n;
@@ -329,6 +350,13 @@ $('#islBtn').onclick=()=>{const s=S.cur;if(!s)return;
  if(inIsl(s)){islMine=islMine.filter(x=>x.stationuuid!==s.stationuuid);islHide.add(s.stationuuid);toast('Removed from your Islamic list')}
  else{islHide.delete(s.stationuuid);if(!islMine.some(x=>x.stationuuid===s.stationuuid))islMine=[slim(s),...islMine];toast('Added to your Islamic list')}
  store.set('islMine',islMine);store.set('islHide',[...islHide]);buildIsl();if(S.tab==='islamic')render();paint()};
+$('#listBtns').addEventListener('click',e=>{const b=e.target.closest('[data-l]'),s=S.cur,l=b&&named.find(x=>x.id===b.dataset.l);if(!l||!s)return;
+ const m=mineOf(l.id),id=s.stationuuid,on=namedAll(l).some(x=>x.stationuuid===id);
+ m.add=m.add.filter(x=>x.stationuuid!==id);m.hide=m.hide.filter(x=>x!==id);
+ if(on){if(l.stations.some(x=>x.stationuuid===id))m.hide.push(id)}else if(!l.stations.some(x=>x.stationuuid===id))m.add.unshift({...slim(s),category:undefined});
+ saveMine(l.id,m);toast(`${on?'Removed from':'Added to'} ${l.name}`);namedShow();paint()});
+$('#flists').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;namedId=b.dataset.l;namedCat='';store.set('favList',namedId);namedShow();$('#scroller').scrollTop=0});
+$('#fcats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;namedCat=b.dataset.c;namedShow();$('#scroller').scrollTop=0});
 $('#copy').onclick=()=>{const u=S.cur&&(S.cur.url_resolved||S.cur.url);if(!u)return;try{navigator.clipboard.writeText(u).then(()=>toast('Stream link copied'),()=>toast(u))}catch(e){toast(u)}};
 $('#waveMove').checked=store.get('waveMove',true);$('#waveMove').onchange=e=>{store.set('waveMove',e.target.checked);waveKick()};
 $('#resume').checked=store.get('resume',true);$('#resume').onchange=e=>{store.set('resume',e.target.checked);if(!e.target.checked){resumeAfter=false;store.set('resumeOnOpen',0);nudge(false)}};
@@ -364,7 +392,7 @@ function setView(v,fromHistory){
  if(!(v in HASH))v='radio';const changed=v!==view;view=v;store.set('view',v);
  $$('.nav').forEach(x=>x.setAttribute('aria-current',String(x.dataset.v===v)));
  $('#vRadio').hidden=v!=='radio';$('#vBrowse').hidden=v==='radio';
- if(v!=='radio'){S.tab=v;store.set('tab',v);$('#finder').hidden=v!=='explore';$('#isl').hidden=v!=='islamic';$('#islHint').hidden=v!=='islamic';
+ if(v!=='radio'){S.tab=v;store.set('tab',v);$('#finder').hidden=v!=='explore';$('#isl').hidden=v!=='islamic';$('#islHint').hidden=v!=='islamic';namedUI();
   render();if(v==='islamic')loadIsl();if(changed)$('#scroller').scrollTop=0}
  if(!fromHistory)histView(v);
  dockShow();if(v==='radio')requestAnimationFrame(fitRadio);waveKick();
@@ -584,7 +612,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cSheet').hidde
 {const m=store.get('light','lime'),t=store.get('tint',null);applyLight(m==='custom'&&t?'custom':m==='amber'?'amber':'lime',t,m==='custom')}
 /* ---------- moving favourites & settings to a new home-screen icon: on iPhone each icon keeps its own storage,
    so the old icon's data is copied as a code and pasted into the new one ---------- */
-const MOVE=['favs','recent','last','islMine','islHide','filters','vol','light','tint','tintVars','waveMove','resume'];
+const MOVE=['favs','recent','last','islMine','islHide','filters','vol','light','tint','tintVars','waveMove','resume','lists'];
 const okSt=x=>x&&typeof x==='object'&&typeof x.stationuuid==='string'&&x.stationuuid&&typeof x.name==='string'&&typeof(x.url_resolved||x.url)==='string';
 function packUp(){const o={};for(const k of MOVE){const v=store.get(k,null);if(v!=null)o[k]=v}return'WR1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 function unpack(t){const m=String(t||'').replace(/\s+/g,'').match(/WR1:([A-Za-z0-9+/=]+)/);if(!m)return null;
@@ -599,6 +627,9 @@ function restore(o){
  if(Array.isArray(o.islHide))store.set('islHide',[...new Set([...[].concat(store.get('islHide',[])),...o.islHide.filter(x=>typeof x==='string')])]);
  if(o.filters&&typeof o.filters==='object')store.set('filters',o.filters);
  if(typeof o.vol==='number'&&o.vol>=0&&o.vol<=1)store.set('vol',o.vol);
+ if(o.lists&&typeof o.lists==='object')for(const[id,v]of Object.entries(o.lists)){if(!/^[a-z0-9-]{1,30}$/.test(id)||!v||typeof v!=='object')continue;
+  const m=mineOf(id),got=(Array.isArray(v.add)?v.add:[]).filter(okSt).map(slim),h=(Array.isArray(v.hide)?v.hide:[]).filter(x=>typeof x==='string'),mi=ids(m.add);
+  saveMine(id,{add:[...m.add,...got.filter(x=>!mi.has(x.stationuuid))],hide:[...new Set([...m.hide,...h])]})}
  for(const k of['waveMove','resume'])if(typeof o[k]==='boolean')store.set(k,o[k]);
  if(['lime','amber','custom'].includes(o.light)){
   const t=o.tint;if(o.light!=='custom'||(t&&[t.h,t.s,t.b].every(v=>typeof v==='number'&&isFinite(v)))){store.set('light',o.light);if(t)store.set('tint',t);
@@ -644,5 +675,5 @@ S.tab=store.get('tab','explore');if(!(S.tab in HASH)||S.tab==='radio')S.tab='exp
  if(hst()==='tab'&&want!=='radio')setView(want,true);   // reloaded inside a tab: its history step is already there
  else{try{history.replaceState({wr:'base'},'',hurl('radio'))}catch(e){}setView(want)}}
 {const c=store.get('isl2',null);if(c&&c.secure===S.secure&&Array.isArray(c.list))islAuto=c.list;buildIsl();paint()}
-Promise.all([discover(),loadExtra(),loadRegional()]).then(()=>{meta();load(true);refill();loadIsl()});
+Promise.all([discover(),loadExtra(),loadRegional(),loadNamed()]).then(()=>{meta();load(true);refill();loadIsl()});
 }

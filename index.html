@@ -325,6 +325,10 @@ html{height:100%}
     <div class="irow"><label>Country<select id="icc"><option value="">All countries</option></select></label></div>
     <div class="chips" id="icats" aria-label="Categories"></div>
    </section>
+   <section id="favLists" hidden>
+    <div class="chips" id="flists" role="group" aria-label="Favorite lists"></div>
+    <div class="chips" id="fcats" role="group" aria-label="Kinds of station" hidden></div>
+   </section>
    <p class="count" id="count" aria-live="polite">Tuning in…</p>
   </div>
   <div class="scroller" id="scroller">
@@ -355,7 +359,7 @@ html{height:100%}
  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="sh-head"><b id="shT">Station info &amp; settings</b><button class="key sm" id="sheetX" aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
   <div class="info"><b id="infoName">No station playing yet</b><span id="infoMeta">Pick a preset or a station to see its details here.</span></div>
-  <div class="links"><a id="nWeb" target="_blank" rel="noopener" hidden>Station website</a><button class="lnk" id="islBtn" hidden>Add to Islamic list</button><button class="lnk" id="copy" hidden>Copy stream link</button></div>
+  <div class="links"><a id="nWeb" target="_blank" rel="noopener" hidden>Station website</a><button class="lnk" id="islBtn" hidden>Add to Islamic list</button><span id="listBtns" style="display:contents"></span><button class="lnk" id="copy" hidden>Copy stream link</button></div>
   <div class="sets">
    <label class="chk"><input type="checkbox" id="skip" checked>Jump to the next station if one goes off air</label>
    <label class="chk"><input type="checkbox" id="resume" checked>Resume when other apps stop playing</label>
@@ -386,6 +390,6 @@ html{height:100%}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=20261224a"></script>
+<script src="app.js?v=20261227a"></script>
 </body>
 </html>
