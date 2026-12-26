@@ -1,0 +1,15 @@
+[
+ {"name": "Startup.Radio", "streams": ["https://s2.radio.co/sb16d65602/listen"], "homepage": "https://www.startup.radio/"},
+ {"name": "AIWNN", "streams": ["https://1.airadiostream.com/aiwnn"], "homepage": "https://aiwnn.com/"},
+ {"name": "theHype Radio", "pages": ["https://radio.thehype.news/", "https://radio.thehype.news/about"]},
+ {"name": "DX Today Radio", "pages": ["https://radio.dxtoday.com/", "https://dxtoday.com/radio"]},
+ {"name": "AI Global News Radio", "pages": ["https://aiglobalnewsradio.com/"]},
+ {"name": "DevRadio", "pages": ["https://devradio.co.uk/"]},
+ {"name": "AI Radio (airadio.dev)", "pages": ["https://airadio.dev/"]},
+ {"name": "Canarics Radio International", "pages": ["https://canarics.com/radio"]},
+ {"name": "Cybercrime Radio (WCYB)", "pages": ["https://cybercrime.radio/", "https://cybersecurityventures.com/radio/"]},
+ {"name": "TWiT Live", "streams": ["https://twit.am/listen"], "pages": ["https://onlineradiobox.com/us/twit/", "https://twit.tv/live"]},
+ {"name": "Monocle Radio", "pages": ["https://monocle.com/radio/"]},
+ {"name": "IBGR Business Radio", "pages": ["https://www.ibgr.network/"]},
+ {"name": "Backspace Radio", "pages": ["https://bksp.fm/"]}
+]

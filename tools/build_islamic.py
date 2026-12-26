@@ -240,8 +240,18 @@ def regional_stations(stations):
             return []
 
 
+def topic_lists(stations):
+    """The Tech & AI list (tools/topics.py). A failure there never stops this build."""
+    try:
+        import topics
+        topics.run(stations)
+    except Exception as e:
+        print("topic list failed:", repr(e))
+
+
 def main():
     stations = all_stations()
+    topic_lists(stations)
     if stations is None:
         print("keeping the last Islamic list; checking the Tanzanian and Somali stations anyway")
         regional_stations(None)

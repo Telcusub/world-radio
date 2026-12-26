@@ -20,13 +20,13 @@ Streams are test-played. Only HTTPS streams can play on the app's HTTPS page,
 so plain-http streams are tried over HTTPS as well. Outlets of armed groups
 are left out.
 
-Full search: on manual runs, on Mondays, or when there is no list yet.
+Full search: on Mondays, when this file or the hand-added stations change, or when there is no list yet.
 Other days: the stations already found are test-played again.
 
 Writes data/regional.json (what the app loads) and data/report/regional.json
 (every station found, working or not, and what each source gave).
 """
-import concurrent.futures as cf, datetime, html as H, json, os, re, socket, ssl, sys, threading, time, unicodedata
+import concurrent.futures as cf, datetime, hashlib, html as H, json, os, re, socket, ssl, sys, threading, time, unicodedata
 import urllib.error, urllib.parse, urllib.request, urllib.robotparser
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -588,7 +588,10 @@ def run(directory=None, budget=None):
     """Find or re-check the stations; write the files; return the app list."""
     now = datetime.datetime.now(datetime.timezone.utc)
     prev = load_json(REPORT, {}).get("stations", [])
-    full = os.environ.get("GITHUB_EVENT_NAME") != "schedule" or now.weekday() == 0 or not prev or os.environ.get("REGIONAL_FULL")
+    # A full search takes ~10 minutes: Mondays, when this finder or its hand-added stations changed, or on request.
+    mark = hashlib.sha256(b"".join(open(f, "rb").read() for f in (__file__, SEEDS) if os.path.exists(f))).hexdigest()[:12]
+    was = load_json(REPORT, {}).get("finder", mark)
+    full = (os.environ.get("GITHUB_EVENT_NAME") == "schedule" and now.weekday() == 0) or not prev or was != mark or os.environ.get("REGIONAL_FULL")
     budget = budget or (360 if full else 150)
     web = Web(time.time() + budget)
     log(f"regional: {'full search' if full else 're-check'}; {len(prev)} stations known from earlier runs; {budget}s")
@@ -790,7 +793,7 @@ def run(directory=None, budget=None):
     with open(APP_OUT, "w", encoding="utf-8") as f:
         json.dump({"generated": now.isoformat(timespec="seconds"), "count": len(app), "stations": app}, f, ensure_ascii=False, separators=(",", ":"))
     with open(REPORT, "w", encoding="utf-8") as f:
-        json.dump({"generated": now.isoformat(timespec="seconds"), "mode": "full" if full else "re-check", "by_country": by,
+        json.dump({"generated": now.isoformat(timespec="seconds"), "mode": "full" if full else "re-check", "finder": mark, "by_country": by,
                    "sources": per_source, "web": web.stats, "stations": report, "log": log.lines[-200:]}, f, ensure_ascii=False, indent=0)
     log(f"regional done: {json.dumps(by)}; sources {json.dumps(per_source)}; web {json.dumps(web.stats)}")
     return app
