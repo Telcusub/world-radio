@@ -96,6 +96,46 @@ def playable(ep):
     return "" if ep["seek"] else "can't jump within it"
 
 
+PAGE = """<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; media-src https:"><script>
+const L=__LIST__,wait=(f,ms)=>new Promise(ok=>{const t0=Date.now(),t=setInterval(()=>{const v=f();if(v||Date.now()-t0>ms){clearInterval(t);ok(!!v)}},100)});
+(async()=>{const out=[];for(const [id,u] of L){const a=new Audio();a.muted=true;let r='';
+ try{a.src=u;await Promise.race([a.play(),new Promise((_,no)=>setTimeout(()=>no(new Error('no sound after 30 s')),30000))]);
+  if(!await wait(()=>a.currentTime>1,20000))r='does not start';else{a.currentTime=200;if(!await wait(()=>a.currentTime>202&&!a.seeking,25000))r='does not jump, at '+a.currentTime;else r='plays, '+Math.round(a.duration)+' s'}}
+ catch(e){r='fails: '+(a.error?'media error '+a.error.code+' '+a.error.message:e.message)}a.pause();a.removeAttribute('src');a.load();out.push([id,r])}
+ await fetch('/done',{method:'POST',body:JSON.stringify(out)})})()</script>"""
+
+
+def browser_check(shows):
+    """play the newest episode of each show in a real Chrome and jump inside it (manual runs only)"""
+    import http.server, shutil, subprocess, tempfile, threading
+    chrome = shutil.which("google-chrome") or shutil.which("chromium")
+    if not chrome:
+        return
+    todo, got, done = [[s["id"], s["episodes"][0]["url"]] for s in shows if s["episodes"]], {}, threading.Event()
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def do_GET(self):
+            self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers()
+            self.wfile.write(PAGE.replace("__LIST__", json.dumps(todo).replace("<", "\\u003c")).encode() if self.path == "/" else b"")
+        def do_POST(self):
+            got.update(json.loads(self.rfile.read(int(self.headers["Content-Length"])))); self.send_response(204); self.end_headers(); done.set()
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        p = subprocess.Popen([chrome, "--headless=new", "--no-sandbox", "--autoplay-policy=no-user-gesture-required", "--user-data-dir=" + d, f"http://127.0.0.1:{srv.server_port}/"],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        done.wait(200); p.terminate()
+        try:
+            p.wait(10)
+        except subprocess.TimeoutExpired:
+            p.kill()
+    srv.shutdown()
+    for s in shows:
+        if s["episodes"]:
+            s["browser"] = got.get(s["id"], "no answer")
+
+
 def run():
     now = datetime.datetime.now(datetime.timezone.utc)
     conf = R.load_json(SEEDS, {})
@@ -117,6 +157,8 @@ def run():
                 for e in eps:
                     t = tested.get(e["id"])
                     why = "" if t and t.get("url") == e["url"] else playable(e)
+                    if "HTTP Error 403" in why:         # this server turns our checker away: leave the show alone
+                        raise ValueError(why)
                     if why:
                         out["notes"].append(f"{e['title'][:50]}: {why}")
                     else:
@@ -132,6 +174,11 @@ def run():
         return out
     with cf.ThreadPoolExecutor(4) as ex:
         shows = list(ex.map(one, conf.get("shows", [])))
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        try:
+            browser_check(shows)
+        except Exception as e:
+            print("browser check failed:", repr(e))
     listed = [s for s in shows if s["episodes"]]
     if listed:
         with open(APP_OUT, "w", encoding="utf-8") as f:
@@ -141,7 +188,7 @@ def run():
                 f, ensure_ascii=False, separators=(",", ":"))
     with open(REPORT, "w", encoding="utf-8") as f:
         json.dump({"generated": now.isoformat(timespec="seconds"), "shows": shows}, f, ensure_ascii=False, indent=0)
-    print("podcasts:", [(s["name"], len(s["episodes"]), s["notes"][:3]) for s in shows])
+    print("podcasts:", [(s["name"], len(s["episodes"]), s.get("browser", ""), s["notes"][:3]) for s in shows])
 
 
 if __name__ == "__main__":
