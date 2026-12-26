@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-26T22:24:06+00:00",
+"generated": "2026-12-26T22:39:45+00:00",
 "shows": [
 {
 "id": "adb",
@@ -92,7 +92,8 @@
 ],
 "notes": [],
 "title": "The AI Daily Brief: Artificial Intelligence News and Analysis",
-"ok": "2026-12-26"
+"ok": "2026-12-26",
+"browser": "plays, 2591 s"
 },
 {
 "id": "hf",
@@ -137,7 +138,8 @@
 ],
 "notes": [],
 "title": "Hard Fork",
-"ok": "2026-12-26"
+"ok": "2026-12-26",
+"browser": "plays, 2957 s"
 },
 {
 "id": "ls",
@@ -230,7 +232,8 @@
 ],
 "notes": [],
 "title": "Latent Space: The AI Engineer Podcast",
-"ok": "2026-12-26"
+"ok": "2026-12-26",
+"browser": "plays, 5093 s"
 },
 {
 "id": "dw",
@@ -241,28 +244,8 @@
 "homepage": "",
 "episodes": [],
 "notes": [
-"Sergey Levine – Will we unlock general-purpose rob: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/230458923/0ecfe437405b853df27db74ebbda5dbe.mp3)",
-"Anthropic & OpenAI should release their secret int: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/227563037/a15bd71eb890f0948f07c812a593a50e.mp3)",
-"AI researchers debate what we should do next – Dan: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/226789196/89485c0543b57f829184d38024dba666.mp3)",
-"Responding to objections to recursive self-improve: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/226413128/4ad273437a5ffb5c6234fc0a6a855326.mp3)",
-"Paul Christiano – We could be 12 months away from : HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/225196123/e31fdeb36d2d8a60f107c733c706a545.mp3)",
-"The avalanche that hit math is coming for AI devel: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/224624765/6681869400340558d9a7bc295e9a3127.mp3)",
-"What Robert Caro learned about power after studyin: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/222791845/56a1d43c065b8f432a85b78b449d6b1f.mp3)",
-"What I learned about power from LBJ and Robert Mos: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/222663001/6186ffb07362cafe940665b0be4b2936.mp3)",
-"What will computer chips look like in 2045?: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/221632772/30c38515d3ea0554c60350beead67f42.mp3)",
-"Si Sheppard – How did a few hundred Spanish soldie: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/218345956/4b5f7bc6865a6ab2f2eeea047dff6d8b.mp3)",
-"https://apple.dwarkesh-podcast.workers.dev/feed.rss: ValueError: no playable episodes",
-"Sergey Levine – Will we unlock general-purpose rob: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/230458923/0ecfe437405b853df27db74ebbda5dbe.mp3)",
-"Anthropic & OpenAI should release their secret int: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/227563037/a15bd71eb890f0948f07c812a593a50e.mp3)",
-"AI researchers debate what we should do next – Dan: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/226789196/89485c0543b57f829184d38024dba666.mp3)",
-"Responding to objections to recursive self-improve: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/226413128/4ad273437a5ffb5c6234fc0a6a855326.mp3)",
-"Paul Christiano – We could be 12 months away from : HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/225196123/e31fdeb36d2d8a60f107c733c706a545.mp3)",
-"The avalanche that hit math is coming for AI devel: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/224624765/6681869400340558d9a7bc295e9a3127.mp3)",
-"What Robert Caro learned about power after studyin: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/222791845/56a1d43c065b8f432a85b78b449d6b1f.mp3)",
-"What I learned about power from LBJ and Robert Mos: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/222663001/6186ffb07362cafe940665b0be4b2936.mp3)",
-"What will computer chips look like in 2045?: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/221632772/30c38515d3ea0554c60350beead67f42.mp3)",
-"Si Sheppard – How did a few hundred Spanish soldie: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/218345956/4b5f7bc6865a6ab2f2eeea047dff6d8b.mp3)",
-"https://apple.dwarkesh-podcast.workers.dev/feed.rss: ValueError: no playable episodes"
+"https://apple.dwarkesh-podcast.workers.dev/feed.rss: ValueError: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/230458923/0ecfe437405b85",
+"https://apple.dwarkesh-podcast.workers.dev/feed.rss: ValueError: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/230458923/0ecfe437405b85"
 ],
 "ok": ""
 },
@@ -357,7 +340,8 @@
 ],
 "notes": [],
 "title": "This Week in Tech (Audio)",
-"ok": "2026-12-26"
+"ok": "2026-12-26",
+"browser": "plays, 11697 s"
 },
 {
 "id": "im",
@@ -450,7 +434,8 @@
 ],
 "notes": [],
 "title": "Intelligent Machines (Audio)",
-"ok": "2026-12-26"
+"ok": "2026-12-26",
+"browser": "plays, 10443 s"
 },
 {
 "id": "tnw",
@@ -543,7 +528,8 @@
 ],
 "notes": [],
 "title": "Tech News Weekly (Audio)",
-"ok": "2026-12-26"
+"ok": "2026-12-26",
+"browser": "plays, 4402 s"
 },
 {
 "id": "hoa",
@@ -636,7 +622,8 @@
 ],
 "notes": [],
 "title": "Hands-On AI (Audio)",
-"ok": "2026-12-26"
+"ok": "2026-12-26",
+"browser": "plays, 2041 s"
 }
 ]
 }

@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-26T22:24:12+00:00",
+"generated": "2026-12-26T22:40:23+00:00",
 "stations": [
 {
 "name": "DX Today Radio",
@@ -100,7 +100,12 @@
 "about": "Cybersecurity and hacking: news and interviews",
 "tags": "",
 "says": "Cybercrime.Radio is home for the original 7x24x365 Internet radio station featuring cybersecurity news, interviews, public service alerts, and special programming.",
-"tried": [],
+"tried": [
+[
+"https://s5.radio.co/s7054ccd6d/listen",
+"HTTPError: HTTP Error 403: Could not reach station, HTTP 404"
+]
+],
 "play": "https://s5.radio.co/s7054ccd6d/listen",
 "codec": "MP3",
 "bitrate": 64,
@@ -460,7 +465,7 @@
 "t": "ai,artificial intelligence,education,talk,technology",
 "u": "https://aitalkclub.live/live",
 "h": "https://aitalkclub.live/",
-"k": 3,
+"k": 4,
 "id": "ea5228d1-8b93-40fb-9968-d522ee71c3e5"
 },
 {
@@ -490,7 +495,7 @@
 "t": "business news",
 "u": "https://playerservices.streamtheworld.com/api/livestream-redirect/WBBRDCAAC.aac",
 "h": "https://www.bloombergradio.com/",
-"k": 74,
+"k": 73,
 "id": "2992ab47-a3d5-4ab2-9881-bf7657fa1c03"
 },
 {
@@ -510,7 +515,7 @@
 "t": "business news",
 "u": "http://20593.live.streamtheworld.com/WBBRNYAAC_SC",
 "h": "https://www.bloombergradio.com/",
-"k": 68,
+"k": 67,
 "id": "221432fb-bc5e-4f3f-815a-4f6f13f156eb"
 },
 {
@@ -580,7 +585,7 @@
 "t": "business,news,ridwan,talk,world news",
 "u": "https://bloomberg-live-prod-us-east-1.s3.amazonaws.com/rad/Channel-RAD-AWS-virginia-1/Source-RadUK-96-1_live.m3u8",
 "h": "https://www.bloomberg.com/audio",
-"k": 12,
+"k": 11,
 "id": "24f61d87-4a36-4db7-b80a-df96755e9b7f"
 },
 {
@@ -710,7 +715,7 @@
 "t": "",
 "u": "https://stream.zeno.fm/lcj8aoodegouv",
 "h": "https://www.cybernationradio.com/",
-"k": 2,
+"k": 3,
 "id": "3b954cd8-2d7b-4a51-9979-81c9b174a776"
 },
 {
@@ -720,7 +725,7 @@
 "t": "auslandsfernsehen,deutsche welle,dw english,dw hd,livestream,staatsfunk",
 "u": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/stream05/streamPlaylist.m3u8",
 "h": "https://www.dw.com/de/live-tv/channel-english",
-"k": 15,
+"k": 14,
 "id": "bb84ec03-fb49-459b-aac0-7bdee6700fe6"
 },
 {
@@ -930,7 +935,7 @@
 "t": "business news,economic news",
 "u": "http://18863.live.streamtheworld.com/WBBRAMAAC_SC",
 "h": "https://www.bloombergradio.com/",
-"k": 59,
+"k": 58,
 "id": "96224885-0601-11e8-ae97-52543be04c81"
 },
 {
@@ -960,7 +965,7 @@
 "t": "deep house,deep techno,edm,tech house",
 "u": "https://s3.radio.co/sa80d22794/listen",
 "h": "https://wegetliftedradio.com/",
-"k": 3,
+"k": 4,
 "id": "36c5b127-92df-447f-add6-02e91acbc238"
 },
 {
