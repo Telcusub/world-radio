@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-26T22:40:23+00:00",
+"generated": "2026-12-27T10:17:30+00:00",
 "stations": [
 {
 "name": "DX Today Radio",
@@ -16,7 +16,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -33,7 +33,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 1,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -51,7 +51,7 @@
 "codec": "MP3",
 "bitrate": 64,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -69,7 +69,7 @@
 "codec": "MP3",
 "bitrate": 96,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -87,7 +87,7 @@
 "codec": "MP3",
 "bitrate": 192,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -100,17 +100,12 @@
 "about": "Cybersecurity and hacking: news and interviews",
 "tags": "",
 "says": "Cybercrime.Radio is home for the original 7x24x365 Internet radio station featuring cybersecurity news, interviews, public service alerts, and special programming.",
-"tried": [
-[
-"https://s5.radio.co/s7054ccd6d/listen",
-"HTTPError: HTTP Error 403: Could not reach station, HTTP 404"
-]
-],
+"tried": [],
 "play": "https://s5.radio.co/s7054ccd6d/listen",
 "codec": "MP3",
 "bitrate": 64,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -128,7 +123,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -146,7 +141,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -164,7 +159,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -182,7 +177,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 1,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -200,7 +195,7 @@
 "codec": "AAC",
 "bitrate": 56,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -218,7 +213,7 @@
 "codec": "AAC",
 "bitrate": 31,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -236,7 +231,7 @@
 "codec": "MP3",
 "bitrate": 32,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -254,7 +249,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -272,7 +267,7 @@
 "codec": "AAC",
 "bitrate": 70,
 "hls": 1,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -290,7 +285,7 @@
 "codec": "MP3",
 "bitrate": 56,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -308,7 +303,7 @@
 "codec": "MP3",
 "bitrate": 192,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -326,7 +321,7 @@
 "codec": "AAC",
 "bitrate": 48,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -344,7 +339,7 @@
 "codec": "AAC",
 "bitrate": 64,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -362,7 +357,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 1,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -380,7 +375,7 @@
 "codec": "MP3",
 "bitrate": 96,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -397,7 +392,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -415,7 +410,7 @@
 "codec": "MP3",
 "bitrate": 192,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 },
 {
@@ -433,7 +428,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-26",
+"last_ok": "2026-12-27",
 "listed": true
 }
 ],

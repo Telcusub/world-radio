@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-26T22:39:45+00:00",
+"generated": "2026-12-27T10:17:20+00:00",
 "shows": [
 {
 "id": "adb",
@@ -92,8 +92,7 @@
 ],
 "notes": [],
 "title": "The AI Daily Brief: Artificial Intelligence News and Analysis",
-"ok": "2026-12-26",
-"browser": "plays, 2591 s"
+"ok": "2026-12-27"
 },
 {
 "id": "hf",
@@ -138,8 +137,7 @@
 ],
 "notes": [],
 "title": "Hard Fork",
-"ok": "2026-12-26",
-"browser": "plays, 2957 s"
+"ok": "2026-12-27"
 },
 {
 "id": "ls",
@@ -149,6 +147,15 @@
 "feed": "https://podcast.latent.space/feed.xml",
 "homepage": "https://www.latent.space/podcast",
 "episodes": [
+{
+"id": "2d18103d1c",
+"title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+"at": "2026-12-26T23:44Z",
+"dur": 5552,
+"url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2998b-bd11-710e-ab3f-383c11dfe75a/01a2b4b2-426a-711f-aabc-b571a667791d.mp3",
+"link": "https://latent.space/p/goodfire-2",
+"seek": true
+},
 {
 "id": "710a1bd1fe",
 "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
@@ -220,34 +227,114 @@
 "dur": 1452,
 "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2562a-96b4-76ce-93df-64ceb905e2a6/01a2562a-9a42-77a8-996b-1751b57d7569.mp3",
 "link": "https://latent.space/p/apify"
-},
-{
-"id": "484763e595",
-"title": "🔬 Robotics for Personal Cell Therapy with batch size = 1 — Fred Parietti, Multiply Labs",
-"at": "2026-12-07T22:44Z",
-"dur": 5433,
-"url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a252aa-c85c-708e-b8aa-620c9f56ea67/01a252aa-ca53-782a-818d-61119cffdad6.mp3",
-"link": "https://latent.space/p/multiply"
 }
 ],
 "notes": [],
 "title": "Latent Space: The AI Engineer Podcast",
-"ok": "2026-12-26",
-"browser": "plays, 5093 s"
+"ok": "2026-12-27"
 },
 {
 "id": "dw",
 "name": "Dwarkesh Podcast",
 "about": "Long interviews on AI, science and history",
 "ini": "DP",
-"feed": "",
-"homepage": "",
-"episodes": [],
-"notes": [
-"https://apple.dwarkesh-podcast.workers.dev/feed.rss: ValueError: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/230458923/0ecfe437405b85",
-"https://apple.dwarkesh-podcast.workers.dev/feed.rss: ValueError: HTTPError: HTTP Error 403: Forbidden at api.substack.com (https://api.substack.com/feed/podcast/230458923/0ecfe437405b85"
+"feed": "https://apple.dwarkesh-podcast.workers.dev/feed.rss",
+"homepage": "https://www.dwarkesh.com/podcast",
+"episodes": [
+{
+"id": "4678cd4a6a",
+"title": "Sergey Levine – Will we unlock general-purpose robotics in 2027?",
+"at": "2026-12-22T17:17Z",
+"dur": 4246,
+"url": "https://api.substack.com/feed/podcast/230458923/0ecfe437405b853df27db74ebbda5dbe.mp3",
+"link": "https://www.dwarkesh.com/p/sergey-levine-2",
+"seek": true
+},
+{
+"id": "85b789635d",
+"title": "Anthropic & OpenAI should release their secret internal models",
+"at": "2026-12-02T19:23Z",
+"dur": 1481,
+"url": "https://api.substack.com/feed/podcast/227563037/a15bd71eb890f0948f07c812a593a50e.mp3",
+"link": "https://www.dwarkesh.com/p/no-internal-external-gap",
+"seek": true
+},
+{
+"id": "39119e37f9",
+"title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+"at": "2026-11-27T18:01Z",
+"dur": 5762,
+"url": "https://api.substack.com/feed/podcast/226789196/89485c0543b57f829184d38024dba666.mp3",
+"link": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+"seek": true
+},
+{
+"id": "121e4f5947",
+"title": "Responding to objections to recursive self-improvement",
+"at": "2026-11-24T21:45Z",
+"dur": 3923,
+"url": "https://api.substack.com/feed/podcast/226413128/4ad273437a5ffb5c6234fc0a6a855326.mp3",
+"link": "https://www.dwarkesh.com/p/rsiobjections",
+"seek": true
+},
+{
+"id": "92e4dd2fec",
+"title": "Paul Christiano – We could be 12 months away from AIs that can overthrow the government",
+"at": "2026-11-16T17:46Z",
+"dur": 5925,
+"url": "https://api.substack.com/feed/podcast/225196123/e31fdeb36d2d8a60f107c733c706a545.mp3",
+"link": "https://www.dwarkesh.com/p/paul-christiano-2",
+"seek": true
+},
+{
+"id": "58af4363d0",
+"title": "The avalanche that hit math is coming for AI development",
+"at": "2026-11-13T18:37Z",
+"dur": 2666,
+"url": "https://api.substack.com/feed/podcast/224624765/6681869400340558d9a7bc295e9a3127.mp3",
+"link": "https://www.dwarkesh.com/p/rsi",
+"seek": true
+},
+{
+"id": "a84a4909c5",
+"title": "What Robert Caro learned about power after studying it for 50 years",
+"at": "2026-10-30T16:56Z",
+"dur": 3670,
+"url": "https://api.substack.com/feed/podcast/222791845/56a1d43c065b8f432a85b78b449d6b1f.mp3",
+"link": "https://www.dwarkesh.com/p/robert-caro",
+"seek": true
+},
+{
+"id": "84b4276acc",
+"title": "What I learned about power from LBJ and Robert Moses",
+"at": "2026-10-29T16:48Z",
+"dur": 1482,
+"url": "https://api.substack.com/feed/podcast/222663001/6186ffb07362cafe940665b0be4b2936.mp3",
+"link": "https://www.dwarkesh.com/p/lessons-in-power",
+"seek": true
+},
+{
+"id": "796f1f36e6",
+"title": "What will computer chips look like in 2045?",
+"at": "2026-10-22T15:02Z",
+"dur": 4140,
+"url": "https://api.substack.com/feed/podcast/221632772/30c38515d3ea0554c60350beead67f42.mp3",
+"link": "https://www.dwarkesh.com/p/intel-tour",
+"seek": true
+},
+{
+"id": "7d5189b14d",
+"title": "Si Sheppard – How did a few hundred Spanish soldiers topple two empires?",
+"at": "2026-10-01T15:28Z",
+"dur": 5843,
+"url": "https://api.substack.com/feed/podcast/218345956/4b5f7bc6865a6ab2f2eeea047dff6d8b.mp3",
+"link": "https://www.dwarkesh.com/p/si-sheppard",
+"seek": true
+}
 ],
-"ok": ""
+"notes": [],
+"title": "Dwarkesh Podcast",
+"ok": "2026-12-27"
 },
 {
 "id": "twit",
@@ -340,8 +427,7 @@
 ],
 "notes": [],
 "title": "This Week in Tech (Audio)",
-"ok": "2026-12-26",
-"browser": "plays, 11697 s"
+"ok": "2026-12-27"
 },
 {
 "id": "im",
@@ -434,8 +520,7 @@
 ],
 "notes": [],
 "title": "Intelligent Machines (Audio)",
-"ok": "2026-12-26",
-"browser": "plays, 10443 s"
+"ok": "2026-12-27"
 },
 {
 "id": "tnw",
@@ -528,8 +613,7 @@
 ],
 "notes": [],
 "title": "Tech News Weekly (Audio)",
-"ok": "2026-12-26",
-"browser": "plays, 4402 s"
+"ok": "2026-12-27"
 },
 {
 "id": "hoa",
@@ -622,8 +706,7 @@
 ],
 "notes": [],
 "title": "Hands-On AI (Audio)",
-"ok": "2026-12-26",
-"browser": "plays, 2041 s"
+"ok": "2026-12-27"
 }
 ]
 }
