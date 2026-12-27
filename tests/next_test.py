@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+"""The new World Radio (next/) in a real browser, all three looks, with every outside server simulated. Run: python3 tests/next_test.py"""
+import asyncio, datetime, io, json, math, os, struct, subprocess, sys, time, wave
+from urllib.parse import parse_qs, urlparse
+from playwright.async_api import async_playwright
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+PORT = 8766
+B = f"http://127.0.0.1:{PORT}"
+fails, passed = [], 0
+
+
+def check(name, ok, detail=""):
+    global passed
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"  | {detail}"))
+    if ok:
+        passed += 1
+    else:
+        fails.append(name)
+
+
+def tone(sec=60, rate=8000):
+    b = io.BytesIO()
+    w = wave.open(b, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+    w.writeframes(b"".join(struct.pack("<h", int(6000 * math.sin(i * .35))) for i in range(sec * rate))); w.close()
+    return b.getvalue()
+
+
+TONE = tone()
+
+
+def st(i, name, cc="KE", lang="english", tags="news", url=None):
+    return {"stationuuid": f"{i:08d}-1111-2222-3333-444444444444", "name": name, "url": url or f"https://s.test/{i}", "url_resolved": url or f"https://s.test/{i}",
+            "homepage": "", "favicon": "", "tags": tags, "country": cc, "countrycode": cc, "language": lang, "codec": "MP3", "bitrate": 128, "clickcount": 9}
+
+
+ST = [st(1, "Tone One"), st(2, "Tone Two"), st(3, "Slow Station", "US")]
+TOPICS = {"lists": [{"id": "tech", "name": "Tech & AI", "categories": ["AI", "Tech", "World affairs"], "stations": [
+    {"stationuuid": "tp-ai-one", "name": "AI One <b>x</b>", "about": "AI news", "category": "AI", "url": "https://s.test/ai1", "url_resolved": "https://s.test/ai1", "language": "english", "countrycode": "US"},
+    {"stationuuid": "tp-ai-two", "name": "AI Two", "category": "AI", "url": "https://s.test/ai2", "url_resolved": "https://s.test/ai2", "language": "english", "countrycode": "KR"},
+    {"stationuuid": "tp-tech", "name": "Startup Talk", "category": "Tech", "url": "https://s.test/t1", "url_resolved": "https://s.test/t1", "language": "english"},
+    {"stationuuid": "tp-world", "name": "World Talk", "category": "World affairs", "url": "https://s.test/w1", "url_resolved": "https://s.test/w1", "language": "english"},
+    {"stationuuid": "bad", "name": "Plain http", "category": "AI", "url": "http://s.test/x"}, None, 5]}, {"id": "../x", "name": "bad", "stations": []}, "junk"]}
+
+
+def pod_tone(sec, rate=8000):
+    b = io.BytesIO(); w = wave.open(b, "wb"); w.setnchannels(1); w.setsampwidth(1); w.setframerate(rate); w.writeframes(bytes(128 + (i // 9 % 2) * 40 for i in range(rate)) * sec); w.close(); return b.getvalue()
+
+
+LONG, SHORT = pod_tone(900), pod_tone(40)
+POD = {"down": False, "calls": []}
+
+
+async def pod_audio(route):
+    """an episode's server: answers range requests, like the real ones"""
+    POD["calls"].append(route.request.url)
+    if POD["down"]: return await route.abort()
+    data, rng = SHORT if "short" in route.request.url else LONG, route.request.headers.get("range")
+    h = {"Accept-Ranges": "bytes", "Content-Type": "audio/wav"}
+    if not rng: return await route.fulfill(status=200, headers=h, body=data)
+    a, z = rng.split("=")[1].split("-"); a, z = int(a), min(int(z) if z else len(data) - 1, len(data) - 1)
+    await route.fulfill(status=206, headers={**h, "Content-Range": f"bytes {a}-{z}/{len(data)}"}, body=data[a:z + 1])
+
+
+def ep(i, days, title=None, dur=900, url=None):
+    at = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days, minutes=2)
+    return {"id": f"e{i}", "title": title or f"Episode {i}", "at": at.strftime("%Y-%m-%dT%H:%MZ"), "dur": dur, "url": url or f"https://pod.test/{i}.wav", "link": f"https://show.test/{i}"}
+
+
+PODS = {"generated": "g1", "list": "tech", "shows": [
+    {"id": "aa", "name": "Alpha Show", "about": "x", "ini": "AS", "homepage": "https://show.test", "episodes": [
+        ep(1, 0, "Robots <i>&</i> us: a very long title that has to fit on two lines of the display without pushing anything off"), ep(2, 1), ep(3, 3), ep(4, 40)]},
+    {"id": "bb", "name": "Beta Show", "about": "x", "ini": "BS", "episodes": [ep(5, 0.5, "Short one", 40, "https://pod.test/short5.wav"), ep(6, 9)]},
+    {"id": "cc", "name": "Bad entries", "episodes": [None, 7, {"id": "x"}, ep(8, 1, url="http://pod.test/8.wav"), {**ep(9, 1), "at": "nonsense"}]}, None, "junk"]}
+
+
+async def directory(route):
+    u, q = route.request.url, parse_qs(urlparse(route.request.url).query)
+    if "/servers" in u: body = [{"name": "de1.api.radio-browser.info"}]
+    elif "/countries" in u: body = [{"name": "Kenya", "iso_3166_1": "KE", "stationcount": 57}, {"name": "Somalia", "iso_3166_1": "SO", "stationcount": 2}]
+    elif "/stations/search" in u:
+        n = q.get("name", [""])[0].lower(); cc = q.get("countrycode", [""])[0]
+        body = [] if q.get("offset", ["0"])[0] != "0" else [s for s in ST if n in s["name"].lower() and (not cc or s["countrycode"] == cc)]
+    else: body = {"ok": True} if "/url/" in u else []
+    await route.fulfill(status=200, content_type="application/json", body=json.dumps(body), headers={"Access-Control-Allow-Origin": "*"})
+
+
+async def stream(route):
+    await route.fulfill(status=200, content_type="audio/wav", body=TONE, headers={"Access-Control-Allow-Origin": "*"})
+
+HOOK = "window.__csp=[];document.addEventListener('securitypolicyviolation',e=>__csp.push(e.violatedDirective+' '+e.blockedURI));" \
+       "const __p=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__au=this;return __p.apply(this,arguments)}"
+
+
+
+SIZES = eval(os.environ.get("SIZES", "()"))
+LOOKS = ("atlas", "warm", "pulse")
+DIR = {"down": False}
+PHONE = dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, service_workers="block")
+DESK = dict(viewport={"width": 1440, "height": 900}, service_workers="block")
+
+
+async def dir3(route):
+    if DIR["down"]: return await route.abort()
+    await directory(route)
+
+
+def send(body):
+    async def h(r): await r.fulfill(status=200 if body else 404, content_type="application/json", body=(body if isinstance(body, str) else json.dumps(body)) if body else "")
+    return h
+
+
+async def open_new(ctx, look="", topics=TOPICS, pods=PODS, real=False, hash="", isl=True):
+    pg = await ctx.new_page(); pg.errs = []; pg.on("pageerror", lambda e: pg.errs.append(str(e)))
+    await pg.add_init_script(HOOK); await ctx.route(lambda u: not u.startswith(B), lambda r: r.abort())
+    await ctx.route("**/*radio-browser.info/**", dir3); await ctx.route("https://s.test/**", stream); await ctx.route("https://pod.test/**", pod_audio)
+    if real: await ctx.route("https://*/**", lambda r: pod_audio(r) if r.request.resource_type == "media" and ".test/" not in r.request.url else r.fallback())
+    else:
+        for name, body in (("topics", topics), ("podcasts", pods)):
+            await ctx.route(f"**/data/{name}.json", send(body))
+        if not isl: await ctx.route("**/data/islamic.json", lambda r: r.fulfill(status=404, body=""))
+    await pg.goto(f"{B}/next/" + (f"?look={look}" if look else "") + hash); await pg.wait_for_timeout(1500)
+    return pg
+
+names = lambda pg, sel="#main .row": pg.eval_on_selector_all(f"{sel} .tx>b", "e=>e.map(x=>x.textContent)")
+txt = lambda pg, sel: pg.evaluate("s=>{const e=document.querySelector(s);return e?e.textContent.trim():null}", sel)
+ls = lambda pg, k: pg.evaluate("k=>JSON.parse(localStorage.getItem('wr.'+k)||'null')", k)
+now = lambda pg: pg.evaluate("window.__au?__au.currentTime:-1")
+async def nav(pg, r): await pg.evaluate("r=>go(r)", r); await pg.wait_for_timeout(350)
+async def state(pg, k, sec=9):
+    for _ in range(sec * 5):
+        if await pg.evaluate("P.k") == k and (k != "live" or not await pg.evaluate("__au.paused")): return True
+        await pg.wait_for_timeout(200)
+    return False
+async def tap(pg, sel): await pg.locator(sel).locator("visible=true").first.click(timeout=8000); await pg.wait_for_timeout(250)
+
+
+async def every_look(b):
+    for lk in LOOKS:
+        for kind, opt in (("phone", PHONE), ("computer", DESK)):
+            ctx = await b.new_context(**opt); pg = await open_new(ctx, lk); T = f"{lk} {kind}: "
+            check(T + "opens in its look, with stations", await pg.evaluate("document.documentElement.dataset.look") == lk and await pg.locator('#main [data-u]:has-text("Tone One")').count() > 0 and not pg.errs, pg.errs)
+            await tap(pg, '#main [data-u]:has-text("Tone One") .hit'); check(T + "a tap plays, the bar shows it", await state(pg, "live") and "Tone One" in await txt(pg, "#bar .tx b") and "Kenya" in await txt(pg, "#bar .st"), await txt(pg, "#bar"))
+            pl = await pg.evaluate("[...document.querySelectorAll('#main .pl')].filter(p=>p.offsetParent&&getComputedStyle(p.querySelectorAll('.i')[1]).display!='none').map(p=>!!p.closest('[data-u].on'))"); check(T + "only the playing one shows pause", all(pl), pl)
+            await tap(pg, "#bar .big"); check(T + "pause", await pg.evaluate("__au.paused") and await txt(pg, "#bar .st") == "Paused"); await tap(pg, "#bar .big"); check(T + "play again", await state(pg, "live"))
+            await tap(pg, "#bar .id"); check(T + "full player opens", await pg.is_visible("#now h2") and pg.url.endswith("#now")); a = await pg.evaluate("document.querySelector('#now .wave').toDataURL()"); await pg.wait_for_timeout(400); check(T + "wave moves", a != await pg.evaluate("document.querySelector('#now .wave').toDataURL()"))
+            await pg.go_back(); await pg.wait_for_timeout(300); check(T + "Back closes it, app stays", not await pg.is_visible("#now") and "/next/" in pg.url and await state(pg, "live", 1))
+            links = await pg.evaluate("[...new Set([...document.querySelectorAll('#tabs a,.hic a,.topnav a,#side a[data-r]')].filter(a=>a.offsetParent).map(a=>a.dataset.r))]"); check(T + "every section can be reached", len(set(links)) == 8, links)
+            for r in ("radio", "podcasts", "islamic", "tech", "favorites", "recent", "settings", "home"):
+                e = pg.locator(f"#tabs a[data-r={r}]:visible,.hic a[data-r={r}]:visible,.topnav a[data-r={r}]:visible,#side a[data-r={r}]:visible").first; await e.click(); await pg.wait_for_timeout(150)
+                if await pg.evaluate("route") != r: check(T + f"opens {r}", False, await pg.evaluate("route"))
+            await pg.go_back(); await pg.wait_for_timeout(250); check(T + "Back goes one screen back", await pg.evaluate("route") == "settings")
+            await nav(pg, "favorites"); await tap(pg, "#main .empty [data-a=go]"); check(T + "empty favorites leads to stations", await pg.evaluate("route") == "radio")
+            check(T + "no errors, nothing blocked", not pg.errs and not await pg.evaluate("__csp.filter(x=>!/img-src/.test(x))"), (pg.errs, await pg.evaluate("__csp"))); await ctx.close()
+
+
+async def stations(b):
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "pulse")
+    await pg.fill("#main .sb input", "tone"); await pg.wait_for_timeout(900); s = await pg.eval_on_selector_all(".sug li b:not(.th b)", "e=>e.map(x=>x.textContent)")
+    check("suggestions while typing", s[:2] == ["Tone One", "Tone Two"], s); await pg.locator(".sug li button").nth(1).click(); check("a suggestion plays", await state(pg, "live") and "Tone Two" in await txt(pg, "#bar .tx b") and not await pg.is_visible(".sug"))
+    await pg.fill("#main .sb input", "robots"); await pg.wait_for_timeout(700); check("suggestions include podcast episodes", "Robots" in await txt(pg, "#main .sug")); await pg.press("#main .sb input", "Escape"); check("Escape closes them", not await pg.is_visible(".sug"))
+    await pg.fill("#main .sb input", "tone one"); await pg.press("#main .sb input", "Enter"); await pg.wait_for_timeout(700)
+    check("Enter opens the results", await pg.evaluate("route") == "radio" and await names(pg) == ["Tone One"] and "1 station for “tone one”" in await txt(pg, "#count"), (await names(pg), await txt(pg, "#count")))
+    await pg.fill("#main .sb input", "startup"); await pg.wait_for_timeout(1100); check("results follow typing, own lists included", await names(pg) == ["Startup Talk"], await names(pg))
+    await tap(pg, "[data-a=sx]"); await pg.wait_for_timeout(500); check("clear search shows everything", len(await names(pg)) == 3, await names(pg))
+    await tap(pg, '.tile[data-n="Somalia"]'); await pg.wait_for_timeout(700); n = len(await names(pg)); check("Somalia: our extra stations are there", n >= 20 and "in Somalia" in await txt(pg, "#count"), (n, await txt(pg, "#count")))
+    check("tile and filter agree", await pg.get_attribute('.tile[data-n="Somalia"]', "aria-pressed") == "true" and await pg.input_value(".filters select[data-f=cc]") == "SO")
+    await pg.fill("#main .sb input", "slow"); await pg.wait_for_timeout(1300); check("nothing in Somalia: looks everywhere and says so", await names(pg) == ["Slow Station"] and "everywhere" in await txt(pg, "#count"), await txt(pg, "#count"))
+    await pg.fill("#main .sb input", "zzzz"); await pg.wait_for_timeout(1300); check("no match is said plainly", "No station matches" in await txt(pg, "#count"), await txt(pg, "#count"))
+    await tap(pg, "[data-a=clearf]"); await pg.wait_for_timeout(500); check("Clear all", len(await names(pg)) == 3 and not await pg.is_visible("[data-a=clearf]"))
+    await pg.select_option(".filters select[data-f=cc]", "KE"); await pg.wait_for_timeout(600); check("country filter", await names(pg) == ["Tone One", "Tone Two"], await names(pg)); await tap(pg, '.tile[data-n="Kenya"]'); await pg.wait_for_timeout(500); check("same tile again takes it off", len(await names(pg)) == 3)
+    await tap(pg, '#main .row:has-text("Tone One") .hit'); await state(pg, "live"); await tap(pg, "#bar [data-a=next]"); await state(pg, "live"); check("Next stays in the list", await txt(pg, "#bar .tx b") == "Tone Two"); await tap(pg, "#bar .id"); await tap(pg, "#now [data-a=prev]"); await state(pg, "live"); check("Previous, and the full player follows", await txt(pg, "#now h2") == "Tone One")
+    await tap(pg, "#now [data-a=surprise]"); check("Surprise me", await state(pg, "live")); await tap(pg, "[data-a=close]"); check("close button", not await pg.is_visible("#now"))
+    DIR["down"] = True; await nav(pg, "radio"); await pg.fill("#main .sb input", "qqxyz"); await pg.wait_for_timeout(1500); c1 = await txt(pg, "#count"); DIR["down"] = False; await tap(pg, "[data-a=more]"); await pg.wait_for_timeout(600); check("directory down: says so, Try again works", "Couldn't reach" in c1 and "No station matches" in await txt(pg, "#count"), (c1, await txt(pg, "#count")))
+    # favourites and presets
+    await tap(pg, "[data-a=clearf]"); await pg.wait_for_timeout(500)
+    for n in ("Tone One", "Tone Two", "Slow Station"): await tap(pg, f'#main .row:has-text("{n}") .star')
+    check("stars save", [f["name"] for f in await ls(pg, "favs")] == ["Tone One", "Tone Two", "Slow Station"] and "quick preset 3" in await txt(pg, "#toast"), await txt(pg, "#toast"))
+    await nav(pg, "home"); check("presets on Home", await pg.locator("#presets li[data-u]").count() == 3); await tap(pg, "#presets li:nth-child(3) .hit"); check("a preset plays", await state(pg, "live") and "Slow" in await txt(pg, "#bar .tx b"))
+    await tap(pg, "#presets [data-a=edit]"); check("Edit opens", await pg.evaluate("route") == "favorites" and await pg.locator(".ed .row").count() == 3); await tap(pg, "[data-a=up][data-i='2']"); check("move up", [f["name"] for f in await ls(pg, "favs")] == ["Tone One", "Slow Station", "Tone Two"], await ls(pg, "favs"))
+    await tap(pg, "[data-a=del][data-i='0']"); n1 = len(await ls(pg, "favs")); await tap(pg, "#toast button"); check("remove, then Undo", n1 == 2 and len(await ls(pg, "favs")) == 3); await tap(pg, ".vh1 [data-a=edit]"); check("Done", await pg.locator(".ed").count() == 0)
+    await nav(pg, "radio"); await tap(pg, '#main .row:has-text("Tone Two") .star'); await tap(pg, '#main .row:has-text("Tone Two") .hit'); await state(pg, "live"); await nav(pg, "favorites"); await tap(pg, "#presets .no .hit"); check("an empty preset saves what is playing", [f["name"] for f in await ls(pg, "favs")][-1] == "Tone Two")
+    await nav(pg, "recent"); check("Recent, newest first", (await names(pg))[0] == "Tone Two", await names(pg)); check("no errors", not pg.errs, pg.errs); await ctx.close()
+    # Islamic, real list
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "warm", real=True); await nav(pg, "islamic"); n = len(await names(pg)); check("Islamic list is full", n > 400 and str(n) in await txt(pg, "#count"), n)
+    a = await names(pg); await tap(pg, ".rail button:nth-child(8)"); y = await pg.evaluate("scrollY"); check("letter rail jumps", y > 800, y)
+    await pg.evaluate("scrollTo(0,0)"); await pg.fill("#main .sb input", "qanat sunna nabawi"); await pg.wait_for_timeout(400); check("finds the Sunnah channel by another spelling", any("Sunnah" in x for x in await names(pg)), await names(pg))
+    await tap(pg, "[data-a=starall]"); k = len(await ls(pg, "favs")); await tap(pg, "#toast button"); check("Star all and Undo", k >= 1 and not await ls(pg, "favs"), k); await tap(pg, "#main [data-a=sx]")
+    await tap(pg, '.chip:has-text("Nasheed")'); m = len(await names(pg)); check("kinds filter", 0 < m < 60, m); await pg.select_option("select[data-f=icc]", index=1); await pg.wait_for_timeout(200); check("country filter there", 0 < len(await names(pg)) <= m)
+    await tap(pg, '.chip:has-text("All")'); await pg.select_option("select[data-f=icc]", ""); first = (await names(pg))[0]; await pg.evaluate("play(LISTS.isl[0],LISTS.isl,0)"); await pg.wait_for_timeout(600); await tap(pg, "#bar .id"); t1 = await txt(pg, "[data-a=isl] span"); await tap(pg, "[data-a=isl]"); t2 = await txt(pg, "[data-a=isl] span"); await tap(pg, "[data-a=close]"); check("remove from the Islamic list", "Remove" in t1 and "Add" in t2 and len(await names(pg)) == n - 1, (t1, t2)); check("no errors in Islamic", not pg.errs, pg.errs); await ctx.close()
+    # Tech & AI
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "atlas", hash="#tech"); check("Tech & AI list and episodes", await names(pg, "#main ul.rows .row") == ["AI One <b>x</b>", "AI Two", "Startup Talk", "World Talk"] and await pg.locator(".epc").count() == 4, await names(pg)); await tap(pg, '.chip[data-v="AI"]'); await tap(pg, '#main .row:has-text("AI Two") .hit'); await state(pg, "live"); await tap(pg, "#bar .id"); await tap(pg, "[data-a=tec]"); await tap(pg, "[data-a=close]"); await nav(pg, "tech"); check("take a station off the list", "AI Two" not in await names(pg)); await pg.reload(); await pg.wait_for_timeout(1300); check("...and it stays off", "AI Two" not in await names(pg) and len(await names(pg)) >= 3, await names(pg)); await ctx.close()
+
+
+async def podcasts(b):
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "pulse", hash="#podcasts"); n = await names(pg)
+    check("episodes by day, bad entries dropped", len(n) == 6 and n[0].startswith("Robots <i>") and (await pg.eval_on_selector_all(".lt", "e=>e.map(x=>x.textContent)"))[-1] == "Older", n)
+    await tap(pg, "#main .row .hit"); ok = await state(pg, "live"); check("an episode plays", ok and "pod.test/1.wav" in await pg.evaluate("__au.src")); check("bar shows time and +30, no live badge", "left" in await txt(pg, "#bar .st") and await pg.is_visible("#bar [data-a=fwd]") and not await pg.is_visible("#bar .live"), await txt(pg, "#bar .st"))
+    t0 = await now(pg); await tap(pg, "#bar [data-a=fwd]"); await tap(pg, "#bar [data-a=fwd]"); t1 = await now(pg); check("+30 twice", 59 < t1 - t0 < 64, (t0, t1)); await tap(pg, "#bar .id"); await tap(pg, "#now [data-a=back]"); await pg.wait_for_timeout(200); t2 = await now(pg); check("-15", 13 < t1 - t2 < 16, (t1, t2))
+    bx = await pg.locator(".seek").bounding_box(); await pg.touchscreen.tap(bx["x"] + bx["width"] * .5, bx["y"] + 22); await pg.wait_for_timeout(600); check("tap on the bar", 445 < await now(pg) < 456 and bx["height"] >= 44, await now(pg))
+    await pg.mouse.move(bx["x"] + bx["width"] * .5, bx["y"] + 20); await pg.mouse.down(); await pg.mouse.move(bx["x"] + bx["width"] * .2, bx["y"] + 20, steps=4); d = await txt(pg, ".t1"); await pg.mouse.up(); await pg.wait_for_timeout(500); check("drag", d in ("2:59", "3:00", "3:01") and 178 < await now(pg) < 184, (d, await now(pg)))
+    await state(pg, "live"); await tap(pg, "[data-a=rate][data-v='2']"); t0 = await now(pg); await pg.wait_for_timeout(2000); check("2x speed is real", (await now(pg)) - t0 > 3 and await pg.get_attribute("[data-a=rate][data-v='2']", "aria-pressed") == "true")
+    await tap(pg, "#now .big"); p1 = await now(pg); await tap(pg, "#now .big"); check("pause and carry on in place", await state(pg, "live") and abs(await now(pg) - p1) < 4)
+    check("lock screen", await pg.evaluate("navigator.mediaSession.metadata.title.startsWith('Robots')&&navigator.mediaSession.metadata.artist==='Alpha Show'")); await tap(pg, "#now .star"); check("star saves the episode, not a station", len(await ls(pg, "podSaved")) == 1 and not await ls(pg, "favs"))
+    check("INFO links", await pg.get_attribute(".acts a", "href") == "https://show.test/1" and await pg.locator("[data-a=isl]").count() == 0); await tap(pg, "[data-a=close]"); p1 = await now(pg); await pg.reload(); await pg.wait_for_timeout(1400)
+    check("reopened: same episode waits at its place", "Robots" in await txt(pg, "#bar .tx b") and "pick up" in await txt(pg, "#bar .st"), await txt(pg, "#bar .st")); await tap(pg, "#bar .big"); check("...and plays from there at 2x", await state(pg, "live") and abs(await now(pg) - p1) < 7 and await pg.evaluate("__au.playbackRate") == 2, (p1, await now(pg)))
+    POD["down"] = True; t = await now(pg); await pg.evaluate("__au.dispatchEvent(new Event('error'))"); await pg.wait_for_timeout(500); s1 = await txt(pg, "#bar .st"); POD["down"] = False; check("signal lost: reconnects in place", await state(pg, "live", 14) and "reconnecting" in s1 and abs(await now(pg) - t) < 9, (s1, t, await now(pg)))
+    POD["down"] = True; await pg.evaluate("__au.dispatchEvent(new Event('error'))"); ok = await state(pg, "err", 14); s1 = await txt(pg, "#bar .st"); POD["down"] = False; check("gone for good: says so, keeps the place", ok and "won't play" in s1 and list((await ls(pg, "podPos")).values())[0][0] > 170, s1); await tap(pg, "#bar .big"); check("play again works after that", await state(pg, "live") and await now(pg) > 165)
+    await nav(pg, "podcasts"); await tap(pg, '.chip:has-text("Unfinished")'); check("Unfinished", (await names(pg))[0].startswith("Robots") and "left" in await txt(pg, "#main .note"), await names(pg)); await tap(pg, '.chip:has-text("Saved")'); check("Saved", len(await names(pg)) == 1); await tap(pg, '.chip:has-text("Shows")'); await tap(pg, '.shows button:has-text("Beta")'); check("one show only", await names(pg) == ["Short one", "Episode 6"], await names(pg)); await pg.select_option("select[data-f=pshow]", ""); await pg.wait_for_timeout(200)
+    await tap(pg, '#main .row:has-text("Short one") .hit'); await state(pg, "live"); check("first one kept its place", any(165 < v[0] and not v[3] for v in (await ls(pg, "podPos")).values()))
+    for _ in range(90):
+        if "short5" not in await pg.evaluate("__au.src"): break
+        await pg.wait_for_timeout(300)
+    check("finished: next one starts, finished one ticked off", await state(pg, "live") and "pod.test/2.wav" in await pg.evaluate("__au.src") and (await ls(pg, "podPos"))["pod-bb-e5"][3] == 1, await pg.evaluate("__au.src"))
+    await pg.evaluate("Object.defineProperty(document,'hidden',{value:true,configurable:true});__au.pause()"); await pg.wait_for_timeout(300); s1 = await pg.evaluate("P.want"); t = await now(pg); await pg.evaluate("Object.defineProperty(document,'hidden',{value:false,configurable:true});document.dispatchEvent(new Event('visibilitychange'))"); check("another app took the sound: carries on when you come back", not s1 and await state(pg, "live") and abs(await now(pg) - t) < 4)
+    await tap(pg, "#bar .id"); await tap(pg, "[data-a=sleep][data-v='15']"); await pg.wait_for_timeout(1200); s1 = await txt(pg, ".sl"); await pg.evaluate("Date.now=(n=>()=>n()+16*60000)(Date.now)"); await pg.wait_for_timeout(1500); check("sleep timer", s1 == "15 min left" and await pg.evaluate("__au.paused") and "good night" in await txt(pg, "#now .st"), (s1, await txt(pg, "#now .st"))); await tap(pg, "[data-a=close]")
+    await nav(pg, "radio"); await pg.wait_for_timeout(400); await tap(pg, '#main .row:has-text("Tone One") .hit'); check("a station after a podcast: normal speed, station keys", await state(pg, "live") and await pg.evaluate("__au.playbackRate") == 1 and await pg.is_visible("#bar [data-a=next]") and await pg.is_visible("#bar .live"))
+    # switch looks while it plays; move everything to another phone, and from the first app
+    await nav(pg, "settings"); t = await now(pg)
+    for lk in LOOKS: await tap(pg, f".lk.{lk}"); check(f"switch to {lk} without stopping the sound", await pg.evaluate("document.documentElement.dataset.look") == lk and await state(pg, "live", 1) and "Tone One" in await txt(pg, "#bar .tx b"))
+    check("sound never stopped", await now(pg) > t + .5); await pg.reload(); await pg.wait_for_timeout(900); check("the look is remembered", await pg.evaluate("document.documentElement.dataset.look") == "pulse")
+    code = await pg.evaluate("packUp()"); pos = await ls(pg, "podPos"); check("no errors", not pg.errs and not await pg.evaluate("__csp.filter(x=>!/img-src/.test(x))"), (pg.errs, await pg.evaluate("__csp"))); await ctx.close()
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "warm", hash="#settings"); await tap(pg, "[data-a=pastecode]"); await pg.fill("#mvT", "nonsense"); await tap(pg, "[data-a=usecode]"); t = await txt(pg, "#toast"); await pg.fill("#mvT", code); await tap(pg, "[data-a=usecode]"); await pg.wait_for_timeout(3000)
+    check("wrong code refused, right code brings everything", "not a World Radio code" in t and {k: v[0] for k, v in (await ls(pg, "podPos")).items()} == {k: v[0] for k, v in pos.items()} and len(await ls(pg, "podSaved")) == 1 and await pg.evaluate("document.documentElement.dataset.look") == "pulse", t); await ctx.close()
+    ctx = await b.new_context(**PHONE); pg = await ctx.new_page(); await ctx.route(lambda u: not u.startswith(B), lambda r: r.abort()); await pg.goto(B + "/"); await pg.wait_for_timeout(800); await pg.evaluate("localStorage.setItem('wr.favs',JSON.stringify([{stationuuid:'x1',name:'My Old Favourite',url:'https://s.test/9',url_resolved:'https://s.test/9',countrycode:'SO'}]))"); old = await pg.evaluate("packUp()"); await pg.close()
+    ctx2 = await b.new_context(**PHONE); pg = await open_new(ctx2, "atlas", hash="#settings"); await tap(pg, "[data-a=pastecode]"); await pg.fill("#mvT", old); await tap(pg, "[data-a=usecode]"); await pg.wait_for_timeout(3000); await nav(pg, "favorites"); check("a code from the first World Radio works", "My Old Favourite" in await names(pg), await names(pg)); await ctx.close(); await ctx2.close()
+
+
+async def trouble(b):
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "pulse")
+    await pg.evaluate("""()=>{for(const [k,v] of [['favs','[null,5,{"stationuuid":"a"},{"stationuuid":"ok1","name":"Fine","url":"https://s.test/1"}]'],['recent','{"x":1}'],['podPos','[1]'],['podSaved','"x"'],['lists','[1]'],['islMine','7'],['islHide','{}'],['vol','"loud"'],['podRate','"x"'],['last','{"name":5}'],['look','"nope"'],['home2','[3]'],['order2','null']])localStorage.setItem('wr.'+k,v)}""")
+    await pg.goto(B + "/next/"); await pg.wait_for_timeout(1300); bad = []
+    for r in ("radio", "podcasts", "islamic", "tech", "favorites", "recent", "settings", "home"):
+        await nav(pg, r)
+        if not await pg.locator("#main>*").count(): bad.append(r)
+    check("damaged saved data: opens, good entries kept", not bad and not pg.errs and await pg.evaluate("favs.length") == 1, (bad, pg.errs)); await ctx.close()
+    for lk in LOOKS:
+        ctx = await b.new_context(**PHONE); DIR["down"] = True; pg = await open_new(ctx, lk, topics=None, pods="<html>", isl=False); bad = []
+        for r in ("home", "radio", "podcasts", "islamic", "tech", "favorites", "recent", "settings"):
+            await nav(pg, r)
+            if not (await txt(pg, "#main")): bad.append(r)
+        DIR["down"] = False; check(f"{lk}: every list missing and the directory down: still opens and says so", not bad and not pg.errs, (bad, pg.errs)); await ctx.close()
+    # a station that is off air moves on to the next one
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "pulse"); await ctx.route("https://s.test/1", lambda r: r.abort()); await tap(pg, '#main [data-u]:has-text("Tone One") .hit'); await pg.wait_for_timeout(1500); s1 = await txt(pg, "#bar .st"); ok = False
+    for _ in range(60):
+        if "Tone One" not in await txt(pg, "#bar .tx b") and await pg.evaluate("P.k") == "live": ok = True; break
+        await pg.wait_for_timeout(250)
+    check("off air: three tries, then the next station", "reconnecting" in s1 and ok, (s1, await txt(pg, "#bar .tx b"))); await ctx.close()
+
+
+async def sizes(b):
+    shot = os.environ.get("SHOTS"); axe = os.environ.get("AXE")
+    for lk in LOOKS:
+        for w, h in SIZES or ((320, 568), (375, 667), (390, 844), (430, 932), (768, 1024), (844, 390), (1024, 768), (1440, 900), (1920, 1080)):
+            ctx = await b.new_context(viewport={"width": w, "height": h}, service_workers="block"); pg = await open_new(ctx, lk, real=True); await pg.evaluate("setFavs(homeList.slice(0,3));play(podPick()[0],podPick(),0)"); await pg.wait_for_timeout(500); out = []
+            for r in ("home", "radio", "podcasts", "islamic", "tech", "favorites", "recent", "settings", "now"):
+                if r == "now": await pg.evaluate("location.hash='now'")
+                else: await nav(pg, r)
+                await pg.wait_for_timeout(250)
+                out += [f"{r}: {x}" for x in await pg.evaluate("""()=>{const o=[],W=document.documentElement.clientWidth,root=document.querySelector('#now').hidden?document:document.querySelector('#now');if(document.documentElement.scrollWidth>W+1)o.push('page '+document.documentElement.scrollWidth);
+                  for(const e of root.querySelectorAll('button,a,h1,h2,select,input')){const r=e.getBoundingClientRect();if(!r.width||!e.offsetParent||e.closest('.tiles,.chips,.shelf,[hidden],.sw'))continue;if(r.left<-1||r.right>W+1)o.push('off side '+(e.textContent||e.className).slice(0,30)+' '+Math.round(r.right));
+                   if(e.matches('button,a,select')&&!e.closest('.rail,p')&&(r.height<38||r.width<34))o.push('small '+(e.className||e.textContent).slice(0,24)+' '+Math.round(r.width)+'x'+Math.round(r.height));
+                   if(e.scrollWidth>e.clientWidth+2&&e.matches('button,h1,h2')&&!e.matches('.hit,.id,.pl')&&getComputedStyle(e).overflow==='visible')o.push('spills '+(e.textContent||e.className).slice(0,30))}
+                  for(const e of document.querySelectorAll('body *')){if(e.children.length||!e.textContent.trim()||!e.offsetParent)continue;const f=parseFloat(getComputedStyle(e).fontSize);if(f<10.4)o.push('tiny '+f+' '+e.textContent.slice(0,20))}return [...new Set(o)].slice(0,6)}""")]
+                if axe and w in (390, 1440):
+                    await pg.evaluate(open(axe).read()); v = await pg.evaluate("axe.run(document,{runOnly:['color-contrast','button-name','link-name','label','select-name','aria-valid-attr-value','aria-required-children','aria-allowed-attr','aria-allowed-role','duplicate-id','list','listitem','image-alt','nested-interactive','aria-hidden-focus']}).then(r=>[...new Set(r.violations.flatMap(v=>v.nodes.map(n=>v.id+' '+n.html.slice(0,90)+' '+(n.any[0]||{message:''}).message.slice(36,130))))].slice(0,6))"); out += [f"{r} AXE {x}" for x in v]
+                if shot: await pg.screenshot(path=f"{shot}/{lk}-{w}-{r}.png")
+            check(f"{lk} {w}x{h}: all nine screens fit", not out and not pg.errs, (out, pg.errs)); await ctx.close()
+
+
+async def offline(b):
+    global srv
+    ctx = await b.new_context(viewport={"width": 390, "height": 844}); pg = await open_new(ctx, "pulse", real=True); await pg.wait_for_timeout(2500); srv.kill(); srv.wait(); await pg.close(); pg = await ctx.new_page(); pg.errs = []; pg.on("pageerror", lambda e: pg.errs.append(str(e)))
+    await pg.goto(B + "/next/"); await pg.wait_for_timeout(1500); st = await pg.evaluate("getComputedStyle(document.querySelector('#tabs')).position"); await nav(pg, "islamic"); n = len(await names(pg)); await nav(pg, "podcasts"); check("without a connection: opens, styled, lists there", st == "fixed" and n > 400 and len(await names(pg)) > 40 and not pg.errs, (st, n, pg.errs))
+    fonts = await pg.evaluate("document.fonts.ready.then(()=>document.fonts.check('16px Figtree'))"); check("fonts too", fonts); await ctx.close()
+
+
+async def main():
+    only = os.environ.get("ONLY", "looks stations podcasts trouble sizes offline").split()
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--autoplay-policy=no-user-gesture-required"])
+        for k, f in (("looks", every_look), ("stations", stations), ("podcasts", podcasts), ("trouble", trouble), ("sizes", sizes), ("offline", offline)):
+            if k in only: await f(b)
+        await b.close()
+    print(f"\n{passed} passed, {len(fails)} failed", fails)
+
+srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1", "--directory", ROOT], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+time.sleep(1)
+try: asyncio.run(main())
+finally: srv.kill()
+sys.exit(bool(fails))

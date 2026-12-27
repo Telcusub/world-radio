@@ -24,6 +24,10 @@ Open the app: https://telcusub.github.io/world-radio/
 - No referrer is sent to stations or the directory.
 - Outside services the app talks to: [Radio Browser](https://www.radio-browser.info) for the station list, each station's own server for its audio and logo, and each podcast's own server for its episodes.
 
+## New look (test version)
+
+https://telcusub.github.io/world-radio/next/ runs the same stations, lists and podcasts in three designs: Atlas Light (`?look=1`), Editorial Warm (`?look=2`) and Night Pulse (`?look=3`). You can switch in Settings. The first app is not changed by it. In `next/`: `core.js` holds lists, search and saved data, `player.js` the sound, `ui.js` the screens, `style.css` the three looks. When a file changes, raise its `?v=` number in both `next/index.html` and `next/sw.js`. Fonts: Figtree, Nunito Sans, Source Serif 4, Source Sans 3 (SIL OFL). Flags: flag-icons (MIT). Icons: Lucide (ISC). The map uses Natural Earth data (public domain); the other drawings were made for this app.
+
 ## Tests
 
-`python3 tests/app_test.py` runs the whole app in Chrome with every outside server simulated; `python3 tests/podcasts_test.py` tests the podcast collector.
+`python3 tests/app_test.py` runs the whole app in Chrome with every outside server simulated; `python3 tests/next_test.py` does the same for the new look, and `python3 tests/podcasts_test.py` tests the podcast collector.
