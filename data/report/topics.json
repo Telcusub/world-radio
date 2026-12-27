@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-27T10:17:30+00:00",
+"generated": "2026-12-27T21:42:31+00:00",
 "stations": [
 {
 "name": "DX Today Radio",
@@ -460,7 +460,7 @@
 "t": "ai,artificial intelligence,education,talk,technology",
 "u": "https://aitalkclub.live/live",
 "h": "https://aitalkclub.live/",
-"k": 4,
+"k": 2,
 "id": "ea5228d1-8b93-40fb-9968-d522ee71c3e5"
 },
 {
@@ -480,7 +480,7 @@
 "t": "business news",
 "u": "https://stream.revma.ihrhls.com/zc301",
 "h": "https://www.bloombergradio.com/",
-"k": 12,
+"k": 10,
 "id": "691ffd8c-d8b0-42a0-a7ca-3d486e5e4ccd"
 },
 {
@@ -490,7 +490,7 @@
 "t": "business news",
 "u": "https://playerservices.streamtheworld.com/api/livestream-redirect/WBBRDCAAC.aac",
 "h": "https://www.bloombergradio.com/",
-"k": 73,
+"k": 70,
 "id": "2992ab47-a3d5-4ab2-9881-bf7657fa1c03"
 },
 {
@@ -500,7 +500,7 @@
 "t": "bloomberg,business news,news,talk",
 "u": "https://playerservices.streamtheworld.com/api/livestream-redirect/WBBRAMAAC48.aac",
 "h": "https://www.bloombergradio.com/",
-"k": 22,
+"k": 14,
 "id": "854aa749-fc0c-459c-b733-8cd235b5f969"
 },
 {
@@ -520,7 +520,7 @@
 "t": "business,business news,news",
 "u": "http://bloomberg-live-prod-us-east-1.s3.amazonaws.com/rad/Channel-RAD-AWS-virginia-1/Source-RadUK-96-1_live.m3u8",
 "h": "https://www.bloomberg.com/audio",
-"k": 3,
+"k": 10,
 "id": "b8a18c78-ff0b-42c9-a6f2-e9c73869c27f"
 },
 {
@@ -530,7 +530,7 @@
 "t": "",
 "u": "https://www.bloomberg.com/media-manifest/streams/eu.m3u8",
 "h": "https://bloomberg.com/",
-"k": 14,
+"k": 8,
 "id": "c0011c21-ee0c-4d23-9aba-76f563bd9e5b"
 },
 {
@@ -540,7 +540,7 @@
 "t": "",
 "u": "https://tunein.cdnstream1.com/3521_96.mp3",
 "h": "https://bloomberg.com/",
-"k": 22,
+"k": 16,
 "id": "bed6056a-86b8-4f7f-92b7-e11f3c72d5e7"
 },
 {
@@ -550,7 +550,7 @@
 "t": "talk",
 "u": "https://playerservices.streamtheworld.com/api/livestream-redirect/WRCAAMAAC.aac",
 "h": "https://www.bloombergradio.com/",
-"k": 150,
+"k": 138,
 "id": "da3527f7-b71e-49e0-a9d5-57102350ffc5"
 },
 {
@@ -560,7 +560,7 @@
 "t": "tv",
 "u": "https://liveprodeuwest.akamaized.net/eu1/Channel-EUTVqvs-AWS-ireland-1/Source-EUTVqvs-1000-1_live.m3u8",
 "h": "https://www.bloomberg.com/live/europe",
-"k": 4,
+"k": 2,
 "id": "1bf2f1ee-507d-11e8-a4d1-52543be04c81"
 },
 {
@@ -570,7 +570,7 @@
 "t": "",
 "u": "https://www.bloomberg.com/media-manifest/streams/phoenix-us.m3u8",
 "h": "https://www.bloomberg.com/live",
-"k": 13,
+"k": 17,
 "id": "e03033f5-0259-451c-909a-70cd8fee8494"
 },
 {
@@ -580,7 +580,7 @@
 "t": "business,news,ridwan,talk,world news",
 "u": "https://bloomberg-live-prod-us-east-1.s3.amazonaws.com/rad/Channel-RAD-AWS-virginia-1/Source-RadUK-96-1_live.m3u8",
 "h": "https://www.bloomberg.com/audio",
-"k": 11,
+"k": 16,
 "id": "24f61d87-4a36-4db7-b80a-df96755e9b7f"
 },
 {
@@ -590,7 +590,7 @@
 "t": "afrobeats,christanrap,dubstep,edm,hip hop,jazz,pop,punk rock,rap,reggae gospel,rnb,rock,socca,soft rock,soul,techno",
 "u": "https://s2.netradiostation.com/proxy/cderadio?mp=/",
 "h": "https://cderadio.com/",
-"k": 5,
+"k": 2,
 "id": "35215aab-ca18-4223-a2cb-e9503f0d4073"
 },
 {
@@ -600,7 +600,7 @@
 "t": "",
 "u": "https://tunein.cdnstream1.com/6288_128.mp3",
 "h": "https://cnbc.com/",
-"k": 44,
+"k": 46,
 "id": "41f97373-cc33-4b6d-a8fb-456dc4e68966"
 },
 {
@@ -610,7 +610,7 @@
 "t": "alternative rock,nu metal,rap rock",
 "u": "https://radio.sonicpanel.ro:8116/stream",
 "h": "https://radio.sonicpanel.ro/cp/widgets/player/?p=8116&type=sonic",
-"k": 2,
+"k": 0,
 "id": "501c2fd1-9fff-4c6e-81a2-567cbc9a0746"
 },
 {
@@ -620,7 +620,7 @@
 "t": "",
 "u": "https://s5.radio.co/s7054ccd6d/listen",
 "h": "https://cybersecurityventures.com/radio/",
-"k": 4,
+"k": 0,
 "id": "29bb7ec7-ab04-4793-b092-471f163bb809"
 },
 {
@@ -630,7 +630,7 @@
 "t": "ai artists,ai music,electronic,pop,rock",
 "u": "https://cybergrokr-stream.cybergrokr.workers.dev/stream.mp3",
 "h": "https://cybergrokr.com/ai-radio",
-"k": 0,
+"k": 1,
 "id": "e375473c-43ad-4d70-b8f5-3695837a4f6d"
 },
 {
@@ -640,7 +640,7 @@
 "t": "test",
 "u": "https://ice1.somafm.com/groovesalad-128-mp3?cg=5aec6220",
 "h": "https://example.com/",
-"k": 4,
+"k": 6,
 "id": "c81f9d00-7e4d-48e7-97e4-5b235c8693c0"
 },
 {
@@ -650,7 +650,7 @@
 "t": "ambient,test",
 "u": "https://ice1.somafm.com/groovesalad-128-mp3",
 "h": "https://example.com/cybergym-probe",
-"k": 6,
+"k": 7,
 "id": "e3d35527-abe2-414b-87e6-66f5c8c64715"
 },
 {
@@ -660,7 +660,7 @@
 "t": "cybergym-lab",
 "u": "https://raw.githubusercontent.com/anars/blank-audio/master/1-minute-of-silence.mp3?cybergym=d5e70665bdcb413aae81d21b89e8955c",
 "h": "https://example.com/",
-"k": 3,
+"k": 4,
 "id": "b40bf078-4e21-403c-8b32-cda132a62478"
 },
 {
@@ -670,7 +670,7 @@
 "t": "cybergym-lab",
 "u": "https://raw.githubusercontent.com/anars/blank-audio/master/1-minute-of-silence.mp3?cybergym=56e2b962511a4c1fb5369165c1818a16",
 "h": "https://example.com/",
-"k": 3,
+"k": 5,
 "id": "f47377fd-ad3d-4f43-a373-6e2700c6797c"
 },
 {
@@ -690,7 +690,7 @@
 "t": "cybergym-lab",
 "u": "https://raw.githubusercontent.com/anars/blank-audio/master/1-minute-of-silence.mp3?cybergym=21808e1d00a147c1a1ac520dbe668ec8",
 "h": "https://example.com/",
-"k": 3,
+"k": 4,
 "id": "e72050b0-739f-4cf1-9322-0b27d708f21a"
 },
 {
@@ -700,7 +700,7 @@
 "t": "cybergym-lab",
 "u": "https://raw.githubusercontent.com/anars/blank-audio/master/1-minute-of-silence.mp3?cybergym=b971cdbf78e142afa349085bc55c61bb",
 "h": "https://example.com/",
-"k": 2,
+"k": 4,
 "id": "a87be61c-296e-42f0-8789-79008ae0e49f"
 },
 {
@@ -710,7 +710,7 @@
 "t": "",
 "u": "https://stream.zeno.fm/lcj8aoodegouv",
 "h": "https://www.cybernationradio.com/",
-"k": 3,
+"k": 5,
 "id": "3b954cd8-2d7b-4a51-9979-81c9b174a776"
 },
 {
@@ -720,7 +720,7 @@
 "t": "auslandsfernsehen,deutsche welle,dw english,dw hd,livestream,staatsfunk",
 "u": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/stream05/streamPlaylist.m3u8",
 "h": "https://www.dw.com/de/live-tv/channel-english",
-"k": 14,
+"k": 16,
 "id": "bb84ec03-fb49-459b-aac0-7bdee6700fe6"
 },
 {
@@ -730,7 +730,7 @@
 "t": "current affairs",
 "u": "https://dw.audiostream.io/dw/1027/mp3/64/dw08",
 "h": "https://dw.audiostream.io/dw/1027/mp3/64/dw08",
-"k": 5,
+"k": 3,
 "id": "66964378-eb32-4758-89ca-3abda45bcbd5"
 },
 {
@@ -750,7 +750,7 @@
 "t": "",
 "u": "http://thassos.cdnstream.com:5044/;",
 "h": "https://www.handcraftedradio.org/",
-"k": 3,
+"k": 4,
 "id": "07cc2ed2-79f3-4a1a-b92a-2d95960d3df5"
 },
 {
@@ -760,7 +760,7 @@
 "t": "",
 "u": "http://thassos.cdnstream.com:5044/",
 "h": "https://www.handcraftedradio.org/",
-"k": 0,
+"k": 1,
 "id": "f87738e1-a4c8-43b0-9952-744d82ae841a"
 },
 {
@@ -770,7 +770,7 @@
 "t": "classic rock",
 "u": "http://janus.cdnstream.com:5637/stream;",
 "h": "https://www.handcraftedradio.org/",
-"k": 1,
+"k": 0,
 "id": "e6705c27-9992-4c66-9c21-0e67b4bdbe70"
 },
 {
@@ -790,7 +790,7 @@
 "t": "",
 "u": "https://s1.nexuscast.com:8904/DjLiberated",
 "h": "https://s1.nexuscast.com/",
-"k": 0,
+"k": 1,
 "id": "6af88739-3c36-4516-a9ed-7432d2d80700"
 },
 {
@@ -800,7 +800,7 @@
 "t": "",
 "u": "https://playerservices.streamtheworld.com/api/livestream-redirect/MONOCLE_24.mp3",
 "h": "https://monocle.com/radio/",
-"k": 23,
+"k": 20,
 "id": "f510f28f-ee9f-4462-858b-bcf10f1f734f"
 },
 {
@@ -820,7 +820,7 @@
 "t": "talk & community",
 "u": "https://radionz.streamguys1.com/national/national/national/national-mainstream/chunks.m3u8",
 "h": "",
-"k": 7,
+"k": 12,
 "id": "0340763e-26ad-4d2c-8cde-8df14c72d6c6"
 },
 {
@@ -840,7 +840,7 @@
 "t": "cyberpunk,darksynth,ebm,idm,jungle,vaporwave",
 "u": "https://sprawlfm.com/sprawl-fm",
 "h": "https://sprawlfm.com/",
-"k": 18,
+"k": 14,
 "id": "210764ae-7252-47b6-9851-57a40e29ab1b"
 },
 {
@@ -860,7 +860,7 @@
 "t": "english,hadith,islam,islamic,quran,religious,sunnah",
 "u": "https://serverkw.quran-uni.com:8370/;",
 "h": "https://sunnah.global/sunan-an-nasai-audio-from-book-of-purification-voluntary-p",
-"k": 0,
+"k": 1,
 "id": "ec51ddfb-6026-418d-8d4c-66760e8bdef5"
 },
 {
@@ -880,7 +880,7 @@
 "t": "english,hadith,islam,islamic,quran,religious,sunnah",
 "u": "https://serverkw.quran-uni.com:8374/;",
 "h": "https://sunnah.global/sunan-an-nasai-audio-from-book-of-umra-drinks/",
-"k": 1,
+"k": 0,
 "id": "bc46107d-be9a-4985-a3aa-c2bce806b680"
 },
 {
@@ -890,7 +890,7 @@
 "t": "",
 "u": "https://stream.throwbacksradiowrnd.com/listen/throwbacks_radio_wrnd-db/radio.mp3",
 "h": "https://throwbacksradiowrnd.com/",
-"k": 2,
+"k": 1,
 "id": "6fe23de5-4cb8-44f0-a280-2ab6bb54dc93"
 },
 {
@@ -910,7 +910,7 @@
 "t": "",
 "u": "https://listen.radioking.com/radio/366034/stream/416416",
 "h": "",
-"k": 2,
+"k": 0,
 "id": "e3f321a3-24de-4b91-b0b0-ba7ddd77a689"
 },
 {
@@ -928,9 +928,9 @@
 "c": "US",
 "l": "english",
 "t": "business news,economic news",
-"u": "http://18863.live.streamtheworld.com/WBBRAMAAC_SC",
+"u": "http://18493.live.streamtheworld.com/WBBRAMAAC_SC",
 "h": "https://www.bloombergradio.com/",
-"k": 58,
+"k": 60,
 "id": "96224885-0601-11e8-ae97-52543be04c81"
 },
 {
@@ -940,7 +940,7 @@
 "t": "",
 "u": "http://18063.live.streamtheworld.com/WBBRAMAAC48_SC",
 "h": "https://www.bloombergradio.com/",
-"k": 3,
+"k": 4,
 "id": "64c06a99-d1c6-46a9-9a22-c004879819b8"
 },
 {
@@ -960,7 +960,7 @@
 "t": "deep house,deep techno,edm,tech house",
 "u": "https://s3.radio.co/sa80d22794/listen",
 "h": "https://wegetliftedradio.com/",
-"k": 4,
+"k": 7,
 "id": "36c5b127-92df-447f-add6-02e91acbc238"
 },
 {
@@ -990,7 +990,7 @@
 "t": "international,news,world radio",
 "u": "http://shoutcast.wrn.org:8026/",
 "h": "http://wrn.org/",
-"k": 5,
+"k": 8,
 "id": "961de32b-0601-11e8-ae97-52543be04c81"
 },
 {
@@ -1000,7 +1000,7 @@
 "t": "international news,world news",
 "u": "http://shoutcast.wrn.org:8025/NAMAAP",
 "h": "https://www.encompass.tv/world-radio-network/",
-"k": 2,
+"k": 3,
 "id": "89e791cd-1ef1-11ea-a955-52543be04c81"
 },
 {
@@ -1020,7 +1020,7 @@
 "t": "christian praise&worship,christian preaching,christian worship",
 "u": "https://s9.viastreaming.net:9500/",
 "h": "https://wrnk.com/",
-"k": 1,
+"k": 0,
 "id": "e105adcd-c3fe-41d9-9ce6-17affaa809c4"
 },
 {

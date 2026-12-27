@@ -1,24 +1,24 @@
 {
- "generated": "2026-12-26T22:46:31+00:00",
- "directory_total": 70099,
- "app_before_https": 344,
- "new_total": 628,
- "new_https": 566,
+ "generated": "2026-12-27T21:47:45+00:00",
+ "directory_total": 70354,
+ "app_before_https": 348,
+ "new_total": 633,
+ "new_https": 570,
  "by_source": {
   "mp3quran": 178,
-  "radio-browser": 445,
+  "radio-browser": 450,
   "regional": 5
  },
  "by_category": {
-  "Quran": 453,
-  "Islamic talk": 109,
+  "Quran": 456,
+  "Islamic talk": 111,
   "Lectures & dawah": 48,
   "Nasheed": 12,
   "Mosque live": 6
  },
  "by_category_https": {
-  "Quran": 434,
-  "Islamic talk": 79,
+  "Quran": 436,
+  "Islamic talk": 81,
   "Lectures & dawah": 39,
   "Nasheed": 9,
   "Mosque live": 5
@@ -39,25 +39,25 @@
    "https": 32,
    "country": "Türkiye"
   },
+  "ID": {
+   "all": 29,
+   "https": 22,
+   "country": "Indonesia"
+  },
   "EG": {
-   "all": 28,
-   "https": 23,
+   "all": 27,
+   "https": 22,
    "country": "Egypt"
   },
-  "ID": {
-   "all": 28,
-   "https": 21,
-   "country": "Indonesia"
+  "GB": {
+   "all": 13,
+   "https": 9,
+   "country": "The United Kingdom Of Great Britain And Northern Ireland"
   },
   "SA": {
    "all": 12,
    "https": 9,
    "country": "Saudi Arabia"
-  },
-  "GB": {
-   "all": 12,
-   "https": 8,
-   "country": "The United Kingdom Of Great Britain And Northern Ireland"
   },
   "ZA": {
    "all": 9,
@@ -104,10 +104,20 @@
    "https": 5,
    "country": "Tanzania"
   },
+  "YE": {
+   "all": 5,
+   "https": 3,
+   "country": "Yemen"
+  },
   "IN": {
    "all": 5,
    "https": 2,
    "country": "India"
+  },
+  "BH": {
+   "all": 4,
+   "https": 4,
+   "country": "Bahrain"
   },
   "MA": {
    "all": 4,
@@ -124,20 +134,15 @@
    "https": 1,
    "country": "Australia"
   },
-  "YE": {
-   "all": 4,
-   "https": 2,
-   "country": "Yemen"
-  },
   "SN": {
    "all": 4,
    "https": 4,
    "country": "Senegal"
   },
-  "BH": {
+  "IQ": {
    "all": 3,
-   "https": 3,
-   "country": "Bahrain"
+   "https": 2,
+   "country": "Iraq"
   },
   "OM": {
    "all": 3,
@@ -149,6 +154,11 @@
    "https": 3,
    "country": "Thailand"
   },
+  "AF": {
+   "all": 3,
+   "https": 2,
+   "country": "Afghanistan"
+  },
   "FR": {
    "all": 2,
    "https": 2,
@@ -158,11 +168,6 @@
    "all": 2,
    "https": 1,
    "country": "Bangladesh"
-  },
-  "IQ": {
-   "all": 2,
-   "https": 2,
-   "country": "Iraq"
   },
   "QA": {
    "all": 2,
@@ -208,11 +213,6 @@
    "all": 2,
    "https": 2,
    "country": "Coted Ivoire"
-  },
-  "AF": {
-   "all": 2,
-   "https": 1,
-   "country": "Afghanistan"
   },
   "BN": {
    "all": 1,

@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-27T10:17:20+00:00",
+"generated": "2026-12-27T21:41:42+00:00",
 "shows": [
 {
 "id": "adb",
@@ -7,8 +7,18 @@
 "about": "Daily AI news",
 "ini": "AI",
 "feed": "https://anchor.fm/s/f7cac464/podcast/rss",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9c/78/d8/9c78d82d-a2d1-a026-6ca2-f92ea61be9ae/mza_18421328158594577747.jpg/400x400bb.jpg",
 "homepage": "https://aidailybrief.ai/",
 "episodes": [
+{
+"id": "a13f29d44e",
+"title": "The 10 Most Important AI Stories of 2026",
+"at": "2026-12-27T13:06Z",
+"dur": 1538,
+"url": "https://anchor.fm/s/f7cac464/podcast/play/132348109/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-27%2F440690409-44100-2-1932ef3c73e018.mp3",
+"link": "https://podcasters.spotify.com/pod/show/nlw/episodes/The-10-Most-Important-AI-Stories-of-2026-e3v5eod",
+"seek": true
+},
 {
 "id": "77c9563586",
 "title": "6 Things to Build With AI Before 2027",
@@ -80,19 +90,12 @@
 "dur": 1678,
 "url": "https://anchor.fm/s/f7cac464/podcast/play/131476004/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-15%2F439513550-44100-2-94d3df506226e.mp3",
 "link": "https://podcasters.spotify.com/pod/show/nlw/episodes/The-Next-Big-Shift-in-How-We-Use-AI-e3uar34"
-},
-{
-"id": "631daac5f7",
-"title": "How GPT-6.3 Astra Changes What You Can Build With AI",
-"at": "2026-12-14T19:37Z",
-"dur": 1715,
-"url": "https://anchor.fm/s/f7cac464/podcast/play/131390921/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-14%2F439394054-44100-2-02a5f230fea0f8.mp3",
-"link": "https://podcasters.spotify.com/pod/show/nlw/episodes/How-GPT-6-3-Astra-Changes-What-You-Can-Build-With-AI-e3u8809"
 }
 ],
 "notes": [],
 "title": "The AI Daily Brief: Artificial Intelligence News and Analysis",
-"ok": "2026-12-27"
+"ok": "2026-12-27",
+"browser": "plays, 1538 s"
 },
 {
 "id": "hf",
@@ -100,6 +103,7 @@
 "about": "Tech news made easy",
 "ini": "HF",
 "feed": "https://feeds.simplecast.com/6HKOhNgS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/de/c5/20/dec52092-6be0-9007-875c-6aa8e690a905/mza_12490014444602578825.jpg/400x400bb.jpg",
 "homepage": "https://www.nytimes.com/column/hard-fork",
 "episodes": [
 {
@@ -137,7 +141,8 @@
 ],
 "notes": [],
 "title": "Hard Fork",
-"ok": "2026-12-27"
+"ok": "2026-12-27",
+"browser": "plays, 2957 s"
 },
 {
 "id": "ls",
@@ -145,6 +150,7 @@
 "about": "For people who build with AI",
 "ini": "LS",
 "feed": "https://podcast.latent.space/feed.xml",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5c/7d/2a/5c7d2ade-4458-04e8-9838-979d187712ed/mza_16100858243175777898.jpg/400x400bb.jpg",
 "homepage": "https://www.latent.space/podcast",
 "episodes": [
 {
@@ -153,8 +159,7 @@
 "at": "2026-12-26T23:44Z",
 "dur": 5552,
 "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2998b-bd11-710e-ab3f-383c11dfe75a/01a2b4b2-426a-711f-aabc-b571a667791d.mp3",
-"link": "https://latent.space/p/goodfire-2",
-"seek": true
+"link": "https://latent.space/p/goodfire-2"
 },
 {
 "id": "710a1bd1fe",
@@ -231,7 +236,8 @@
 ],
 "notes": [],
 "title": "Latent Space: The AI Engineer Podcast",
-"ok": "2026-12-27"
+"ok": "2026-12-27",
+"browser": "plays, 5552 s"
 },
 {
 "id": "dw",
@@ -239,6 +245,7 @@
 "about": "Long interviews on AI, science and history",
 "ini": "DP",
 "feed": "https://apple.dwarkesh-podcast.workers.dev/feed.rss",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/af/6f/48/af6f4828-86a2-d4c3-b998-de2af1fdc8c0/mza_949624848217027907.jpg/400x400bb.jpg",
 "homepage": "https://www.dwarkesh.com/podcast",
 "episodes": [
 {
@@ -247,8 +254,7 @@
 "at": "2026-12-22T17:17Z",
 "dur": 4246,
 "url": "https://api.substack.com/feed/podcast/230458923/0ecfe437405b853df27db74ebbda5dbe.mp3",
-"link": "https://www.dwarkesh.com/p/sergey-levine-2",
-"seek": true
+"link": "https://www.dwarkesh.com/p/sergey-levine-2"
 },
 {
 "id": "85b789635d",
@@ -256,8 +262,7 @@
 "at": "2026-12-02T19:23Z",
 "dur": 1481,
 "url": "https://api.substack.com/feed/podcast/227563037/a15bd71eb890f0948f07c812a593a50e.mp3",
-"link": "https://www.dwarkesh.com/p/no-internal-external-gap",
-"seek": true
+"link": "https://www.dwarkesh.com/p/no-internal-external-gap"
 },
 {
 "id": "39119e37f9",
@@ -265,8 +270,7 @@
 "at": "2026-11-27T18:01Z",
 "dur": 5762,
 "url": "https://api.substack.com/feed/podcast/226789196/89485c0543b57f829184d38024dba666.mp3",
-"link": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
-"seek": true
+"link": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil"
 },
 {
 "id": "121e4f5947",
@@ -274,8 +278,7 @@
 "at": "2026-11-24T21:45Z",
 "dur": 3923,
 "url": "https://api.substack.com/feed/podcast/226413128/4ad273437a5ffb5c6234fc0a6a855326.mp3",
-"link": "https://www.dwarkesh.com/p/rsiobjections",
-"seek": true
+"link": "https://www.dwarkesh.com/p/rsiobjections"
 },
 {
 "id": "92e4dd2fec",
@@ -283,8 +286,7 @@
 "at": "2026-11-16T17:46Z",
 "dur": 5925,
 "url": "https://api.substack.com/feed/podcast/225196123/e31fdeb36d2d8a60f107c733c706a545.mp3",
-"link": "https://www.dwarkesh.com/p/paul-christiano-2",
-"seek": true
+"link": "https://www.dwarkesh.com/p/paul-christiano-2"
 },
 {
 "id": "58af4363d0",
@@ -292,8 +294,7 @@
 "at": "2026-11-13T18:37Z",
 "dur": 2666,
 "url": "https://api.substack.com/feed/podcast/224624765/6681869400340558d9a7bc295e9a3127.mp3",
-"link": "https://www.dwarkesh.com/p/rsi",
-"seek": true
+"link": "https://www.dwarkesh.com/p/rsi"
 },
 {
 "id": "a84a4909c5",
@@ -301,8 +302,7 @@
 "at": "2026-10-30T16:56Z",
 "dur": 3670,
 "url": "https://api.substack.com/feed/podcast/222791845/56a1d43c065b8f432a85b78b449d6b1f.mp3",
-"link": "https://www.dwarkesh.com/p/robert-caro",
-"seek": true
+"link": "https://www.dwarkesh.com/p/robert-caro"
 },
 {
 "id": "84b4276acc",
@@ -310,8 +310,7 @@
 "at": "2026-10-29T16:48Z",
 "dur": 1482,
 "url": "https://api.substack.com/feed/podcast/222663001/6186ffb07362cafe940665b0be4b2936.mp3",
-"link": "https://www.dwarkesh.com/p/lessons-in-power",
-"seek": true
+"link": "https://www.dwarkesh.com/p/lessons-in-power"
 },
 {
 "id": "796f1f36e6",
@@ -319,8 +318,7 @@
 "at": "2026-10-22T15:02Z",
 "dur": 4140,
 "url": "https://api.substack.com/feed/podcast/221632772/30c38515d3ea0554c60350beead67f42.mp3",
-"link": "https://www.dwarkesh.com/p/intel-tour",
-"seek": true
+"link": "https://www.dwarkesh.com/p/intel-tour"
 },
 {
 "id": "7d5189b14d",
@@ -328,13 +326,13 @@
 "at": "2026-10-01T15:28Z",
 "dur": 5843,
 "url": "https://api.substack.com/feed/podcast/218345956/4b5f7bc6865a6ab2f2eeea047dff6d8b.mp3",
-"link": "https://www.dwarkesh.com/p/si-sheppard",
-"seek": true
+"link": "https://www.dwarkesh.com/p/si-sheppard"
 }
 ],
 "notes": [],
 "title": "Dwarkesh Podcast",
-"ok": "2026-12-27"
+"ok": "2026-12-27",
+"browser": "fails: media error 4 "
 },
 {
 "id": "twit",
@@ -342,6 +340,7 @@
 "about": "The week's big tech news",
 "ini": "TW",
 "feed": "https://feeds.twit.tv/twit.xml",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/9b/96/ac/9b96ac54-6ef1-9380-43ad-83f3066155a0/mza_10914428610214068995.jpg/400x400bb.jpg",
 "homepage": "https://twit.tv/shows/this-week-in-tech",
 "episodes": [
 {
@@ -427,7 +426,8 @@
 ],
 "notes": [],
 "title": "This Week in Tech (Audio)",
-"ok": "2026-12-27"
+"ok": "2026-12-27",
+"browser": "plays, 11698 s"
 },
 {
 "id": "im",
@@ -435,6 +435,7 @@
 "about": "AI and what it changes",
 "ini": "IM",
 "feed": "https://rss.pdrl.fm/bef096/feeds.twit.tv/twig.xml",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/73/e8/dd/73e8ddb8-45d8-4e36-b085-3bc682eebc3a/mza_10049294359728907591.jpg/400x400bb.jpg",
 "homepage": "https://twit.tv/shows/intelligent-machines",
 "episodes": [
 {
@@ -520,7 +521,8 @@
 ],
 "notes": [],
 "title": "Intelligent Machines (Audio)",
-"ok": "2026-12-27"
+"ok": "2026-12-27",
+"browser": "plays, 10534 s"
 },
 {
 "id": "tnw",
@@ -528,6 +530,7 @@
 "about": "The people behind the tech news",
 "ini": "TN",
 "feed": "https://feeds.twit.tv/tnw.xml",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/e1/0c/93/e10c93b8-0a39-2c09-dd0c-c7f3609fc10e/mza_7005967104992881183.jpg/400x400bb.jpg",
 "homepage": "https://twit.tv/shows/tech-news-weekly",
 "episodes": [
 {
@@ -613,7 +616,8 @@
 ],
 "notes": [],
 "title": "Tech News Weekly (Audio)",
-"ok": "2026-12-27"
+"ok": "2026-12-27",
+"browser": "plays, 4402 s"
 },
 {
 "id": "hoa",
@@ -621,6 +625,7 @@
 "about": "How to use AI tools",
 "ini": "HA",
 "feed": "https://rss.pdrl.fm/8ccbba/feeds.twit.tv/hoai.xml",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c6/5a/72/c65a72f0-9f54-13b0-8d6d-e83c21be7240/mza_8199988310262768763.jpg/400x400bb.jpg",
 "homepage": "https://twit.tv/shows/hands-on-ai",
 "episodes": [
 {
@@ -706,7 +711,8 @@
 ],
 "notes": [],
 "title": "Hands-On AI (Audio)",
-"ok": "2026-12-27"
+"ok": "2026-12-27",
+"browser": "plays, 2071 s"
 }
 ]
 }
