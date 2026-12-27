@@ -34,7 +34,8 @@ def get(url, n=30_000_000, timeout=40, headers=None):
         return r.geturl(), r.status, {k.lower(): v for k, v in r.headers.items()}, r.read(n), hops
 
 
-def find_feed(show):
+def look_up(show):
+    """(feed address, small cover picture) from Apple's public podcast directory"""
     q = urllib.parse.urlencode({"media": "podcast", "entity": "podcast", "limit": 25, "country": "US", "term": show["name"]})
     rows = json.loads(get("https://itunes.apple.com/search?" + q, timeout=25)[3])["results"]
     want = R.norm(show["name"])
@@ -43,8 +44,9 @@ def find_feed(show):
             t, a = r.get("collectionName") or "", r.get("artistName") or ""
             if r.get("feedUrl") and re.search(show["author"], a, re.I) and not re.search(r"\(video\)", t, re.I) \
                     and (R.norm(re.sub(r"\((?:audio)\)", "", t, flags=re.I)) == want if exact else t.lower().startswith(show["name"].lower())):
-                return r["feedUrl"]
-    return ""
+                art = re.sub(r"/\d+x\d+bb\.", "/400x400bb.", r.get("artworkUrl600") or r.get("artworkUrl100") or "")
+                return r["feedUrl"], art if re.match(r"https://[\w.-]+\.mzstatic\.com/", art) else ""
+    return "", ""
 
 
 def seconds(t):
@@ -145,11 +147,16 @@ def run():
         old = prev.get(show["id"], {})
         out = {k: show[k] for k in ("id", "name", "about", "ini")}
         tested = {e["id"]: e for e in old.get("episodes", [])}
-        out.update(feed=show.get("feed") or old.get("feed") or "", homepage=old.get("homepage", ""), episodes=old.get("episodes", []), notes=[])
+        out.update(feed=show.get("feed") or old.get("feed") or "", art=old.get("art", ""), homepage=old.get("homepage", ""), episodes=old.get("episodes", []), notes=[])
         for attempt in range(2):
             try:
-                if not out["feed"]:
-                    out["feed"] = find_feed(show)
+                if not out["feed"] or not out["art"]:
+                    try:
+                        feed, out["art"] = look_up(show)
+                    except Exception as e:                # the cover is a nicety: a known feed works without it
+                        feed = ""
+                        out["notes"].append(f"directory: {type(e).__name__}: {str(e)[:80]}")
+                    out["feed"] = out["feed"] or feed
                 if not out["feed"]:
                     raise ValueError("no feed found")
                 title, home, eps = read_feed(get(out["feed"])[3], show, now)
@@ -183,7 +190,7 @@ def run():
     if listed:
         with open(APP_OUT, "w", encoding="utf-8") as f:
             json.dump({"generated": now.isoformat(timespec="seconds"), "list": conf["list"], "shows": [
-                {"id": s["id"], "name": s["name"], "about": s["about"], "ini": s["ini"], "homepage": s["homepage"],
+                {"id": s["id"], "name": s["name"], "about": s["about"], "ini": s["ini"], "homepage": s["homepage"], "art": s["art"],
                  "episodes": [{k: e[k] for k in ("id", "title", "at", "dur", "url", "link") if e.get(k)} for e in s["episodes"]]} for s in listed]},
                 f, ensure_ascii=False, separators=(",", ":"))
     with open(REPORT, "w", encoding="utf-8") as f:

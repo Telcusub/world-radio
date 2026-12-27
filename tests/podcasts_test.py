@@ -22,7 +22,7 @@ def get(url, n=0, timeout=0, headers=None):
     S["calls"].append(url)
     if "itunes.apple.com" in url:
         return url, 200, {}, json.dumps({"results": [{"collectionName": "Hard Fork AI", "artistName": "Copycat", "feedUrl": "https://fake.x"}, {"collectionName": "Hard Fork", "artistName": "Someone", "feedUrl": "https://fake2.x"},
-                {"collectionName": "Hard Fork", "artistName": "The New York Times", "feedUrl": "https://a.x/feed"}]}).encode(), [url]
+                {"collectionName": "Hard Fork", "artistName": "The New York Times", "feedUrl": "https://a.x/feed", "artworkUrl600": "https://is1-ssl.mzstatic.com/image/thumb/x/600x600bb.jpg"}]}).encode(), [url]
     if url == "https://a.x/feed":
         if S["feed"] is None: raise OSError("down")
         return url, 200, {}, S["feed"], [url]
@@ -35,6 +35,7 @@ P.get = get; P.run()
 j = json.load(open(P.APP_OUT)); e = j["shows"][0]["episodes"]
 check("official feed chosen, not the copycats", json.load(open(P.REPORT))["shows"][0]["feed"] == "https://a.x/feed")
 check("newest first; trailers, adverts, old, future, web pages, http hops and unseekable left out", [x["title"] for x in e] == ["Robots & us", "Episode 2", "Episode 6"], [x["title"] for x in e])
+check("small cover picture from the directory", j["shows"][0]["art"] == "https://is1-ssl.mzstatic.com/image/thumb/x/400x400bb.jpg", j["shows"][0].get("art"))
 check("lengths read both ways", [x["dur"] for x in e[:2]] == [3723, 3723], e)
 check("http audio moved to https", e[2]["url"] == "https://cdn.x/6.mp3")
 check("a show without a feed is left out", len(j["shows"]) == 1)
