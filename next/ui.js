@@ -4,7 +4,7 @@
 const LOOKS={
  atlas:{name:'Atlas Light',about:'Clean and bright, like a travel map',bg:'#eaf6fd',tabs:['home','radio','podcasts','favorites','settings'],head:['islamic','tech','recent'],top:['home','radio','podcasts','islamic','tech','favorites','recent','settings']},
  warm:{name:'Editorial Warm',about:'Paper tones, easy to read by day',bg:'#fbf3ea',tabs:['home','radio','podcasts','islamic','tech'],head:['favorites','recent','settings'],top:['home','radio','podcasts','islamic','tech']},
- pulse:{name:'Night Pulse',about:'Dark and glowing, made for the night',bg:'#070a1c',tabs:['home','radio','podcasts','favorites','recent'],head:['islamic','tech','settings'],top:[]}};
+ pulse:{name:'Night Pulse',about:'Dark and calm, made for the night',bg:'#080e1a',tabs:['home','radio','podcasts','favorites','recent'],head:['islamic','tech','settings'],top:[]}};
 const ROUTES={home:['house','Home'],radio:['radio','Live radio'],podcasts:['headphones','Podcasts'],islamic:['moon-star','Islamic'],tech:['cpu','Tech & AI'],favorites:['star','Favorites'],recent:['clock','Recent'],settings:['settings','Settings']};
 const TABNAME={radio:'Radio',favorites:'Favorites',recent:'Recent',settings:'Settings'};
 const root=document.documentElement;let look=LOOKS[root.dataset.look]?root.dataset.look:'pulse',route='home',shownRoute='';
@@ -113,6 +113,7 @@ document.addEventListener('input',e=>{const t=e.target;
   if(f.dataset.sb==='isl'){U.islQ=q;qt=setTimeout(drawIsl,120);return}
   if(route==='radio'){qt=setTimeout(()=>{if(q!==F.q&&q.length!==1){F.q=q;research()}},500);return}
   if(q.length<2)return closeSug();qt=setTimeout(()=>suggest(f,q),220)}
+ else if(t.matches('.fine input'))setAccent(fromFine(),false);
  else if(t.matches('.vol input')){au.volume=+t.value;store.set('vol',au.volume);volUI()}});
 document.addEventListener('submit',e=>{const f=e.target.closest('.sb');if(!f)return;e.preventDefault();const i=$('input',f);i.blur();if(f.dataset.sb!=='isl')submitQ(i.value.trim())});
 function submitQ(q){clearTimeout(qt);closeSug();F.q=q;if(route!=='radio'){F.cc=F.lang=F.tag=''}research()}
@@ -154,11 +155,22 @@ function vFavs(){put('favs',favs);const n=favs.length;
 const vRecent=()=>`<h1>${icon('clock')}Recent</h1><p class="lead">Kept on this device only</p>${recent.length?`<ul class="rows">${rows('recent',recent)}</ul>`:empty('clock','Stations and episodes you play will show up here.')}`;
 
 /* ---------- Settings ---------- */
+const ICONS={signal:'Night signal',sky:'Clear sky',sunrise:'Sunrise',paper:'Paper',wave:'Wave globe',bars:'Colour bars'},myIcon=()=>ICONS[store.get('icon','signal')]?store.get('icon','signal'):'signal';
+const sameAcc=(a,b)=>!!a&&a.h===b.h&&a.s===b.s&&a.b===b.b;
+function setAccent(a,save){applyAccent(a&&{h:+a.h,s:+a.s,b:+a.b},look,save);$('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg2').trim()||LOOKS[look].bg;colourUI();waveDraw();waveKick()}
+function colourUI(){const box=$('.sws');if(!box)return;const a=accent||OWN[look],n=PALETTE.find(c=>sameAcc(accent,c)),[L,C]=accLC(a),g=f=>`linear-gradient(90deg,${Array.from({length:13},(_,i)=>f(i/12)).join(',')})`;
+ $$('button',box).forEach(b=>b.setAttribute('aria-checked',+b.dataset.v<0?!accent:sameAcc(accent,PALETTE[+b.dataset.v])));$('.cnow span').innerHTML=accent?(n?n.n:'Your own colour'):'The design’s own colours';
+ const bg={h:g(t=>COL.hex(Math.min(.8,Math.max(.5,L)),Math.max(C,.1),t*360)),s:g(t=>COL.hex(L,t*.2,a.h)),b:g(t=>COL.hex(.32+.56*t,C,a.h))};
+ $$('.fine input').forEach(i=>{const k=i.dataset.c;i.style.setProperty('--g',bg[k]);if(i!==document.activeElement||!accent)i.value=a[k];i.setAttribute('aria-valuetext',k==='h'?Math.round(a.h)+' degrees':Math.round(a[k]*100)+' percent')})}
+const fromFine=()=>Object.fromEntries($$('.fine input').map(i=>[i.dataset.c,+i.value]));
+function setIcon(k){if(!ICONS[k])return;store.set('icon',k);$('link[rel=manifest]').href=`manifest-${k}.webmanifest`;$('link[rel=apple-touch-icon]').href=`icons/${k}-180.png`;$('link[rel=icon]').href=`icons/${k}-192.png`;$$('[data-a=ico]').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===k));toast(standalone()?'Saved. To see it, copy your code, then add the app to your home screen again.':`${ICONS[k]} is ready. Now add the app to your home screen.`)}
 const sw=(k,t,d,on=opt(k))=>`<label class="sw"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-k="${k}"${on?' checked':''}><i></i></label>`;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let installEv=null;
 const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const vSettings=()=>`<div class="v-set"><h1>${icon('settings')}Settings</h1>
- <section class="box"><h2>${icon('palette')}Look</h2><div class="looks" role="radiogroup" aria-label="Look">${Object.entries(LOOKS).map(([k,l])=>`<button type="button" role="radio" aria-checked="${look===k}" class="lk ${k}" data-a="look" data-v="${k}"><span class="pv"><i></i><i></i><i></i><i></i></span><b>${l.name}</b><small>${l.about}</small></button>`).join('')}</div>${sw('waveMove','Moving wave','Also when the phone’s Reduce Motion is on')}</section>
+ <section class="box wide"><h2>${icon('sliders-horizontal')}Look</h2><div class="looks" role="radiogroup" aria-label="Look">${Object.entries(LOOKS).map(([k,l])=>`<button type="button" role="radio" aria-checked="${look===k}" class="lk ${k}" data-a="look" data-v="${k}"><span class="pv"><i></i><i></i><i></i><i></i></span><b>${l.name}</b><small>${l.about}</small></button>`).join('')}</div>${sw('waveMove','Moving wave','Also when the phone’s Reduce Motion is on')}</section>
+ <section class="box wide"><h2>${icon('palette')}Colour</h2><p>Pick a colour for buttons, links and the wave. In Night Pulse it colours the whole screen.</p><div class="sws" role="radiogroup" aria-label="Colour"><button type="button" role="radio" class="own" data-a="acc" data-v="-1" aria-checked="${!accent}" aria-label="The design’s own colours"></button>${PALETTE.map((c,i)=>`<button type="button" role="radio" data-a="acc" data-v="${i}" aria-label="${c.n}" aria-checked="${sameAcc(accent,c)}" style="--x:${COL.hex(...accLC(c),c.h)}"></button>`).join('')}</div><p class="cnow" aria-live="polite"><i></i><span></span></p><div class="fine">${[['h','Colour'],['s','Strength'],['b','Brightness']].map(([k,t])=>`<label>${t}<input type="range" data-c="${k}" min="0" max="${k==='h'?360:1}" step="${k==='h'?1:.01}"></label>`).join('')}</div></section>
+ <section class="box wide"><h2>${icon('house')}Home screen icon</h2><p>Choose first, then put the app on your home screen. An icon that is already there keeps its old picture until you add it again.</p><div class="icos" role="radiogroup" aria-label="Home screen icon">${Object.entries(ICONS).map(([k,n])=>`<button type="button" role="radio" data-a="ico" data-v="${k}" aria-checked="${myIcon()===k}"><img src="icons/${k}-180.png" alt="" width="72" height="72">${n}</button>`).join('')}</div></section>
  <section class="box"><h2>${icon('radio')}Playing</h2>${sw('skip','Skip stations that are off air','Moves to the next station in the list')}${sw('resume','Carry on after other apps','Starts again when you come back from a call or video')}${sw('secure2','Only secure streams','Others usually cannot play in a web app',secureOnly())}</section>
  <section class="box"><h2>${icon('refresh-cw')}Move to another phone</h2><p>The code holds your favorites, presets, recent stations, your place in each episode and your settings.</p><div class="btns"><button class="btn pri" type="button" data-a="copycode">${icon('copy')}Copy my code</button><button class="btn" type="button" data-a="pastecode">${icon('download')}Paste a code</button></div><div id="mv" hidden><label for="mvT">Your code</label><textarea id="mvT" rows="3" spellcheck="false" autocomplete="off"></textarea><button class="btn pri" type="button" data-a="usecode">Restore from this code</button></div></section>
  <section class="box" id="install"><h2>${icon('download')}Put it on your home screen</h2>${standalone()?`<p class="ok">${icon('check')}You are using the installed app.</p>`:installEv?`<p>Opens full screen, like any other app.</p><button class="btn pri" type="button" data-a="install">${icon('download')}Install World Radio</button>`:`<ol>${(iOS?['Open this page in Safari','Tap the Share button (a square with an arrow)','Tap “Add to Home Screen”, then “Add”']:['Open this page in Chrome','Tap the menu ⋮ at the top right','Tap “Add to Home screen” or “Install app”']).map(x=>`<li>${x}</li>`).join('')}</ol>`}<p class="hint">The app opens without internet. Live radio and podcasts need a connection.</p></section>
@@ -182,15 +194,15 @@ function frame(){
  if($('#top').dataset.k!==look){$('#top').dataset.k=look;$('#top').innerHTML=`<div>${brand}${L.top.length?`<nav class="topnav" aria-label="Main"></nav>`:''}${look==='pulse'?searchBox('top','Search stations, podcasts, shows…'):''}<nav class="hic" aria-label="Shortcuts"></nav></div>`}
  if(L.top.length)$('.topnav').innerHTML=L.top.map(r=>a(r)).join('');$('.hic').innerHTML=L.head.map(r=>a(r)).join('');
  $('#tabs').innerHTML=L.tabs.map(r=>`<a href="#${r}" data-a="go" data-r="${r}"${route===r?' aria-current="page"':''}>${icon(ROUTES[r][0])}<span>${esc(look==='warm'&&r==='radio'?'Live':TABNAME[r]||ROUTES[r][1])}</span></a>`).join('');
- $('#side').innerHTML=look==='pulse'?`<nav aria-label="Main">${Object.keys(ROUTES).map(r=>a(r)).join('')}</nav><img src="art/pulse-tower.svg" alt="" width="240" height="330">`
+ $('#side').innerHTML=look==='pulse'?`<nav aria-label="Main">${Object.keys(ROUTES).map(r=>a(r)).join('')}</nav><i class="tower" aria-hidden="true"></i>`
   :look==='warm'?`<nav aria-label="Your radio"><h2>Your radio</h2>${['favorites','recent'].map(r=>a(r)).join('')}<a href="#podcasts" data-a="saved">${icon('bookmark')}<span>Saved episodes</span></a><a href="#podcasts" data-a="unfinished">${icon('rotate-ccw')}<span>Unfinished episodes</span></a>${a('settings')}<h2>Listen from</h2>${CCS.map(c=>`<a href="#radio" data-a="quick" data-f="${esc(JSON.stringify({cc:c}))}"><b class="flag" style="background-image:url(flags/${c.toLowerCase()}.svg)"></b><span>${ccName(c)}</span></a>`).join('')}</nav>${standalone()?'':`<button class="inst" type="button" data-a="goinstall">${icon('download')}<span><b>Install app</b><small>Open it full screen, like any other app</small></span></button>`}`:''}
 function render(){
  frame();const m=$('#main');m.dataset.r=route;m.innerHTML=(VIEWS[route]||VIEWS.home)();shownRoute=route;
  document.title=(route==='home'?'':ROUTES[route][1]+' · ')+'World Radio';
  if(route==='home')put('favs',favs);
- if(route==='islamic')drawIsl();if(route==='radio'){if(found.list.length||found.done)drawFound();else more();seer.disconnect();seer.observe($('.more'))}
+ if(route==='islamic')drawIsl();if(route==='settings')colourUI();if(route==='radio'){if(found.list.length||found.done)drawFound();else more();seer.disconnect();seer.observe($('.more'))}
  paint()}
-function setLook(k){if(!LOOKS[k])return;look=k;root.dataset.look=k;store.set('look',k);$('meta[name=theme-color]').content=LOOKS[k].bg;barFor='';nowFor='';render();waveKick()}
+function setLook(k){if(!LOOKS[k])return;look=k;root.dataset.look=k;store.set('look',k);applyAccent(accent,k,true);$('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg2').trim()||LOOKS[k].bg;barFor='';nowFor='';render();waveKick()}
 
 /* ---------- the player bar and the full player ---------- */
 const volOK=(()=>{try{const a=new Audio();a.volume=.5;return Math.abs(a.volume-.5)<.01}catch(e){return false}})();   // iPhones keep volume on their own buttons
@@ -275,12 +287,13 @@ const ACT={
  htab:b=>{U.homeTab=b.dataset.v;$$('[data-a=htab]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.panel').forEach(p=>p.classList.toggle('on',p.classList.contains('p-'+b.dataset.v)))},
  edit:()=>{U.edit=route==='favorites'?!U.edit:true;if(route==='favorites')render();else go('favorites')},up:b=>moveFav(+b.dataset.i,-1),down:b=>moveFav(+b.dataset.i,1),
  del:b=>{const i=+b.dataset.i,s=favs[i],before=favs.slice();setFavs(favs.filter((_,j)=>j!==i));if(s)toast(`Removed ${nm(s)}`,{label:'Undo',fn:()=>setFavs(before)})},
+ acc:b=>setAccent(+b.dataset.v<0?null:PALETTE[+b.dataset.v],true),ico:b=>setIcon(b.dataset.v),
  look:b=>{setLook(b.dataset.v);const x=$(`.lk.${look}`);if(x)x.focus({preventScroll:true})},
  copycode:()=>{const c=packUp();copy(c,'Copied. On the other phone, open Settings and tap “Paste a code”.').then(ok=>{if(!ok){$('#mv').hidden=false;$('#mvT').value=c;$('#mvT').select();toast('Copy the code in the box.')}})},
  pastecode:async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(unpack(t))useCode(t);else{$('#mv').hidden=false;$('#mvT').value='';$('#mvT').focus()}},usecode:()=>useCode($('#mvT').value),
  goinstall:()=>{go('settings');setTimeout(()=>{const e=$('#install');if(e)e.scrollIntoView({block:'center'})},60)},install:async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;render()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!e.target.closest('.sb'))closeSug();if(!b)return;if(b.tagName==='A'){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault()}const f=ACT[b.dataset.a];if(f)f(b)});
-document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.f;
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.f;if(t.matches('.fine input')){setAccent(fromFine(),true);return}
  if(k==='icc'){U.islCC=t.value;drawIsl()}else if(k==='pshow'){U.podShow=t.value;render()}else if(k){F[k]=t.value;if(k==='order')store.set('order2',t.value);if(route!=='radio')F.q='';research()}
  else if(t.dataset&&t.dataset.k){store.set(t.dataset.k,t.checked);if(t.dataset.k==='waveMove')waveKick();if(t.dataset.k==='secure2'){found=null;pool=[];loadHome()}if(t.dataset.k==='resume'&&!t.checked){resumeAfter=false;store.set('resumeOnOpen',0)}}});
 document.addEventListener('keydown',e=>{

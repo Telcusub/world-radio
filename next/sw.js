@@ -1,11 +1,11 @@
 /* World Radio, new look: keeps the app's own files on the phone so it opens on a weak connection or none.
    Always asks the network first, so a new version arrives at once; after 4 s, or offline, it uses the stored copy.
    Streams, episodes, logos and the station directory are other sites: they are never touched. */
-const CACHE = 'wr-next-1', WAIT = 4000;
-const CORE = ['./', 'boot.js?v=1', 'style.css?v=1', 'icons.js?v=1', 'core.js?v=1', 'player.js?v=1', 'ui.js?v=1', 'manifest.webmanifest', '../icons/icon-32.png', '../icons/icon-192.png', '../icons/icon-512.png',
+const CACHE = 'wr-next-2', WAIT = 4000;
+const CORE = ['./', 'boot.js?v=2', 'style.css?v=2', 'icons.js?v=2', 'core.js?v=2', 'colour.js?v=2', 'player.js?v=2', 'ui.js?v=2', 'manifest-signal.webmanifest', ...['signal', 'sky', 'sunrise', 'paper', 'wave', 'bars'].map((f) => `icons/${f}-180.png`), 'icons/signal-192.png', 'icons/signal-512.png',
   '../data/islamic.json', '../data/regional.json', '../data/topics.json', '../data/podcasts.json', '../islamic-extra.json',
   ...['figtree', 'nunito-sans', 'source-sans-3', 'source-serif-4'].map((f) => `fonts/${f}-latin-wght-normal.woff2`),
-  ...['atlas-map', 'atlas-hills', 'atlas-plain', 'card-islamic', 'card-tech', 'warm-hero', 'pulse-hero', 'pulse-tower'].map((f) => `art/${f}.svg`),
+  ...['atlas-map', 'atlas-hills', 'atlas-plain', 'card-islamic', 'card-tech', 'warm-hero', 'pulse-globe', 'pulse-waves', 'pulse-tower'].map((f) => `art/${f}.svg`),
   ...['so', 'ke', 'tz', 'us', 'gb', 'sa'].map((f) => `flags/${f}.svg`)];
 self.addEventListener('install', (e) => e.waitUntil((async () => {
   const c = await caches.open(CACHE);

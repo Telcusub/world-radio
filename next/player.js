@@ -112,7 +112,7 @@ function lockKeys(){const ep=isEp(P.cur),m=ep?'ep':'st';if(lockFor===m||!('media
  h('play',()=>{if(!P.want)toggle()});h('pause',()=>{if(P.want)toggle()});h('stop',()=>{if(P.want)toggle()});
  h('nexttrack',ep?null:()=>step(1));h('previoustrack',ep?null:()=>step(-1));h('seekbackward',ep?d=>podSkip(-(d&&d.seekOffset||15)):null);h('seekforward',ep?d=>podSkip(d&&d.seekOffset||30):null);h('seekto',ep?d=>{if(d&&isFinite(d.seekTime))podSeek(d.seekTime)}:null)}
 function media(){
- if(!('mediaSession'in navigator)||!P.cur)return;const s=P.cur,icon={src:new URL('../icons/icon-512.png',location.href).href,sizes:'512x512',type:'image/png'},pic=isEp(s)?s.art:s.favicon;
+ if(!('mediaSession'in navigator)||!P.cur)return;const s=P.cur,icon={src:new URL(`icons/${store.get('icon','signal')}-512.png`,location.href).href,sizes:'512x512',type:'image/png'},pic=isEp(s)?s.art:s.favicon;
  try{navigator.mediaSession.metadata=new MediaMetadata({title:nm(s),artist:isEp(s)?s.show:[place(s),lang1(s)].filter(Boolean).join(' · ')||'Live radio',album:'World Radio',artwork:/^https:/i.test(pic||'')?[{src:pic,sizes:'512x512'}]:[icon]})}catch(e){}
  lockKeys();podPlace()}
 bus.on('player',()=>{try{if('mediaSession'in navigator)navigator.mediaSession.playbackState=P.want?'playing':'paused'}catch(e){}});

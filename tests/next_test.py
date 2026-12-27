@@ -226,6 +226,36 @@ async def podcasts(b):
     ctx2 = await b.new_context(**PHONE); pg = await open_new(ctx2, "atlas", hash="#settings"); await tap(pg, "[data-a=pastecode]"); await pg.fill("#mvT", old); await tap(pg, "[data-a=usecode]"); await pg.wait_for_timeout(3000); await nav(pg, "favorites"); check("a code from the first World Radio works", "My Old Favourite" in await names(pg), await names(pg)); await ctx.close(); await ctx2.close()
 
 
+async def colours(b):
+    css = lambda pg, v: pg.evaluate("v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()", v)
+    link = lambda pg, r: pg.evaluate("r=>document.querySelector(`link[rel=${r}]`).getAttribute('href')", r)
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "pulse", hash="#settings"); own = await css(pg, "--bg")
+    neon = await pg.evaluate("""()=>{const o=[];for(const s of document.styleSheets)for(const m of s.cssRules?[...s.cssRules].map(r=>r.cssText).join(' ').matchAll(/#(?:22e3f0|c8ff3d|c04bff|8b3dff|b6ff4a|5eeaf5)|drop-shadow|0 0 \\d\\dpx rgb/g):[])o.push(m[0]);return o}"""); check("no neon colour or glow left in the styles", not neon, neon)
+    check("24 colours plus the design's own", await pg.locator(".sws button").count() == 25 and await pg.get_attribute(".sws .own", "aria-checked") == "true")
+    await tap(pg, '.sws [aria-label="Orange"]'); bg = await css(pg, "--bg"); check("a colour changes the whole of Night Pulse at once", bg != own and await txt(pg, ".cnow span") == "Orange" and await pg.get_attribute('meta[name=theme-color]', "content") == bg, (own, bg))
+    first = await ctx.new_page(); await first.add_init_script("document.addEventListener('DOMContentLoaded',()=>{window.__c=document.documentElement.style.getPropertyValue('--bg')})"); await first.goto(B + "/next/"); check("it is there before the first frame when the app opens", await first.evaluate("__c") == bg); await first.close()
+    await tap(pg, ".lk.warm"); w = await css(pg, "--pri"); check("it follows to the other looks, the paper stays paper", await css(pg, "--bg") == "#fbf3ea" and w != "#a63f1d", w); await tap(pg, ".lk.pulse")
+    await pg.evaluate("()=>{const i=document.querySelector('.fine input[data-c=h]');i.value=200;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}"); await pg.wait_for_timeout(200); check("fine tuning", await txt(pg, ".cnow span") == "Your own colour" and (await ls(pg, "accent"))["h"] == 200 and await css(pg, "--bg") != bg, await ls(pg, "accent"))
+    code = await pg.evaluate("packUp()"); await tap(pg, ".sws .own"); check("back to the design's own colours", await css(pg, "--bg") == own and await ls(pg, "accent") is None)
+    check("new icon by default", await link(pg, "apple-touch-icon") == "icons/signal-180.png" and await link(pg, "manifest") == "manifest-signal.webmanifest")
+    for k in ("sky", "sunrise", "paper", "wave", "bars", "signal", "sunrise"): await tap(pg, f"[data-a=ico][data-v={k}]"); check(f"icon {k} is what the phone will save", await link(pg, "apple-touch-icon") == f"icons/{k}-180.png" and await link(pg, "manifest") == f"manifest-{k}.webmanifest")
+    await pg.reload(); await pg.wait_for_timeout(900); check("the chosen icon is remembered", await link(pg, "apple-touch-icon") == "icons/sunrise-180.png")
+    for k in ("signal", "sky", "sunrise", "paper", "wave", "bars"):
+        m = await pg.evaluate("async k=>{const j=await(await fetch(`manifest-${k}.webmanifest`)).json(),o=[];for(const i of j.icons){const b=await createImageBitmap(await(await fetch(i.src)).blob());o.push(`${b.width}x${b.height}`===i.sizes)}const t=await createImageBitmap(await(await fetch(`icons/${k}-180.png`)).blob());return o.every(Boolean)&&o.length===3&&t.width===180&&j.start_url==='./'}", k)
+        if not m: check(f"icon files for {k}", False)
+    await pg.evaluate("localStorage.setItem('wr.accent','{\"h\":\"red\"}');localStorage.setItem('wr.accVars','{\"pulse\":{\"--bg\":\"url(x)\",\"--pri\":5}}');localStorage.setItem('wr.icon','\"../x\"')"); await pg.reload(); await pg.wait_for_timeout(900); check("damaged colour and icon are ignored", await css(pg, "--bg") == own and await link(pg, "apple-touch-icon") == "icons/signal-180.png" and not pg.errs, pg.errs)
+    await nav(pg, "settings"); await tap(pg, "[data-a=pastecode]"); await pg.fill("#mvT", code); await tap(pg, "[data-a=usecode]"); await pg.wait_for_timeout(3000); check("colour moves with the code", (await ls(pg, "accent"))["h"] == 200 and await css(pg, "--bg") != own); check("no errors", not pg.errs and not await pg.evaluate("__csp.filter(x=>!/img-src/.test(x))"), (pg.errs, await pg.evaluate("__csp"))); await ctx.close()
+    axe = os.environ.get("AXE")
+    if axe:
+        for lk in LOOKS:
+            ctx = await b.new_context(**DESK); pg = await open_new(ctx, lk, real=True); await pg.evaluate("setFavs(homeList.slice(0,3));play(podPick()[0],podPick(),0)"); await pg.evaluate(open(axe).read()); bad = []
+            for i in range(0, 24, 3):
+                await pg.evaluate("i=>setAccent(PALETTE[i],true)", i)
+                for r in ("home", "settings", "radio"):
+                    await nav(pg, r); bad += await pg.evaluate("([i,r])=>axe.run(document,{runOnly:['color-contrast']}).then(x=>x.violations.flatMap(v=>v.nodes.map(n=>PALETTE[i].n+' '+r+' '+n.html.slice(0,80)+' '+n.any[0].message.slice(36,120))).slice(0,3))", [i, r])
+            check(f"{lk}: readable in every colour tried", not bad, bad[:6]); await ctx.close()
+
+
 async def trouble(b):
     ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "pulse")
     await pg.evaluate("""()=>{for(const [k,v] of [['favs','[null,5,{"stationuuid":"a"},{"stationuuid":"ok1","name":"Fine","url":"https://s.test/1"}]'],['recent','{"x":1}'],['podPos','[1]'],['podSaved','"x"'],['lists','[1]'],['islMine','7'],['islHide','{}'],['vol','"loud"'],['podRate','"x"'],['last','{"name":5}'],['look','"nope"'],['home2','[3]'],['order2','null']])localStorage.setItem('wr.'+k,v)}""")
@@ -276,10 +306,10 @@ async def offline(b):
 
 
 async def main():
-    only = os.environ.get("ONLY", "looks stations podcasts trouble sizes offline").split()
+    only = os.environ.get("ONLY", "looks stations podcasts colours trouble sizes offline").split()
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--autoplay-policy=no-user-gesture-required"])
-        for k, f in (("looks", every_look), ("stations", stations), ("podcasts", podcasts), ("trouble", trouble), ("sizes", sizes), ("offline", offline)):
+        for k, f in (("looks", every_look), ("stations", stations), ("podcasts", podcasts), ("colours", colours), ("trouble", trouble), ("sizes", sizes), ("offline", offline)):
             if k in only: await f(b)
         await b.close()
     print(f"\n{passed} passed, {len(fails)} failed", fails)

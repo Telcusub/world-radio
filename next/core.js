@@ -145,7 +145,7 @@ function podPick(){const n={},go=epStarted().slice(0,3),ids=new Set(go.map(e=>e.
  return[...go,...pods.eps.filter(e=>!ids.has(e.stationuuid)&&!podDone(e)&&(n[e.show]=(n[e.show]||0)+1)<=2)].slice(0,14)}
 
 /* ---------- a code that moves everything to another phone or icon ---------- */
-const MOVE=['favs','recent','last','islMine','islHide','filters','vol','light','tint','tintVars','waveMove','resume','skip','lists','podPos','podSaved','podRate','look'];
+const MOVE=['favs','recent','last','islMine','islHide','filters','vol','light','tint','tintVars','waveMove','resume','skip','lists','podPos','podSaved','podRate','look','accent','icon'];
 const okSt=x=>okId(x)&&typeof urlOf(x)==='string';
 function packUp(){const o={};for(const k of MOVE){const v=store.get(k,null);if(v!=null)o[k]=v}return'WR1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 function unpack(t){const m=String(t||'').replace(/\s+/g,'').match(/WR1:([A-Za-z0-9+/=]+)/);if(!m)return null;
@@ -158,7 +158,7 @@ function restore(o){
  const im=stList('islMine'),iid=ids(im);store.set('islMine',[...list('islMine').filter(x=>!iid.has(x.stationuuid)),...im]);
  if(Array.isArray(o.islHide))store.set('islHide',[...new Set([...[].concat(store.get('islHide',[])),...o.islHide.filter(x=>typeof x==='string')])]);
  for(const k of['filters','tint','tintVars'])if(obj(o[k]))store.set(k,o[k]);
- if(['lime','amber','custom'].includes(o.light))store.set('light',o.light);if(['atlas','warm','pulse'].includes(o.look))store.set('look',o.look);
+ if(['lime','amber','custom'].includes(o.light))store.set('light',o.light);if(['atlas','warm','pulse'].includes(o.look))store.set('look',o.look);if(okAcc(o.accent))applyAccent(o.accent,document.documentElement.dataset.look,true);if(typeof o.icon==='string'&&/^[a-z]{2,10}$/.test(o.icon))store.set('icon',o.icon);
  if(typeof o.vol==='number'&&o.vol>=0&&o.vol<=1)store.set('vol',o.vol);
  if(obj(o.lists))for(const[id,v]of Object.entries(o.lists)){if(!/^[a-z0-9-]{1,30}$/.test(id)||!obj(v))continue;
   const m=mineOf(id),got=(Array.isArray(v.add)?v.add:[]).filter(okSt).map(slim),h=(Array.isArray(v.hide)?v.hide:[]).filter(x=>typeof x==='string'),mi=ids(m.add);
