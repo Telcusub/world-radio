@@ -684,24 +684,6 @@
 "listed": true
 },
 {
-"name": "RTHK Radio 3",
-"category": "World affairs",
-"country": "HK",
-"homepage": "http://www.rthk.org.hk/",
-"favicon": "",
-"uuid": "1875ea38-6f79-4277-b4d5-8db900077100",
-"about": "News and talk from Hong Kong",
-"tags": "english,information,news",
-"says": "",
-"tried": [],
-"play": "https://rthkradio3-live.akamaized.net/hls/live/2040079/radio3/master.m3u8",
-"codec": "AAC",
-"bitrate": 70,
-"hls": 1,
-"last_ok": "2026-12-28",
-"listed": true
-},
-{
 "name": "World Radio Paris",
 "category": "World affairs",
 "country": "FR",
