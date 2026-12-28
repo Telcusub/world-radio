@@ -11,7 +11,7 @@ const root=document.documentElement;let look=LOOKS[root.dataset.look]?root.datas
 const icon=(n,c='')=>`<svg class="i${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]||''}</svg>`;
 const LISTS={},put=(k,a)=>{LISTS[k]=a;return a};   // every list on screen, so a tap knows its neighbours
 const F={q:'',cc:'',lang:'',tag:'',order:store.get('order2','clickcount')};
-const U={homeTab:'radio',islQ:'',islCat:'',islCC:'',techCat:'',podTab:'new',podShow:'',edit:false,stations:0};
+const U={homeTab:'radio',islQ:'',islCat:'',islCC:'',techCat:'',podTab:'new',podFrom:str(store.get('podFrom','')),podKind:'',podQ:'',podMax:60,show:'',showMax:40,showOld:false,edit:false,stations:0};
 const OPT={cc:[],lang:[],tag:[]};
 const ORDERS=[['clickcount','Most listened'],['clicktrend','Trending now'],['votes','Most liked'],['bitrate','Best sound'],['name','A to Z'],['random','Random mix']];
 
@@ -25,7 +25,7 @@ bus.on('toast',toast);
 const ISL=['Quran','Lectures & dawah','Nasheed','Mosque live','Islamic talk'];
 function thumb(s,c=''){
  const cc=!isEp(s)&&/^[A-Z]{2}$/i.test(s.countrycode||'')?s.countrycode.toLowerCase():'',pic=isEp(s)?s.art:/^https?:/i.test(s.favicon||'')?s.favicon:'';
- return`<span class="th${c?' '+c:''}${isEp(s)?' ep':''}" style="--h:${hue(s)}"><i>${!cc&&ISL.includes(s.category)?icon('book-open'):esc(ini(s))}</i>${cc?`<b style="background-image:url(flags/${cc}.svg)"></b>`:''}${pic?`<img src="${esc(pic)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}</span>`}
+ return`<span class="th${c?' '+c:''}${isEp(s)?' ep':''}" style="--h:${hue(s)}"><i>${!cc&&ISL.includes(s.category)?icon('book-open'):esc(ini(s))}</i>${cc?`<b style="background-image:url(flags/${cc}.svg)"></b>`:''}${pic?`<img src="${esc(isEp(s)&&!c.includes('xl')?pic.replace('/400x400bb.','/200x200bb.'):pic)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}</span>`}
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest('.th'))t.remove()},true);
 const starTip=(s,on)=>isEp(s)?(on?'Remove from saved episodes':'Save this episode'):`${on?'Remove from':'Add to'} favorites`;
 const star=(s,l,i)=>`<button class="star${isFav(s)?' is':''}" type="button" data-a="fav" data-l="${l}" data-i="${i}" data-s="${esc(s.stationuuid)}" aria-pressed="${isFav(s)}" aria-label="${starTip(s,isFav(s))}: ${esc(nm(s))}">${icon('star')}</button>`;
@@ -33,7 +33,7 @@ const playBtn=(l,i)=>`<button class="pl" type="button" data-a="play" data-l="${l
 const prog=s=>`<span class="prog"${podIn(s)?'':' hidden'}><i style="width:${podPart(s).toFixed(1)}%"></i></span>`;
 const secure=s=>/^https:/i.test(urlOf(s))?`<small class="sec">${icon('lock')}Secure</small>`:'';
 function row(s,l,i,about){const ep=isEp(s);
- return`<li class="row${ep?' ep':''}" data-u="${esc(s.stationuuid)}"><button class="hit" type="button" data-a="play" data-l="${l}" data-i="${i}" aria-label="Play ${esc(nm(s))}, ${esc(meta(s))}">${thumb(s)}<span class="tx"><b>${esc(nm(s))}</b><small>${esc(about&&s.about||meta(s))}</small>${ep?`<span class="pg">${prog(s)}<small class="note">${esc(podNote(s))}</small></span>`:secure(s)}</span></button>${rate(s)?`<span class="q" aria-label="${s.bitrate} kilobits per second">${rate(s)}</span>`:''}${star(s,l,i)}${playBtn(l,i)}</li>`}
+ return`<li class="row${ep?' ep':''}" data-u="${esc(s.stationuuid)}"><button class="hit" type="button" data-a="play" data-l="${l}" data-i="${i}" aria-label="Play ${esc(nm(s))}, ${esc(meta(s))}">${thumb(s)}<span class="tx"><b>${esc(nm(s))}</b><small>${esc(l==='show'?[dayOf(s),lenOf(s)].filter(Boolean).join(' · '):about&&s.about||meta(s))}</small>${ep?`<span class="pg">${prog(s)}<small class="note">${esc(podNote(s))}</small></span>`:secure(s)}</span></button>${rate(s)?`<span class="q" aria-label="${s.bitrate} kilobits per second">${rate(s)}</span>`:''}${star(s,l,i)}${playBtn(l,i)}</li>`}
 const rows=(k,a,about)=>put(k,a).map((s,i)=>row(s,k,i,about)).join('');
 const card=(s,l,i)=>`<li class="card" data-u="${esc(s.stationuuid)}"><button class="hit" type="button" data-a="play" data-l="${l}" data-i="${i}" aria-label="Play ${esc(nm(s))}, ${esc(meta(s))}">${thumb(s,'wide')}<b>${esc(nm(s))}</b><small>${esc(meta(s))}</small><span class="lv">${icon('play','f')}${icon('pause','f')}Live</span></button>${star(s,l,i)}</li>`;
 const epCard=(e,l,i)=>`<li class="epc ep" data-u="${esc(e.stationuuid)}"><button class="hit" type="button" data-a="play" data-l="${l}" data-i="${i}" aria-label="Play ${esc(nm(e))}, ${esc(meta(e))}">${thumb(e)}<span class="tx"><small>${esc(e.show)}</small><b>${esc(nm(e))}</b><span class="pg"><small>${esc([dayOf(e),lenOf(e)].filter(Boolean).join(' · '))}</small><small class="note">${esc(podNote(e))}</small></span></span>${prog(e)}</button>${playBtn(l,i)}</li>`;
@@ -59,7 +59,7 @@ function presets(){
 
 /* ---------- Home, arranged for each look ---------- */
 const picCard=(r,cls,t,d,ic)=>`<a class="pic ${cls}" href="#${r}" data-a="go" data-r="${r}"><span class="pi">${icon(ic)}</span><span><b>${t}</b><small>${d}</small></span>${icon('chevron-right','go')}</a>`;
-const PICS=[['islamic','is','Islamic','Quran, lectures, nasheed and live from mosques','moon-star'],['tech','te','Tech & AI','Talk radio on technology, AI and the future','cpu'],['podcasts','po','Podcasts','New episodes from the best tech and AI shows','headphones']];
+const PICS=[['islamic','is','Islamic','Quran, lectures, nasheed and live from mosques','moon-star'],['tech','te','Tech & AI','Talk radio on technology, AI and the future','cpu'],['podcasts','po','Podcasts','Hundreds of shows, and a search for all the rest','headphones']];
 const liveList=(n,f)=>homeList.length?f(put('home',homeList.slice(0,n))):skel(5);
 const total=()=>U.stations?`${fmt(U.stations)} live stations`:'50,000+ live stations';
 const HOMES={
@@ -85,7 +85,7 @@ function vRadio(){if(!found)found=newSearch(F);
 function drawFound(from=0){
  const s=found,ul=$('#found');if(!s||!ul)return;put('found',s.list);s.drawn=s.list.length;
  const h=s.list.slice(from).map((x,i)=>row(x,'found',from+i)).join('');if(from)ul.insertAdjacentHTML('beforeend',h);else ul.innerHTML=s.busy&&!s.list.length?skel(6).replace(/^<ul[^>]*>|<\/ul>$/g,''):h;
- const ep=F.q?epHits(F.q):[];$('#hits').innerHTML=ep.length?`${head('Podcast episodes','headphones')}<ul class="rows">${rows('hits',ep)}</ul>${head('Stations','radio')}`:'';
+ const ep=F.q?epHits(F.q):[];$('#hits').innerHTML=F.q?`<button class="btn" type="button" data-a="podq">${icon('headphones')}Search podcasts for “${esc(F.q)}”</button>${ep.length?`${head('Podcast episodes','headphones')}<ul class="rows">${rows('hits',ep)}</ul>${head('Stations','radio')}`:''}`:'';
  const n=s.list.length,w=words(),st=n===1?'station':'stations',c=$('#count');
  c.textContent=s.busy&&!n?'Searching…':s.err?(n?`${fmt(n)} ${st}. The main station directory can't be reached right now, so some may be missing.`:"Couldn't reach the station directory. Check your connection, then try again."):!n?`No station matches ${F.q?`“${F.q}”`:'that'}${w?` in ${w}`:''}.`
   :s.wide?`Nothing called “${F.q}” in ${w}, so here ${n===1?'is':'are'} ${fmt(n)} from everywhere.`:`${fmt(n)} ${st}${F.q?` for “${F.q}”`:''}${w?` in ${w}`:''}${s.done?'':', more as you scroll'}`;
@@ -102,7 +102,7 @@ const seer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&route=
 let sugN=0;
 async function suggest(form,q){
  const box=$('.sug',form),n=++sugN,draw=(a,wait)=>{const ep=epHits(q,3),all=put('sug',[...a.slice(0,6),...ep]);
-  box.innerHTML=`<ul>${all.map((s,i)=>`<li data-u="${esc(s.stationuuid)}"><button type="button" data-a="play" data-l="sug" data-i="${i}">${thumb(s)}<span><b>${esc(nm(s))}</b><small>${esc(meta(s))}</small></span></button></li>`).join('')}${wait&&!all.length?'<li class="wt">Searching…</li>':!all.length?'<li class="wt">No match yet</li>':''}</ul><button type="button" class="sa" data-a="sall">${icon('search')}All results for “${esc(q)}”</button>`;box.hidden=false;paint()};
+  box.innerHTML=`<ul>${showHits(q,2).map(x=>{SHOWS.set(x.id,x);return`<li><button type="button" data-a="open" data-v="${esc(x.id)}">${showPic(x)}<span><b>${esc(x.name)}</b><small>Podcast · ${esc(x.by)}</small></span></button></li>`}).join('')}${all.map((s,i)=>`<li data-u="${esc(s.stationuuid)}"><button type="button" data-a="play" data-l="sug" data-i="${i}">${thumb(s)}<span><b>${esc(nm(s))}</b><small>${esc(meta(s))}</small></span></button></li>`).join('')}${wait&&!all.length?'<li class="wt">Searching…</li>':!all.length&&!showHits(q,1).length?'<li class="wt">No match yet</li>':''}</ul><button type="button" class="sa" data-a="sall">${icon('search')}Stations for “${esc(q)}”</button><button type="button" class="sa" data-a="podq">${icon('headphones')}Podcasts about “${esc(q)}”</button>`;box.hidden=false;paint()};
  if(q.length<2){box.hidden=true;return}
  const mine=localHits(q,6);draw(mine,true);
  try{const p=new URLSearchParams({name:q,limit:8,hidebroken:'true',order:'clickcount',reverse:'true',...(secureOnly()?{is_https:'true'}:{})}),r=await api('stations/search?'+p);if(n!==sugN||box.hidden)return;
@@ -111,11 +111,12 @@ const closeSug=()=>{sugN++;$$('.sug').forEach(x=>x.hidden=true)};
 document.addEventListener('input',e=>{const t=e.target;
  if(t.matches('.sb input')){const f=t.closest('form'),q=t.value.trim();$('.sx',f).hidden=!t.value;clearTimeout(qt);
   if(f.dataset.sb==='isl'){U.islQ=q;qt=setTimeout(drawIsl,120);return}
+  if(f.dataset.sb==='pods'){qt=setTimeout(()=>{if(q!==U.podQ){U.podQ=q;drawShows()}},600);return}
   if(route==='radio'){qt=setTimeout(()=>{if(q!==F.q&&q.length!==1){F.q=q;research()}},500);return}
   if(q.length<2)return closeSug();qt=setTimeout(()=>suggest(f,q),220)}
  else if(t.matches('.fine input'))setAccent(fromFine(),false);
  else if(t.matches('.vol input')){au.volume=+t.value;store.set('vol',au.volume);volUI()}});
-document.addEventListener('submit',e=>{const f=e.target.closest('.sb');if(!f)return;e.preventDefault();const i=$('input',f);i.blur();if(f.dataset.sb!=='isl')submitQ(i.value.trim())});
+document.addEventListener('submit',e=>{const f=e.target.closest('.sb');if(!f)return;e.preventDefault();const i=$('input',f);i.blur();const q=i.value.trim();if(f.dataset.sb==='pods'){clearTimeout(qt);if(q!==U.podQ){U.podQ=q;drawShows()}}else if(f.dataset.sb!=='isl')submitQ(q)});
 function submitQ(q){clearTimeout(qt);closeSug();F.q=q;if(route!=='radio'){F.cc=F.lang=F.tag=''}research()}
 
 /* ---------- Islamic ---------- */
@@ -142,12 +143,40 @@ function vTech(){const l=tech();if(!l)return`<h1>${icon('cpu')}Tech &amp; AI</h1
  const v=all.filter(x=>!U.techCat||catOf(x)===U.techCat);
  return`<div class="v-tech"><h1>${icon('cpu')}${esc(l.name)}</h1><p class="lead">English talk radio about AI, technology, science and how the world is changing</p>${pods.eps.length&&!U.techCat?`<section>${head('New podcast episodes','headphones','podcasts')}${shelf('shelf',podPick())}</section>`:''}
  <div class="chips" role="group" aria-label="Kinds">${chip('tcat','','All',!U.techCat,all.length)}${cats.map(c=>chip('tcat',c,c,U.techCat===c,all.filter(x=>catOf(x)===c).length)).join('')}</div>${v.length?`<ul class="rows">${rows('tech',v,true)}</ul>`:empty('cpu',`${esc(l.name)} is empty. Play a station, open the player, then tap “Add to ${esc(l.name)}”.`)}</div>`}
-function vPods(){const all=epAll(),st=epStarted(),tabs=[['new','New'],['started','Unfinished',st.length],['saved','Saved',podSaved.length],['shows','Shows']];
- if(!all.length)return`<h1>${icon('headphones')}Podcasts</h1>${pods.t?empty('headphones','No episodes right now. They are collected every day.'):skel(6)}`;
- const a=(U.podTab==='started'?st:U.podTab==='saved'?podSaved.map(e=>pods.by.get(e.stationuuid)||e):pods.eps).filter(e=>U.podTab!=='new'||!U.podShow||e.show===U.podShow),mid=d=>{d=new Date(d);d.setHours(0,0,0,0);return d.getTime()},now=mid(Date.now());let last='';
- const list=put('pods',a).map((e,i)=>{const n=Math.round((now-mid(e.at))/DAY),h=U.podTab!=='new'?'':n<=0?'Today':n===1?'Yesterday':n<7?new Date(e.at).toLocaleDateString('en-GB',{weekday:'long'}):n<14?'Last week':n<31?'Earlier this month':'Older',t=h===last?'':`<li class="lt"><h2>${h}</h2></li>`;last=h;return t+row(e,'pods',i)}).join('');
- return`<div class="v-pods"><h1>${icon('headphones')}Podcasts</h1><div class="bar2"><div class="chips" role="group" aria-label="Lists">${tabs.map(([v,t,n])=>chip('ptab',v,t,U.podTab===v,n)).join('')}</div>${U.podTab==='new'?`<label class="sel"><span>Show</span><select data-f="pshow" aria-label="Show"><option value="">All shows</option>${pods.shows.map(s=>`<option${U.podShow===s.name?' selected':''}>${esc(s.name)}</option>`).join('')}</select>${icon('chevron-down')}</label>`:''}</div>
- ${U.podTab==='shows'?`<ul class="shows">${pods.shows.map(s=>`<li><button type="button" data-a="show" data-v="${esc(s.name)}">${thumb(s.ep)}<b>${esc(s.name)}</b><small>${esc(s.about)}</small><small>${s.n} episodes · newest ${esc(dayOf(s.ep))}</small></button></li>`).join('')}</ul>`:list?`<ul class="rows">${list}</ul>`:empty(U.podTab==='saved'?'star':'headphones',U.podTab==='saved'?'No saved episodes yet. Tap the star on any episode to keep it here.':'Nothing unfinished. Episodes you start will wait for you here.')}</div>`}
+const libN=()=>pods.shows.length,busyMsg=e=>e&&e.message==='busy'?'Too many searches in a short time. Wait a minute, then try again.':e&&e.message==='gone'?'This show is not in the directory any more.':"Couldn't reach the podcast directory. Check your connection, then try again.";
+const dayName=at=>{const mid=d=>{d=new Date(d);d.setHours(0,0,0,0);return d.getTime()},n=Math.round((mid(Date.now())-mid(at))/DAY);return n<=0?'Today':n===1?'Yesterday':n<7?new Date(at).toLocaleDateString('en-GB',{weekday:'long'}):n<14?'Last week':n<31?'Earlier this month':'Older'};
+const folBtn=x=>{const on=isFollow(x.id);return`<button class="fol${on?' is':''}" type="button" data-a="follow" data-v="${esc(x.id)}" aria-pressed="${on}" aria-label="Follow ${esc(x.name)}">${icon('plus')}${icon('check')}<span>${on?'Following':'Follow'}</span></button>`};
+const showPic=(x,c)=>thumb({kind:'episode',name:x.name,show:x.name,ini:x.ini||ini({name:x.name.replace(/^the /i,''),stationuuid:x.id}),art:x.art},c);
+const showCard=x=>{SHOWS.set(x.id,x);return`<li class="shc"><button class="hit" type="button" data-a="open" data-v="${esc(x.id)}">${showPic(x)}<b>${esc(x.name)}</b><small>${esc(x.by)}</small></button>${folBtn(x)}</li>`};
+function vPods(){
+ const from=U.podFrom==='*'||pods.kinds.includes(U.podFrom)?U.podFrom:'',kindOf=new Map(pods.shows.map(x=>[x.id,x.kind])),st=epStarted(),tabs=[['new','New'],['browse','All shows',libN()],['started','Unfinished',st.length],['saved','Saved',podSaved.length]],top=`<h1>${icon('headphones')}Podcasts</h1><div class="chips" role="group" aria-label="Lists">${tabs.map(([v,t,n])=>chip('ptab',v,t,U.podTab===v,n)).join('')}</div>`;
+ if(U.podTab==='browse')return`<div class="v-pods">${top}${searchBox('pods','Search every podcast').replace(/value="[^"]*"/,`value="${esc(U.podQ)}"`)}<div class="chips" id="pkinds" role="group" aria-label="Topics">${chip('pkind','','All topics',!U.podKind)}${chip('pkind','*','Following',U.podKind==='*',follows().length)}${pods.kinds.map(k=>chip('pkind',k,k,U.podKind===k,pods.shows.filter(x=>x.kind===k).length)).join('')}</div><div id="shows" aria-live="polite"></div></div>`;
+ if(!pods.eps.length&&U.podTab==='new')return`<div class="v-pods">${top}${pods.t?empty('headphones','No new episodes could be loaded. You can still search every podcast under “All shows”.'):skel(6)}</div>`;
+ const src=U.podTab==='started'?st:U.podTab==='saved'?podSaved.map(e=>pods.by.get(e.stationuuid)||e):!from?pods.eps:from==='*'?epNew():pods.eps.filter(e=>kindOf.get(e.sid)===from),a=put('pods',src.slice(0,U.podMax));let last='';
+ const list=a.map((e,i)=>{const h=U.podTab==='new'?dayName(e.at):'',t=h===last?'':`<li class="lt"><h2>${h}</h2></li>`;last=h;return t+row(e,'pods',i)}).join('');
+ return`<div class="v-pods">${top}${U.podTab==='new'?`<div class="bar2"><p class="count">${fmt(src.length)} episode${src.length===1?'':'s'} from ${fmt(new Set(src.map(e=>e.show)).size)} show${new Set(src.map(e=>e.show)).size===1?'':'s'}</p><label class="sel"><span>Episodes from</span><select data-f="pfrom" aria-label="Episodes from"><option value="">All ${fmt(libN())} shows</option><option value="*"${from==='*'?' selected':''}>Shows you follow</option>${pods.kinds.map(k=>`<option${from===k?' selected':''}>${esc(k)}</option>`).join('')}</select>${icon('chevron-down')}</label></div>`:''}
+ ${list?`<ul class="rows">${list}</ul>${src.length>U.podMax?'<div class="more"><button class="btn" type="button" data-a="pmore">Show more episodes</button></div>':''}`:empty(U.podTab==='saved'?'star':'headphones',U.podTab==='saved'?'No saved episodes yet. Tap the star on any episode to keep it here.':U.podTab==='new'?'No new episodes from shows you follow. Open “All shows” and tap Follow on the ones you like.':'Nothing unfinished. Episodes you start will wait for you here.')}</div>`}
+/* Find shows: our library by topic; type, and the whole directory is searched as well */
+let podN=0;
+async function drawShows(){
+ const box=$('#shows');if(!box)return;const q=U.podQ,n=++podN,mine=q.length<2?pods.shows.filter(x=>!U.podKind||U.podKind==='*'||x.kind===U.podKind):showHits(q,24),lib=U.podKind==='*'&&q.length<2?follows().map(x=>showById(x.id)||x):mine,grid=a=>`<ul class="shows">${a.map(showCard).join('')}</ul>`;
+ $('#pkinds').hidden=q.length>1;
+ if(q.length<2){box.innerHTML=lib.length?grid(lib):empty('headphones',U.podKind==='*'?'You follow no shows yet. Tap Follow on any show.':'The library could not be loaded. Search still works.');return}
+ const draw=(shows,eps,wait,err)=>{const ids=new Set(lib.map(x=>x.id)),more=shows.filter(x=>!ids.has(x.id));
+  box.innerHTML=`${lib.length?head('In the library','bookmark')+grid(lib):''}${more.length?head('All other podcasts','globe')+grid(more):''}${eps.length?head('Episodes','headphones')+`<ul class="rows">${rows('peps',eps)}</ul>`:''}${wait?`<p class="count">${wait}</p>${lib.length||more.length?'':skel(3)}`:err?empty('info',busyMsg(err),'<button class="btn" type="button" data-a="pretry">Try again</button>'):!lib.length&&!more.length&&!eps.length?empty('search',`No podcast found for “${esc(q)}”.`):''}`;paint()};
+ draw([],[],'Searching every podcast…');let sh=[];
+ try{sh=await findShows(q);if(n!==podN)return;draw(sh,[],'Looking for episodes…')}catch(e){if(n===podN)draw([],[],'',e);return}
+ try{const ep=await findEps(q);if(n===podN)draw(sh,ep)}catch(e){if(n===podN)draw(sh,[],'')}}
+/* one show: who makes it, follow, and its episodes back to the older ones */
+let showGot=null;
+function vShow(){const x=showGot&&showGot.id===U.show&&showGot.show||showById(U.show);
+ return`<div class="v-show"><button class="btn back" type="button" data-a="goback">${icon('chevron-left')}Back</button>${x?`<div class="shh">${showPic(x,'xl')}<div><h1>${esc(x.name)}</h1><p>${esc([x.by,x.kind].filter(Boolean).join(' · '))}</p><div class="btns"><button class="btn pri" type="button" data-a="playnew">${icon('play','f')}Play newest</button>${folBtn(x)}${web(x.homepage)?`<a class="btn" href="${esc(x.homepage)}" target="_blank" rel="noopener">${icon('external-link')}Website</a>`:''}</div></div></div>`:''}<div id="eps">${x?'':skel(5)}</div></div>`}
+function drawShow(msg){const box=$('#eps'),g=showGot;if(!box)return;if(!g||g.id!==U.show||!g.eps){box.innerHTML=skel(5);return}
+ const all=U.showOld?g.eps.slice().reverse():g.eps,a=put('show',all.slice(0,U.showMax));const pb=$('[data-a=playnew]');if(pb)pb.hidden=!g.eps.length;
+ box.innerHTML=`<div class="bar2"><p class="count" aria-live="polite">${g.eps.length?`${fmt(g.eps.length)}${g.full&&g.eps.length>=200?' newest':''} episode${g.eps.length===1?'':'s'}`:''}</p>${g.eps.length>1?`<label class="sel"><span>Order</span><select data-f="eord" aria-label="Order"><option value="">Newest first</option><option value="1"${U.showOld?' selected':''}>Oldest first</option></select>${icon('chevron-down')}</label>`:''}</div>${msg?`<p class="count">${esc(msg)}</p>`:''}${a.length?`<ul class="rows">${a.map((s,i)=>row(s,'show',i)).join('')}</ul>`:msg?'':empty('headphones','No episodes to play here.')}${all.length>U.showMax?'<div class="more"><button class="btn" type="button" data-a="smore">Show more episodes</button></div>':''}`;paint()}
+async function openShow(){const id=U.show,lib=pods.shows.find(x=>x.id===id);if(!showGot||showGot.id!==id)showGot={id,show:showById(id),eps:lib?lib.eps:null};drawShow(lib||showGot.eps?'':undefined);
+ try{const r=await loadShow(id);if(U.show!==id||route!=='show')return;const named=!!showGot.show;showGot={id,show:r.show,eps:r.eps,full:true};if(!named)$('#main').innerHTML=vShow();drawShow()}
+ catch(e){if(U.show!==id||route!=='show')return;const had=showGot.eps&&showGot.eps.length;showGot={id,show:showGot.show,eps:showGot.eps||[]};drawShow(had?'Older episodes could not be loaded. '+busyMsg(e):busyMsg(e))}}
 function vFavs(){put('favs',favs);const n=favs.length;
  return`<div class="v-favs"><div class="vh1"><h1>${icon('star')}Favorites</h1>${n?`<button class="btn" type="button" data-a="edit" aria-pressed="${U.edit}">${icon(U.edit?'check':'pencil')}<span>${U.edit?'Done':'Edit'}</span></button>`:''}</div>${presets()}
  <div class="grid2b"><section><div class="hd"><h2>${icon('radio')}All favorites${n?` <em>${fmt(n)}</em>`:''}</h2></div>${!n?empty('star','No favorites yet. Tap the star on any station. Your first eight become quick presets.',`<button class="btn" type="button" data-a="go" data-r="radio">Find stations</button>`):U.edit?`<p class="hint">Move a station up into the first eight to make it a quick preset.</p><ul class="rows ed">${favs.map((s,i)=>`<li class="row"><span class="no">${i+1}</span>${thumb(s)}<span class="tx"><b>${esc(nm(s))}</b><small>${esc(meta(s))}</small></span><button class="mv" type="button" data-a="up" data-i="${i}" aria-label="Move ${esc(nm(s))} up"${i?'':' disabled'}>${icon('arrow-up')}</button><button class="mv" type="button" data-a="down" data-i="${i}" aria-label="Move ${esc(nm(s))} down"${i<n-1?'':' disabled'}>${icon('arrow-down')}</button><button class="mv" type="button" data-a="del" data-i="${i}" aria-label="Remove ${esc(nm(s))}">${icon('trash-2')}</button></li>`).join('')}</ul>`:`<ul class="rows">${rows('favs',favs)}</ul>`}</section>
@@ -177,30 +206,32 @@ const vSettings=()=>`<div class="v-set"><h1>${icon('settings')}Settings</h1>
  <section class="box"><h2>${icon('info')}About</h2><p>Stations come from <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>, a free community directory. More Tanzanian and Somali stations are gathered from <a href="https://onlineradiobox.com" target="_blank" rel="noopener">OnlineRadioBox</a> and <a href="https://zeno.fm" target="_blank" rel="noopener">Zeno.fm</a>, and Quran reciters from <a href="https://mp3quran.net" target="_blank" rel="noopener">mp3quran.net</a>. Audio plays straight from each station or show. No account, no ads: your lists stay on this device.</p><p><a href="../">${icon('external-link')}Open the classic World Radio</a></p></section></div>`;
 
 /* ---------- moving around ---------- */
-const VIEWS={home:()=>HOMES[look](),radio:vRadio,islamic:vIslamic,tech:vTech,podcasts:vPods,favorites:vFavs,recent:vRecent,settings:vSettings};
-const spots={};let tapped=false;
-function go(r,keep){closeSug();const h=r==='home'?'':'#'+r;if(r===route&&$('#now').hidden){if(!keep)scrollTo(0,0);return render()}tapped=true;if(h)location.hash=h;else{history.pushState(null,'',location.pathname+location.search);onHash()}}
+const VIEWS={home:()=>HOMES[look](),radio:vRadio,islamic:vIslamic,tech:vTech,podcasts:vPods,favorites:vFavs,recent:vRecent,settings:vSettings,show:vShow};
+const spots={};let tapped=false,hops=0;   // hops: screens opened since the app started, so Back never leaves it
+const to=h=>{if(location.hash==='#now')location.replace(h);else location.hash=h};   // a screen opened from the player takes the player's place, so Back skips it
+function go(r,keep){closeSug();const h=r==='home'?'':'#'+r;if(r===route&&$('#now').hidden){if(!keep)scrollTo(0,0);return render()}tapped=true;if(h)to(h);else{history.pushState(null,'',location.pathname+location.search);onHash()}}
 const OLD={explore:'radio',favorites:'favorites',main:null};
 function onHash(){const h=decodeURIComponent(location.hash.slice(1));if(h==='main'){$('#main').focus();return}
  if(h==='now'){if(P.cur)openNow();else history.replaceState(null,'',location.pathname+location.search);return}
- const wasNow=!$('#now').hidden;closeNow();const r=OLD[h]||(VIEWS[h]?h:'home');
- if(r===route&&shownRoute&&wasNow){tapped=false;return}
- if(shownRoute)spots[route]=scrollY;const back=!tapped;tapped=false;route=r;if(r!=='favorites')U.edit=false;render();scrollTo(0,back?spots[r]||0:0)}
+ const wasNow=!$('#now').hidden;closeNow();const sh=/^show-([\w-]{1,40})$/.exec(h),r=sh?'show':OLD[h]||(VIEWS[h]&&h!=='show'?h:'home'),other=sh&&sh[1]!==U.show;if(other){U.show=sh[1];U.showMax=40;U.showOld=false}
+ if(r===route&&shownRoute&&wasNow&&!other){tapped=false;return}
+ if(shownRoute){spots[route]=scrollY;hops+=tapped?1:-1}const back=!tapped;tapped=false;route=r;if(r!=='favorites')U.edit=false;render();scrollTo(0,back?spots[r]||0:0)}
 addEventListener('hashchange',onHash);addEventListener('popstate',()=>{if(!location.hash)onHash()});
 try{history.scrollRestoration='manual'}catch(e){}
 function frame(){
- const L=LOOKS[look],a=(r,cls='')=>`<a href="#${r}" data-a="go" data-r="${r}"${cls?` class="${cls}"`:''}${route===r?' aria-current="page"':''}>${icon(ROUTES[r][0])}<span>${esc(ROUTES[r][1])}</span></a>`;
+ const L=LOOKS[look],at=route==='show'?'podcasts':route,a=(r,cls='')=>`<a href="#${r}" data-a="go" data-r="${r}"${cls?` class="${cls}"`:''}${at===r?' aria-current="page"':''}>${icon(ROUTES[r][0])}<span>${esc(ROUTES[r][1])}</span></a>`;
  const brand=`<a class="brand" href="./" data-a="go" data-r="home" aria-label="World Radio, home">${look==='pulse'?icon('radio-tower','lg'):`<span class="lgw">${icon('globe','lg')}</span>`}<b>World <span>Radio</span></b></a>`;
  if($('#top').dataset.k!==look){$('#top').dataset.k=look;$('#top').innerHTML=`<div>${brand}${L.top.length?`<nav class="topnav" aria-label="Main"></nav>`:''}${look==='pulse'?searchBox('top','Search stations, podcasts, shows…'):''}<nav class="hic" aria-label="Shortcuts"></nav></div>`}
  if(L.top.length)$('.topnav').innerHTML=L.top.map(r=>a(r)).join('');$('.hic').innerHTML=L.head.map(r=>a(r)).join('');
- $('#tabs').innerHTML=L.tabs.map(r=>`<a href="#${r}" data-a="go" data-r="${r}"${route===r?' aria-current="page"':''}>${icon(ROUTES[r][0])}<span>${esc(look==='warm'&&r==='radio'?'Live':TABNAME[r]||ROUTES[r][1])}</span></a>`).join('');
+ $('#tabs').innerHTML=L.tabs.map(r=>`<a href="#${r}" data-a="go" data-r="${r}"${at===r?' aria-current="page"':''}>${icon(ROUTES[r][0])}<span>${esc(look==='warm'&&r==='radio'?'Live':TABNAME[r]||ROUTES[r][1])}</span></a>`).join('');
  $('#side').innerHTML=look==='pulse'?`<nav aria-label="Main">${Object.keys(ROUTES).map(r=>a(r)).join('')}</nav><i class="tower" aria-hidden="true"></i>`
   :look==='warm'?`<nav aria-label="Your radio"><h2>Your radio</h2>${['favorites','recent'].map(r=>a(r)).join('')}<a href="#podcasts" data-a="saved">${icon('bookmark')}<span>Saved episodes</span></a><a href="#podcasts" data-a="unfinished">${icon('rotate-ccw')}<span>Unfinished episodes</span></a>${a('settings')}<h2>Listen from</h2>${CCS.map(c=>`<a href="#radio" data-a="quick" data-f="${esc(JSON.stringify({cc:c}))}"><b class="flag" style="background-image:url(flags/${c.toLowerCase()}.svg)"></b><span>${ccName(c)}</span></a>`).join('')}</nav>${standalone()?'':`<button class="inst" type="button" data-a="goinstall">${icon('download')}<span><b>Install app</b><small>Open it full screen, like any other app</small></span></button>`}`:''}
+const titled=()=>(route==='home'?'':route==='show'?(showById(U.show)||{name:'Podcast'}).name+' · ':ROUTES[route][1]+' · ')+'World Radio';
 function render(){
  frame();const m=$('#main');m.dataset.r=route;m.innerHTML=(VIEWS[route]||VIEWS.home)();shownRoute=route;
- document.title=(route==='home'?'':ROUTES[route][1]+' · ')+'World Radio';
+ document.title=titled();
  if(route==='home')put('favs',favs);
- if(route==='islamic')drawIsl();if(route==='settings')colourUI();if(route==='radio'){if(found.list.length||found.done)drawFound();else more();seer.disconnect();seer.observe($('.more'))}
+ if(route==='islamic')drawIsl();if(route==='settings')colourUI();if(route==='podcasts'&&U.podTab==='browse')drawShows();if(route==='show')openShow();if(route==='radio'){if(found.list.length||found.done)drawFound();else more();seer.disconnect();seer.observe($('.more'))}
  paint()}
 function setLook(k){if(!LOOKS[k])return;look=k;root.dataset.look=k;store.set('look',k);applyAccent(accent,k,true);$('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg2').trim()||LOOKS[k].bg;barFor='';nowFor='';render();waveKick()}
 
@@ -222,7 +253,7 @@ function drawNow(){const s=P.cur,n=$('#now');if(n.hidden||!s)return;const k=s.st
   ${ep?`<div class="seek" role="slider" tabindex="0" aria-label="Place in the episode" aria-valuemin="0"><i class="bg"></i><i class="fg"></i><i class="kn"></i></div><div class="times"><span class="t1"></span><span class="t2"></span></div>`:'<canvas class="wave" aria-hidden="true"></canvas>'}
   <div class="keys">${keys()}</div>${ep?`<div class="rates" role="group" aria-label="Speed"><span>Speed</span>${RATES.map(r=>`<button type="button" data-a="rate" data-v="${r}">${r}×</button>`).join('')}</div>`:lucky()}${vol()}</div>
   <div class="opts"><section class="sleep"><h3>${icon('moon')}Sleep timer<span class="sl"></span></h3><div role="group" aria-label="Sleep timer">${[0,15,30,60,90].map(m=>`<button type="button" data-a="sleep" data-v="${m}">${m?m+' min':'Off'}</button>`).join('')}</div></section>
-  <section class="acts">${hp?`<a href="${esc(hp)}" target="_blank" rel="noopener">${icon('external-link')}${ep?'Episode page':'Station website'}</a>`:''}${ep?'':`<button type="button" data-a="isl">${icon('moon-star')}<span></span></button>${tech()?`<button type="button" data-a="tec">${icon('cpu')}<span></span></button>`:''}`}<button type="button" data-a="copylink">${icon('copy')}Copy ${ep?'audio':'stream'} link</button></section></div></div></div>`;
+  <section class="acts">${hp?`<a href="${esc(hp)}" target="_blank" rel="noopener">${icon('external-link')}${ep?'Episode page':'Station website'}</a>`:''}${ep?(s.sid&&/^(a\d+|[a-z]{1,6})$/.test(s.sid)?`<button type="button" data-a="open" data-v="${esc(s.sid)}">${icon('headphones')}All episodes</button>`:''):`<button type="button" data-a="isl">${icon('moon-star')}<span></span></button>${tech()?`<button type="button" data-a="tec">${icon('cpu')}<span></span></button>`:''}`}<button type="button" data-a="copylink">${icon('copy')}Copy ${ep?'audio':'stream'} link</button></section></div></div></div>`;
   const sb=$('.seek',n);if(sb)seekBar(sb);volUI()}
  const i=$('[data-a=isl] span',n),t=$('[data-a=tec] span',n);if(i)i.textContent=inIsl(s)?'Remove from Islamic list':'Add to Islamic list';if(t)t.textContent=(inNamed(tech(),s)?'Remove from ':'Add to ')+tech().name;
  $$('[data-a=rate]',n).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===podRate));sleepUI()}
@@ -255,12 +286,13 @@ function paint(){
  drawBar();drawNow();if(!s)return;
  $$('.ct.big').forEach(b=>b.setAttribute('aria-label',on?'Pause':'Play'));
  const say=isEp(s)?(P.k==='live'?'':P.t):P.k==='live'?place(s):P.t;$$('#bar .st,#now .st').forEach(x=>setT(x,isEp(s)&&P.k==='live'&&x.closest('#now')?'Playing':say||place(s)));
- document.title=on?`${nm(s)} · World Radio`:(route==='home'?'':ROUTES[route][1]+' · ')+'World Radio';tick();epPaint();waveKick()}
+ document.title=on?`${nm(s)} · World Radio`:titled();tick();epPaint();waveKick()}
 bus.on('player',paint);
 bus.on('favs',()=>{$$('.star[data-s]').forEach(b=>{const s=(LISTS[b.dataset.l]||[])[+b.dataset.i];if(!s||s.stationuuid!==b.dataset.s)return;const on=isFav(s);b.classList.toggle('is',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',`${starTip(s,on)}: ${nm(s)}`)});
  if(route==='favorites'||(route==='podcasts'&&U.podTab==='saved'))render();else{const p=$('#presets');put('favs',favs);if(p)p.outerHTML=presets();paint()}});
+bus.on('follow',()=>{$$('.fol').forEach(b=>{const on=isFollow(b.dataset.v);b.classList.toggle('is',on);b.setAttribute('aria-pressed',on);$('span',b).textContent=on?'Following':'Follow'});if(route==='podcasts'&&U.podTab==='new'&&U.podFrom==='*')render()});
 bus.on('recent',()=>{if(route==='recent'){const y=scrollY;render();scrollTo(0,y)}});
-bus.on('lists',()=>{if(['home','islamic','tech','podcasts'].includes(route)&&!$('.sug:not([hidden])')){const y=scrollY;render();scrollTo(0,y)}else drawNow()});
+bus.on('lists',()=>{if((['home','islamic','tech'].includes(route)||(route==='podcasts'&&!(U.podTab==='browse'&&U.podQ)))&&!$('.sug:not([hidden])')){const y=scrollY;render();scrollTo(0,y)}else drawNow()});
 bus.on('home',()=>{if(route==='home'&&!$('.sug:not([hidden])')&&!$('#main .stations .row[data-u],#main .cards .card,#main .p-radio .row[data-u]')){render()}});
 
 /* ---------- taps ---------- */
@@ -278,11 +310,15 @@ const ACT={
  isl:()=>{toast(toggleIsl(P.cur));drawNow()},tec:()=>{toast(toggleNamed(tech(),P.cur));drawNow()},copylink:()=>{const u=streamUrl(P.cur);copy(u,'Link copied').then(ok=>ok||toast(u))},
  quick:b=>{const f=JSON.parse(b.dataset.f),on=isOn(f)&&route==='radio';F.q='';if(route!=='radio')F.cc=F.lang=F.tag='';for(const k in f)F[k]=on?'':f[k];research()},
  clearf:()=>{F.q=F.cc=F.lang=F.tag='';research()},more:()=>{if(found&&found.err)found.err=false;more()},
- sx:b=>{const f=b.closest('form'),i=$('input',f);i.value='';b.hidden=true;closeSug();i.focus();if(f.dataset.sb==='isl'){U.islQ='';drawIsl()}else if(F.q){F.q='';if(route==='radio')research()}},
+ sx:b=>{const f=b.closest('form'),i=$('input',f);i.value='';b.hidden=true;closeSug();i.focus();if(f.dataset.sb==='isl'){U.islQ='';drawIsl()}else if(f.dataset.sb==='pods'){clearTimeout(qt);U.podQ='';drawShows()}else if(F.q){F.q='';if(route==='radio')research()}},
  sall:b=>submitQ($('input',b.closest('form')).value.trim()),
  icat:b=>{U.islCat=b.dataset.v;$$('[data-a=icat]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('select[data-f=icc]').innerHTML=islCountries();drawIsl()},
  lt:b=>{const e=$('#lt'+b.dataset.v);if(e)e.scrollIntoView({block:'start'})},starall:starAll,
- tcat:b=>{U.techCat=b.dataset.v;render()},ptab:b=>{U.podTab=b.dataset.v;render()},show:b=>{U.podTab='new';U.podShow=b.dataset.v;render();scrollTo(0,0)},
+ tcat:b=>{U.techCat=b.dataset.v;render()},ptab:b=>{U.podTab=b.dataset.v;U.podMax=60;render()},pmore:()=>{const y=scrollY;U.podMax+=60;render();scrollTo(0,y)},smore:()=>{U.showMax+=60;drawShow()},pretry:drawShows,
+ pkind:b=>{U.podKind=b.dataset.v;$$('[data-a=pkind]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});drawShows()},
+ podq:b=>{const f=b.closest('.sb');U.podQ=(f?$('input',f).value:F.q).trim();U.podTab='browse';closeSug();clearTimeout(qt);if(f)F.q='';go('podcasts')},
+ open:b=>{const h='show-'+b.dataset.v;closeSug();if(location.hash==='#'+h)return shut();tapped=true;to('#'+h)},goback:()=>{if(hops>0)history.back();else go('podcasts')},
+ playnew:()=>{const a=showGot&&showGot.eps||[];if(a.length)play(a[0],a,0)},follow:b=>{const x=showById(b.dataset.v);if(x)toast(toggleFollow(x))},
  saved:()=>{U.podTab='saved';go('podcasts')},unfinished:()=>{U.podTab='started';go('podcasts')},
  htab:b=>{U.homeTab=b.dataset.v;$$('[data-a=htab]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.panel').forEach(p=>p.classList.toggle('on',p.classList.contains('p-'+b.dataset.v)))},
  edit:()=>{U.edit=route==='favorites'?!U.edit:true;if(route==='favorites')render();else go('favorites')},up:b=>moveFav(+b.dataset.i,-1),down:b=>moveFav(+b.dataset.i,1),
@@ -294,7 +330,7 @@ const ACT={
  goinstall:()=>{go('settings');setTimeout(()=>{const e=$('#install');if(e)e.scrollIntoView({block:'center'})},60)},install:async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;render()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!e.target.closest('.sb'))closeSug();if(!b)return;if(b.tagName==='A'){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault()}const f=ACT[b.dataset.a];if(f)f(b)});
 document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.f;if(t.matches('.fine input')){setAccent(fromFine(),true);return}
- if(k==='icc'){U.islCC=t.value;drawIsl()}else if(k==='pshow'){U.podShow=t.value;render()}else if(k){F[k]=t.value;if(k==='order')store.set('order2',t.value);if(route!=='radio')F.q='';research()}
+ if(k==='icc'){U.islCC=t.value;drawIsl()}else if(k==='pfrom'){U.podFrom=t.value;store.set('podFrom',U.podFrom);U.podMax=60;render()}else if(k==='eord'){U.showOld=!!t.value;U.showMax=40;drawShow()}else if(k){F[k]=t.value;if(k==='order')store.set('order2',t.value);if(route!=='radio')F.q='';research()}
  else if(t.dataset&&t.dataset.k){store.set(t.dataset.k,t.checked);if(t.dataset.k==='waveMove')waveKick();if(t.dataset.k==='secure2'){found=null;pool=[];loadHome()}if(t.dataset.k==='resume'&&!t.checked){resumeAfter=false;store.set('resumeOnOpen',0)}}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if($('.sug:not([hidden])'))closeSug();else if(!$('#now').hidden)shut();return}

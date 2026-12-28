@@ -490,7 +490,7 @@ function setPods(j){
  if(!ok(j)||!Array.isArray(j.shows)||typeof j.list!=='string')return;
  for(const w of j.shows){if(!ok(w)||!id(w.id)||typeof w.name!=='string'||!Array.isArray(w.episodes))continue;
   for(const e of w.episodes){if(!ok(e)||!id(e.id)||typeof e.title!=='string'||!e.title||!web(e.url)||isNaN(new Date(e.at)))continue;
-   eps.push({stationuuid:`pod-${w.id}-${e.id}`,kind:'episode',name:e.title,show:w.name,ini:typeof w.ini==='string'?w.ini.slice(0,2):'',at:e.at,dur:+e.dur||0,url:e.url,url_resolved:e.url,homepage:web(e.link)?e.link:web(w.homepage)?w.homepage:'',favicon:'',language:'english',category:PODS})}}
+   eps.push({stationuuid:`pod-${w.id}-${e.id}`,kind:'episode',name:e.title,show:w.name,ini:typeof w.ini==='string'?w.ini.slice(0,2):'',at:e.at,dur:+e.dur||0,url:e.url,url_resolved:e.url,homepage:web(e.link)?e.link:web(w.homepage)?w.homepage:'',favicon:'',language:'english',category:PODS,start:w.start===true})}}
  eps.sort((a,b)=>new Date(b.at)-new Date(a.at));
  pods={list:j.list,eps,by:new Map(eps.map(e=>[e.stationuuid,e])),gen:String(j.generated||''),t:Date.now()};
  namedShow()}
@@ -504,10 +504,10 @@ function podList(r){
  const mid=d=>{d=new Date(d);d.setHours(0,0,0,0);return d.getTime()},now=mid(Date.now());let last='';
  return r.map((e,i)=>{const g=podGroup(e),n=Math.round((now-mid(e.at))/DAY),h=g===0?'Carry on listening':g===1?'Saved episodes':n<=0?'Today':n===1?'Yesterday':n<7?new Date(e.at).toLocaleDateString('en-GB',{weekday:'long'}):n<14?'Last week':n<31?'Earlier this month':'Older';
   const t=h===last?'':`<li class="lh" role="presentation"><span role="heading" aria-level="2">${h}</span></li>`;last=h;return t+row(e,i)}).join('')}
-/* cards above the live stations: the ones you started, then the newest, two at most from one show */
+/* cards above the live stations: the ones you started, then the newest of the well-known shows, then of the others; two at most from one show */
 let podCards=[];
 function podPick(eps){const n={},go=eps.filter(podIn).sort((a,b)=>podPos[b.stationuuid][2]-podPos[a.stationuuid][2]).slice(0,3),ids=new Set(go.map(e=>e.stationuuid));
- return[...go,...pods.eps.filter(e=>!ids.has(e.stationuuid)&&!podDone(e)&&(n[e.show]=(n[e.show]||0)+1)<=2)].slice(0,14)}
+ return[...go,...[...pods.eps.filter(e=>e.start),...pods.eps.filter(e=>!e.start)].filter(e=>!ids.has(e.stationuuid)&&!podDone(e)&&(n[e.show]=(n[e.show]||0)+1)<=2)].slice(0,14)}
 function podStrip(){
  const l=namedOn(),on=S.tab==='favs'&&!!l&&!namedCat&&!!podsOf(l).length,box=$('#pods');podCards=on?podPick(podsOf(l)):[];box.hidden=!podCards.length;if(box.hidden){$('#podRow').innerHTML='';return}
  $('#podLive').textContent=`Live radio · ${fmt(namedAll(l).length)} stations`;

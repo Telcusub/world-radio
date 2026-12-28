@@ -23,7 +23,7 @@ const topics=s=>[...new Set((s.tags||'').split(',').map(t=>t.trim()).filter(t=>t
 const place=s=>ccName(s.countrycode)||s.country||'Online';
 const meta=s=>isEp(s)?[s.show,dayOf(s),lenOf(s)].filter(Boolean).join(' · '):[place(s),...(s.category?[s.category]:topics(s).length?topics(s):[lang1(s)])].filter(Boolean).join(' · ');
 const rate=s=>!isEp(s)&&s.bitrate>0?s.bitrate+'k':'';
-const slim=s=>({stationuuid:s.stationuuid,name:s.name,aka:s.aka,about:s.about,category:s.category,url:s.url,url_resolved:s.url_resolved,homepage:s.homepage,favicon:s.favicon,tags:s.tags,country:s.country,countrycode:s.countrycode,language:s.language,codec:s.codec,bitrate:s.bitrate,hls:s.hls,geo_long:s.geo_long,...(isEp(s)?{kind:'episode',show:s.show,ini:s.ini,at:s.at,dur:s.dur,art:s.art}:{})});
+const slim=s=>({stationuuid:s.stationuuid,name:s.name,aka:s.aka,about:s.about,category:s.category,url:s.url,url_resolved:s.url_resolved,homepage:s.homepage,favicon:s.favicon,tags:s.tags,country:s.country,countrycode:s.countrycode,language:s.language,codec:s.codec,bitrate:s.bitrate,hls:s.hls,geo_long:s.geo_long,...(isEp(s)?{kind:'episode',show:s.show,ini:s.ini,at:s.at,dur:s.dur,art:s.art,sid:s.sid}:{})});
 const urlOf=s=>s.url_resolved||s.url||'',ukey=s=>urlOf(s).replace(/[\/;]+$/,'').replace(/^https?:\/\//i,'').toLowerCase();
 const coll=new Intl.Collator(undefined,{sensitivity:'base',numeric:true}),sortKey=s=>nm(s).replace(/^[^\p{L}\p{N}]+/u,'')||nm(s);
 
@@ -88,7 +88,7 @@ const has=(f,v)=>!f||(v||'').toLowerCase().includes(f.toLowerCase());
 function localHits(q,n=99){const k=norm(q);if(!k)return[];const ids=new Set(),out=[];
  for(const s of[...favs,...extra.add,...islMine,...named.flatMap(namedAll),...reg,...islAll]){if(ids.has(s.stationuuid)||!norm([s.name,s.aka].join(' ')).includes(k))continue;ids.add(s.stationuuid);out.push(s)}
  const rank=s=>norm(s.name).startsWith(k)?0:1;return out.sort((a,b)=>rank(a)-rank(b)).slice(0,n)}
-const epHits=(q,n=6)=>{const k=norm(q);return k.length<2?[]:pods.eps.filter(e=>norm(e.show+' '+e.name).includes(k)).slice(0,n)};
+const epHits=(q,n=6)=>{const k=norm(q);return k.length<2?[]:pods.eps.filter(e=>norm(e.name).includes(k)).slice(0,n)};
 function newSearch(f){
  const s={f:{...f},list:[],done:false,busy:false,wide:false,err:false,off:0},seen=new Set();
  const add=a=>{const got=[];for(const x of a){if(!okId(x)||seen.has(x.stationuuid)||seen.has(ukey(x)))continue;seen.add(x.stationuuid);seen.add(ukey(x));got.push(slim(x))}s.list.push(...got);return got};
@@ -116,36 +116,77 @@ let pool=[];
 async function refill(){try{const p=new URLSearchParams({order:'random',limit:'30',hidebroken:'true'});if(secureOnly())p.set('is_https','true');pool=(await api('stations/search?'+p)).filter(okId).map(slim)}catch(e){pool=[]}}
 
 /* ---------- podcasts ---------- */
-let pods={eps:[],by:new Map(),shows:[],gen:'',t:0};
+let pods={eps:[],by:new Map(),shows:[],kinds:[],gen:'',t:0};
 let podPos=(()=>{const v=store.get('podPos',{}),o={};if(obj(v))for(const[k,x]of Object.entries(v))if(Array.isArray(x)&&x.length>=4&&x.every(n=>typeof n==='number'&&isFinite(n)))o[k]=x;return o})();   // id: [place, length, when, finished]
 const hms=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=String(t%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
-const mins=t=>{const m=Math.max(1,Math.round(t/60)),h=Math.floor(m/60);return h?`${h} h${m%60?` ${m%60} min`:''}`:`${m} min`};
-const dayOf=s=>{const d=new Date(s.at||'');return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',...(d.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})})};
+const mins=t=>{const m=Math.max(1,Math.round(t/60)),h=Math.floor(m/60);return h?`${h}\u00a0h${m%60?` ${m%60}\u00a0min`:''}`:`${m}\u00a0min`};
+const dayOf=s=>{const d=new Date(s.at||'');return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',...(d.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})}).replace(/ /g,'\u00a0')};
 const lenOf=s=>s.dur>0?mins(s.dur):'';
 const podIn=s=>{const p=podPos[s.stationuuid];return p&&!p[3]&&p[0]>=20?p:null},podDone=s=>!!(podPos[s.stationuuid]||[])[3];
 const podNote=s=>{const p=podIn(s);return p?(p[1]>p[0]?mins(p[1]-p[0])+' left':'Started'):podDone(s)?'Listened':''};
 const podPart=s=>{const p=podIn(s);return p&&p[1]?Math.min(100,p[0]/p[1]*100):0};
 function podSet(id,p,d,done){podPos[id]=[Math.floor(p),Math.floor(d||0),Date.now(),done?1:0];const k=Object.keys(podPos);
  if(k.length>150)for(const x of k.sort((a,b)=>podPos[a][2]-podPos[b][2]).slice(0,k.length-150))delete podPos[x];store.set('podPos',podPos)}
+const web=x=>typeof x==='string'&&/^https:\/\//i.test(x)?x:'',str=x=>typeof x==='string'?x:'';
+const mkEp=(w,e)=>({stationuuid:`pod-${w.id}-${e.id}`,kind:'episode',sid:w.id,name:e.title,show:w.name,ini:w.ini||'',at:e.at,dur:+e.dur||0,url:e.url,url_resolved:e.url,homepage:web(e.link)||w.homepage||'',favicon:'',art:w.art||'',language:'english',category:PODS});
 function setPods(j){
- const id=x=>typeof x==='string'&&/^[\w-]{1,40}$/.test(x),web=x=>typeof x==='string'&&/^https:\/\//i.test(x),eps=[],shows=[];
+ const id=x=>typeof x==='string'&&/^[\w-]{1,40}$/.test(x),eps=[],shows=[];
  if(!obj(j)||!Array.isArray(j.shows))return;
- for(const w of j.shows){if(!obj(w)||!id(w.id)||typeof w.name!=='string'||!Array.isArray(w.episodes))continue;const a=[];
-  for(const e of w.episodes){if(!obj(e)||!id(e.id)||typeof e.title!=='string'||!e.title||!web(e.url)||isNaN(new Date(e.at)))continue;
-   a.push({stationuuid:`pod-${w.id}-${e.id}`,kind:'episode',name:e.title,show:w.name,ini:typeof w.ini==='string'?w.ini.slice(0,2):'',at:e.at,dur:+e.dur||0,url:e.url,url_resolved:e.url,homepage:web(e.link)?e.link:web(w.homepage)?w.homepage:'',favicon:'',art:web(w.art)?w.art:'',language:'english',category:PODS})}
-  if(a.length){shows.push({id:w.id,name:w.name,about:typeof w.about==='string'?w.about:'',ep:a[0],n:a.length});eps.push(...a)}}
- eps.sort((a,b)=>new Date(b.at)-new Date(a.at));pods={eps,by:new Map(eps.map(e=>[e.stationuuid,e])),shows,gen:String(j.generated||''),t:Date.now()}}
+ for(const w of j.shows){if(!obj(w)||!id(w.id)||typeof w.name!=='string'||!Array.isArray(w.episodes))continue;
+  const sh={id:w.id,apple:+w.apple||0,name:w.name,by:str(w.by),kind:str(w.kind),ini:str(w.ini).slice(0,2),start:w.start===true,art:web(w.art),homepage:web(w.homepage),eps:[]};
+  for(const e of w.episodes)if(obj(e)&&id(e.id)&&typeof e.title==='string'&&e.title&&web(e.url)&&!isNaN(new Date(e.at)))sh.eps.push(mkEp(sh,e));
+  if(sh.eps.length){shows.push(sh);eps.push(...sh.eps)}}
+ eps.sort((a,b)=>new Date(b.at)-new Date(a.at));if(!shows.some(x=>x.start))shows.forEach(x=>x.start=true);
+ pods={eps,by:new Map(eps.map(e=>[e.stationuuid,e])),shows,kinds:(Array.isArray(j.kinds)?j.kinds:[]).filter(k=>shows.some(x=>x.kind===k)),gen:String(j.generated||''),t:Date.now()};loadOutside()}
 async function loadPods(){try{const j=await getJson(DATA+'podcasts.json');if(pods.gen&&obj(j)&&j.generated===pods.gen){pods.t=Date.now();return}setPods(j)}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pods.t&&Date.now()-pods.t>3*36e5)loadLists()});   // the app can stay open for days
-/* every episode we know: the daily list, plus older ones you saved or started */
-const epAll=()=>{const ids=new Set(pods.by.keys());return[...pods.eps,...[...podSaved,...recent.filter(e=>isEp(e)&&podIn(e))].filter(e=>!ids.has(e.stationuuid)&&ids.add(e.stationuuid))]};
+/* every other podcast: Apple's public directory lists millions of shows and lets any page search it. The phone asks it
+   directly, at most 18 times a minute (it allows about 20), and plays the audio from each show's own address. */
+const asked=[],SHOWS=new Map(),showCache=new Map();
+async function directory(path){
+ const ask=async u=>{const now=Date.now();while(asked.length&&now-asked[0]>6e4)asked.shift();if(asked.length>=18)throw new Error('busy');asked.push(now);return timed('https://itunes.apple.com/'+u,12000)};
+ let r;const t0=Date.now();try{r=await ask(path)}catch(e){if(e.message==='busy')throw e;if(Date.now()-t0>5000)throw new Error('down');try{r=await ask(path+'&again='+t0)}catch(e){throw new Error('down')}}   // failed at once: ask a second time, past any bad stored copy
+ if(r.status===403||r.status===429)throw new Error('busy');if(!r.ok)throw new Error('down');let j;try{j=await r.json()}catch(e){throw new Error('down')}if(!obj(j)||!Array.isArray(j.results))throw new Error('down');return j.results.filter(obj)}
+const cover=u=>/^https:\/\/[\w.-]+\.mzstatic\.com\//.test(u||'')?u.replace(/\/\d+x\d+bb\./,'/400x400bb.'):'';
+const showById=id=>pods.shows.find(x=>x.id===id)||SHOWS.get(id)||follows().find(x=>x.id===id)||null;
+function showOf(r){const n=+r.collectionId;if(!(n>0)||!str(r.collectionName).trim())return null;const lib=pods.shows.find(x=>x.apple===n);if(lib)return lib;
+ const x={id:'a'+n,apple:n,name:r.collectionName.trim().slice(0,140),by:str(r.artistName),kind:str(r.primaryGenreName),ini:ini({name:r.collectionName.trim().replace(/^the /i,'')}).slice(0,2),art:cover(r.artworkUrl600||r.artworkUrl160||r.artworkUrl100),homepage:web(r.collectionViewUrl),eps:[]};if(!SHOWS.has(x.id))SHOWS.set(x.id,x);return SHOWS.get(x.id)}
+const sha10=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,10);
+async function epOf(r,show){const u=str(r.episodeUrl).trim().replace(/^http:/i,'https:').replace('/proto/http/','/proto/https/');if(!show||!web(u)||!str(r.trackName).trim()||(r.episodeContentType&&r.episodeContentType!=='audio')||isNaN(new Date(r.releaseDate)))return null;
+ return mkEp(show,{id:await sha10(str(r.episodeGuid).trim()||u),title:r.trackName.trim().slice(0,200),at:r.releaseDate,dur:Math.round((+r.trackTimeMillis||0)/1000),url:u,link:web(r.trackViewUrl)})}
+const byDate=(a,b)=>new Date(b.at)-new Date(a.at),onlyNew=(a,ids=new Set())=>a.filter(e=>e&&!ids.has(e.stationuuid)&&ids.add(e.stationuuid));
+/* one show with up to 200 episodes; the daily list's own copies come first, so your place in them carries over */
+async function loadShow(id){
+ const c=showCache.get(id);if(c&&Date.now()-c.t<18e5)return c;const lib=pods.shows.find(x=>x.id===id),n=lib?lib.apple:+((/^a(\d{3,12})$/.exec(id)||[])[1]||0);
+ if(!n){if(lib)return{show:lib,eps:lib.eps,t:0};throw new Error('gone')}
+ const r=await directory(`lookup?${new URLSearchParams({id:n,country:'US',media:'podcast',entity:'podcastEpisode',limit:200})}`),info=r.find(x=>x.kind==='podcast'),show=lib||(info?showOf(info):null)||showById(id);if(!show)throw new Error('gone');
+ const o={show,eps:onlyNew([...(lib?lib.eps:[]),...await Promise.all(r.filter(x=>x.kind==='podcast-episode').map(x=>epOf(x,show)))]).sort(byDate),t:Date.now()};showCache.set(id,o);return o}
+const term=(q,entity,limit)=>directory('search?'+new URLSearchParams({term:q,country:'US',media:'podcast',entity,limit}));
+const findShows=async q=>{const ids=new Set();return(await term(q,'podcast',50)).filter(r=>r.feedUrl).map(showOf).filter(x=>x&&!ids.has(x.id)&&ids.add(x.id))};
+const findEps=async q=>onlyNew(await Promise.all((await term(q,'podcastEpisode',30)).map(r=>epOf(r,showOf(r)))));
+/* shows you follow: their new episodes lead the shelf on Home, and Podcasts can list only them */
+const okShow=x=>obj(x)&&/^[\w-]{1,40}$/.test(str(x.id))&&!!str(x.name),slimShow=x=>({id:x.id,apple:x.apple,name:x.name,by:x.by,kind:x.kind,art:x.art});
+let podFollow=(v=>Array.isArray(v)?v.filter(okShow).map(slimShow):[])(store.get('podFollow',[]));
+const follows=()=>podFollow,isFollow=id=>follows().some(x=>x.id===id);
+function toggleFollow(x){const a=follows(),on=a.some(y=>y.id===x.id);podFollow=on?a.filter(y=>y.id!==x.id):[slimShow(x),...a].slice(0,300);store.set('podFollow',podFollow);bus.emit('follow');if(!on)loadOutside();return on?`You no longer follow ${x.name}`:`Following ${x.name}. Its new episodes come first on Home.`}
+let outside=(v=>{const o={};if(obj(v))for(const[k,x]of Object.entries(v))if(/^a\d{3,12}$/.test(k)&&obj(x)&&Array.isArray(x.eps)&&typeof x.t==='number')o[k]={t:x.t,eps:x.eps.filter(e=>okId(e)&&isEp(e)&&web(e.url)&&str(e.show))};return o})(store.get('podOut',{})),outBusy=false;
+async function loadOutside(){   // followed shows that are not in the daily list: ask for their newest episodes every three hours
+ if(outBusy)return;outBusy=true;const lib=new Set(pods.shows.map(x=>x.id)),mine=follows().filter(x=>/^a\d/.test(x.id)&&!lib.has(x.id)),ids=new Set(mine.map(x=>x.id));let got=false;
+ for(const k in outside)if(!ids.has(k)){delete outside[k];got=true}
+ for(const x of mine){if(outside[x.id]&&Date.now()-outside[x.id].t<3*36e5)continue;if(asked.length>8)break;try{outside[x.id]={t:Date.now(),eps:(await loadShow(x.id)).eps.slice(0,5).map(slim)};got=true}catch(e){if(e.message!=='gone')break}}
+ outBusy=false;if(got){store.set('podOut',outside);bus.emit('lists')}}
+const outEps=()=>Object.values(outside).flatMap(x=>x.eps);
+/* every episode we know: the daily list, followed shows, plus older ones you saved or started */
+const epAll=()=>onlyNew([...pods.eps,...outEps(),...podSaved,...recent.filter(e=>isEp(e)&&podIn(e))]);
+const epNew=()=>{const ids=new Set(follows().map(x=>x.id));return onlyNew([...pods.eps.filter(e=>ids.has(e.sid)),...outEps()]).sort(byDate)};
 const epStarted=()=>epAll().filter(podIn).sort((a,b)=>podPos[b.stationuuid][2]-podPos[a.stationuuid][2]);
-/* the shelf: what you started, then the newest, two at most from one show */
-function podPick(){const n={},go=epStarted().slice(0,3),ids=new Set(go.map(e=>e.stationuuid));
- return[...go,...pods.eps.filter(e=>!ids.has(e.stationuuid)&&!podDone(e)&&(n[e.show]=(n[e.show]||0)+1)<=2)].slice(0,14)}
+/* the shelf: what you started, the newest from shows you follow, then a mix of well-known shows; two at most from one show */
+function podPick(){const n={},st=new Set(pods.shows.filter(x=>x.start).map(x=>x.id));
+ return onlyNew([...epStarted().slice(0,3),...[...epNew(),...pods.eps.filter(e=>st.has(e.sid))].filter(e=>!podIn(e)&&!podDone(e)&&(n[e.show]=(n[e.show]||0)+1)<=2)]).slice(0,14)}
+const showHits=(q,n=6)=>{const k=norm(q);return k.length<2?[]:pods.shows.filter(x=>norm(x.name+' '+x.by).includes(k)).slice(0,n)};
 
 /* ---------- a code that moves everything to another phone or icon ---------- */
-const MOVE=['favs','recent','last','islMine','islHide','filters','vol','light','tint','tintVars','waveMove','resume','skip','lists','podPos','podSaved','podRate','look','accent','icon'];
+const MOVE=['favs','recent','last','islMine','islHide','filters','vol','light','tint','tintVars','waveMove','resume','skip','lists','podPos','podSaved','podFollow','podRate','look','accent','icon'];
 const okSt=x=>okId(x)&&typeof urlOf(x)==='string';
 function packUp(){const o={};for(const k of MOVE){const v=store.get(k,null);if(v!=null)o[k]=v}return'WR1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 function unpack(t){const m=String(t||'').replace(/\s+/g,'').match(/WR1:([A-Za-z0-9+/=]+)/);if(!m)return null;
@@ -165,6 +206,7 @@ function restore(o){
   saveMine(id,{add:[...m.add,...got.filter(x=>!mi.has(x.stationuuid))],hide:[...new Set([...m.hide,...h])]})}
  if(obj(o.podPos)){for(const[k,x]of Object.entries(o.podPos))if(/^pod-[\w-]{1,90}$/.test(k)&&Array.isArray(x)&&x.length>=4&&x.every(n=>typeof n==='number'&&isFinite(n))&&(!podPos[k]||podPos[k][2]<x[2]))podPos[k]=x.slice(0,4);store.set('podPos',podPos)}
  const ps=new Set(podSaved.map(x=>x.stationuuid));store.set('podSaved',[...podSaved,...list('podSaved').filter(x=>isEp(x)&&typeof x.show==='string'&&!ps.has(x.stationuuid))].slice(0,200));
+ if(Array.isArray(o.podFollow)){const a=follows(),fi=new Set(a.map(x=>x.id));store.set('podFollow',[...a,...o.podFollow.filter(okShow).map(slimShow).filter(x=>!fi.has(x.id))].slice(0,300))}
  if([.75,1,1.25,1.5,2].includes(o.podRate))store.set('podRate',o.podRate);
  for(const k of['waveMove','resume','skip'])if(typeof o[k]==='boolean')store.set(k,o[k]);
  return add.length}

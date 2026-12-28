@@ -67,6 +67,36 @@ def ep(i, days, title=None, dur=900, url=None):
     return {"id": f"e{i}", "title": title or f"Episode {i}", "at": at.strftime("%Y-%m-%dT%H:%MZ"), "dur": dur, "url": url or f"https://pod.test/{i}.wav", "link": f"https://show.test/{i}"}
 
 
+def pod_lib():
+    """the daily list as it is written today: numbers in Apple's directory, topics, and shows people start with"""
+    sh = lambda i, name, by, kind, n, start=False: {"id": i, "apple": n, "name": name, "by": by, "kind": kind, "ini": name[:2].upper(), "start": start, "art": f"https://is1-ssl.mzstatic.com/image/{n}/400x400bb.jpg",
+        "homepage": "https://show.test", "episodes": [ep(f"{n}{k}", k * 2 + n % 3, f"{name} part {k}") for k in range(3)]}
+    return {"generated": "g2", "list": "tech", "kinds": ["AI", "Science"], "shows": [sh("st", "Starter Show", "Radio House", "AI", 501, True), sh("a502", "Quantum Weekly", "Lab People", "Science", 502)]
+        + [sh(f"a{600 + i}", f"Library Show {i}", "Maker " + str(i), ["AI", "Science"][i % 2], 600 + i) for i in range(25)]}
+
+
+APPLE = {"calls": [], "mode": "", "wait": 0}
+async def apple(route):
+    """Apple's podcast directory, simulated"""
+    q = parse_qs(urlparse(route.request.url).query); APPLE["calls"].append(route.request.url)
+    if APPLE["wait"]: await asyncio.sleep(APPLE["wait"])
+    if APPLE["mode"] == "down": return await route.abort()
+    if APPLE["mode"] == "busy": return await route.fulfill(status=403, body="", headers={"Access-Control-Allow-Origin": "*"})
+    info = lambda n, name, by: {"kind": "podcast", "collectionId": n, "collectionName": name, "artistName": by, "feedUrl": "https://f.test/x", "primaryGenreName": "History", "collectionViewUrl": f"https://podcasts.apple.com/podcast/id{n}", "artworkUrl600": f"https://is1-ssl.mzstatic.com/image/{n}/600x600bb.jpg"}
+    def e(n, name, k, **o):
+        at = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=k * 7, minutes=5)
+        return {**info(n, name, "x"), "kind": "podcast-episode", "trackName": f"{name} <u>no</u> {k}", "episodeUrl": f"http://pod.test/{n}-{k}.wav", "episodeGuid": f"g{n}-{k}", "releaseDate": at.strftime("%Y-%m-%dT%H:%M:%SZ"), "trackTimeMillis": 900000, "episodeContentType": "audio", "trackViewUrl": "https://podcasts.apple.com/e", **o}
+    if "term" in q:
+        t = q["term"][0]; far = 9001 if t == "quantum" else 9100 + sum(map(ord, t))
+        if t == "zzz": res = []
+        elif q["entity"][0] == "podcast": res = [info(far, f"The {t} <b>Hour</b>", "Far Away Media"), info(502, "Quantum Weekly: the long official name", "Lab People"), {**info(9002, "No feed", "x"), "feedUrl": ""}, None, {"collectionId": "x"}, info(far, "twice", "x")]
+        else: res = [e(far, f"The {t} Hour", 0), e(9003, "Third", 1), e(9004, "Film", 1, episodeContentType="video"), e(9005, "Broken", 1, episodeUrl="javascript:alert(1)")]
+    else:
+        n = int(q["id"][0]); res = [] if n == 404404 else [info(n, "Quantum Weekly: the long official name" if n == 502 else "The Far Hour", "Far Away Media")] + [e(n, "Old", k) for k in range(200 if n == 9001 else 50)]
+        if n == 502: res.append(e(n, "x", 0, episodeGuid="same", trackName="ignored"))
+    await route.fulfill(status=200, content_type="text/javascript", body=json.dumps({"resultCount": len(res), "results": res}), headers={"Access-Control-Allow-Origin": "*"})
+
+
 PODS = {"generated": "g1", "list": "tech", "shows": [
     {"id": "aa", "name": "Alpha Show", "about": "x", "ini": "AS", "homepage": "https://show.test", "episodes": [
         ep(1, 0, "Robots <i>&</i> us: a very long title that has to fit on two lines of the display without pushing anything off"), ep(2, 1), ep(3, 3), ep(4, 40)]},
@@ -113,7 +143,7 @@ def send(body):
 async def open_new(ctx, look="", topics=TOPICS, pods=PODS, real=False, hash="", isl=True):
     pg = await ctx.new_page(); pg.errs = []; pg.on("pageerror", lambda e: pg.errs.append(str(e)))
     await pg.add_init_script(HOOK); await ctx.route(lambda u: not u.startswith(B), lambda r: r.abort())
-    await ctx.route("**/*radio-browser.info/**", dir3); await ctx.route("https://s.test/**", stream); await ctx.route("https://pod.test/**", pod_audio)
+    await ctx.route("**/*radio-browser.info/**", dir3); await ctx.route("https://s.test/**", stream); await ctx.route("https://pod.test/**", pod_audio); await ctx.route("https://itunes.apple.com/**", apple)
     if real: await ctx.route("https://*/**", lambda r: pod_audio(r) if r.request.resource_type == "media" and ".test/" not in r.request.url else r.fallback())
     else:
         for name, body in (("topics", topics), ("podcasts", pods)):
@@ -206,7 +236,7 @@ async def podcasts(b):
     check("reopened: same episode waits at its place", "Robots" in await txt(pg, "#bar .tx b") and "pick up" in await txt(pg, "#bar .st"), await txt(pg, "#bar .st")); await tap(pg, "#bar .big"); check("...and plays from there at 2x", await state(pg, "live") and abs(await now(pg) - p1) < 7 and await pg.evaluate("__au.playbackRate") == 2, (p1, await now(pg)))
     POD["down"] = True; t = await now(pg); await pg.evaluate("__au.dispatchEvent(new Event('error'))"); await pg.wait_for_timeout(500); s1 = await txt(pg, "#bar .st"); POD["down"] = False; check("signal lost: reconnects in place", await state(pg, "live", 14) and "reconnecting" in s1 and abs(await now(pg) - t) < 9, (s1, t, await now(pg)))
     POD["down"] = True; await pg.evaluate("__au.dispatchEvent(new Event('error'))"); ok = await state(pg, "err", 14); s1 = await txt(pg, "#bar .st"); POD["down"] = False; check("gone for good: says so, keeps the place", ok and "won't play" in s1 and list((await ls(pg, "podPos")).values())[0][0] > 170, s1); await tap(pg, "#bar .big"); check("play again works after that", await state(pg, "live") and await now(pg) > 165)
-    await nav(pg, "podcasts"); await tap(pg, '.chip:has-text("Unfinished")'); check("Unfinished", (await names(pg))[0].startswith("Robots") and "left" in await txt(pg, "#main .note"), await names(pg)); await tap(pg, '.chip:has-text("Saved")'); check("Saved", len(await names(pg)) == 1); await tap(pg, '.chip:has-text("Shows")'); await tap(pg, '.shows button:has-text("Beta")'); check("one show only", await names(pg) == ["Short one", "Episode 6"], await names(pg)); await pg.select_option("select[data-f=pshow]", ""); await pg.wait_for_timeout(200)
+    await nav(pg, "podcasts"); await tap(pg, '.chip:has-text("Unfinished")'); check("Unfinished", (await names(pg))[0].startswith("Robots") and "left" in await txt(pg, "#main .note"), await names(pg)); await tap(pg, '.chip:has-text("Saved")'); check("Saved", len(await names(pg)) == 1); await tap(pg, '.chip:has-text("All shows")'); await tap(pg, '.shc .hit:has-text("Beta")'); check("one show only", await names(pg) == ["Short one", "Episode 6"], await names(pg)); await tap(pg, "[data-a=goback]"); await tap(pg, '.chip[data-v="new"]')
     await tap(pg, '#main .row:has-text("Short one") .hit'); await state(pg, "live"); check("first one kept its place", any(165 < v[0] and not v[3] for v in (await ls(pg, "podPos")).values()))
     for _ in range(90):
         if "short5" not in await pg.evaluate("__au.src"): break
@@ -224,6 +254,45 @@ async def podcasts(b):
     check("wrong code refused, right code brings everything", "not a World Radio code" in t and {k: v[0] for k, v in (await ls(pg, "podPos")).items()} == {k: v[0] for k, v in pos.items()} and len(await ls(pg, "podSaved")) == 1 and await pg.evaluate("document.documentElement.dataset.look") == "pulse", t); await ctx.close()
     ctx = await b.new_context(**PHONE); pg = await ctx.new_page(); await ctx.route(lambda u: not u.startswith(B), lambda r: r.abort()); await pg.goto(B + "/"); await pg.wait_for_timeout(800); await pg.evaluate("localStorage.setItem('wr.favs',JSON.stringify([{stationuuid:'x1',name:'My Old Favourite',url:'https://s.test/9',url_resolved:'https://s.test/9',countrycode:'SO'}]))"); old = await pg.evaluate("packUp()"); await pg.close()
     ctx2 = await b.new_context(**PHONE); pg = await open_new(ctx2, "atlas", hash="#settings"); await tap(pg, "[data-a=pastecode]"); await pg.fill("#mvT", old); await tap(pg, "[data-a=usecode]"); await pg.wait_for_timeout(3000); await nav(pg, "favorites"); check("a code from the first World Radio works", "My Old Favourite" in await names(pg), await names(pg)); await ctx.close(); await ctx2.close()
+
+
+async def library(b):
+    shows = lambda pg: pg.eval_on_selector_all("#shows .shc b", "e=>e.map(x=>x.textContent)")
+    async def search(pg, q, ms=1500): await pg.fill('[data-sb="pods"] input', q); await pg.wait_for_timeout(ms)
+    APPLE.update(calls=[], mode="", wait=0); ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "atlas", pods=pod_lib(), hash="#podcasts")
+    check("New lists every show at once, and says how many", len(await names(pg)) == 60 and "81 episodes from 27 shows" in await txt(pg, "#main .count"), (len(await names(pg)), await txt(pg, "#main .count"))); await tap(pg, "[data-a=pmore]"); check("...and shows the rest", len(await names(pg)) == 81 and await pg.locator("[data-a=pmore]").count() == 0)
+    await pg.select_option("[data-f=pfrom]", "Science"); await pg.wait_for_timeout(200); n = await names(pg); check("only one topic", len(n) == 39 and "Starter" not in " ".join(n), len(n)); await pg.reload(); await pg.wait_for_timeout(1300); check("the choice is remembered", len(await names(pg)) == 39)
+    await pg.select_option("[data-f=pfrom]", "*"); await pg.wait_for_timeout(200); check("nothing followed yet: says what to do", "tap Follow" in await txt(pg, "#main .empty") if await pg.locator("#main .empty").count() else "tap Follow" in await txt(pg, "#main"))
+    check("opening Podcasts asks the directory nothing", not APPLE["calls"], APPLE["calls"])
+    # all shows, topics, follow
+    await tap(pg, '.chip[data-v="browse"]'); check("every show has a card, starters first", len(await shows(pg)) == 27 and (await shows(pg))[0] == "Starter Show"); await tap(pg, '.chip[data-a=pkind][data-v="Science"]'); check("topic", len(await shows(pg)) == 13 and "Quantum Weekly" in await shows(pg), await shows(pg))
+    await tap(pg, '.shc:has-text("Quantum Weekly") .fol'); f = pg.locator('.shc:has-text("Quantum Weekly") .fol'); check("follow", await f.get_attribute("aria-pressed") == "true" and (await f.inner_text()).strip() == "Following" and [x["id"] for x in await ls(pg, "podFollow")] == ["a502"]); await tap(pg, '.chip[data-a=pkind][data-v="*"]'); check("the shows you follow", await shows(pg) == ["Quantum Weekly"])
+    await tap(pg, '.chip[data-v="new"]'); n = await names(pg); check("New from shows you follow", len(n) == 3 and all("Quantum" in x for x in n), n); await nav(pg, "home"); await pg.wait_for_timeout(300); n = await pg.eval_on_selector_all(".epc .tx>b,.epc .tx b", "e=>[...new Set(e.map(x=>x.textContent))]"); check("Home: followed shows first, then a mix", n[0].startswith("Quantum") and any("Starter" in x for x in n), n)
+    # the search in every podcast
+    await nav(pg, "podcasts"); await tap(pg, '.chip[data-v="browse"]'); APPLE["calls"].clear(); await pg.locator('[data-sb="pods"] input').press_sequentially("quantum", delay=60); await pg.wait_for_timeout(1600); s = await shows(pg)
+    check("search: our own first, then every other podcast, then episodes", s == ["Quantum Weekly", "The quantum <b>Hour</b>"] and await names(pg, "#shows") == ["The quantum Hour <u>no</u> 0", "Third <u>no</u> 1"], (s, await names(pg, "#shows"))); check("typing asks only once", len(APPLE["calls"]) == 2, APPLE["calls"]); check("no cookies or referrer needed, only the words are sent", all("term=quantum" in u and u.startswith("https://itunes.apple.com/search?") for u in APPLE["calls"]))
+    await tap(pg, '#shows .row:has-text("Third") .hit'); check("an episode found by search plays, over https", await state(pg, "live") and "https://pod.test/9003-1.wav" in await pg.evaluate("__au.src"), await pg.evaluate("__au.src")); await tap(pg, "#bar .id"); await tap(pg, '#now button:has-text("All episodes")'); await pg.wait_for_timeout(900); check("from the player to its show", await pg.evaluate("location.hash") == "#show-a9003" and not await pg.is_visible("#now") and len(await names(pg)) == 40, (await pg.evaluate("location.hash"), len(await names(pg))))
+    await tap(pg, "[data-a=goback]"); await pg.wait_for_timeout(1300); check("Back: your search is still there", (await shows(pg))[:1] == ["Quantum Weekly"] and await pg.input_value('[data-sb="pods"] input') == "quantum"); await tap(pg, '.shc:has-text("Hour") .hit'); await pg.wait_for_timeout(900)
+    check("a show outside the library: 200 episodes", "200 newest episodes" in await txt(pg, "#eps .count") and "Far Away" in await txt(pg, ".shh p") and "<b>Hour</b>" in await txt(pg, ".shh h1") and await pg.locator(".shh h1 b").count() == 0, await txt(pg, "#eps .count")); await tap(pg, "[data-a=smore]"); check("more of them", len(await names(pg)) == 100); await pg.select_option("[data-f=eord]", "1"); await pg.wait_for_timeout(200); check("oldest first", (await names(pg))[0].endswith(" 199"), (await names(pg))[0])
+    await tap(pg, ".shh .fol"); await pg.wait_for_timeout(600); check("follow it", [x["id"] for x in await ls(pg, "podFollow")] == ["a9001", "a502"]); t = await pg.evaluate("titled()"); check("Podcasts is lit in the menu, title names the show", await pg.locator('#tabs [aria-current=page]:has-text("Podcasts")').count() == 1 and "Hour" in t, t); await tap(pg, "[data-a=playnew]"); check("play newest", await state(pg, "live") and "9001-0" in await pg.evaluate("__au.src"))
+    await tap(pg, "#bar .id"); await tap(pg, "#now .star"); await tap(pg, "[data-a=close]"); await pg.reload(); await pg.wait_for_timeout(1500); check("reload keeps the show open", "Hour" in await txt(pg, ".shh h1") and len(await names(pg)) == 40, await txt(pg, ".shh h1")); await tap(pg, "[data-a=goback]"); check("Back works there too", await pg.evaluate("location.hash") == "#podcasts", await pg.evaluate("location.hash"))
+    await tap(pg, '.chip[data-v="saved"]'); check("saved episode from outside stays", await names(pg) == ["Old <u>no</u> 0"], await names(pg)); await tap(pg, '.chip[data-v="new"]'); n = await names(pg); check("New has the followed outside show too", len(n) == 8 and any(x.startswith("Old") for x in n), n); APPLE["calls"].clear(); await pg.reload(); await pg.wait_for_timeout(1300); check("asked again only after three hours", not APPLE["calls"], APPLE["calls"])
+    code = await pg.evaluate("packUp()"); check("the moving code carries what you follow", "a9001" in await pg.evaluate("JSON.stringify(localStorage)") and len(code) > 50); check("no errors, nothing blocked", not pg.errs and not await pg.evaluate("__csp.filter(x=>!/img-src/.test(x))"), (pg.errs, await pg.evaluate("__csp"))); await ctx.close()
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "warm", pods=pod_lib(), hash="#settings"); await tap(pg, "[data-a=pastecode]"); await pg.fill("#mvT", code); await tap(pg, "[data-a=usecode]"); await pg.wait_for_timeout(3000); check("...and the other phone follows them", sorted(x["id"] for x in await ls(pg, "podFollow")) == ["a502", "a9001"], await ls(pg, "podFollow"))
+    # a show of the library: its daily episodes at once, older ones after; and if the directory does not answer
+    await nav(pg, "podcasts"); await tap(pg, '.chip[data-v="browse"]'); APPLE["wait"] = 1.5; await tap(pg, '.shc:has-text("Library Show 3") .hit'); n = len(await names(pg)); await pg.wait_for_timeout(2300); check("library show: newest at once, older ones follow", n == 3 and "53 episodes" in await txt(pg, "#eps .count"), (n, await txt(pg, "#eps .count"))); APPLE["wait"] = 0
+    APPLE["mode"] = "down"; await tap(pg, "[data-a=goback]"); await tap(pg, '.shc:has-text("Library Show 4") .hit'); await pg.wait_for_timeout(700); check("directory down: the daily episodes stay, and it says so", len(await names(pg)) == 3 and "Couldn't reach" in await txt(pg, "#eps"), await txt(pg, "#eps")); await tap(pg, "[data-a=goback]"); await search(pg, "history"); check("search with the directory down", "Couldn't reach" in await txt(pg, "#shows"), await txt(pg, "#shows"))
+    APPLE["mode"] = ""; await tap(pg, "[data-a=pretry]"); await pg.wait_for_timeout(700); check("try again works", "The history <b>Hour</b>" in await shows(pg), await shows(pg)); await search(pg, "zzz"); check("nothing found says so", "No podcast found" in await txt(pg, "#shows")); APPLE["mode"] = "busy"; await search(pg, "rome"); check("too many searches: says wait a minute", "Wait a minute" in await txt(pg, "#shows")); APPLE["mode"] = ""
+    await pg.evaluate("asked.length=0"); APPLE["calls"].clear()
+    for i in range(12): await search(pg, f"word {i}", 850)
+    check("never more than 18 questions a minute", len(APPLE["calls"]) == 18 and "Wait a minute" in await txt(pg, "#shows"), (len(APPLE["calls"]), (await txt(pg, "#shows"))[:90]))
+    await pg.evaluate("asked.length=0"); APPLE["wait"] = .8; await pg.fill('[data-sb="pods"] input', "slow one"); await pg.wait_for_timeout(800); APPLE["wait"] = 0; await search(pg, "fast one", 2200); check("a slow old answer never replaces the new one", "The fast one <b>Hour</b>" in await shows(pg) and not any("slow" in x for x in await shows(pg)), await shows(pg)); await tap(pg, '[data-sb="pods"] .sx'); check("clear the search", len(await shows(pg)) == 27, len(await shows(pg)))
+    await pg.evaluate("asked.length=0;location.hash='show-a404404'"); await pg.wait_for_timeout(900); check("a show that is gone says so", "not in the directory" in await txt(pg, "#main"), await txt(pg, "#main")); await pg.evaluate("location.hash='show-<x>'"); await pg.wait_for_timeout(500); check("a nonsense address opens Home", await pg.evaluate("route") == "home")
+    # from the other searches in the app
+    await pg.evaluate("asked.length=0"); await nav(pg, "radio"); await pg.fill('#main .sb input', "quantum"); await pg.wait_for_timeout(1200); check("the radio search offers podcasts too", await pg.locator('[data-a=podq]').locator("visible=true").count() >= 1); await tap(pg, "[data-a=podq]"); await pg.wait_for_timeout(1500); check("...and takes your words along", await pg.input_value('[data-sb="pods"] input') == "quantum" and len(await shows(pg)) == 2, await shows(pg)); check("no errors, nothing blocked (2)", not pg.errs and not await pg.evaluate("__csp.filter(x=>!/img-src/.test(x))"), (pg.errs, await pg.evaluate("__csp"))); await ctx.close()
+    ctx = await b.new_context(**DESK); pg = await open_new(ctx, "warm", pods=pod_lib()); await pg.locator("header .sb input, .sb input").locator("visible=true").first.fill("quantum"); await pg.wait_for_timeout(900); check("suggestions show the podcast itself", await pg.locator('.sug [data-a=open]:has-text("Quantum Weekly")').count() == 1); await tap(pg, '.sug [data-a=open]'); await pg.wait_for_timeout(900); check("...and open it", await pg.evaluate("location.hash") == "#show-a502" and "Quantum Weekly" == await txt(pg, ".shh h1") and not pg.errs, (await txt(pg, ".shh h1"), pg.errs)); await ctx.close()
+    # damaged saved data must not stop the app
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "pulse", pods=pod_lib()); await pg.evaluate("localStorage.setItem('wr.podFollow','[null,5,{\"id\":\"a1 b\"},{\"id\":\"a502\",\"name\":\"Q\"}]');localStorage.setItem('wr.podOut','{\"a502\":5,\"a777\":{\"t\":1,\"eps\":[null,{}]}}');localStorage.setItem('wr.podFrom','{\"x\":1}')"); await pg.reload(); await pg.wait_for_timeout(1300); await nav(pg, "podcasts"); check("damaged saved data is ignored", len(await names(pg)) == 60 and not pg.errs, pg.errs); await ctx.close()
 
 
 async def colours(b):
@@ -283,8 +352,10 @@ async def sizes(b):
     for lk in LOOKS:
         for w, h in SIZES or ((320, 568), (375, 667), (390, 844), (430, 932), (768, 1024), (844, 390), (1024, 768), (1440, 900), (1920, 1080)):
             ctx = await b.new_context(viewport={"width": w, "height": h}, service_workers="block"); pg = await open_new(ctx, lk, real=True); await pg.evaluate("setFavs(homeList.slice(0,3));play(podPick()[0],podPick(),0)"); await pg.wait_for_timeout(500); out = []
-            for r in ("home", "radio", "podcasts", "islamic", "tech", "favorites", "recent", "settings", "now"):
+            for r in ("home", "radio", "podcasts", "shows", "search", "show", "islamic", "tech", "favorites", "recent", "settings", "now"):
                 if r == "now": await pg.evaluate("location.hash='now'")
+                elif r in ("shows", "search"): await pg.evaluate("q=>{asked.length=0;U.podTab='browse';U.podQ=q;go('podcasts')}", "quantum" if r == "search" else ""); await pg.wait_for_timeout(500)
+                elif r == "show": await pg.evaluate("asked.length=0;U.podQ='';U.podTab='new';location.hash='show-a9001'"); await pg.wait_for_timeout(700)
                 else: await nav(pg, r)
                 await pg.wait_for_timeout(250)
                 out += [f"{r}: {x}" for x in await pg.evaluate("""()=>{const o=[],W=document.documentElement.clientWidth,root=document.querySelector('#now').hidden?document:document.querySelector('#now');if(document.documentElement.scrollWidth>W+1)o.push('page '+document.documentElement.scrollWidth);
@@ -295,7 +366,7 @@ async def sizes(b):
                 if axe and w in (390, 1440):
                     await pg.evaluate(open(axe).read()); v = await pg.evaluate("axe.run(document,{runOnly:['color-contrast','button-name','link-name','label','select-name','aria-valid-attr-value','aria-required-children','aria-allowed-attr','aria-allowed-role','duplicate-id','list','listitem','image-alt','nested-interactive','aria-hidden-focus']}).then(r=>[...new Set(r.violations.flatMap(v=>v.nodes.map(n=>v.id+' '+n.html.slice(0,90)+' '+(n.any[0]||{message:''}).message.slice(36,130))))].slice(0,6))"); out += [f"{r} AXE {x}" for x in v]
                 if shot: await pg.screenshot(path=f"{shot}/{lk}-{w}-{r}.png")
-            check(f"{lk} {w}x{h}: all nine screens fit", not out and not pg.errs, (out, pg.errs)); await ctx.close()
+            check(f"{lk} {w}x{h}: all twelve screens fit", not out and not pg.errs, (out, pg.errs)); await ctx.close()
 
 
 async def offline(b):
@@ -306,10 +377,10 @@ async def offline(b):
 
 
 async def main():
-    only = os.environ.get("ONLY", "looks stations podcasts colours trouble sizes offline").split()
+    only = os.environ.get("ONLY", "looks stations podcasts library colours trouble sizes offline").split()
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--autoplay-policy=no-user-gesture-required"])
-        for k, f in (("looks", every_look), ("stations", stations), ("podcasts", podcasts), ("colours", colours), ("trouble", trouble), ("sizes", sizes), ("offline", offline)):
+        for k, f in (("looks", every_look), ("stations", stations), ("podcasts", podcasts), ("library", library), ("colours", colours), ("trouble", trouble), ("sizes", sizes), ("offline", offline)):
             if k in only: await f(b)
         await b.close()
     print(f"\n{passed} passed, {len(fails)} failed", fails)

@@ -1,718 +1,4698 @@
 {
-"generated": "2026-12-27T21:41:42+00:00",
+"generated": "2026-12-28T05:51:53+00:00",
+"notes": [],
 "shows": [
 {
 "id": "adb",
+"apple": 1680633614,
 "name": "The AI Daily Brief",
-"about": "Daily AI news",
+"by": "Nathaniel Whittemore",
+"kind": "AI",
 "ini": "AI",
-"feed": "https://anchor.fm/s/f7cac464/podcast/rss",
+"start": true,
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9c/78/d8/9c78d82d-a2d1-a026-6ca2-f92ea61be9ae/mza_18421328158594577747.jpg/400x400bb.jpg",
 "homepage": "https://aidailybrief.ai/",
-"episodes": [
-{
-"id": "a13f29d44e",
-"title": "The 10 Most Important AI Stories of 2026",
-"at": "2026-12-27T13:06Z",
-"dur": 1538,
-"url": "https://anchor.fm/s/f7cac464/podcast/play/132348109/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-27%2F440690409-44100-2-1932ef3c73e018.mp3",
-"link": "https://podcasters.spotify.com/pod/show/nlw/episodes/The-10-Most-Important-AI-Stories-of-2026-e3v5eod",
-"seek": true
+"feed": "https://anchor.fm/s/f7cac464/podcast/rss",
+"tag": {
+"etag": "W/\"8c9248-NeFpQT/4p5doXCV+XDfPeswKXs0\""
 },
-{
-"id": "77c9563586",
-"title": "6 Things to Build With AI Before 2027",
-"at": "2026-12-24T17:00Z",
-"dur": 2590,
-"url": "https://anchor.fm/s/f7cac464/podcast/play/132137654/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-24%2F440420721-44100-2-1601c27bae657.mp3",
-"link": "https://podcasters.spotify.com/pod/show/nlw/episodes/6-Things-to-Build-With-AI-Before-2027-e3uv17m"
-},
-{
-"id": "159af24c47",
-"title": "The Coming Two-Tier AI Economy",
-"at": "2026-12-23T22:27Z",
-"dur": 1953,
-"url": "https://anchor.fm/s/f7cac464/podcast/play/132098312/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-23%2F440365587-44100-2-d6dfa7c677b988.mp3",
-"link": "https://podcasters.spotify.com/pod/show/nlw/episodes/The-Coming-Two-Tier-AI-Economy-e3utqq8"
-},
-{
-"id": "c84a3538c9",
-"title": "Claude Opus 5.6: Everything You Need to Know",
-"at": "2026-12-23T00:29Z",
-"dur": 1556,
-"url": "https://anchor.fm/s/f7cac464/podcast/play/132029497/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-23%2F440268554-44100-2-2b27836d4c2d4.mp3",
-"link": "https://podcasters.spotify.com/pod/show/nlw/episodes/Claude-Opus-5-6-Everything-You-Need-to-Know-e3urnjp"
-},
-{
-"id": "ba58d1a67a",
-"title": "Why Anthropic Won't Let You Use Its Most Powerful Claude",
-"at": "2026-12-21T19:19Z",
-"dur": 1886,
-"url": "https://anchor.fm/s/f7cac464/podcast/play/131933353/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-21%2F440134147-44100-2-419477ce0a01e.mp3",
-"link": "https://podcasters.spotify.com/pod/show/nlw/episodes/Why-Anthropic-Wont-Let-You-Use-Its-Most-Powerful-Claude-e3uopn9"
-},
-{
-"id": "455ed39671",
-"title": "12 Ways Real People Are Using AI",
-"at": "2026-12-20T13:08Z",
-"dur": 1450,
-"url": "https://anchor.fm/s/f7cac464/podcast/play/131817412/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-20%2F439982741-44100-2-35a2e04cf6175.mp3",
-"link": "https://podcasters.spotify.com/pod/show/nlw/episodes/12-Ways-Real-People-Are-Using-AI-e3ul8g4"
-},
-{
-"id": "558e2ca2ed",
-"title": "AI Is Moving Faster Than Science Can Keep Up",
-"at": "2026-12-18T20:45Z",
-"dur": 1822,
-"url": "https://anchor.fm/s/f7cac464/podcast/play/131711281/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-18%2F439838818-44100-2-2f5aadc7677178.mp3",
-"link": "https://podcasters.spotify.com/pod/show/nlw/episodes/AI-Is-Moving-Faster-Than-Science-Can-Keep-Up-e3ui0rh"
-},
-{
-"id": "78db2d439b",
-"title": "Why AI Job Anxiety Is So High When Unemployment Is So Low",
-"at": "2026-12-17T20:08Z",
-"dur": 1670,
-"url": "https://anchor.fm/s/f7cac464/podcast/play/131637927/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-17%2F439735660-44100-2-74ea514555bab.mp3",
-"link": "https://podcasters.spotify.com/pod/show/nlw/episodes/Why-AI-Job-Anxiety-Is-So-High-When-Unemployment-Is-So-Low-e3ufp77"
-},
-{
-"id": "beca16e388",
-"title": "The Two Great Fears Driving the AI Debate",
-"at": "2026-12-16T22:07Z",
-"dur": 1781,
-"url": "https://anchor.fm/s/f7cac464/podcast/play/131560472/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-16%2F439630602-44100-2-bad874ca9dea3.mp3",
-"link": "https://podcasters.spotify.com/pod/show/nlw/episodes/The-Two-Great-Fears-Driving-the-AI-Debate-e3uddio"
-},
-{
-"id": "9648831ddb",
-"title": "The Next Big Shift in How We Use AI",
-"at": "2026-12-15T21:16Z",
-"dur": 1678,
-"url": "https://anchor.fm/s/f7cac464/podcast/play/131476004/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-15%2F439513550-44100-2-94d3df506226e.mp3",
-"link": "https://podcasters.spotify.com/pod/show/nlw/episodes/The-Next-Big-Shift-in-How-We-Use-AI-e3uar34"
-}
-],
-"notes": [],
-"title": "The AI Daily Brief: Artificial Intelligence News and Analysis",
-"ok": "2026-12-27",
-"browser": "plays, 1538 s"
+"ok": "2026-12-28",
+"tested": [
+"a13f29d44e",
+"77c9563586",
+"159af24c47",
+"c84a3538c9",
+"ba58d1a67a",
+"455ed39671",
+"558e2ca2ed",
+"78db2d439b",
+"beca16e388",
+"9648831ddb"
+]
 },
 {
 "id": "hf",
+"apple": 1528594034,
 "name": "Hard Fork",
-"about": "Tech news made easy",
+"by": "The New York Times",
+"kind": "Tech news",
 "ini": "HF",
-"feed": "https://feeds.simplecast.com/6HKOhNgS",
+"start": true,
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/de/c5/20/dec52092-6be0-9007-875c-6aa8e690a905/mza_12490014444602578825.jpg/400x400bb.jpg",
 "homepage": "https://www.nytimes.com/column/hard-fork",
-"episodes": [
-{
-"id": "6cfbc17c39",
-"title": "A Spoiler-Filled Guide to ‘You Can See Everything’ [Re-Air]",
-"at": "2026-12-26T03:33Z",
-"dur": 2957,
-"url": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/3e43d072-f8a5-430f-bc8e-4c70aafdf3c7/episodes/1cf36986-209c-4da6-aba9-31c8c97af7bd/audio/128/default.mp3?aid=rss_feed&awCollectionId=3e43d072-f8a5-430f-bc8e-4c70aafdf3c7&awEpisodeId=1cf36986-209c-4da6-aba9-31c8c97af7bd&feed=6HKOhNgS",
-"link": "https://www.nytimes.com/column/hard-fork"
+"feed": "https://feeds.simplecast.com/6HKOhNgS",
+"tag": {
+"etag": "\"5fc464436a7bb63f3cf2e2b237b9f53e\"",
+"last-modified": "Sat, 26 Dec 2026 03:33:22 GMT"
 },
-{
-"id": "696414700e",
-"title": "2026: The Most Surprising Year Ever in Tech",
-"at": "2026-12-18T11:00Z",
-"dur": 3828,
-"url": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/3e43d072-f8a5-430f-bc8e-4c70aafdf3c7/episodes/c108c98f-5d83-40d8-981d-678646761942/audio/128/default.mp3?aid=rss_feed&awCollectionId=3e43d072-f8a5-430f-bc8e-4c70aafdf3c7&awEpisodeId=c108c98f-5d83-40d8-981d-678646761942&feed=6HKOhNgS",
-"link": "https://www.nytimes.com/column/hard-fork"
-},
-{
-"id": "5405de48c1",
-"title": "The Chips at the Center of Everything",
-"at": "2026-12-11T11:00Z",
-"dur": 3148,
-"url": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/3e43d072-f8a5-430f-bc8e-4c70aafdf3c7/episodes/12767091-2864-498c-903e-155e8e82f38c/audio/128/default.mp3?aid=rss_feed&awCollectionId=3e43d072-f8a5-430f-bc8e-4c70aafdf3c7&awEpisodeId=12767091-2864-498c-903e-155e8e82f38c&feed=6HKOhNgS",
-"link": "https://www.nytimes.com/column/hard-fork"
-},
-{
-"id": "b076e12d07",
-"title": "Are We in an A.I. Bubble? We're About to Find Out.",
-"at": "2026-10-30T10:00Z",
-"dur": 3261,
-"url": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/3e43d072-f8a5-430f-bc8e-4c70aafdf3c7/episodes/232dc2df-a6c6-4c9f-a224-74ca57b10c2c/audio/128/default.mp3?aid=rss_feed&awCollectionId=3e43d072-f8a5-430f-bc8e-4c70aafdf3c7&awEpisodeId=232dc2df-a6c6-4c9f-a224-74ca57b10c2c&feed=6HKOhNgS",
-"link": "https://www.nytimes.com/column/hard-fork"
-}
-],
-"notes": [],
-"title": "Hard Fork",
-"ok": "2026-12-27",
-"browser": "plays, 2957 s"
+"ok": "2026-12-28",
+"tested": [
+"6cfbc17c39",
+"696414700e",
+"5405de48c1",
+"b076e12d07"
+]
 },
 {
 "id": "ls",
+"apple": 1674008350,
 "name": "Latent Space",
-"about": "For people who build with AI",
+"by": "Latent.Space",
+"kind": "AI",
 "ini": "LS",
-"feed": "https://podcast.latent.space/feed.xml",
+"start": true,
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5c/7d/2a/5c7d2ade-4458-04e8-9838-979d187712ed/mza_16100858243175777898.jpg/400x400bb.jpg",
 "homepage": "https://www.latent.space/podcast",
-"episodes": [
-{
-"id": "2d18103d1c",
-"title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
-"at": "2026-12-26T23:44Z",
-"dur": 5552,
-"url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2998b-bd11-710e-ab3f-383c11dfe75a/01a2b4b2-426a-711f-aabc-b571a667791d.mp3",
-"link": "https://latent.space/p/goodfire-2"
+"feed": "https://podcast.latent.space/feed.xml",
+"tag": {
+"etag": "\"fb0170c4bce73038c73e505d94a03c7b\"",
+"last-modified": "Mon, 28 Dec 2026 05:00:35 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"2d18103d1c",
+"710a1bd1fe",
+"9ee63580c3",
+"e01b897ed4",
+"705aa3d415",
+"e79c42021d",
+"78c289dfcf",
+"3bb1dfa7e0",
+"f413becf85",
+"14a6de2977"
+]
 },
 {
-"id": "710a1bd1fe",
-"title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
-"at": "2026-12-24T19:22Z",
-"dur": 5092,
-"url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2a96e-0c78-7dbf-8d94-cdecf3eb5d89/01a2a96e-0e36-70dd-b626-8d8d70923380.mp3",
-"link": "https://latent.space/p/greptile"
+"id": "a1648228034",
+"apple": 1648228034,
+"name": "Moonshots",
+"by": "PHD Ventures",
+"kind": "Big ideas",
+"ini": "MO",
+"start": true,
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/db/93/ed/db93ed1e-0cc1-8c0d-0788-b987040bf98d/mza_12828457162931711615.jpg/400x400bb.jpg",
+"homepage": "https://www.diamandis.com/podcast",
+"feed": "https://feeds.megaphone.fm/DVVTS2890392624",
+"tag": {
+"last-modified": "Sun, 27 Dec 2026 21:59:05 GMT"
 },
-{
-"id": "9ee63580c3",
-"title": "How Y Combinator Reinvented Itself for AI — Jared Friedman | Forward Deployed",
-"at": "2026-12-21T16:00Z",
-"dur": 4120,
-"url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a298e4-0569-7131-9ab3-9186861ac98a/01a298e4-079b-7a7e-9bf2-fa03f9dd4276.mp3",
-"link": "https://latent.space/p/yc-ai"
-},
-{
-"id": "e01b897ed4",
-"title": "Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes",
-"at": "2026-12-18T15:00Z",
-"dur": 3343,
-"url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2890c-6139-769b-b5ce-acb296a5332c/01a2890c-62bc-7f14-b39c-ff573d3e2c6a.mp3",
-"link": "https://latent.space/p/atlassian"
-},
-{
-"id": "705aa3d415",
-"title": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
-"at": "2026-12-17T14:07Z",
-"dur": 4790,
-"url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3",
-"link": "https://latent.space/p/langchain-agents"
-},
-{
-"id": "e79c42021d",
-"title": "🔬 A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
-"at": "2026-12-17T02:22Z",
-"dur": 6951,
-"url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a281bc-e138-73a1-b0ea-caac4bda0caf/01a281bc-e338-7a87-a12d-a428b8c13327.mp3",
-"link": "https://latent.space/p/dyno"
-},
-{
-"id": "78c289dfcf",
-"title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
-"at": "2026-12-15T21:51Z",
-"dur": 3395,
-"url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a27bac-5d03-7344-8dac-17249e984ae7/01a27bac-5e91-70a5-bd42-d000ccc2c313.mp3",
-"link": "https://latent.space/p/harbor"
-},
-{
-"id": "3bb1dfa7e0",
-"title": "⚡ Silicon Valley Is Reward Hacking — Jessy Huang",
-"at": "2026-12-13T22:14Z",
-"dur": 1974,
-"url": "https://podcast.latent.space/audio/c6005rsvdAg.m4a",
-"link": "https://www.youtube.com/watch?v=c6005rsvdAg"
-},
-{
-"id": "f413becf85",
-"title": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
-"at": "2026-12-10T21:51Z",
-"dur": 2184,
-"url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a26192-840d-7894-b643-ea17fb4598a3/01a26192-8792-7df2-9dc6-36b0157ff112.mp3",
-"link": "https://latent.space/p/lovable"
-},
-{
-"id": "14a6de2977",
-"title": "⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify",
-"at": "2026-12-08T16:00Z",
-"dur": 1452,
-"url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2562a-96b4-76ce-93df-64ceb905e2a6/01a2562a-9a42-77a8-996b-1751b57d7569.mp3",
-"link": "https://latent.space/p/apify"
-}
-],
-"notes": [],
-"title": "Latent Space: The AI Engineer Podcast",
-"ok": "2026-12-27",
-"browser": "plays, 5552 s"
-},
-{
-"id": "dw",
-"name": "Dwarkesh Podcast",
-"about": "Long interviews on AI, science and history",
-"ini": "DP",
-"feed": "https://apple.dwarkesh-podcast.workers.dev/feed.rss",
-"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/af/6f/48/af6f4828-86a2-d4c3-b998-de2af1fdc8c0/mza_949624848217027907.jpg/400x400bb.jpg",
-"homepage": "https://www.dwarkesh.com/podcast",
-"episodes": [
-{
-"id": "4678cd4a6a",
-"title": "Sergey Levine – Will we unlock general-purpose robotics in 2027?",
-"at": "2026-12-22T17:17Z",
-"dur": 4246,
-"url": "https://api.substack.com/feed/podcast/230458923/0ecfe437405b853df27db74ebbda5dbe.mp3",
-"link": "https://www.dwarkesh.com/p/sergey-levine-2"
-},
-{
-"id": "85b789635d",
-"title": "Anthropic & OpenAI should release their secret internal models",
-"at": "2026-12-02T19:23Z",
-"dur": 1481,
-"url": "https://api.substack.com/feed/podcast/227563037/a15bd71eb890f0948f07c812a593a50e.mp3",
-"link": "https://www.dwarkesh.com/p/no-internal-external-gap"
-},
-{
-"id": "39119e37f9",
-"title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
-"at": "2026-11-27T18:01Z",
-"dur": 5762,
-"url": "https://api.substack.com/feed/podcast/226789196/89485c0543b57f829184d38024dba666.mp3",
-"link": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil"
-},
-{
-"id": "121e4f5947",
-"title": "Responding to objections to recursive self-improvement",
-"at": "2026-11-24T21:45Z",
-"dur": 3923,
-"url": "https://api.substack.com/feed/podcast/226413128/4ad273437a5ffb5c6234fc0a6a855326.mp3",
-"link": "https://www.dwarkesh.com/p/rsiobjections"
-},
-{
-"id": "92e4dd2fec",
-"title": "Paul Christiano – We could be 12 months away from AIs that can overthrow the government",
-"at": "2026-11-16T17:46Z",
-"dur": 5925,
-"url": "https://api.substack.com/feed/podcast/225196123/e31fdeb36d2d8a60f107c733c706a545.mp3",
-"link": "https://www.dwarkesh.com/p/paul-christiano-2"
-},
-{
-"id": "58af4363d0",
-"title": "The avalanche that hit math is coming for AI development",
-"at": "2026-11-13T18:37Z",
-"dur": 2666,
-"url": "https://api.substack.com/feed/podcast/224624765/6681869400340558d9a7bc295e9a3127.mp3",
-"link": "https://www.dwarkesh.com/p/rsi"
-},
-{
-"id": "a84a4909c5",
-"title": "What Robert Caro learned about power after studying it for 50 years",
-"at": "2026-10-30T16:56Z",
-"dur": 3670,
-"url": "https://api.substack.com/feed/podcast/222791845/56a1d43c065b8f432a85b78b449d6b1f.mp3",
-"link": "https://www.dwarkesh.com/p/robert-caro"
-},
-{
-"id": "84b4276acc",
-"title": "What I learned about power from LBJ and Robert Moses",
-"at": "2026-10-29T16:48Z",
-"dur": 1482,
-"url": "https://api.substack.com/feed/podcast/222663001/6186ffb07362cafe940665b0be4b2936.mp3",
-"link": "https://www.dwarkesh.com/p/lessons-in-power"
-},
-{
-"id": "796f1f36e6",
-"title": "What will computer chips look like in 2045?",
-"at": "2026-10-22T15:02Z",
-"dur": 4140,
-"url": "https://api.substack.com/feed/podcast/221632772/30c38515d3ea0554c60350beead67f42.mp3",
-"link": "https://www.dwarkesh.com/p/intel-tour"
-},
-{
-"id": "7d5189b14d",
-"title": "Si Sheppard – How did a few hundred Spanish soldiers topple two empires?",
-"at": "2026-10-01T15:28Z",
-"dur": 5843,
-"url": "https://api.substack.com/feed/podcast/218345956/4b5f7bc6865a6ab2f2eeea047dff6d8b.mp3",
-"link": "https://www.dwarkesh.com/p/si-sheppard"
-}
-],
-"notes": [],
-"title": "Dwarkesh Podcast",
-"ok": "2026-12-27",
-"browser": "fails: media error 4 "
+"ok": "2026-12-28",
+"tested": [
+"afa55a2376",
+"cbc690e844",
+"a5eb290279",
+"8e2280883b",
+"fd06bd588a",
+"4c920e0b7e",
+"1cbf057dfc",
+"32c6283761",
+"429503d4ae",
+"e84f2ecdb9"
+]
 },
 {
 "id": "twit",
+"apple": 73329404,
 "name": "This Week in Tech",
-"about": "The week's big tech news",
+"by": "TWiT",
+"kind": "Tech news",
 "ini": "TW",
-"feed": "https://feeds.twit.tv/twit.xml",
+"start": true,
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/9b/96/ac/9b96ac54-6ef1-9380-43ad-83f3066155a0/mza_10914428610214068995.jpg/400x400bb.jpg",
 "homepage": "https://twit.tv/shows/this-week-in-tech",
-"episodes": [
-{
-"id": "37b8b10ff6",
-"title": "AI Ponytail - 81 US Government Agencies Hacked via IIS Vulnerability",
-"at": "2026-12-21T03:25Z",
-"dur": 11487,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/clrtpod.com/m/cdn.twit.tv/cap/twit_1115/96ec54d1-c3f9-45cc-aef7-dbad428fc26e.mp3",
-"link": "https://twit.tv/shows/this-week-in-tech/episodes/1115"
+"feed": "https://rss.pdrl.fm/acfcd4/feeds.twit.tv/twit.xml",
+"tag": {
+"etag": "\"6b30c5c5-3efc6\"",
+"last-modified": "Sun, 27 Dec 2026 08:01:09 GMT"
 },
-{
-"id": "98a1f1d3e8",
-"title": "Claudolesence - The Fight Over Open-Weight Models & Chinese Cars",
-"at": "2026-12-14T04:09Z",
-"dur": 9791,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twit_1114/2eb8cc14-cce7-43e4-8200-52654beb8a10.mp3",
-"link": "https://twit.tv/shows/this-week-in-tech/episodes/1114"
-},
-{
-"id": "aceab93b92",
-"title": "The Circus Will Move On - AI Puts Cryptography to the Test & Security Experts on Edge",
-"at": "2026-12-06T23:50Z",
-"dur": 12070,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twit_1113/9bac599d-edfc-4a59-ae0d-404ec0853633.mp3",
-"link": "https://twit.tv/shows/this-week-in-tech/episodes/1113"
-},
-{
-"id": "58e2bcc586",
-"title": "Golden Retriever Energy - NVIDIA Shakeup, AI Solves P=NP(?), 1Password & US Air Force Hacked",
-"at": "2026-11-30T05:36Z",
-"dur": 10700,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twit_1112/73948de7-1a16-457d-9ece-ce71014d677c.mp3",
-"link": "https://twit.tv/shows/this-week-in-tech/episodes/1112"
-},
-{
-"id": "12f61e4843",
-"title": "That's What Xi Said - Grand Theft Auto VI Releases & Shatters Records",
-"at": "2026-11-23T03:44Z",
-"dur": 11567,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twit_1111/f8ad322f-fa91-406e-b92e-6f2c81ddb182.mp3",
-"link": "https://twit.tv/shows/this-week-in-tech/episodes/1111"
-},
-{
-"id": "81a0cda40d",
-"title": "High-End Electronic Drumkits - Air Traffic Control & Microsoft 365 Issues Halt the US",
-"at": "2026-11-16T02:22Z",
-"dur": 10038,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twit_1110/04b03f4d-296d-4181-b174-7b2572ad04e5.mp3",
-"link": "https://twit.tv/shows/this-week-in-tech/episodes/1110"
-},
-{
-"id": "9f366c60c2",
-"title": "Looks Like a Fish, Steers Like a Cow - The Voter Tsunami Against Local Data Centers",
-"at": "2026-11-09T04:31Z",
-"dur": 12510,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twit_1109/f791a2ee-dbac-48db-86f2-bfa67b37bfed.mp3",
-"link": "https://twit.tv/shows/this-week-in-tech/episodes/1109"
-},
-{
-"id": "edf9fb99ca",
-"title": "Bad AI Vibes - Why Tech Leaders Miss the Mark on AI's Real Impact",
-"at": "2026-11-02T03:23Z",
-"dur": 9846,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twit_1108/c27552c3-e7b7-44d7-8370-f95d5f735f2a.mp3",
-"link": "https://twit.tv/shows/this-week-in-tech/episodes/1108"
-},
-{
-"id": "1a7690df9d",
-"title": "Spicy Hinges - Apple's 1st Foldable, GM Forward 2026, & PHP Vulnerabilities",
-"at": "2026-10-25T23:36Z",
-"dur": 9845,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twit_1107/4f9eb121-7d4b-49b0-b2f6-b4a07e248418.mp3",
-"link": "https://twit.tv/shows/this-week-in-tech/episodes/1107"
-},
-{
-"id": "da7abb5721",
-"title": "The 10-Day Reply Guy - RAMageddon, HomeView, Ikigai, & the Flying Tesla Roadster",
-"at": "2026-10-19T01:43Z",
-"dur": 10275,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twit_1106/6f13c6bc-2078-4c73-a5b7-d32909292336.mp3",
-"link": "https://twit.tv/shows/this-week-in-tech/episodes/1106"
-}
-],
-"notes": [],
-"title": "This Week in Tech (Audio)",
-"ok": "2026-12-27",
-"browser": "plays, 11698 s"
+"ok": "2026-12-28",
+"tested": [
+"37b8b10ff6",
+"98a1f1d3e8",
+"aceab93b92",
+"58e2bcc586",
+"12f61e4843",
+"81a0cda40d",
+"9f366c60c2",
+"edf9fb99ca",
+"1a7690df9d",
+"da7abb5721"
+]
 },
 {
 "id": "im",
+"apple": 326120877,
 "name": "Intelligent Machines",
-"about": "AI and what it changes",
+"by": "TWiT",
+"kind": "AI",
 "ini": "IM",
-"feed": "https://rss.pdrl.fm/bef096/feeds.twit.tv/twig.xml",
+"start": true,
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/73/e8/dd/73e8ddb8-45d8-4e36-b085-3bc682eebc3a/mza_10049294359728907591.jpg/400x400bb.jpg",
 "homepage": "https://twit.tv/shows/intelligent-machines",
-"episodes": [
-{
-"id": "0bd3a357f9",
-"title": "It's a Toy! - From Math Breakthroughs to Cyber Risks",
-"at": "2026-12-24T02:43Z",
-"dur": 10281,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/clrtpod.com/m/cdn.twit.tv/cap/twig_902/d132a657-2706-439f-8f30-b08126f826e7.mp3",
-"link": "https://twit.tv/shows/intelligent-machines/episodes/902"
+"feed": "https://rss.pdrl.fm/bef096/feeds.twit.tv/twig.xml",
+"tag": {
+"etag": "\"6b30c5a6-3c75a\"",
+"last-modified": "Sun, 27 Dec 2026 08:00:38 GMT"
 },
-{
-"id": "11dcbefdfd",
-"title": "Silver Balls - Inside the Wild Art of Benchmarking Probabilistic Models",
-"at": "2026-12-17T03:16Z",
-"dur": 8472,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/clrtpod.com/m/cdn.twit.tv/cap/twig_901/18dd2854-51a5-4630-ba62-3ddb6f9495de.mp3",
-"link": "https://twit.tv/shows/intelligent-machines/episodes/901"
-},
-{
-"id": "390b191358",
-"title": "Toobin' It - Meta Glasses in the Wild",
-"at": "2026-12-10T03:09Z",
-"dur": 11361,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twig_900/a7cf0081-7956-4fcf-8b59-090fec9fb20d.mp3",
-"link": "https://twit.tv/shows/intelligent-machines/episodes/900"
-},
-{
-"id": "54497f9534",
-"title": "They Call Me Baba - Jensen Huang's Testimony at Capitol Hill",
-"at": "2026-12-03T04:30Z",
-"dur": 10069,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twig_899/d9c73099-9dbe-4762-af7c-6155a6ef22cd.mp3",
-"link": "https://twit.tv/shows/intelligent-machines/episodes/899"
-},
-{
-"id": "44b1c5780e",
-"title": "We Hardly Missed You - Jensen Huang's Return, Anthropic's IPO, and the Vatican's AI",
-"at": "2026-11-26T04:50Z",
-"dur": 9952,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twig_898/225c6f8c-5668-44cc-ae58-0f3f81030783.mp3",
-"link": "https://twit.tv/shows/intelligent-machines/episodes/898"
-},
-{
-"id": "386ad115ca",
-"title": "I Like Money Bro - Global Chip Games",
-"at": "2026-11-19T03:24Z",
-"dur": 9667,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twig_897/0aaf891a-7551-4600-bd59-ff83ca235103.mp3",
-"link": "https://twit.tv/shows/intelligent-machines/episodes/897"
-},
-{
-"id": "350a7a6bf9",
-"title": "Culling the Herd - The Secret Sauce (and Struggles) of Running AI at Home",
-"at": "2026-11-12T03:30Z",
-"dur": 9726,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twig_896/29f5576e-fb92-43c0-b37f-9bb91a6b6fe8.mp3",
-"link": "https://twit.tv/shows/intelligent-machines/episodes/896"
-},
-{
-"id": "53236dae4e",
-"title": "Unsustainably High - Tech Billionaires vs. Voters",
-"at": "2026-11-05T02:17Z",
-"dur": 8985,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twig_895/a6a0bd26-c8f9-4876-bf3d-f61668749e37.mp3",
-"link": "https://twit.tv/shows/intelligent-machines/episodes/895"
-},
-{
-"id": "5515f9ed85",
-"title": "Ghosting Meta Muse - Will Cloud Spending Sink AI's Biggest Players?",
-"at": "2026-10-29T01:01Z",
-"dur": 8384,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twig_894/4685cdb9-f9ae-4c5c-af4a-43714fede8c9.mp3",
-"link": "https://twit.tv/shows/intelligent-machines/episodes/894"
-},
-{
-"id": "adf088073e",
-"title": "It All Comes Back to Cats - From Academic Papers to 1.2 Million Startup Ideas",
-"at": "2026-10-22T01:32Z",
-"dur": 8771,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/twig_893/443c5000-de1f-4c2c-a8e3-6d42d6e820fa.mp3",
-"link": "https://twit.tv/shows/intelligent-machines/episodes/893"
-}
-],
-"notes": [],
-"title": "Intelligent Machines (Audio)",
-"ok": "2026-12-27",
-"browser": "plays, 10534 s"
+"ok": "2026-12-28",
+"tested": [
+"0bd3a357f9",
+"11dcbefdfd",
+"390b191358",
+"54497f9534",
+"44b1c5780e",
+"386ad115ca",
+"350a7a6bf9",
+"53236dae4e",
+"5515f9ed85",
+"adf088073e"
+]
 },
 {
 "id": "tnw",
 "name": "Tech News Weekly",
-"about": "The people behind the tech news",
+"kind": "Tech news",
 "ini": "TN",
-"feed": "https://feeds.twit.tv/tnw.xml",
-"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/e1/0c/93/e10c93b8-0a39-2c09-dd0c-c7f3609fc10e/mza_7005967104992881183.jpg/400x400bb.jpg",
+"start": true,
 "homepage": "https://twit.tv/shows/tech-news-weekly",
-"episodes": [
-{
-"id": "1eca6754c9",
-"title": "Meta Puts Teens on the Clock - Siri AI, LG's Apple Cams, and Virtual Chips",
-"at": "2026-12-17T23:45Z",
-"dur": 4221,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/clrtpod.com/m/cdn.twit.tv/cap/tnw_467/6c0947a8-fbdf-49ee-afe4-38892f4a8664.mp3",
-"link": "https://twit.tv/shows/tech-news-weekly/episodes/467"
+"feed": "https://feeds.twit.tv/tnw.xml",
+"tag": {
+"etag": "\"6b30c5bf-345ff\"",
+"last-modified": "Sun, 27 Dec 2026 08:01:03 GMT"
 },
-{
-"id": "8e9a28fa41",
-"title": "Your Apple Watch Is Listening - Apple's Live Rewind & Siri Recap Features",
-"at": "2026-12-11T00:45Z",
-"dur": 4467,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/tnw_466/6ebfba01-16a4-409d-9f9f-58e9413de00c.mp3",
-"link": "https://twit.tv/shows/tech-news-weekly/episodes/466"
-},
-{
-"id": "3e6a176fb7",
-"title": "Mr. Huang Goes to Washington - Meta AI & Mercedes?",
-"at": "2026-12-04T00:15Z",
-"dur": 4068,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/tnw_465/bbfa9db7-a1f0-4c7f-8015-82ce5136878e.mp3",
-"link": "https://twit.tv/shows/tech-news-weekly/episodes/465"
-},
-{
-"id": "2d6eae2379",
-"title": "GTA VI, Ring's Drone, and a Hacked Web - Grand Theft Auto 6 Is Out Now",
-"at": "2026-11-20T00:00Z",
-"dur": 4058,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/tnw_464/a520c5cb-04a5-4f79-b17e-e45082d0ada9.mp3",
-"link": "https://twit.tv/shows/tech-news-weekly/episodes/464"
-},
-{
-"id": "0c542a09ba",
-"title": "Spies, Affairs, Jensen Huang's Nvidia Exit - Huang's Extramarital Scandal",
-"at": "2026-11-13T00:00Z",
-"dur": 4555,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/tnw_463/1d759f9f-5f90-4284-b961-a2a58f052812.mp3",
-"link": "https://twit.tv/shows/tech-news-weekly/episodes/463"
-},
-{
-"id": "79c22aa356",
-"title": "SpaceX Wants to Be Your Phone Carrier - SpaceX Looking to Enter the Cellular Market",
-"at": "2026-11-05T23:15Z",
-"dur": 3216,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/tnw_462/1bf3c132-b516-4242-acf3-8c8565db7af1.mp3",
-"link": "https://twit.tv/shows/tech-news-weekly/episodes/462"
-},
-{
-"id": "49e4045ae3",
-"title": "The Mac Finally Gets Touchy - Apple Unveils Its Touchscreen MacBook Pro",
-"at": "2026-10-29T22:00Z",
-"dur": 3895,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/tnw_461/d881ba6a-0471-488c-86df-2f489e6aa38a.mp3",
-"link": "https://twit.tv/shows/tech-news-weekly/episodes/461"
-},
-{
-"id": "6bf74bb501",
-"title": "iPhone Duo: A Week Later - Apple's Big $2000 Mobile Bet",
-"at": "2026-10-22T22:15Z",
-"dur": 3824,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/tnw_460/bed0fd97-8ac0-40a1-9c55-1fef43dd2eab.mp3",
-"link": "https://twit.tv/shows/tech-news-weekly/episodes/460"
-},
-{
-"id": "20b5bb2b9c",
-"title": "Apple's Smart Home Reset - Apple's New Take on Smart Home Devices",
-"at": "2026-10-15T23:15Z",
-"dur": 4599,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/tnw_459/21327fcf-8200-4e97-a9ec-0579e795ba00.mp3",
-"link": "https://twit.tv/shows/tech-news-weekly/episodes/459"
-},
-{
-"id": "659033344b",
-"title": "Congress Takes Aim at Flock - Why AI Agents Look & Feel Inviting",
-"at": "2026-10-08T23:15Z",
-"dur": 3998,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/tnw_458/f2e6c5a8-b339-449a-bade-2a2d8230d617.mp3",
-"link": "https://twit.tv/shows/tech-news-weekly/episodes/458"
-}
+"ok": "2026-12-28",
+"tested": [
+"1eca6754c9",
+"8e9a28fa41",
+"3e6a176fb7",
+"2d6eae2379",
+"0c542a09ba",
+"79c22aa356",
+"49e4045ae3",
+"6bf74bb501",
+"20b5bb2b9c",
+"659033344b"
 ],
-"notes": [],
-"title": "Tech News Weekly (Audio)",
-"ok": "2026-12-27",
-"browser": "plays, 4402 s"
+"by": "TWiT"
 },
 {
 "id": "hoa",
+"apple": 6807922106,
 "name": "Hands-On AI",
-"about": "How to use AI tools",
+"by": "TWiT",
+"kind": "AI",
 "ini": "HA",
-"feed": "https://rss.pdrl.fm/8ccbba/feeds.twit.tv/hoai.xml",
+"start": true,
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c6/5a/72/c65a72f0-9f54-13b0-8d6d-e83c21be7240/mza_8199988310262768763.jpg/400x400bb.jpg",
 "homepage": "https://twit.tv/shows/hands-on-ai",
-"episodes": [
-{
-"id": "2611f9b74a",
-"title": "Why Did I Hit My Limit So Fast? - What Uses Up Your AI Chatbot Allowance",
-"at": "2026-12-17T21:03Z",
-"dur": 1965,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/clrtpod.com/m/cdn.twit.tv/cap/hoai_11/b88243c6-2565-4e63-9213-2620e4c29642.mp3",
-"link": "https://twit.tv/shows/hands-on-ai/episodes/11"
+"feed": "https://rss.pdrl.fm/8ccbba/feeds.twit.tv/hoai.xml",
+"tag": {
+"etag": "\"6b30c596-1a7c6\"",
+"last-modified": "Sun, 27 Dec 2026 08:00:22 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"2611f9b74a",
+"c3f39f21ee",
+"2ece7795b3",
+"46de8f3e6a",
+"45f7c6647d",
+"2b97524ead",
+"52174ab0ac",
+"5e16005fa7",
+"3d49fb23cf",
+"a04276b0f8"
+]
 },
 {
-"id": "c3f39f21ee",
-"title": "Can a Hidden Line in an Email Trick Your AI? - What Prompt Injection Looks Like",
-"at": "2026-12-10T21:26Z",
-"dur": 2338,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/hoai_10/dc69fc63-b7e5-4970-aa8b-5aec36f60617.mp3",
-"link": "https://twit.tv/shows/hands-on-ai/episodes/10"
+"id": "a1668002688",
+"apple": 1668002688,
+"name": "No Priors",
+"by": "Conviction",
+"kind": "AI",
+"ini": "NP",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8f/46/88/8f4688ec-087f-28a1-7f6d-0d401d2e8a00/mza_14043856542292072583.jpg/400x400bb.jpg",
+"feed": "https://feeds.megaphone.fm/nopriors",
+"tag": {
+"last-modified": "Tue, 22 Dec 2026 11:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"24f270918e",
+"78b0368f15",
+"bcf521b6f8"
+]
 },
 {
-"id": "2ece7795b3",
-"title": "How Much Computer Do You Need for Local AI? - What Decides Which AI Models Your Mac Can Run, and How Fast, With a Fan-Free MacBook Air Test",
-"at": "2026-12-03T18:00Z",
-"dur": 2194,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/hoai_9/01af1707-0435-4ba3-8004-1c9d6feeef2b.mp3",
-"link": "https://twit.tv/shows/hands-on-ai/episodes/9"
+"id": "a1669813431",
+"apple": 1669813431,
+"name": "The Cognitive Revolution",
+"by": "Erik Torenberg, Nathan Labenz",
+"kind": "AI",
+"ini": "CR",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/29/0d/b1290dd6-516c-bc2d-53b6-473d18a3dff2/mza_6540782963388625071.jpeg/400x400bb.jpg",
+"homepage": "https://www.cognitiverevolution.ai/",
+"feed": "https://feeds.megaphone.fm/RINTP3108857801",
+"tag": {
+"last-modified": "Thu, 24 Dec 2026 19:53:54 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"8d71976bd5",
+"2e989178f8",
+"7ef2d7e17c"
+]
 },
 {
-"id": "46de8f3e6a",
-"title": "Ask Your Appliance Manuals Anything - Turn Your Appliance Manuals Into a Notebook That Answers Questions & Cites Its Sources.",
-"at": "2026-11-19T22:00Z",
-"dur": 2508,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/hoai_8/cfb0171f-9565-4360-83b0-0d13099536da.mp3",
-"link": "https://twit.tv/shows/hands-on-ai/episodes/8"
+"id": "a1502782720",
+"apple": 1502782720,
+"name": "Last Week in AI",
+"by": "Skynet Today",
+"kind": "AI",
+"ini": "LW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/49/6b/53/496b532c-27d1-9cfa-9538-65a88c322b4b/mza_9426444235964349583.png/400x400bb.jpg",
+"homepage": "https://art19.com/shows/last-week-in-ai",
+"feed": "https://rss.art19.com/last-week-in-ai",
+"tag": {
+"last-modified": "Fri, 18 Dec 2026 10:26:42 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"c57df9a8be",
+"a51411ecf6",
+"8e9dbc80ee"
+]
 },
 {
-"id": "45f7c6647d",
-"title": "Should You Just Crank It to Max? - How to Pick a Claude Model and Effort Level",
-"at": "2026-11-12T20:20Z",
-"dur": 3017,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/hoai_7/d5356bef-a1ec-446a-a2a8-c5868c130557.mp3",
-"link": "https://twit.tv/shows/hands-on-ai/episodes/7"
+"id": "a1406537385",
+"apple": 1406537385,
+"name": "Practical AI",
+"by": "Daniel Whitenack and Chris Benson",
+"kind": "AI",
+"ini": "PA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/72/7a/be/727abe96-2e44-d9ac-a6d9-7226372b5eb9/mza_6848050469316823102.jpg/400x400bb.jpg",
+"homepage": "https://practicalai.show",
+"feed": "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm",
+"tag": {
+"etag": "W/\"383b67e28a9b65e97cf63cb0c335cefd\"",
+"last-modified": "Thu, 17 Dec 2026 16:46:16 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"b1f28f5e56",
+"57a7efc6b7",
+"976885c933"
+]
 },
 {
-"id": "2b97524ead",
-"title": "Will AI Tell You When You're Wrong? - We Push Back on ChatGPT to See If It Caves",
-"at": "2026-11-05T20:40Z",
-"dur": 1891,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/hoai_6/20566855-017a-44c4-88d3-b7c5cf94cf8d.mp3",
-"link": "https://twit.tv/shows/hands-on-ai/episodes/6"
+"id": "a1510472996",
+"apple": 1510472996,
+"name": "Machine Learning Street Talk",
+"by": "Machine Learning Street Talk (MLST)",
+"kind": "AI",
+"ini": "ML",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/34/e4/14/34e41455-8b0d-9b6e-3290-e02f6da69696/mza_1821645445708339756.jpg/400x400bb.jpg",
+"homepage": "https://podcasters.spotify.com/pod/show/machinelearningstreettalk",
+"feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
+"tag": {
+"etag": "W/\"2129b6-IDRz9KIg9pU7bOdj+QooWZMIJVg\""
+},
+"ok": "2026-12-28",
+"tested": [
+"708d96a021",
+"0d641fecf1",
+"8cfaa3495d"
+]
 },
 {
-"id": "52174ab0ac",
-"title": "Why Does AI Sound So Generic? - One Prompt, Five Runs, and What Prompt Engineering Really Means",
-"at": "2026-10-29T20:54Z",
-"dur": 1901,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/hoai_5/3297810d-da9d-482b-a95e-b0deaa952a25.mp3",
-"link": "https://twit.tv/shows/hands-on-ai/episodes/5"
+"id": "a1116303051",
+"apple": 1116303051,
+"name": "The TWIML AI Podcast",
+"by": "Sam Charrington",
+"kind": "AI",
+"ini": "TA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/16/e7/85/16e78525-cfa1-a5f6-0ca9-f80dab699c61/mza_5916579879984323845.jpeg/400x400bb.jpg",
+"homepage": "https://twimlai.com",
+"feed": "https://feeds.megaphone.fm/MLN2155636147",
+"tag": {
+"last-modified": "Wed, 16 Dec 2026 15:39:58 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"c46fb7a723",
+"0033855366",
+"8518775fa5"
+]
 },
 {
-"id": "5e16005fa7",
-"title": "Is AI Deep Research Worth the Wait? - Four AI Deep Research Tools Get One Hard Question and a Stopwatch",
-"at": "2026-10-23T00:50Z",
-"dur": 1813,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/hoai_4/fea7b721-dd36-4856-b312-a59ce358f358.mp3",
-"link": "https://twit.tv/shows/hands-on-ai/episodes/4"
+"id": "a1682409647",
+"apple": 1682409647,
+"name": "AI For Humans",
+"by": "Kevin Pereira & Gavin Purcell",
+"kind": "AI",
+"ini": "AF",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/60/e5/97/60e59746-1e5a-de6e-59ec-78bc76d43422/mza_17349172200761408050.png/400x400bb.jpg",
+"homepage": "https://www.aiforhumans.show/",
+"feed": "https://rss.libsyn.com/shows/469701/destinations/3976203.xml",
+"tag": {
+"etag": "\"7b93e9ca8c702005bc13ffb59a08753a\"",
+"last-modified": "Fri, 18 Dec 2026 11:11:18 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"a2977035f3",
+"7caab526ab",
+"9d7fc9a439"
+]
 },
 {
-"id": "3d49fb23cf",
-"title": "The AI That Does the Thing - Meta's Muse Agent Takes On Simple, Hard, and Weird Jobs",
-"at": "2026-10-15T23:15Z",
-"dur": 3327,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/hoai_3/256d9193-b030-44b1-9ff1-fed1e0cc42ce.mp3",
-"link": "https://twit.tv/shows/hands-on-ai/episodes/3"
+"id": "a1683401861",
+"apple": 1683401861,
+"name": "Everyday AI Podcast",
+"by": "Everyday AI",
+"kind": "AI",
+"ini": "EA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/63/e4/64/63e46437-0de9-b0f8-a16e-ab60299d534f/mza_13950299462855404870.jpg/400x400bb.jpg",
+"homepage": "https://youreverydayai.com/",
+"feed": "https://rss.buzzsprout.com/2175779.rss",
+"tag": {
+"etag": "\"a7cae3e5fe8292e42377c1b4625b4009\"",
+"last-modified": "Tue, 15 Dec 2026 03:59:24 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"d09f89d319",
+"a2b1755c35",
+"f042ebe4cd"
+]
 },
 {
-"id": "a04276b0f8",
-"title": "Nine Billion Knobs - What's Actually Inside an AI Model, Explained",
-"at": "2026-10-09T01:03Z",
-"dur": 3321,
-"url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/294/cdn.twit.tv/cap/hoai_2/68f35fab-c583-4a37-9641-6a39d83ba8c5.mp3",
-"link": "https://twit.tv/shows/hands-on-ai/episodes/2"
-}
-],
-"notes": [],
-"title": "Hands-On AI (Audio)",
-"ok": "2026-12-27",
-"browser": "plays, 2071 s"
+"id": "a1809663079",
+"apple": 1809663079,
+"name": "How I AI",
+"by": "Claire Vo",
+"kind": "AI",
+"ini": "HI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/df/77/34/df7734e0-d212-274e-e216-b051c675b2de/mza_8403544740418978020.jpg/400x400bb.jpg",
+"homepage": "https://podcasters.spotify.com/pod/show/pen-name",
+"feed": "https://anchor.fm/s/1035b1568/podcast/rss",
+"tag": {
+"etag": "W/\"188b7e-uOXhJb3r4gm1ikTnIAeyd+k7QP4\""
+},
+"ok": "2026-12-28",
+"tested": [
+"c369a70217",
+"e573c92262",
+"885cc99bf7"
+]
+},
+{
+"id": "a1186480811",
+"apple": 1186480811,
+"name": "NVIDIA AI Podcast",
+"by": "NVIDIA",
+"kind": "AI",
+"ini": "NA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c4/7c/0b/c47c0b72-58fb-0a1b-9836-03131889197a/mza_18042270610221770825.jpeg/400x400bb.jpg",
+"homepage": "https://ai-podcast.nvidia.com",
+"feed": "https://feeds.megaphone.fm/nvidiaaipodcast",
+"tag": {
+"last-modified": "Thu, 17 Dec 2026 11:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"3e68b55987",
+"fb6477700b",
+"aa2827caad"
+]
+},
+{
+"id": "a1476316441",
+"apple": 1476316441,
+"name": "Google DeepMind Podcast",
+"by": "Hannah Fry",
+"kind": "AI",
+"ini": "GD",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ba/f3/63/baf363d0-598a-cc22-34a9-52ba955cb1c3/mza_14017418948880786929.jpg/400x400bb.jpg",
+"homepage": "https://deepmind.com/podcast",
+"feed": "https://feeds.simplecast.com/JT6pbPkg",
+"tag": {
+"etag": "\"c61a97958edb3cad5d849d5fa046d1cf\"",
+"last-modified": "Thu, 03 Dec 2026 18:24:24 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"f46822afdf",
+"1a4ac83c6f",
+"f2f8b16b7e"
+]
+},
+{
+"id": "a1548733275",
+"apple": 1548733275,
+"name": "The Artificial Intelligence Show",
+"by": "Paul Roetzer and Mike Kaput",
+"kind": "AI",
+"ini": "AI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/43/49/dc/4349dc3d-aa90-d082-f6f9-c8dc91466a75/mza_6923259208501667908.png/400x400bb.jpg",
+"homepage": "https://podcast.smarterx.ai/",
+"feed": "https://feeds.captivate.fm/theartificialintelligenceshow/",
+"tag": {
+"etag": "\"1d2755-663360bb06e98\"",
+"last-modified": "Tue, 22 Dec 2026 10:00:35 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"21c822da7d",
+"1a8a4a80ba",
+"29ea6ae01f"
+]
+},
+{
+"id": "a1671087656",
+"apple": 1671087656,
+"name": "This Day in AI Podcast",
+"by": "Michael Sharkey, Chris Sharkey",
+"kind": "AI",
+"ini": "TD",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7a/16/0e/7a160e32-8549-eed5-6dfb-9fedde261b85/mza_5894777521719969487.jpg/400x400bb.jpg",
+"homepage": "https://podcast.thisdayinai.com",
+"feed": "https://feeds.transistor.fm/this-day-in-ai",
+"tag": {
+"etag": "W/\"ccebab437350da315eeb624ae339ee5f\"",
+"last-modified": "Fri, 04 Dec 2026 04:25:31 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"568070382c",
+"1b9be3ed4a",
+"ebddb711f3"
+]
+},
+{
+"id": "a1701165010",
+"apple": 1701165010,
+"name": "A Beginner's Guide to AI",
+"by": "Dietmar Fischer",
+"kind": "AI",
+"ini": "BG",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/bb/32/81bb32ff-f7e8-a334-e15f-d5400d700387/mza_8503241820191122343.jpeg/400x400bb.jpg",
+"homepage": "https://beginnersguideto.ai",
+"feed": "https://feeds.acast.com/public/shows/6953b9ead0c0aeaf12bcbd70",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTgzOTA4Mzk0NDQ=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"cdbe0df65a",
+"2205fb7c3c",
+"e647c4c7e5"
+]
+},
+{
+"id": "a1741574582",
+"apple": 1741574582,
+"name": "The TED AI Show",
+"by": "TED",
+"kind": "AI",
+"ini": "TA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/46/fc/8b/46fc8b31-12ef-b70d-b859-a09fc2f1a1cc/mza_2745054771651511176.png/400x400bb.jpg",
+"homepage": "https://play.prx.org/listen?uf=https%3A%2F%2Fpodcasts.ted.com%2FtheTEDAIshow",
+"feed": "https://feeds.acast.com/public/shows/6758564a102e6d4448d19589",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTM2ODIwNDAzNTM=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"836dc06303",
+"3d02341d36"
+]
+},
+{
+"id": "a1460030305",
+"apple": 1460030305,
+"name": "Your Undivided Attention",
+"by": "The Center for Humane Technology, Tristan Harris, Aza Raskin",
+"kind": "AI",
+"ini": "YU",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ab/54/4a/ab544a69-282e-0850-431c-544f4e2dd17f/mza_6569825874637328093.jpg/400x400bb.jpg",
+"homepage": "https://your-undivided-attention.simplecast.com",
+"feed": "https://feeds.simplecast.com/rZ0cYk12",
+"tag": {
+"etag": "\"5b1715b66810fc38c96a8b8826d2530b\"",
+"last-modified": "Thu, 17 Dec 2026 10:00:28 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"28f89e9cb5",
+"377ce3fade",
+"00e272248a"
+]
+},
+{
+"id": "a1170991978",
+"apple": 1170991978,
+"name": "Future of Life Institute Podcast",
+"by": "Future of Life Institute",
+"kind": "AI",
+"ini": "FL",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/09/c2/24/09c224e2-b2fe-5784-2d88-51eeecbd310b/mza_6769889003506547070.jpg/400x400bb.jpg",
+"homepage": "http://podcast.futureoflife.org",
+"feed": "https://feeds.transistor.fm/future-of-life-institute-podcast-4e4d1fa5-a878-4cb2-91be-91c3ce266dfd",
+"tag": {
+"etag": "W/\"b57fe95775f73088765ded879b6e69f0\"",
+"last-modified": "Fri, 18 Dec 2026 13:19:06 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"d6aa146dcf",
+"4c4c46db5c",
+"7a7c08388c"
+]
+},
+{
+"id": "a1245002988",
+"apple": 1245002988,
+"name": "80,000 Hours Podcast",
+"by": "The 80,000 Hours team",
+"kind": "AI",
+"ini": "80",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/1e/ca/c2/1ecac2c7-a567-01ee-8bbe-80145ef185e3/mza_1975528560600666532.jpg/400x400bb.jpg",
+"homepage": "https://80000hours.org/podcast/",
+"feed": "https://feeds.transistor.fm/80000-hours-podcast",
+"tag": {
+"etag": "W/\"baa4deefeef772fdd44071d7424b2008\"",
+"last-modified": "Wed, 23 Dec 2026 17:23:22 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"76689ec39f",
+"f35a674464",
+"876cee45b6"
+]
+},
+{
+"id": "a1839942885",
+"apple": 1839942885,
+"name": "The Last Invention",
+"by": "Longview",
+"kind": "AI",
+"ini": "LI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/7c/e7/6f/7ce76f48-9b7d-51dc-5533-b6a4af596daf/mza_2299958902563606985.jpeg/400x400bb.jpg",
+"feed": "https://feeds.megaphone.fm/thelastinvention",
+"tag": {
+"last-modified": "Tue, 22 Dec 2026 18:42:22 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"3b3e2a2fcb",
+"5a3317443e",
+"49bf9e21d5"
+]
+},
+{
+"id": "a670771965",
+"apple": 670771965,
+"name": "The AI in Business Podcast",
+"by": "Daniel Faggella",
+"kind": "AI",
+"ini": "AI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e9/c0/37/e9c0370e-30e6-27f4-dedc-767d518ebfd0/mza_15365728263578630927.png/400x400bb.jpg",
+"homepage": "http://emerj.com",
+"feed": "https://rss.libsyn.com/shows/45920/destinations/151434.xml",
+"tag": {
+"etag": "\"11630ea4a254fd8a46679bc32046f989\"",
+"last-modified": "Thu, 24 Dec 2026 07:07:27 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"6689303834",
+"5bf3d5ae70",
+"10feb89a68"
+]
+},
+{
+"id": "a1476885647",
+"apple": 1476885647,
+"name": "AI and the Future of Work",
+"by": "Dan Turchin",
+"kind": "AI",
+"ini": "AF",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c0/45/02/c045026c-eb01-5ec7-8301-9248a98352ff/mza_4507970663191779662.jpg/400x400bb.jpg",
+"homepage": "http://www.PeopleReign.io",
+"feed": "https://rss.buzzsprout.com/520474.rss",
+"tag": {
+"etag": "\"c66f228d3f10c318af87fd820b8866ab\"",
+"last-modified": "Wed, 23 Dec 2026 14:05:07 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"cb85bf1ec6",
+"bfa3052231",
+"a366973022"
+]
+},
+{
+"id": "a1763085968",
+"apple": 1763085968,
+"name": "Pioneers of AI",
+"by": "WaitWhat",
+"kind": "AI",
+"ini": "PA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f5/06/73/f5067386-83d2-9e04-a4a1-a7a56f9b6140/mza_10668335542397713410.jpeg/400x400bb.jpg",
+"homepage": "https://art19.com/shows/pioneers-of-ai",
+"feed": "https://rss.art19.com/pioneers-of-ai",
+"tag": {
+"last-modified": "Wed, 23 Dec 2026 10:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"4c4748a323",
+"39e3420809",
+"85b3858cf9"
+]
+},
+{
+"id": "a1533115958",
+"apple": 1533115958,
+"name": "Me, Myself, and AI",
+"by": "MIT Sloan Management Review",
+"kind": "AI",
+"ini": "MM",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8b/12/ee/8b12eee8-c566-2e52-2d94-d022020d30f9/mza_109332509827771005.jpg/400x400bb.jpg",
+"homepage": "https://mitsmr.com/3FRsHYT",
+"feed": "https://feeds.megaphone.fm/TPG7603691495",
+"tag": {
+"last-modified": "Tue, 22 Dec 2026 18:43:42 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"02c9f1f753",
+"835dc6e47a",
+"8ac3a1d519"
+]
+},
+{
+"id": "a1163599059",
+"apple": 1163599059,
+"name": "Super Data Science",
+"by": "Jon Krohn",
+"kind": "AI",
+"ini": "SD",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/1d/e7/a5/1de7a51b-c248-2c9c-f51a-bd74a03bc8c3/mza_4556473239840123837.jpeg/400x400bb.jpg",
+"homepage": "https://www.superdatascience.com/podcast",
+"feed": "https://feeds.megaphone.fm/SUPERDATASCIENCEPTYLTD9836501887",
+"tag": {
+"last-modified": "Fri, 25 Dec 2026 12:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"785b4dd157",
+"2e915390f5",
+"074fa7230b"
+]
+},
+{
+"id": "a1336150688",
+"apple": 1336150688,
+"name": "DataFramed",
+"by": "DataCamp",
+"kind": "AI",
+"ini": "DA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/16/1f/ce/161fce8c-41f7-d436-5337-5981ac41e9f3/mza_15419788158523653622.jpg/400x400bb.jpg",
+"homepage": "https://www.datacamp.com/podcast",
+"feed": "https://feeds.captivate.fm/dataframed/",
+"tag": {
+"etag": "\"1f4b5f-663a9f97e08cb\"",
+"last-modified": "Mon, 28 Dec 2026 04:19:06 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"8e1d8076a9",
+"3536ae3346",
+"a41d6f2685"
+]
+},
+{
+"id": "a890348705",
+"apple": 890348705,
+"name": "Data Skeptic",
+"by": "Kyle Polich",
+"kind": "AI",
+"ini": "DS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/71/4e/c1/714ec174-6f69-6f76-820e-456c616e4a4a/mza_16357434423530327553.jpg/400x400bb.jpg",
+"homepage": "https://dataskeptic.com",
+"feed": "https://rss.libsyn.com/shows/54799/destinations/201630.xml",
+"tag": {
+"etag": "\"756b2afa53623b0ace7bc7a0112434fa\"",
+"last-modified": "Tue, 22 Dec 2026 15:20:05 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"87969f96f6",
+"32583ba831",
+"d1e61f1d26"
+]
+},
+{
+"id": "a1719789201",
+"apple": 1719789201,
+"name": "The Every Podcast",
+"by": "Dan Shipper & Natalia Quintero",
+"kind": "AI",
+"ini": "EV",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4c/d0/f9/4cd0f9b7-6070-7ebe-0047-1c5bbbd77890/mza_15228488935838032210.jpg/400x400bb.jpg",
+"homepage": "https://every.to/",
+"feed": "https://rss2.flightcast.com/vh1lt5f2oeh4a5hn5jglgpzg.xml",
+"tag": {
+"etag": "W/\"vh1lt5f2oeh4a5hn5jglgpzg-5994790\""
+},
+"ok": "2026-12-28",
+"tested": [
+"141c914b56",
+"068cf33e9e",
+"15684e5abd"
+]
+},
+{
+"id": "a1736359687",
+"apple": 1736359687,
+"name": "Behind the Craft",
+"by": "Peter Yang",
+"kind": "AI",
+"ini": "BC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/9d/62/69/9d6269d1-ec6c-4686-16c2-20a117ef266c/mza_4869623135449196254.jpg/400x400bb.jpg",
+"homepage": "https://podcasters.spotify.com/pod/show/peter-yang42",
+"feed": "https://anchor.fm/s/f38497cc/podcast/rss",
+"tag": {
+"etag": "W/\"945bc-8J9gVrJJaYaNPUM1z0Hp0VOKV14\""
+},
+"ok": "2026-12-28",
+"tested": [
+"941b40ac31",
+"beb321c77f",
+"6dcd2f7fdd"
+]
+},
+{
+"id": "a1783154139",
+"apple": 1783154139,
+"name": "The Most Interesting Thing in AI",
+"by": "Atlantic Re:think",
+"kind": "AI",
+"ini": "MI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/04/10/c4/0410c41a-59ff-8596-ebfd-110be2273b0a/mza_10631642807882302706.jpg/400x400bb.jpg",
+"homepage": "https://www.theatlantic.com/sponsored/the-most-interesting-thing-in-ai/",
+"feed": "https://feeds.megaphone.fm/ATL2668022998",
+"tag": {
+"last-modified": "Wed, 23 Dec 2026 10:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"dc7a57559d",
+"0e2c3d1471",
+"eba0688396"
+]
+},
+{
+"id": "a1630783021",
+"apple": 1630783021,
+"name": "LessWrong (Curated & Popular)",
+"by": "LessWrong",
+"kind": "AI",
+"ini": "LC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d8/b7/27/d8b72741-4a96-73a6-e98e-c6c2402e48ec/mza_11654084090888999774.jpg/400x400bb.jpg",
+"homepage": "https://sites.libsyn.com/421877",
+"feed": "https://rss.buzzsprout.com/2037297.rss",
+"tag": {
+"etag": "\"94282092dbdda8fd3dd0a0a2434a7356\"",
+"last-modified": "Sun, 27 Dec 2026 23:03:30 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"3101212ad5",
+"4ac285977f",
+"288be0cbef"
+]
+},
+{
+"id": "a1676634678",
+"apple": 1676634678,
+"name": "Leveraging AI",
+"by": "Isar Meitis",
+"kind": "AI",
+"ini": "LA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6c/08/95/6c08957e-c7d1-98e2-e319-e8aa639c6a30/mza_14944148598456427888.jpg/400x400bb.jpg",
+"homepage": "https://multiplai.ai/",
+"feed": "https://rss.buzzsprout.com/2149574.rss",
+"tag": {
+"etag": "\"ebd373977bd6a585a8b58d7d9f1b97bc\"",
+"last-modified": "Tue, 22 Dec 2026 10:05:07 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"5b0e2e740e",
+"c1bac694f4",
+"c249968bbb"
+]
+},
+{
+"id": "a1669799110",
+"apple": 1669799110,
+"name": "AI Applied",
+"by": "AI Applied: Covering AI News, Interviews and Tools - ChatGPT, Midjourney, Gemini, OpenAI, Anthropic",
+"kind": "AI",
+"ini": "AA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/81/40/b3/8140b336-8000-c026-1cf8-b6ebc448e97b/mza_15105124396761139721.jpeg/400x400bb.jpg",
+"homepage": "https://rss.com/podcasts/ai-applied",
+"feed": "https://media.rss.com/ai-applied/feed.xml",
+"tag": {
+"etag": "\"1ef2e428c0108d86fce503538739b464\"",
+"last-modified": "Sat, 26 Dec 2026 18:33:41 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"f6fb1a17ed",
+"d7cdaf32c3",
+"cfed667b3c"
+]
+},
+{
+"id": "a1877109372",
+"apple": 1877109372,
+"name": "AI News & Strategy Daily",
+"by": "Nate B. Jones",
+"kind": "AI",
+"ini": "AN",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/03/36/41/0336416c-82aa-ffd9-3f28-017d1f805fab/mza_9644797144455674303.jpeg/400x400bb.jpg",
+"homepage": "https://natesnewsletter.substack.com/",
+"feed": "https://feeds.acast.com/public/shows/69ab3b7c7036d739021982df",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTgzODcyMzkzNjU=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"26bf30ff85",
+"dd5834eca8",
+"5fce62cde6"
+]
+},
+{
+"id": "a1669990482",
+"apple": 1669990482,
+"name": "AI Chat",
+"by": "Jaeden Schafer",
+"kind": "AI",
+"ini": "AC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cb/b4/a9/cbb4a916-1fea-1642-4b32-54b285b39ae9/mza_3322296899738997501.png/400x400bb.jpg",
+"homepage": "https://www.aichatdaily.com/podcast/ai-chat",
+"feed": "https://media.rss.com/ai-chat-podcast/feed.xml",
+"tag": {
+"etag": "\"423bbce924712b90496be2ac5931473e\"",
+"last-modified": "Sat, 26 Dec 2026 22:43:15 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"156ca731cd",
+"c3af97309d",
+"08ffeedbcf"
+]
+},
+{
+"id": "a430333725",
+"apple": 430333725,
+"name": "The Vergecast",
+"by": "The Verge",
+"kind": "Tech news",
+"ini": "VE",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1d/64/cd/1d64cd45-4497-ee37-0e35-df108046d9e6/mza_781548057726205094.jpg/400x400bb.jpg",
+"homepage": "https://www.theverge.com/the-vergecast",
+"feed": "https://feeds.megaphone.fm/vergecast",
+"tag": {
+"last-modified": "Sat, 26 Dec 2026 11:01:45 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"b394d1bc74",
+"fa2feebf5f",
+"bfd2e7a862"
+]
+},
+{
+"id": "a1474429475",
+"apple": 1474429475,
+"name": "Waveform: The MKBHD Podcast",
+"by": "MKBHD",
+"kind": "Tech news",
+"ini": "WM",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/41/05/7a/41057aba-90a5-679e-9750-05a9b05b0544/mza_18207446647865039831.jpg/400x400bb.jpg",
+"homepage": "https://www.youtube.com/c/Waveform",
+"feed": "https://feeds.megaphone.fm/STU4418364045",
+"tag": {
+"last-modified": "Sat, 26 Dec 2026 11:01:35 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"1e2f8406af",
+"6e878798c0",
+"1f7599a2cc"
+]
+},
+{
+"id": "a1355212895",
+"apple": 1355212895,
+"name": "Tech Brew Ride Home",
+"by": "Morning Brew",
+"kind": "Tech news",
+"ini": "TB",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/fe/7e/3b/fe7e3bc0-bdde-6fb6-f811-55e4d06e8085/mza_333854194254290518.jpeg/400x400bb.jpg",
+"homepage": "https://www.ridehome.info/show/techmeme-ride-home/",
+"feed": "https://feeds.megaphone.fm/ridehome",
+"tag": {
+"last-modified": "Fri, 25 Dec 2026 14:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"2de8807d8f",
+"554a75b478",
+"8bd7a8d569"
+]
+},
+{
+"id": "a790864884",
+"apple": 790864884,
+"name": "Daily Tech News Show",
+"by": "Tom Merritt",
+"kind": "Tech news",
+"ini": "DT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/44/53/dd/4453dde0-6830-63ca-737c-746884ff4155/mza_3673903811199429827.jpeg/400x400bb.jpg",
+"homepage": "http://www.dailytechnewsshow.com/",
+"feed": "https://feeds.acast.com/public/shows/69874998-717b-4db3-9857-c07cf9597f55",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTgxNDU0NDMxMDM=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"ffda2b01a7",
+"baeb79f674",
+"b4e234c8b5"
+]
+},
+{
+"id": "a1128428812",
+"apple": 1128428812,
+"name": "Daily Tech Headlines",
+"by": "Sarah Lane, Robb Dunewood and Jenn Cutter",
+"kind": "Tech news",
+"ini": "DT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/c5/95/1c/c5951c10-5efe-5d18-120a-2f756a429378/mza_16659251328137434969.png/400x400bb.jpg",
+"homepage": "https://play.acast.com/s/dth",
+"feed": "https://feeds.acast.com/public/shows/30ae66f3-cf9b-4b0b-8f96-9f360b545ece",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTgzODE3NTQ5MTA=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"d4e098f7bf",
+"1d29268426",
+"462aa8986e"
+]
+},
+{
+"id": "a1454680607",
+"apple": 1454680607,
+"name": "TechCrunch Daily Crunch",
+"by": "TechCrunch",
+"kind": "Tech news",
+"ini": "TD",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/1e/0a/cf/1e0acf76-9aee-c343-ada4-fdb25e476f52/mza_17685700231285599738.jpg/400x400bb.jpg",
+"homepage": "https://techcrunch.com",
+"feed": "https://feeds.megaphone.fm/techcrunch-daily-crunch",
+"tag": {
+"last-modified": "Sat, 26 Dec 2026 12:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"52e2327389",
+"c8775ec48a",
+"39dc61de3d"
+]
+},
+{
+"id": "a74844126",
+"apple": 74844126,
+"name": "WSJ Tech News Briefing",
+"by": "The Wall Street Journal",
+"kind": "Tech news",
+"ini": "WT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/0b/82/b5/0b82b56d-fd41-e72e-e743-a17365886a17/mza_6961414535743613980.jpg/400x400bb.jpg",
+"homepage": "https://www.wsj.com/podcasts/tech-news-briefing",
+"feed": "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20wall%20street%20journal%20tech%20talk/feed",
+"tag": {
+"etag": "W/\"1a3cc9-Gufem7dcaK0RWMh+MmwwNA5fyME\""
+},
+"ok": "2026-12-28",
+"tested": [
+"3663cc2534",
+"cd1dab5658",
+"d54ff97ddb"
+]
+},
+{
+"id": "a1611767434",
+"apple": 1611767434,
+"name": "Bloomberg Tech",
+"by": "Bloomberg",
+"kind": "Tech news",
+"ini": "BT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f5/9c/9f/f59c9f1f-cbc8-0e46-629d-2df7e6a18274/mza_3594252261487211794.jpg/400x400bb.jpg",
+"homepage": "https://www.bloomberg.com/audio/shows",
+"feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/41764a4f-fc64-4e11-89ba-ae7c0030ab5e/9caafc41-289c-4115-995d-ae7c0030ab75/podcast.rss",
+"tag": {
+"etag": "W/\"851c3422e34227cad6107a7f22cc84e85284f2ab\""
+},
+"ok": "2026-12-28",
+"tested": [
+"3dca9f678c",
+"d7f39b7299",
+"243752c483"
+]
+},
+{
+"id": "a1703615331",
+"apple": 1703615331,
+"name": "The 404 Media Podcast",
+"by": "404 Media",
+"kind": "Tech news",
+"ini": "4M",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/35/51/b13551a1-285a-c06e-0b22-5e34d9532ade/mza_5266339506141367291.jpeg/400x400bb.jpg",
+"homepage": "https://shows.acast.com/the-404-media-podcast",
+"feed": "https://feeds.megaphone.fm/TBIEA2761282490",
+"tag": {
+"last-modified": "Fri, 25 Dec 2026 20:18:23 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"68822f8b93",
+"63c96c111b",
+"08594d78de"
+]
+},
+{
+"id": "a1522960417",
+"apple": 1522960417,
+"name": "Big Technology Podcast",
+"by": "Alex Kantrowitz",
+"kind": "Tech news",
+"ini": "BT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c3/30/67/c330676b-2402-432b-0505-12490dc3ccc1/mza_4262545472677654397.jpeg/400x400bb.jpg",
+"homepage": "https://www.bigtechnology.com/",
+"feed": "https://feeds.megaphone.fm/LI3617121267",
+"tag": {
+"last-modified": "Fri, 25 Dec 2026 16:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"d7c973bb72",
+"d3567c220b",
+"354f430bb9"
+]
+},
+{
+"id": "a1011668648",
+"apple": 1011668648,
+"name": "Decoder with Nilay Patel",
+"by": "The Verge",
+"kind": "Tech news",
+"ini": "DN",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/45/b2/ea/45b2ea67-03e4-2eb9-b333-fdcd9ead3f80/mza_1465024791640209731.jpg/400x400bb.jpg",
+"homepage": "https://theverge.com",
+"feed": "https://feeds.megaphone.fm/recodedecode",
+"tag": {
+"last-modified": "Sat, 26 Dec 2026 11:01:25 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"e47cf5f032",
+"6dc7c5e827",
+"76996f9ecf"
+]
+},
+{
+"id": "a266391367",
+"apple": 266391367,
+"name": "Uncanny Valley | WIRED",
+"by": "WIRED",
+"kind": "Tech news",
+"ini": "UV",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f5/74/7a/f5747af4-b547-5f13-86cf-096b9d0ea903/mza_4734455435556032651.jpg/400x400bb.jpg",
+"homepage": "https://www.wired.com/",
+"feed": "https://feeds.megaphone.fm/CNE6423132305",
+"tag": {
+"last-modified": "Tue, 22 Dec 2026 11:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"bdac2db19b",
+"9ecbc355dc",
+"4dd03af572"
+]
+},
+{
+"id": "a802996636",
+"apple": 802996636,
+"name": "Tech Life",
+"by": "BBC World Service",
+"kind": "Tech news",
+"ini": "TL",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ec/7b/2c/ec7b2c25-5c3a-4ba0-5472-d83b1046f8aa/mza_11538258655927977860.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/p01plr2p",
+"feed": "https://podcasts.files.bbci.co.uk/p01plr2p.rss",
+"tag": {
+"etag": "\"3e6682a3de361fdc42214f34150751bb\"",
+"last-modified": "Tue, 22 Dec 2026 22:30:03 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"d5438dd837",
+"dc3e11de3f",
+"ac4cbd4a28"
+]
+},
+{
+"id": "a1302281912",
+"apple": 1302281912,
+"name": "What Next: TBD",
+"by": "Slate Podcasts",
+"kind": "Tech news",
+"ini": "WN",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/42/a1/a7/42a1a72d-11f1-5011-4d90-b4ceb4af40ec/mza_13553568370623675365.jpg/400x400bb.jpg",
+"homepage": "https://slate.com/podcasts/what-next-tbd",
+"feed": "https://my.slate.com/podcasts/feeds/what-next-tbd/",
+"tag": {
+"etag": "\"3c34995935f89e306b8e702993fcaffb\""
+},
+"ok": "2026-12-28",
+"tested": [
+"5e3bbfd2c0",
+"fe3574f42c",
+"ea0b0989c5"
+]
+},
+{
+"id": "a1378618386",
+"apple": 1378618386,
+"name": "Galaxy Brain",
+"by": "The Atlantic",
+"kind": "Tech news",
+"ini": "GB",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1d/98/3f/1d983f57-5cda-37c8-7b51-b31eaa00ddb9/mza_15454235516419575708.jpg/400x400bb.jpg",
+"homepage": "https://www.theatlantic.com/podcasts/galaxy-brain/",
+"feed": "https://feeds.megaphone.fm/galaxybrain",
+"tag": {
+"last-modified": "Fri, 25 Dec 2026 05:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"4a90fb988e",
+"b9bae67157",
+"86143565da"
+]
+},
+{
+"id": "a1646152812",
+"apple": 1646152812,
+"name": "Sharp Tech with Ben Thompson",
+"by": "Andrew Sharp and Ben Thompson",
+"kind": "Tech news",
+"ini": "ST",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/dd/86/fe/dd86feaa-95de-bd4c-9481-4fc6bf9fe4da/mza_10010438997650084877.png/400x400bb.jpg",
+"homepage": "https://sharptech.fm",
+"feed": "https://sharptech.fm/feed/podcast",
+"tag": {
+"last-modified": "Fri, 18 Dec 2026 10:00:08 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"8f82b0c5a3",
+"fb0a255518",
+"f536577c07"
+]
+},
+{
+"id": "a1169101860",
+"apple": 1169101860,
+"name": "FT Tech Tonic",
+"by": "Financial Times",
+"kind": "Tech news",
+"ini": "FT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8a/29/1e/8a291e28-a575-11cd-2184-bb8c91f6bef0/mza_2497330991509709711.jpeg/400x400bb.jpg",
+"homepage": "http://www.ft.com",
+"feed": "https://feeds.acast.com/public/shows/125ef5a6-6c61-4024-b70e-3487a971a26c",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTc4NzMwODcwNzU=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"b79c932d31",
+"053e4f62cb",
+"50dae580fa"
+]
+},
+{
+"id": "a617416468",
+"apple": 617416468,
+"name": "Accidental Tech Podcast",
+"by": "Marco Arment, Casey Liss, John Siracusa",
+"kind": "Tech news",
+"ini": "AT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/91/22/42/9122426f-df98-4302-6ba3-da67b0648e70/mza_5041274938111919910.png/400x400bb.jpg",
+"homepage": "https://atp.fm/",
+"feed": "https://cdn.atp.fm/rss/public?wtvryzdm",
+"tag": {
+"etag": "\"2c582f92cd21aba617a310eb74b00faa\"",
+"last-modified": "Thu, 24 Dec 2026 15:54:12 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"6a04050c1a",
+"c6610b6c75",
+"00c244711b"
+]
+},
+{
+"id": "a528458508",
+"apple": 528458508,
+"name": "The Talk Show With John Gruber",
+"by": "Daring Fireball / John Gruber",
+"kind": "Tech news",
+"ini": "TS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/3c/d5/d3/3cd5d37f-bc05-ec52-e700-08bb37839faa/mza_17217490491625030645.png/400x400bb.jpg",
+"homepage": "https://daringfireball.net/thetalkshow",
+"feed": "https://daringfireball.net/thetalkshow/rss",
+"tag": {
+"etag": "W/\"5c3f63f1515740b9eda7232c3dd805e2-gzip\"",
+"last-modified": "Sat, 19 Dec 2026 03:55:38 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"66a249a7cd",
+"14406799ca",
+"57ba245322"
+]
+},
+{
+"id": "a1120941458",
+"apple": 1120941458,
+"name": "Rich On Tech",
+"by": "Rich DeMuro and iHeartPodcasts",
+"kind": "Tech news",
+"ini": "RO",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fc/f8/77/fcf87785-5f21-1a73-c708-f8b96fec876c/mza_11951153613947751319.jpg/400x400bb.jpg",
+"homepage": "https://richontech.tv/t/radio-show",
+"feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/e2dbcb5d-f67c-4a90-ac3c-b1b900f9b41b/60b5debe-4c1e-4de5-9b9b-b1b900f9b445/podcast.rss",
+"tag": {
+"etag": "W/\"2c98bd6e060b966c0b28a006df79f364a6871085\""
+},
+"ok": "2026-12-28",
+"tested": [
+"184d6a5778",
+"143b57421b",
+"f0ce4973ac"
+]
+},
+{
+"id": "a1572302975",
+"apple": 1572302975,
+"name": "The Kim Komando Show",
+"by": "Kim Komando",
+"kind": "Tech news",
+"ini": "KK",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/29/0a/49/290a49c0-1b66-543c-7e23-84c838172419/mza_3319388897785202627.jpg/400x400bb.jpg",
+"homepage": "https://www.komando.com",
+"feed": "https://feeds.megaphone.fm/WSMM3014080557",
+"tag": {
+"last-modified": "Sat, 26 Dec 2026 08:59:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"99f737f409",
+"d39bd72905",
+"0e29fdff78"
+]
+},
+{
+"id": "a282795787",
+"apple": 282795787,
+"name": "TechStuff",
+"by": "iHeartPodcasts",
+"kind": "Tech news",
+"ini": "TE",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f5/b0/c3/f5b0c38e-77dd-af43-9592-92cad79d83c8/mza_1313272657195752278.jpg/400x400bb.jpg",
+"homepage": "https://www.iheart.com/podcast/105-techstuff-26941194/",
+"feed": "https://rss.introcast.io/282795787/www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/d02e7811-037c-4b4c-ba2d-ae2b00350ef0/659ad4ad-c26b-48a7-bb34-ae2b00350f07/podcast.rss",
+"tag": {
+"etag": "\"67a79d2161dded1df9deb058a92d3856-2\"",
+"last-modified": "Sun, 27 Dec 2026 12:04:37 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"4afbf02807",
+"a43520bbfb",
+"acdfd3b2ed"
+]
+},
+{
+"id": "a1507621076",
+"apple": 1507621076,
+"name": "Tech Won't Save Us",
+"by": "Paris Marx",
+"kind": "Tech news",
+"ini": "TW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/13/d7/70/13d770a9-15da-2cfb-1adf-eb616a8df1de/mza_7147558842617286242.jpg/400x400bb.jpg",
+"homepage": "https://techwontsave.us/",
+"feed": "https://rss.buzzsprout.com/1004689.rss",
+"tag": {
+"etag": "\"e546a49058de19560e391806ceb58333\"",
+"last-modified": "Thu, 24 Dec 2026 08:05:08 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"1ec0b0add7",
+"22a1bfa41e",
+"9076a4a8b7"
+]
+},
+{
+"id": "a1730587238",
+"apple": 1730587238,
+"name": "Better Offline",
+"by": "Cool Zone Media and iHeartPodcasts",
+"kind": "Tech news",
+"ini": "BO",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/a1/3c/c8a13c5f-7295-bc72-6152-db1cf5fbd405/mza_760841200511424832.jpg/400x400bb.jpg",
+"homepage": "https://www.iheart.com/podcast/150284547",
+"feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/cf0c25ad-cf01-4da5-ae1c-b0fc015f790e/53ed270b-7147-4f70-81c2-b0fc015fe4ed/podcast.rss",
+"tag": {
+"etag": "W/\"6de855319d0e56e2f5bcae71c1b0923d7df1a23d\""
+},
+"ok": "2026-12-28",
+"tested": [
+"8c68881894",
+"71b8580a85",
+"1d2a8a2e3c"
+]
+},
+{
+"id": "a1840983742",
+"apple": 1840983742,
+"name": "Version History",
+"by": "The Verge",
+"kind": "Tech news",
+"ini": "VH",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d4/a5/73/d4a5736c-996a-be39-484c-e58d9021040f/mza_12086827326959740186.jpg/400x400bb.jpg",
+"homepage": "http://youtube.com/@theverge",
+"feed": "https://feeds.megaphone.fm/VMP1872211679",
+"tag": {
+"last-modified": "Sat, 26 Dec 2026 11:01:20 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"c4007c7700",
+"f3e827128f",
+"fd62f70706"
+]
+},
+{
+"id": "a963144241",
+"apple": 963144241,
+"name": "AppleInsider Podcast",
+"by": "AppleInsider",
+"kind": "Tech news",
+"ini": "AP",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/7c/7e/ec/7c7eeced-8fdb-e0b3-31be-d8e0f577314e/mza_10351125006468531805.jpg/400x400bb.jpg",
+"homepage": "https://appleinsider.com/podcast/appleinsider-podcast",
+"feed": "https://feeds.transistor.fm/appleinsider",
+"tag": {
+"etag": "W/\"b5b3a027c1ab40f7f24acf400d38e160\"",
+"last-modified": "Mon, 28 Dec 2026 03:13:14 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"9a23eb6c79",
+"23ac24498e",
+"099052619d"
+]
+},
+{
+"id": "a1331816080",
+"apple": 1331816080,
+"name": "9to5Mac Daily",
+"by": "9to5Mac",
+"kind": "Tech news",
+"ini": "9D",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/d3/92/e3/d392e321-02f3-a5f5-2b51-1a6bd96c7092/mza_10089283711911945493.jpeg/400x400bb.jpg",
+"homepage": "https://www.9to5mac.com",
+"feed": "https://feedpress.me/9to5macdaily",
+"tag": {
+"etag": "\"6b31f4d5-ccaeb\"",
+"last-modified": "Mon, 28 Dec 2026 05:34:13 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"528060c6d7",
+"6fb449f068",
+"a5f39d4789"
+]
+},
+{
+"id": "a1602394741",
+"apple": 1602394741,
+"name": "The MacRumors Show",
+"by": "The MacRumors Show",
+"kind": "Tech news",
+"ini": "MS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/b0/04/b3/b004b3da-de01-45ce-c992-a77e576f6966/mza_13240006522663574748.png/400x400bb.jpg",
+"homepage": "https://www.macrumors.com",
+"feed": "https://audioboom.com/channels/5096144.rss",
+"tag": {
+"etag": "W/\"016cbdf9dbd93f04dc2f3cebf168eb96\"",
+"last-modified": "Fri, 18 Dec 2026 17:24:30 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"086dbfcd7b",
+"fb3d700ada",
+"fff618deca"
+]
+},
+{
+"id": "a1113193062",
+"apple": 1113193062,
+"name": "The Full Nerd Podcast",
+"by": "Adam Patrick Murray, Brad Chacos, Alaina Yee, Will Smith",
+"kind": "Tech news",
+"ini": "FN",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/65/2e/4b/652e4b25-8350-cc62-a519-8dd8ff742823/mza_424128897108120595.jpg/400x400bb.jpg",
+"homepage": "http://www.pcworld.com",
+"feed": "https://feeds.megaphone.fm/IDG8935300959",
+"tag": {
+"last-modified": "Wed, 23 Dec 2026 03:45:15 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"d96db98c9c",
+"c54fec1438",
+"df77026cae"
+]
+},
+{
+"id": "a1340970714",
+"apple": 1340970714,
+"name": "ev.news",
+"by": "Martyn Lee",
+"kind": "Tech news",
+"ini": "EN",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d4/4c/3f/d44c3f6e-ef9e-c439-e6b6-ea7992933166/mza_5244605699570952013.png/400x400bb.jpg",
+"homepage": "http://www.ev.news",
+"feed": "https://audioboom.com/channels/5051980.rss?page=1",
+"tag": {
+"etag": "W/\"12778b2cd19a0fc2b2d15a6cc4ea8f4b\"",
+"last-modified": "Mon, 28 Dec 2026 04:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"3277e56460",
+"15cc17a6c4",
+"74008f5033"
+]
+},
+{
+"id": "a1723943281",
+"apple": 1723943281,
+"name": "Primary Technology",
+"by": "Stephen Robles and Jason Aten",
+"kind": "Tech news",
+"ini": "PT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/67/59/7d/67597d7e-d4d5-7ece-8cdf-f5f64feff787/mza_6687276585359038551.jpg/400x400bb.jpg",
+"homepage": "https://primarytech.fm",
+"feed": "https://feeds.transistor.fm/primary-technology",
+"tag": {
+"etag": "W/\"57c918716a7570d247c5123a90f9f807\"",
+"last-modified": "Wed, 23 Dec 2026 18:26:18 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"c2b1ab012c",
+"244bedaafb",
+"c80a40f24e"
+]
+},
+{
+"id": "a1479882159",
+"apple": 1479882159,
+"name": "Brad & Will Made a Tech Pod.",
+"by": "Will Smith, Brad Shoemaker",
+"kind": "Tech news",
+"ini": "BW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/29/d9/e7/29d9e7c9-3470-6135-fd38-ac9e17b26237/mza_7849446083714160321.jpg/400x400bb.jpg",
+"homepage": "https://techpod.content.town",
+"feed": "https://feeds.simplecast.com/qKIEAGzn",
+"tag": {
+"etag": "\"887bb33e22a7f50c2c863059bd3b351c\"",
+"last-modified": "Sun, 27 Dec 2026 08:00:12 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"220c35b45f",
+"70fb6a7b48",
+"8843dc3dc7"
+]
+},
+{
+"id": "a6817744297",
+"apple": 6817744297,
+"name": "Power On with Mark Gurman",
+"by": "Bloomberg",
+"kind": "Tech news",
+"ini": "PO",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/07/a1/65/07a1652e-2e12-7c6c-082e-56e13d43369d/mza_9344934335898629636.jpg/400x400bb.jpg",
+"homepage": "https://www.iheart.com/podcast/1119-power-on-with-mark-gurman-346556732",
+"feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/e31d322b-24f8-40df-a703-b4c60101b0de/5069e705-0bf3-40d7-8b9f-b4c60101b50f/podcast.rss",
+"tag": {
+"etag": "W/\"122c931225f6fd6fbddb7cf68af75a117bc09096\""
+},
+"ok": "2026-12-28",
+"tested": [
+"46d2cade25",
+"1fd6db9f19",
+"15c30d5e06"
+]
+},
+{
+"id": "a1523584878",
+"apple": 1523584878,
+"name": "MIT Technology Review Narrated",
+"by": "MIT Technology Review",
+"kind": "Tech news",
+"ini": "MT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/45/95/eb/4595ebc7-fe1e-67c6-7400-b3d8db6e4f57/mza_4478774736840567946.jpeg/400x400bb.jpg",
+"homepage": "https://www.technologyreview.com/",
+"feed": "https://feeds.megaphone.fm/inmachineswetrust",
+"tag": {
+"last-modified": "Wed, 23 Dec 2026 05:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"c95c4c6c56",
+"5c169c68ab",
+"5b04e7fa34"
+]
+},
+{
+"id": "a1643307527",
+"apple": 1643307527,
+"name": "On with Kara Swisher",
+"by": "Vox Media",
+"kind": "Tech news",
+"ini": "OK",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/19/31/db/1931db86-ed0a-e638-ced5-87c64f6e0959/mza_9202206376827126130.jpeg/400x400bb.jpg",
+"homepage": "http://nymag.com",
+"feed": "https://feeds.megaphone.fm/VMP1684715893",
+"tag": {
+"last-modified": "Mon, 28 Dec 2026 05:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"5cc116916e",
+"1c48a91503",
+"a1d6964e96"
+]
+},
+{
+"id": "a1073226719",
+"apple": 1073226719,
+"name": "Pivot",
+"by": "New York Magazine",
+"kind": "Tech news",
+"ini": "PI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/13/22/39/1322397a-976e-3c8f-7764-91cc38d0dd70/mza_12130189257448841692.jpeg/400x400bb.jpg",
+"homepage": "http://nymag.com/pivot",
+"feed": "https://feeds.megaphone.fm/pivot",
+"tag": {
+"last-modified": "Sat, 26 Dec 2026 11:01:37 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"f8890ab27c",
+"8f6c222fd5",
+"ec8cd93452"
+]
+},
+{
+"id": "a1614253637",
+"apple": 1614253637,
+"name": "Search Engine",
+"by": "PJ Vogt",
+"kind": "Tech news",
+"ini": "SE",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/90/5b/62/905b6220-b426-6e2d-b97c-9f0a16ed31c4/mza_1372109499010593679.jpeg/400x400bb.jpg",
+"homepage": "http://www.pjvogt.com",
+"feed": "https://rss.amperwave.net/v2/feed/audacynetwork/search-engine",
+"tag": {
+"etag": "W/\"76842-nhnltxaiuMFvDFC/Nz+r+NCvenM\""
+},
+"ok": "2026-12-28",
+"tested": [
+"418a75c6a8",
+"4407c40bf8",
+"d3607ead1f"
+]
+},
+{
+"id": "a214663465",
+"apple": 214663465,
+"name": "Close All Tabs",
+"by": "KQED",
+"kind": "Tech news",
+"ini": "CA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/81/2f/c4/812fc493-980f-8340-8257-b2562ff2981b/mza_3148334526812199670.jpg/400x400bb.jpg",
+"homepage": "https://www.kqed.org/",
+"feed": "https://feeds.megaphone.fm/KQINC6993880386",
+"tag": {
+"last-modified": "Thu, 24 Dec 2026 00:49:55 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"632d4db784",
+"f348990c9d",
+"58428ee419"
+]
+},
+{
+"id": "a523121474",
+"apple": 523121474,
+"name": "TED Radio Hour",
+"by": "NPR",
+"kind": "Big ideas",
+"ini": "TR",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/94/ea/88/94ea8879-e7f2-378c-231c-c041c7b295b5/mza_9110350352446077100.jpg/400x400bb.jpg",
+"homepage": "https://www.npr.org/podcasts/510298/ted-radio-hour",
+"feed": "https://feeds.npr.org/510298/podcast.xml",
+"tag": {
+"etag": "W/\"ee197-tzLv19NPcYxr4iM38FV+AUByJAc\""
+},
+"ok": "2026-12-28",
+"tested": [
+"946cb4a707",
+"89a369ae8d",
+"409aea0e98"
+]
+},
+{
+"id": "a1172218725",
+"apple": 1172218725,
+"name": "Azeem Azhar's Exponential View",
+"by": "Azeem Azhar",
+"kind": "Big ideas",
+"ini": "AA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/52/e5/c6/52e5c678-725b-7ca6-3c4d-773af0b1db80/mza_14322325657949627443.jpg/400x400bb.jpg",
+"homepage": "https://www.exponentialview.co",
+"feed": "https://feeds.simplecast.com/e_GRxR9a",
+"tag": {
+"etag": "\"9bd0b654a4bf2e514a68dd7d2cbd30fa\"",
+"last-modified": "Sat, 26 Dec 2026 10:41:45 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"0d7fb0d851",
+"6af12da807",
+"95f83d10d8"
+]
+},
+{
+"id": "a1224204194",
+"apple": 1224204194,
+"name": "Science & Futurism with Isaac Arthur",
+"by": "Isaac Arthur",
+"kind": "Big ideas",
+"ini": "SF",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/4b/78/7c/4b787ce1-1d44-bf37-3c65-260798dc6f6e/mza_11437749360196536378.jpeg/400x400bb.jpg",
+"homepage": "https://art19.com/shows/science-and-futurism",
+"feed": "https://rss.art19.com/science-and-futurism",
+"tag": {
+"last-modified": "Sun, 27 Dec 2026 14:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"47816d6c99",
+"a835ab5d79",
+"e1eb0db1a8"
+]
+},
+{
+"id": "a1235836821",
+"apple": 1235836821,
+"name": "The Future of Everything",
+"by": "Stanford Engineering",
+"kind": "Big ideas",
+"ini": "FE",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/ce/00/b9/ce00b95d-6a13-587f-417b-c750ec0a432c/mza_7524670328668388617.jpg/400x400bb.jpg",
+"homepage": "https://engineering.stanford.edu/news/collection/future-everything-podcast",
+"feed": "https://feeds.simplecast.com/Y8_HoeNW",
+"tag": {
+"etag": "\"cc595750c80530863df4e70e34d30ccc\"",
+"last-modified": "Fri, 25 Dec 2026 15:00:36 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"64ede720f8",
+"e1116ecbb5",
+"cc3e964f72"
+]
+},
+{
+"id": "a1434243584",
+"apple": 1434243584,
+"name": "Lex Fridman Podcast",
+"by": "Lex Fridman",
+"kind": "Big ideas",
+"ini": "LF",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ea/42/d7/ea42d7b1-8d4e-dd97-da5d-c508756550ca/mza_16782152345430036863.jpg/400x400bb.jpg",
+"homepage": "https://lexfridman.com/",
+"feed": "https://lexfridman.com/feed/podcast/",
+"tag": {
+"etag": "\"2039d3-6631c28064e80\"",
+"last-modified": "Mon, 21 Dec 2026 03:07:22 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"2064ef067c",
+"f1291de0a0",
+"e8be96e00c"
+]
+},
+{
+"id": "a470624027",
+"apple": 470624027,
+"name": "TED Tech",
+"by": "TED Tech",
+"kind": "Big ideas",
+"ini": "TT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/d9/32/32/d932328a-a21d-999c-690c-f05d680778b2/mza_13752174967843677920.jpg/400x400bb.jpg",
+"homepage": "http://audiocollective.ted.com",
+"feed": "https://feeds.acast.com/public/shows/67585c62102e6d4448d44969",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTgxNzQ4Mzk4OTc=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"dcdbdb251a",
+"d32c60995f",
+"e9abef1714"
+]
+},
+{
+"id": "a1677184070",
+"apple": 1677184070,
+"name": "Possible with Reid Hoffman",
+"by": "Reid Hoffman",
+"kind": "Big ideas",
+"ini": "PR",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1b/49/53/1b49531f-c48d-d239-c807-40624527e33a/mza_16965488291394791823.jpg/400x400bb.jpg",
+"homepage": "https://www.possible.fm/",
+"feed": "https://feeds.megaphone.fm/possible",
+"tag": {
+"last-modified": "Wed, 23 Dec 2026 08:01:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"9337b017df",
+"a0302fbcac",
+"f55cefa14a"
+]
+},
+{
+"id": "a1406534739",
+"apple": 1406534739,
+"name": "Sean Carroll's Mindscape",
+"by": "Sean Carroll",
+"kind": "Big ideas",
+"ini": "SC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d3/22/95/d32295a0-f278-1807-9fde-5698c30aac30/mza_16649100911920251614.jpeg/400x400bb.jpg",
+"homepage": "https://www.preposterousuniverse.com/podcast/",
+"feed": "https://rss.libsyn.com/shows/604590/destinations/5264190.xml",
+"tag": {
+"etag": "\"2446bcfd576864c4d9e046863673e0b6\"",
+"last-modified": "Mon, 21 Dec 2026 16:32:08 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"53faaa9833",
+"3ee8711809",
+"77fe6044ad"
+]
+},
+{
+"id": "a983795625",
+"apple": 983795625,
+"name": "Conversations with Tyler",
+"by": "Mercatus Center at George Mason University",
+"kind": "Big ideas",
+"ini": "CT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/e9/5f/21/e95f218a-2962-8ae4-7e85-a006bb2b7d3b/mza_11200897794344120781.jpg/400x400bb.jpg",
+"homepage": "https://www.conversationswithtyler.com",
+"feed": "https://rss.libsyn.com/shows/137081/destinations/850607.xml",
+"tag": {
+"etag": "\"dbfeb1a58b63b8bccb401dbbbaa2d51b\"",
+"last-modified": "Wed, 23 Dec 2026 12:07:41 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"222a2d84e5",
+"027888be04",
+"5ae57711b0"
+]
+},
+{
+"id": "a135066958",
+"apple": 135066958,
+"name": "EconTalk",
+"by": "Russ Roberts",
+"kind": "Big ideas",
+"ini": "EC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/a0/13/c5/a013c54f-362a-670d-a75c-1c5486dfc40f/mza_6055952261821533990.jpg/400x400bb.jpg",
+"homepage": "https://simplecast.econtalk.org",
+"feed": "https://feeds.simplecast.com/wgl4xEgL",
+"tag": {
+"etag": "\"c7a0c3f6fdd11beeed83308aaf708b5b\"",
+"last-modified": "Mon, 21 Dec 2026 11:30:16 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"1d4e2cfefb",
+"ab458802fa",
+"7dd601b786"
+]
+},
+{
+"id": "a160904630",
+"apple": 160904630,
+"name": "TED Talks Daily",
+"by": "TED",
+"kind": "Big ideas",
+"ini": "TT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/2e/cf/99/2ecf996f-71f7-604f-b0a0-43116b9d6619/mza_10257768296573848480.png/400x400bb.jpg",
+"homepage": "https://www.ted.com",
+"feed": "https://feeds.acast.com/public/shows/67587e77c705e441797aff96",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTgzODcyMzkzNzk=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"fa66887ca2",
+"9bed2d3ae5",
+"1862f7372e"
+]
+},
+{
+"id": "a1604218333",
+"apple": 1604218333,
+"name": "The Great Simplification with Nate Hagens",
+"by": "Nate Hagens",
+"kind": "Big ideas",
+"ini": "GS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/3c/be/97/3cbe97fb-f542-6271-7c4f-c986b5f4c51f/mza_8932915024380387774.jpg/400x400bb.jpg",
+"homepage": "http://thegreatsimplification.com",
+"feed": "https://rss.libsyn.com/shows/393380/destinations/3235040.xml",
+"tag": {
+"etag": "\"39bc2e1f0def51f2edebb5d724057627\"",
+"last-modified": "Fri, 18 Dec 2026 13:36:40 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"613a565153",
+"5103e70a38",
+"a8f0d8cca6"
+]
+},
+{
+"id": "a1893359212",
+"apple": 1893359212,
+"name": "Are We Doomed?",
+"by": "NPR Network",
+"kind": "Big ideas",
+"ini": "AW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/7e/95/62/7e956271-9e5f-2940-9036-6326ca9a8214/mza_16476233168860020197.jpg/400x400bb.jpg",
+"homepage": "https://play.prx.org/listen?uf=https%3A%2F%2Fpublicfeeds.net%2Ff%2F16857%2Fare-we-doomed",
+"feed": "https://publicfeeds.net/f/16857/are-we-doomed",
+"tag": {
+"etag": "\"a5d47ca967e33d44a4eaffbf0ffc9597\"",
+"last-modified": "Thu, 24 Dec 2026 23:47:44 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"54324ea503",
+"de733c4a96",
+"75c8767bc1"
+]
+},
+{
+"id": "a1593204897",
+"apple": 1593204897,
+"name": "Catalyst with Shayle Kann",
+"by": "Latitude Media",
+"kind": "Big ideas",
+"ini": "CS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/85/b4/75/85b475a8-93d1-ccdf-be5e-3399f4b322b2/mza_4579948121520406325.jpeg/400x400bb.jpg",
+"homepage": "https://www.latitudemedia.com/podcasts/catalyst",
+"feed": "https://feeds.megaphone.fm/catalyst",
+"tag": {
+"last-modified": "Tue, 22 Dec 2026 15:44:44 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"149895d5db",
+"f3b19c1ace",
+"ac490705ff"
+]
+},
+{
+"id": "a1459416461",
+"apple": 1459416461,
+"name": "Outrage + Optimism",
+"by": "Persephonica and Global Optimism",
+"kind": "Big ideas",
+"ini": "OO",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ff/fa/33/fffa336a-814d-a128-f834-bb4b778500ee/mza_4516823945662398049.jpeg/400x400bb.jpg",
+"homepage": "https://shows.acast.com/outrage-optimism",
+"feed": "https://feeds.acast.com/public/shows/6781112bec40818e0b501b6a",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTgwMDU2Mzk1NjQ=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"6a20a12b97",
+"d18bd840f2",
+"6e20287670"
+]
+},
+{
+"id": "a1682047968",
+"apple": 1682047968,
+"name": "Past Present Future",
+"by": "David Runciman",
+"kind": "Big ideas",
+"ini": "PP",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/5c/0a/2c/5c0a2ce4-4556-d050-e7eb-b514742d3e55/mza_11780572256070138816.jpeg/400x400bb.jpg",
+"homepage": "https://www.ppfideas.com/",
+"feed": "https://feeds.megaphone.fm/ARML2708405200",
+"tag": {
+"last-modified": "Sun, 27 Dec 2026 06:06:55 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"75b8877c7e",
+"c98cda1ca7",
+"1a4078837a"
+]
+},
+{
+"id": "a1816674743",
+"apple": 1816674743,
+"name": "Future Knowledge",
+"by": "Internet Archive & Authors Alliance",
+"kind": "Big ideas",
+"ini": "FK",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b7/a9/ec/b7a9ec3d-66cc-af55-9c72-822282c5bd40/mza_12194730451938884523.jpg/400x400bb.jpg",
+"homepage": "https://archive.org/details/future-knowledge",
+"feed": "https://feeds.transistor.fm/futureknowledge",
+"tag": {
+"etag": "W/\"b3829f0dcc7abd7c759ed707b3fdc9ae\"",
+"last-modified": "Wed, 16 Dec 2026 09:02:01 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"1137475673",
+"2f756b4193",
+"5d4ed31692"
+]
+},
+{
+"id": "a1602541473",
+"apple": 1602541473,
+"name": "What's Your Problem?",
+"by": "iHeartPodcasts and Pushkin Industries",
+"kind": "Big ideas",
+"ini": "WY",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a8/cb/1c/a8cb1ce5-b881-a0d2-728e-89b2ddc61553/mza_13360244827410564853.jpg/400x400bb.jpg",
+"homepage": "https://www.pushkin.fm/",
+"feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/32c25e85-1667-4acb-99fd-ae3c0021f33e/beacef48-19d2-4f52-b9e8-ae3c0021f347/podcast.rss",
+"tag": {
+"etag": "W/\"ed732e6de5763987460899badf27f34232f59e39\""
+},
+"ok": "2026-12-28",
+"tested": [
+"cebae0c358",
+"de0ae160d0",
+"a95e5ffddd"
+]
+},
+{
+"id": "a354668519",
+"apple": 354668519,
+"name": "Freakonomics Radio",
+"by": "Freakonomics Radio + Stitcher",
+"kind": "Big ideas",
+"ini": "FR",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/f7/0c/c5/f70cc540-ce36-d96f-b111-c970aad5505c/mza_17703422762227531425.jpg/400x400bb.jpg",
+"homepage": "https://freakonomics.com",
+"feed": "https://feeds.simplecast.com/Y8lFbOT4",
+"tag": {
+"etag": "\"9c39ae94d3992ee2c50f5b9a635f4bf1\"",
+"last-modified": "Fri, 25 Dec 2026 11:01:23 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"b061a0a5d3",
+"0bcba3d504",
+"1d601c82bb"
+]
+},
+{
+"id": "a1525936566",
+"apple": 1525936566,
+"name": "People I (Mostly) Admire",
+"by": "Freakonomics Radio + Stitcher",
+"kind": "Big ideas",
+"ini": "PI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b4/7f/8a/b47f8a31-87b4-ed61-7e82-9ff5590efe9e/mza_18321479031926258067.jpg/400x400bb.jpg",
+"homepage": "https://www.siriusxm.com",
+"feed": "https://feeds.simplecast.com/rP60Wf24",
+"tag": {
+"etag": "\"bfc692638e33fb49aa83a39c51852799\"",
+"last-modified": "Sat, 26 Dec 2026 01:00:35 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"a3a624a0cf",
+"a12080c605",
+"c7050201b1"
+]
+},
+{
+"id": "a278981407",
+"apple": 278981407,
+"name": "Stuff You Should Know",
+"by": "iHeartPodcasts",
+"kind": "Big ideas",
+"ini": "SY",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/400x400bb.jpg",
+"homepage": "https://www.iheart.com/podcast/105-stuff-you-should-know-26940277/",
+"feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/44710ecc-10bb-48d1-93c7-ae270180c33e/podcast.rss",
+"tag": {
+"etag": "W/\"bb2fb1ee139a022583e3d66d65c2198a40988c78\""
+},
+"ok": "2026-12-28",
+"tested": [
+"c27731ee89",
+"959fa347cf",
+"625de268db"
+]
+},
+{
+"id": "a1489171190",
+"apple": 1489171190,
+"name": "Infinite Loops",
+"by": "Jim O'Shaughnessy",
+"kind": "Big ideas",
+"ini": "IL",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/05/13/1b/05131b22-3328-93ec-d4b7-96bde97deb80/mza_4289664445036629576.jpeg/400x400bb.jpg",
+"homepage": "https://infiniteloopspodcast.com/",
+"feed": "https://rss.libsyn.com/shows/226841/destinations/1666472.xml",
+"tag": {
+"etag": "\"b81e88e7b16601d564a98849171eedf9\"",
+"last-modified": "Thu, 24 Dec 2026 13:17:35 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"6557ddc7ad",
+"6cc3be2f12",
+"a8cef9a655"
+]
+},
+{
+"id": "a1515786216",
+"apple": 1515786216,
+"name": "The Cal Newport Show",
+"by": "Cal Newport",
+"kind": "Big ideas",
+"ini": "CN",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7b/40/d0/7b40d08d-25a5-6536-709e-6ca0990555e5/mza_13561261366512591116.jpg/400x400bb.jpg",
+"homepage": "https://www.calnewport.com",
+"feed": "https://rss.pdrl.fm/2d4b16/feeds.simplecast.com/_IjaDYAj",
+"tag": {
+"last-modified": "Sun, 27 Dec 2026 12:59:56 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"9108130019",
+"fa8ba66b5f",
+"fb4e0f8f7b"
+]
+},
+{
+"id": "a1734654238",
+"apple": 1734654238,
+"name": "Reasonably Optimistic",
+"by": "The Washington Post",
+"kind": "Big ideas",
+"ini": "RO",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/fc/03/9c/fc039cad-450c-8bba-7a08-54df24c0a566/mza_7190949685511502714.jpeg/400x400bb.jpg",
+"homepage": "https://shows.acast.com/reasonably-optimistic",
+"feed": "https://podcast.posttv.com/itunes/impromptu.xml",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTgxOTY0Mzk1NTE=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"a8008620fe",
+"d38b474f03",
+"35dc147c6c"
+]
+},
+{
+"id": "a152249110",
+"apple": 152249110,
+"name": "Radiolab",
+"by": "WNYC Studios",
+"kind": "Science",
+"ini": "RA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/2b/b2/4d/2bb24d28-f3bb-916f-6bf3-9e125ba5219b/mza_4476298389845914795.jpg/400x400bb.jpg",
+"homepage": "https://www.radiolab.org",
+"feed": "https://feeds.simplecast.com/EmVW7VGp",
+"tag": {
+"etag": "\"baac39ba9d31be880d0fb899974d1218\"",
+"last-modified": "Fri, 25 Dec 2026 15:00:49 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"dd30aa3a02",
+"5ba4eca718",
+"69ec05adb5"
+]
+},
+{
+"id": "a73329284",
+"apple": 73329284,
+"name": "Science Friday",
+"by": "Science Friday and WNYC Studios",
+"kind": "Science",
+"ini": "SF",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/0a/a3/e2/0aa3e2a9-dda9-a7ea-8711-490d7f6c5c55/mza_1538698271404318803.jpg/400x400bb.jpg",
+"homepage": "https://www.wnycstudios.org/podcasts/science-friday",
+"feed": "https://feeds.simplecast.com/h18ZIZD_",
+"tag": {
+"etag": "\"ca0ac6bad2cd82083dbdee1e5b6fdcf2\"",
+"last-modified": "Fri, 25 Dec 2026 11:01:29 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"816ed23d6d",
+"0202f0a9a3",
+"4a500f0eef"
+]
+},
+{
+"id": "a1482575855",
+"apple": 1482575855,
+"name": "Short Wave",
+"by": "NPR",
+"kind": "Science",
+"ini": "SW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/17/27/45/17274534-c924-edae-c6ca-c412724c96ae/mza_4098925705315309992.jpg/400x400bb.jpg",
+"homepage": "https://www.npr.org/podcasts/510351/short-wave",
+"feed": "https://feeds.npr.org/510351/podcast.xml",
+"tag": {
+"etag": "W/\"5e1896-PdKata6flM6H9Yy21ikZE4el/hs\""
+},
+"ok": "2026-12-28",
+"tested": [
+"bf4368fffa",
+"95f7909551",
+"de893fe365"
+]
+},
+{
+"id": "a1051557000",
+"apple": 1051557000,
+"name": "Science Vs",
+"by": "Spotify Studios",
+"kind": "Science",
+"ini": "SV",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/62/15/18/621518e5-8eb3-392b-25a7-e7444aab86b6/mza_815589518502039493.jpg/400x400bb.jpg",
+"homepage": "https://gimletmedia.com/science-vs/",
+"feed": "https://feeds.megaphone.fm/sciencevs",
+"tag": {
+"last-modified": "Fri, 18 Dec 2026 20:48:02 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"cb4b61721a",
+"892313b3fa",
+"c1928a2145"
+]
+},
+{
+"id": "a1554578197",
+"apple": 1554578197,
+"name": "Unexplainable",
+"by": "Vox",
+"kind": "Science",
+"ini": "UN",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/eb/87/4d/eb874d60-4424-62df-a136-d5b5f32c451b/mza_11680166435885601347.jpg/400x400bb.jpg",
+"feed": "https://feeds.megaphone.fm/VMP9331026707",
+"tag": {
+"last-modified": "Sat, 26 Dec 2026 11:01:02 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"01a2229d82",
+"f19c95440e",
+"09df216a38"
+]
+},
+{
+"id": "a1853007888",
+"apple": 1853007888,
+"name": "The Rest Is Science",
+"by": "Goalhanger",
+"kind": "Science",
+"ini": "RI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b5/94/27/b59427df-8c45-724e-30fc-a3f5869f84a0/mza_4280181360899082119.jpg/400x400bb.jpg",
+"homepage": "https://www.goalhanger.com",
+"feed": "https://feeds.megaphone.fm/GLT6907573392",
+"tag": {
+"last-modified": "Sun, 27 Dec 2026 23:00:12 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"c766e3aa79",
+"d633376f27",
+"356c5d8d8c"
+]
+},
+{
+"id": "a1436616330",
+"apple": 1436616330,
+"name": "Daniel and Kelly’s Extraordinary Universe",
+"by": "iHeartPodcasts",
+"kind": "Science",
+"ini": "DK",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ca/09/45/ca094502-397c-5b9b-4958-08f92491f15c/mza_12615068519024329012.jpg/400x400bb.jpg",
+"homepage": "https://www.iheart.com/podcast/105-daniel-and-jorge-explain-t-29862087/",
+"feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/f5d5fac6-77be-47e6-9aee-ae32006cd8c3/b26cbbeb-86eb-4b97-9b34-ae32006cd8d6/podcast.rss",
+"tag": {
+"etag": "W/\"6d308b3ce1e265736a497b81b121641be5859711\""
+},
+"ok": "2026-12-28",
+"tested": [
+"29930e7686",
+"b93173d5e1",
+"49a5b72d99"
+]
+},
+{
+"id": "a128859062",
+"apple": 128859062,
+"name": "The Skeptics' Guide to the Universe",
+"by": "Dr. Steven Novella",
+"kind": "Science",
+"ini": "SG",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/67/41/94/674194e3-6dbf-0c26-4ceb-24768f2157b1/mza_15453640237823412516.png/400x400bb.jpg",
+"homepage": "https://www.theskepticsguide.org/podcast/sgu",
+"feed": "https://feed.theskepticsguide.org/feed/rss.aspx?feed=sgu",
+"ok": "2026-12-28",
+"tested": [
+"cd32e7512b",
+"0f035a9884",
+"67555b8eff"
+]
+},
+{
+"id": "a120329020",
+"apple": 120329020,
+"name": "Science Magazine Podcast",
+"by": "Science Magazine",
+"kind": "Science",
+"ini": "SM",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b0/d3/a3/b0d3a397-8a33-3cd1-9cb7-91808b893ee2/mza_6969596256435242856.jpg/400x400bb.jpg",
+"homepage": "https://www.science.org/podcasts",
+"feed": "https://feeds.megaphone.fm/AAAS8717073854",
+"tag": {
+"last-modified": "Thu, 24 Dec 2026 19:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"9916342a95",
+"177aeea6dd",
+"b93339fcd2"
+]
+},
+{
+"id": "a189330872",
+"apple": 189330872,
+"name": "Science Quickly",
+"by": "Scientific American",
+"kind": "Science",
+"ini": "SQ",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/14/01/90/140190a6-f86e-f0b5-8d22-33e4d3728638/mza_11503669622119701029.jpeg/400x400bb.jpg",
+"homepage": "https://www.sciencequickly.com",
+"feed": "https://www.scientificamerican.com/sciam/xml/iTunes.cfm?id=science-quickly",
+"tag": {
+"last-modified": "Fri, 25 Dec 2026 11:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"88f81e0f01",
+"da9c0e7c9f",
+"077eb42965"
+]
+},
+{
+"id": "a81934659",
+"apple": 81934659,
+"name": "Nature Podcast",
+"by": "Springer Nature Limited",
+"kind": "Science",
+"ini": "NA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d8/c8/39/d8c839e8-9ad2-e260-d99a-602a7d7b290f/mza_17204377400575465837.jpeg/400x400bb.jpg",
+"homepage": "http://www.nature.com/nature/podcast",
+"feed": "https://feeds.acast.com/public/shows/0185cea5-9e3b-4b82-a887-26f91f92765f",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTgyMTQ0Mzk0NzI=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"7a43435aa5",
+"a80df1ad3d",
+"2962b937a0"
+]
+},
+{
+"id": "a1021340531",
+"apple": 1021340531,
+"name": "The Quanta Podcast",
+"by": "Quanta Magazine",
+"kind": "Science",
+"ini": "QU",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/af/75/fd/af75fd08-a5ac-c9ec-4db2-75a8c389c626/mza_8169013872055066152.jpg/400x400bb.jpg",
+"homepage": "https://www.quantamagazine.org",
+"feed": "https://quantapodcast.quantamagazine.org/",
+"tag": {
+"etag": "\"d2fc7eb1a0201eac94aa5cfdcd5b767c\"",
+"last-modified": "Tue, 22 Dec 2026 11:01:15 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"2ac6153d4c",
+"dc505f656d",
+"fed770b962"
+]
+},
+{
+"id": "a1608948873",
+"apple": 1608948873,
+"name": "The Joy of Why",
+"by": "Steven Strogatz, Janna Levin and Quanta Magazine",
+"kind": "Science",
+"ini": "JW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ee/23/34/ee233467-3753-a5f0-f8ef-10d7f9d7ff9a/mza_14532243109804651298.jpg/400x400bb.jpg",
+"homepage": "https://quantamagazine.org/tag/the-joy-of-why",
+"feed": "https://joy.quantamagazine.org/",
+"tag": {
+"etag": "\"361d29ab32fadef51968dd2e10c9a804\"",
+"last-modified": "Thu, 12 Nov 2026 11:01:29 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"50b165b9e7",
+"0706da61b5",
+"5a3d304685"
+]
+},
+{
+"id": "a1496847791",
+"apple": 1496847791,
+"name": "The World, the Universe and Us",
+"by": "New Scientist",
+"kind": "Science",
+"ini": "WU",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1a/8e/96/1a8e9649-ad0a-2893-35fb-b6596fe8cffa/mza_13559693527331785872.jpeg/400x400bb.jpg",
+"homepage": "https://www.newscientist.com/",
+"feed": "https://feeds.megaphone.fm/ARML6831509338",
+"tag": {
+"last-modified": "Thu, 24 Dec 2026 01:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"1264ab2f5e",
+"02ef0fff17",
+"c535eac217"
+]
+},
+{
+"id": "a670199157",
+"apple": 670199157,
+"name": "BBC Inside Science",
+"by": "BBC Radio 4",
+"kind": "Science",
+"ini": "BI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/84/5a/71/845a71dc-4b13-a401-c27f-9fc21cbc4b17/mza_4130918271651654085.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/b036f7w2",
+"feed": "https://podcasts.files.bbci.co.uk/b036f7w2.rss",
+"tag": {
+"etag": "\"0c071955a189d7d57eb514e7d7fcd89a\"",
+"last-modified": "Thu, 24 Dec 2026 21:00:05 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"d4dcb2f713",
+"b82b844c2d",
+"4f7ba9c488"
+]
+},
+{
+"id": "a1172855980",
+"apple": 1172855980,
+"name": "CrowdScience",
+"by": "BBC World Service",
+"kind": "Science",
+"ini": "CR",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/90/75/cd/9075cd54-ae2d-8393-73ce-0448a065dd8a/mza_10148130302073855042.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/p04d42rc",
+"feed": "https://podcasts.files.bbci.co.uk/p04d42rc.rss",
+"tag": {
+"etag": "\"094074bb2cfebd539ee8f136acd18088\"",
+"last-modified": "Fri, 25 Dec 2026 20:55:05 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"010d3ff208",
+"5e6aec1160",
+"9b64217602"
+]
+},
+{
+"id": "a343580439",
+"apple": 343580439,
+"name": "The Infinite Monkey Cage",
+"by": "BBC Radio 4",
+"kind": "Science",
+"ini": "IM",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/fd/22/73/fd227375-1ce7-3b19-4975-42382ef93d68/mza_7256811953727816633.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/b00snr0w",
+"feed": "https://podcasts.files.bbci.co.uk/b00snr0w.rss",
+"tag": {
+"etag": "\"57d2ab586ee81c930210742ddee68884\"",
+"last-modified": "Thu, 17 Dec 2026 11:48:34 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"01d9e9fecd",
+"8cb9cd6b80",
+"21bcdfbec2"
+]
+},
+{
+"id": "a136697669",
+"apple": 136697669,
+"name": "Science Weekly",
+"by": "The Guardian",
+"kind": "Science",
+"ini": "SW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8c/a5/9a/8ca59ae4-a596-7ff1-a939-074bd85d5513/mza_9730644779736703088.jpg/400x400bb.jpg",
+"homepage": "https://www.theguardian.com/science/series/science",
+"feed": "https://www.theguardian.com/science/series/science/podcast.xml",
+"ok": "2026-12-28",
+"tested": [
+"7861bf18eb",
+"7b920e1fe9",
+"b215b9af3c"
+]
+},
+{
+"id": "a74171648",
+"apple": 74171648,
+"name": "The Naked Scientists Podcast",
+"by": "The Naked Scientists",
+"kind": "Science",
+"ini": "NS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/be/24/f6/be24f688-140b-e4d5-4fd3-b6467a88c2fa/mza_13747746262101790232.png/400x400bb.jpg",
+"homepage": "https://www.thenakedscientists.com/podcasts/naked-scientists-podcast",
+"feed": "https://www.thenakedscientists.com/naked_scientists_podcast.xml",
+"tag": {
+"last-modified": "Tue, 22 Dec 2026 08:41:26 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"155a2d4faa",
+"9996212fa6",
+"a384435241"
+]
+},
+{
+"id": "a73329638",
+"apple": 73329638,
+"name": "Big Picture Science",
+"by": "Big Picture Science",
+"kind": "Science",
+"ini": "BP",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/62/b7/32/62b73203-739a-d0fa-d8e3-928a8db971a7/mza_10490570171839255867.jpeg/400x400bb.jpg",
+"homepage": "http://bigpicturescience.org",
+"feed": "https://feeds.megaphone.fm/ADV9362943796",
+"tag": {
+"last-modified": "Mon, 28 Dec 2026 05:05:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"86e5a7cb92",
+"8d53104988",
+"9e793306d6"
+]
+},
+{
+"id": "a982555930",
+"apple": 982555930,
+"name": "Origin Stories",
+"by": "The Leakey Foundation",
+"kind": "Science",
+"ini": "OS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/6e/4c/e3/6e4ce30f-4376-3095-46b2-73ca37116d76/mza_11597060088999141190.png/400x400bb.jpg",
+"homepage": "https://www.leakeyfoundation.org/originstories",
+"feed": "https://rss.libsyn.com/shows/65014/destinations/258524.xml",
+"tag": {
+"etag": "\"34c84b3c578dededa5c435a45c08632f\"",
+"last-modified": "Sat, 26 Dec 2026 19:24:34 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"29b8e56944",
+"76eb1a2aae",
+"5684c73c40"
+]
+},
+{
+"id": "a151485804",
+"apple": 151485804,
+"name": "Quirks and Quarks",
+"by": "CBC",
+"kind": "Science",
+"ini": "QQ",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/85/f7/ba/85f7ba72-086e-8e43-4d8f-9eede3746e76/mza_6861425230992311577.jpg/400x400bb.jpg",
+"feed": "https://www.cbc.ca/podcasting/includes/quirksaio.xml",
+"notes": [
+"TimeoutError: The read operation timed out"
+]
+},
+{
+"id": "a1677842672",
+"apple": 1677842672,
+"name": "Inner Cosmos with David Eagleman",
+"by": "iHeartPodcasts",
+"kind": "Science",
+"ini": "IC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ef/95/2b/ef952bc2-fa88-1793-83d3-8681d8d42243/mza_12714652057320277614.jpg/400x400bb.jpg",
+"homepage": "https://www.iheart.com/podcast/1119-inner-cosmos-with-david-e-110885566/",
+"feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/534dc725-2971-42a1-b1bf-afaa0107416e/bee00526-7528-4581-b6b6-afaa01083a3d/podcast.rss",
+"tag": {
+"etag": "W/\"f070ec0e2e0117eb276fa87e2fe6ae967d58bec3\""
+},
+"ok": "2026-12-28",
+"tested": [
+"d151e54f05",
+"dc3afbe693",
+"7924aefccd"
+]
+},
+{
+"id": "a1028908750",
+"apple": 1028908750,
+"name": "Hidden Brain",
+"by": "Hidden Brain, Shankar Vedantam",
+"kind": "Science",
+"ini": "HB",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e2/18/b8/e218b838-b790-3a33-441f-c3772d9abbbf/mza_6896085647855199484.jpg/400x400bb.jpg",
+"homepage": "https://www.siriusxm.com",
+"feed": "https://feeds.simplecast.com/kwWc0lhf",
+"tag": {
+"etag": "\"84190392af40583624caf90c70c4e9bc\"",
+"last-modified": "Mon, 21 Dec 2026 15:00:26 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"b62f51391c",
+"82a53d71d4",
+"84491b9c4d"
+]
+},
+{
+"id": "a1521758802",
+"apple": 1521758802,
+"name": "Theories of Everything with Curt Jaimungal",
+"by": "Theories of Everything",
+"kind": "Science",
+"ini": "TE",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/d7/03/e8d70376-636f-c791-66bb-1bfd405c69ad/mza_18338946168373398414.jpg/400x400bb.jpg",
+"homepage": "https://youtube.com/TheoriesOfEverything",
+"feed": "https://feeds.megaphone.fm/theoriesofeverything",
+"tag": {
+"last-modified": "Sun, 27 Dec 2026 15:30:51 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"0c5179d9c2",
+"ff22a9d197",
+"57d441a6c5"
+]
+},
+{
+"id": "a1400686733",
+"apple": 1400686733,
+"name": "Physics World Weekly Podcast",
+"by": "Physics World",
+"kind": "Science",
+"ini": "PW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/6d/86/57/6d865731-2c15-9240-a24d-7eddc544e1ad/mza_8740557984651460625.jpg/400x400bb.jpg",
+"homepage": "https://physicsworld.com/a/nuclear-clockmakers-meet-the-winners-of-the-physics-world-breakthrough-of-the-year/",
+"feed": "https://physicsworld.com/feed/podcast-weekly/",
+"tag": {
+"etag": "W/\"0758c156b59ae536bfcbfc6fe8d9813b\"",
+"last-modified": "Sun, 27 Dec 2026 10:00:33 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"f610c42059",
+"10199080c5",
+"2e0757fb1b"
+]
+},
+{
+"id": "a1637676725",
+"apple": 1637676725,
+"name": "The New Quantum Era",
+"by": "Sebastian Hassinger",
+"kind": "Science",
+"ini": "NQ",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/44/a0/90/44a090bf-e94b-51c0-87d0-82c83dcc60c7/mza_17499073321528604000.jpg/400x400bb.jpg",
+"homepage": "https://www.newquantumera.com/podcast/",
+"feed": "https://feeds.transistor.fm/the-new-quantum-era",
+"tag": {
+"etag": "W/\"6b92756e280e612ffbac1be4e131d66b\"",
+"last-modified": "Thu, 24 Dec 2026 05:03:11 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"96481855ac",
+"2eb53a4207",
+"1503823d68"
+]
+},
+{
+"id": "a1525620301",
+"apple": 1525620301,
+"name": "Geology Bites",
+"by": "Oliver Strimpel",
+"kind": "Science",
+"ini": "GB",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/ae/51/7b/ae517b55-4fc5-430e-29a3-227d8bfce933/mza_8769318646279676626.jpg/400x400bb.jpg",
+"homepage": "https://geologybites.com",
+"feed": "https://anchor.fm/s/80e7bb4/podcast/rss",
+"tag": {
+"etag": "W/\"6c222-mzof96f1iZIWmeA6dZaXkg/10sc\""
+},
+"ok": "2026-12-28",
+"tested": [
+"9cbf2699c1",
+"6ecd1531ef",
+"1c4611446c"
+]
+},
+{
+"id": "a1006329802",
+"apple": 1006329802,
+"name": "Talking Biotech with Dr. Kevin Folta",
+"by": "Kevin Folta",
+"kind": "Science",
+"ini": "TB",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d8/86/a9/d886a9b2-e0b3-bd8e-59e2-8a8659653241/mza_11369541837451753613.jpg/400x400bb.jpg",
+"homepage": "https://www.colabra.app/podcasts/talking-biotech/",
+"feed": "https://feeds.transistor.fm/talking-biotech",
+"tag": {
+"etag": "W/\"b84586fe4283c2a671f5006cef56a545\"",
+"last-modified": "Mon, 21 Dec 2026 22:34:12 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"d1dd37a94c",
+"2a384d6afa",
+"250b2e7296"
+]
+},
+{
+"id": "a1262100467",
+"apple": 1262100467,
+"name": "Curiosity Weekly",
+"by": "Discovery",
+"kind": "Science",
+"ini": "CW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/10/96/30/10963082-477d-0f9f-97aa-9192804cd6a5/mza_4058580959410637621.jpeg/400x400bb.jpg",
+"homepage": "https://www.discovery.com",
+"feed": "https://rss.introcast.io/1262100467/feeds.acast.com/public/shows/64f1f67000d9130011234429",
+"tag": {
+"etag": "\"0a7630d6fa4c8d979cd07594bfe1c005-2\"",
+"last-modified": "Sun, 27 Dec 2026 21:01:45 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"e8f6311181",
+"a1ecf58f87",
+"703f9ba67c"
+]
+},
+{
+"id": "a73330054",
+"apple": 73330054,
+"name": "The Science Show",
+"by": "ABC Australia",
+"kind": "Science",
+"ini": "SS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c9/f2/b7/c9f2b724-c281-8c35-8abc-d67f7494d099/mza_17080243363837095423.jpg/400x400bb.jpg",
+"homepage": "https://www.abc.net.au/listen/programs/scienceshow/",
+"feed": "https://www.abc.net.au/feeds/13868682/podcast.xml",
+"ok": "2026-12-28",
+"tested": [
+"2db7917c5e",
+"8c04c8243e",
+"a0c916a411"
+]
+},
+{
+"id": "a1296673906",
+"apple": 1296673906,
+"name": "Instant Genius",
+"by": "Our Media",
+"kind": "Science",
+"ini": "IG",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/db/eb/4a/dbeb4ac4-17b6-338d-634a-ba9027474f2f/mza_9562697052515527349.jpeg/400x400bb.jpg",
+"homepage": "http://www.sciencefocus.com/",
+"feed": "https://feeds.megaphone.fm/GLT7732401960",
+"tag": {
+"last-modified": "Mon, 28 Dec 2026 00:06:47 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"6fd19c2678",
+"1177248e01",
+"103f9f4558"
+]
+},
+{
+"id": "a1207586509",
+"apple": 1207586509,
+"name": "The Common Descent Podcast",
+"by": "Common Descent",
+"kind": "Science",
+"ini": "CD",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/2d/ad/58/2dad5885-6566-fdd4-6b52-f87b69af3688/mza_3078482384516892224.png/400x400bb.jpg",
+"homepage": "http://commondescentpodcast.podbean.com",
+"feed": "https://feed.podbean.com/commondescentpodcast/feed.xml",
+"tag": {
+"etag": "\"b11e3384b2fd8549fd46a4324b9c80e3\""
+},
+"ok": "2026-12-28",
+"tested": [
+"9a8adaf4a7",
+"475b56661e",
+"905b14a529"
+]
+},
+{
+"id": "a634849863",
+"apple": 634849863,
+"name": "Unexpected Elements",
+"by": "BBC World Service",
+"kind": "Science",
+"ini": "UE",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/87/17/61/8717611f-a0ad-dbe9-b763-59326940eec2/mza_2728337113689690539.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/p016tmt2",
+"feed": "https://podcasts.files.bbci.co.uk/p016tmt2.rss",
+"tag": {
+"etag": "\"b5cc638e3cb321ce7d040165b67f4e8b\"",
+"last-modified": "Fri, 25 Dec 2026 10:00:06 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"5a21f16ced",
+"5c749ca193",
+"c22329d0f6"
+]
+},
+{
+"id": "a1084340508",
+"apple": 1084340508,
+"name": "Curious Cases",
+"by": "BBC Radio 4",
+"kind": "Science",
+"ini": "CC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f1/a7/c1/f1a7c13c-5dfd-e768-af87-b197f1f8bcd7/mza_14528757192547412287.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/b07dx75g",
+"feed": "https://podcasts.files.bbci.co.uk/b07dx75g.rss",
+"tag": {
+"etag": "\"d10d52b332ab65a4c128c80ce9c2d83f\"",
+"last-modified": "Wed, 02 Dec 2026 14:31:52 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"adbbb2f429",
+"7a46cbeff3",
+"03f09e8192"
+]
+},
+{
+"id": "a1538415261",
+"apple": 1538415261,
+"name": "The Climate Question",
+"by": "BBC World Service",
+"kind": "Science",
+"ini": "CQ",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/7d/a2/cb/7da2cb94-8c9b-aed0-5f2d-b32095baf4a5/mza_7720969335701730381.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/w13xtvb6",
+"feed": "https://podcasts.files.bbci.co.uk/w13xtvb6.rss",
+"tag": {
+"etag": "\"9b290b8970926ff3aa8508d6c6b6737d\"",
+"last-modified": "Sun, 27 Dec 2026 14:00:08 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"6a03dba5d9",
+"4abad792ae",
+"ae2585c5cc"
+]
+},
+{
+"id": "a1542136715",
+"apple": 1542136715,
+"name": "Razib Khan's Unsupervised Learning",
+"by": "Razib Khan",
+"kind": "Science",
+"ini": "RK",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/d7/37/30/d7373009-8e8c-10c4-9d9c-81e2953b7b17/mza_8833963421996653126.png/400x400bb.jpg",
+"homepage": "https://razib.substack.com",
+"feed": "https://rss.libsyn.com/shows/294662/destinations/2315993.xml",
+"tag": {
+"etag": "\"ad37d6807ce3cb1b752875ab9665c9a2\"",
+"last-modified": "Wed, 23 Dec 2026 18:15:11 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"a1c7f1fcca",
+"bdb7a91856",
+"fdd2933f28"
+]
+},
+{
+"id": "a325404506",
+"apple": 325404506,
+"name": "StarTalk with Neil deGrasse Tyson",
+"by": "Neil deGrasse Tyson",
+"kind": "Space",
+"ini": "SN",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d7/88/9b/d7889bab-dca5-77ba-3d0c-7fae8f16ab11/mza_8810454848871508.jpg/400x400bb.jpg",
+"homepage": "siriusxm.com",
+"feed": "https://feeds.simplecast.com/4T39_jAj",
+"tag": {
+"etag": "\"dfa4919060972c21d51de2c8cf4915b6\"",
+"last-modified": "Fri, 25 Dec 2026 06:01:23 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"6f874fbaeb",
+"b9b949bb32",
+"fae8dbcead"
+]
+},
+{
+"id": "a794058155",
+"apple": 794058155,
+"name": "Universe Today Podcast",
+"by": "Fraser Cain",
+"kind": "Space",
+"ini": "UT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/da/d1/9ddad1d0-0fe2-8920-84c5-be44d60da9ac/mza_18224578741291508246.jpg/400x400bb.jpg",
+"homepage": "https://www.patreon.com/collection/1744036",
+"feed": "https://www.patreon.com/rss/75186?show=1744036",
+"ok": "2026-12-28",
+"tested": [
+"fd459e3b6f",
+"92cd7743cd",
+"9ce71f7cd4"
+]
+},
+{
+"id": "a91689834",
+"apple": 91689834,
+"name": "Planetary Radio",
+"by": "The Planetary Society",
+"kind": "Space",
+"ini": "PR",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/12/9d/e6/129de6c3-8048-078a-e054-751af12fdcd1/mza_5394175969927495016.jpg/400x400bb.jpg",
+"homepage": "https://www.planetary.org/planetary-radio",
+"feed": "https://www.omnycontent.com/d/playlist/d95da206-8ee8-4ba5-ba8d-ad1200b4e5a4/cf13d5f5-6040-458d-ab5a-ad200189747d/b75c9f7f-4a63-438e-b506-ad2001897499/podcast.rss",
+"tag": {
+"etag": "W/\"7aaee37c16102fa328d5c7972299688eae820ded\""
+},
+"ok": "2026-12-28",
+"tested": [
+"40b6556695",
+"db83147677",
+"f5ab1cf1b1"
+]
+},
+{
+"id": "a1505624059",
+"apple": 1505624059,
+"name": "NASA's Curious Universe",
+"by": "National Aeronautics and Space Administration (NASA)",
+"kind": "Space",
+"ini": "NC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/57/78/7f/57787fc4-6496-fc87-4ee8-664bd174c6ce/mza_6958590171574361885.jpeg/400x400bb.jpg",
+"homepage": "https://www.nasa.gov/podcasts/curious-universe/",
+"feed": "https://feeds.megaphone.fm/NATIONALAERONAUTICSANDSPACEADMINISTRATION8162188566",
+"tag": {
+"last-modified": "Tue, 22 Dec 2026 17:36:13 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"53de45c785",
+"fd548aa9dc",
+"a9076fc1fc"
+]
+},
+{
+"id": "a1262594123",
+"apple": 1262594123,
+"name": "Houston We Have a Podcast",
+"by": "National Aeronautics and Space Administration (NASA)",
+"kind": "Space",
+"ini": "HW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ad/be/bd/adbebd06-94c3-f8b5-2d43-837230bc1b89/mza_7681282109475114257.jpeg/400x400bb.jpg",
+"homepage": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/",
+"feed": "https://feeds.megaphone.fm/NATIONALAERONAUTICSANDSPACEADMINISTRATION1776343825",
+"tag": {
+"last-modified": "Fri, 18 Dec 2026 14:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"4351260fea",
+"346c211b41",
+"01f02363a8"
+]
+},
+{
+"id": "a191636169",
+"apple": 191636169,
+"name": "Astronomy Cast",
+"by": "Fraser Cain and Dr. Pamela Gay",
+"kind": "Space",
+"ini": "AC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/dd/dd/ad/ddddad15-13df-6813-7d05-d81e45d88d9e/mza_5442136597615139731.jpg/400x400bb.jpg",
+"homepage": "http://www.astronomycast.com",
+"feed": "https://rss.libsyn.com/shows/18112/destinations/11189.xml",
+"tag": {
+"etag": "\"c6db8af11eed6d0e58e9e4e726fccfcb\"",
+"last-modified": "Mon, 21 Dec 2026 21:07:08 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"cad87c4278",
+"2a4992510b",
+"5e28b31a28"
+]
+},
+{
+"id": "a1080090608",
+"apple": 1080090608,
+"name": "Space Nuts",
+"by": "Professor Fred Watson and Andrew Dunkley | Astronomy News",
+"kind": "Space",
+"ini": "SN",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/84/57/41/84574188-27bd-e116-ef88-2ca493966691/mza_17326849945998137175.jpg/400x400bb.jpg",
+"homepage": "https://www.spacenutspodcast.com",
+"feed": "https://www.spreaker.com/show/2631155/episodes/feed",
+"tag": {
+"etag": "\"988507fad3af755222b20d2d31c04f74\"",
+"last-modified": "Thu, 24 Dec 2026 17:08:02 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"5320688cd0",
+"06d5cc1d92",
+"120c5e5a69"
+]
+},
+{
+"id": "a1607574926",
+"apple": 1607574926,
+"name": "This Week in Space",
+"by": "TWiT",
+"kind": "Space",
+"ini": "TW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/c7/44/1c/c7441c65-bedd-0f05-e087-537b043d3132/mza_13895813847186568046.jpg/400x400bb.jpg",
+"homepage": "https://twit.tv/shows/this-week-in-space",
+"feed": "https://feeds.twit.tv/twis.xml",
+"tag": {
+"etag": "\"6b30c7dc-87598\"",
+"last-modified": "Sun, 27 Dec 2026 08:10:04 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"01674d9de9",
+"086898dfb0",
+"6f9b95a5f1"
+]
+},
+{
+"id": "a1329608216",
+"apple": 1329608216,
+"name": "AirSpace",
+"by": "National Air and Space Museum",
+"kind": "Space",
+"ini": "AI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/6a/d2/7a/6ad27a3a-d37b-5291-94d9-02ddda2eb4d7/mza_3148555676469336572.png/400x400bb.jpg",
+"homepage": "http://airandspace.si.edu/airspace",
+"feed": "https://publicfeeds.net/f/111/feed-rss.xml",
+"tag": {
+"etag": "\"620862f5721141c558315efddfe42d9d\"",
+"last-modified": "Thu, 24 Dec 2026 09:01:11 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"46367d4026",
+"aa1507887c",
+"09c787f6d7"
+]
+},
+{
+"id": "a1792211045",
+"apple": 1792211045,
+"name": "Space Minds",
+"by": "SpaceNews",
+"kind": "Space",
+"ini": "SM",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/6a/4a/a8/6a4aa800-9953-2725-51ea-20666210abe6/mza_11775636764549765737.jpg/400x400bb.jpg",
+"homepage": "https://spacenews.com/",
+"feed": "https://anchor.fm/s/100536988/podcast/rss",
+"tag": {
+"etag": "W/\"5fc56-yim/cd0vbF2ktAaQiSZIsPzruB8\""
+},
+"ok": "2026-12-28",
+"tested": [
+"bfa6937335",
+"990a58b647",
+"a35fde655d"
+]
+},
+{
+"id": "a1105457520",
+"apple": 1105457520,
+"name": "Main Engine Cut Off",
+"by": "Anthony Colangelo",
+"kind": "Space",
+"ini": "ME",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/da/6d/6d/da6d6d79-9e19-75c8-35cd-8632202cf1b0/mza_2487255731850005619.jpg/400x400bb.jpg",
+"homepage": "https://mainenginecutoff.com",
+"feed": "https://feeds.simplecast.com/Zg9AF5cA",
+"tag": {
+"etag": "\"e10d54db4b2f1987ec794dc2c7474033\"",
+"last-modified": "Mon, 07 Dec 2026 18:12:23 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"0dff8e593c",
+"ed8a5f798d",
+"23e5d7c90e"
+]
+},
+{
+"id": "a1495324190",
+"apple": 1495324190,
+"name": "The Supermassive Podcast",
+"by": "The Royal Astronomical Society",
+"kind": "Space",
+"ini": "SU",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8d/03/a0/8d03a0e5-3cdc-baff-e911-047a8a88c26a/mza_13003647509919591255.png/400x400bb.jpg",
+"homepage": "https://ras.ac.uk/",
+"feed": "https://feeds.acast.com/public/shows/67af33c006ec54e1d2363808",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTcyOTI4Mzk2NDU=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"d79e8116ec",
+"d8d0aa68d9",
+"05544296e4"
+]
+},
+{
+"id": "a958825741",
+"apple": 958825741,
+"name": "Ask a Spaceman!",
+"by": "Paul M. Sutter",
+"kind": "Space",
+"ini": "AS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/a6/70/d1/a670d1d6-d59d-294c-d581-16ab054cf907/mza_8560280661781209120.jpg/400x400bb.jpg",
+"homepage": "http://www.askaspaceman.com",
+"feed": "https://rss.libsyn.com/shows/60664/destinations/234448.xml",
+"tag": {
+"etag": "\"e31d3e05dd488ad6a6cb478259d13ff0\"",
+"last-modified": "Sat, 26 Dec 2026 20:32:13 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"bb344526e0",
+"d5c5cf3b17",
+"04cec87e70"
+]
+},
+{
+"id": "a1690950960",
+"apple": 1690950960,
+"name": "Cool Worlds Podcast",
+"by": "coolworldslab",
+"kind": "Space",
+"ini": "CW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/d9/30/3c/d9303cd7-add3-9970-f2be-d97f4478ba62/mza_5122458071964964805.jpg/400x400bb.jpg",
+"homepage": "https://coolworldslab.podbean.com",
+"feed": "https://feed.podbean.com/coolworldslab/feed.xml",
+"tag": {
+"etag": "\"8cacb5f4517c755747c2983c441f1492\""
+},
+"ok": "2026-12-28",
+"tested": [
+"bb774bbe99",
+"b9fb2dcf6a",
+"0e82af22ac"
+]
+},
+{
+"id": "a1709972584",
+"apple": 1709972584,
+"name": "Astrum Space",
+"by": "Astrum",
+"kind": "Space",
+"ini": "AS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d8/57/5b/d8575b8f-0e36-cb99-b483-ddc5dc0d76b9/mza_4259592719811012647.jpg/400x400bb.jpg",
+"homepage": "https://www.buzzsprout.com/2250635",
+"feed": "https://anchor.fm/s/1005c6524/podcast/rss",
+"tag": {
+"etag": "W/\"b4a62-u753B9fKz5Vxh6Ni1JvUS/PrmPQ\""
+},
+"ok": "2026-12-28",
+"tested": [
+"1cebce4f39",
+"b944ca07c0",
+"acf116e5d2"
+]
+},
+{
+"id": "a1523312400",
+"apple": 1523312400,
+"name": "Why This Universe?",
+"by": "Dan Hooper, Shalma Wegsman",
+"kind": "Space",
+"ini": "WT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/00/c1/cf/00c1cf59-90c5-5be4-c13d-d944182340b2/mza_12212945952805023441.jpg/400x400bb.jpg",
+"homepage": "https://www.shalmawegsman.com/why-this-universe",
+"feed": "https://rss.buzzsprout.com/1162613.rss",
+"tag": {
+"etag": "\"2bc4bd2996c9148a26c8c02660cb099f\"",
+"last-modified": "Mon, 30 Nov 2026 13:05:08 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"547fe55d2f",
+"5c54b5bbba",
+"6b2aa7b818"
+]
+},
+{
+"id": "a1050462261",
+"apple": 1050462261,
+"name": "Acquired",
+"by": "Ben Gilbert and David Rosenthal",
+"kind": "Startups",
+"ini": "AC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a8/e1/de/a8e1deff-9f88-4e55-a541-b0dc793c0cdc/mza_11539673419613154037.jpg/400x400bb.jpg",
+"homepage": "https://acquired.fm",
+"feed": "https://feeds.transistor.fm/acquired",
+"tag": {
+"etag": "W/\"eaacc0bd44dd24494088a58de0460457\"",
+"last-modified": "Fri, 18 Dec 2026 21:38:16 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"1c8623c543",
+"008d80485c",
+"36e2347c8c"
+]
+},
+{
+"id": "a1502871393",
+"apple": 1502871393,
+"name": "All-In",
+"by": "All-In Podcast, LLC",
+"kind": "Startups",
+"ini": "AI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/c7/d2/92/c7d292ea-44b3-47ff-2f5e-74fa5b23db6c/mza_7005270671777648882.png/400x400bb.jpg",
+"homepage": "http://allinchamathjason.libsyn.com/website",
+"feed": "https://rss.libsyn.com/shows/254861/destinations/1928300.xml",
+"tag": {
+"etag": "\"667512902c2f50e5b6c2d9465cb7e63b\"",
+"last-modified": "Thu, 24 Dec 2026 04:09:09 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"dac9e89ecf",
+"a7863a5af4",
+"2884a5ea99"
+]
+},
+{
+"id": "a842818711",
+"apple": 842818711,
+"name": "The a16z Show",
+"by": "Andreessen Horowitz",
+"kind": "Startups",
+"ini": "AS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/3e/04/91/3e049169-5b95-784c-2197-01cfff9f41eb/mza_10026788811025472218.jpg/400x400bb.jpg",
+"homepage": "https://a16z.simplecast.com",
+"feed": "https://feeds.simplecast.com/JGE3yC0V",
+"tag": {
+"etag": "\"9d935186064bf533bd021a6d557739c4\"",
+"last-modified": "Fri, 25 Dec 2026 11:00:37 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"3c470c350d",
+"e890fdffd5",
+"348a11e8d2"
+]
+},
+{
+"id": "a1236907421",
+"apple": 1236907421,
+"name": "Y Combinator Startup Podcast",
+"by": "Y Combinator",
+"kind": "Startups",
+"ini": "YC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/65/d1/1e/65d11ed6-914f-e163-bc7a-d1ea5eda5b79/mza_2184580866640883071.jpg/400x400bb.jpg",
+"homepage": "http://www.ycombinator.com",
+"feed": "https://anchor.fm/s/8c1524bc/podcast/rss",
+"tag": {
+"etag": "W/\"1030e0-agZh1AE3l19pJ2bWTCJ44vMObM8\""
+},
+"ok": "2026-12-28",
+"tested": [
+"0690e18968",
+"d46edb0778",
+"c803e1bd65"
+]
+},
+{
+"id": "a315114957",
+"apple": 315114957,
+"name": "This Week in Startups",
+"by": "Jason Calacanis",
+"kind": "Startups",
+"ini": "TW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4f/42/0e/4f420e73-86a3-f96a-152c-c4387697d74d/mza_2451050393234505388.jpg/400x400bb.jpg",
+"homepage": "https://thisweekinstartups.com",
+"feed": "https://feeds.megaphone.fm/LTANT7633840743",
+"tag": {
+"last-modified": "Thu, 24 Dec 2026 00:07:01 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"4c3a3a2b6d",
+"a37a89eeee",
+"9a6f94a537"
+]
+},
+{
+"id": "a958230465",
+"apple": 958230465,
+"name": "The Twenty Minute VC (20VC)",
+"by": "Harry Stebbings",
+"kind": "Startups",
+"ini": "TM",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/cb/4a/f9/cb4af9a2-5857-c3f1-30d4-14395af9a14f/mza_11350890235230424535.jpeg/400x400bb.jpg",
+"homepage": "http://www.thetwentyminutevc.com/",
+"feed": "https://rss.libsyn.com/shows/61840/destinations/240976.xml",
+"tag": {
+"etag": "\"0e7156f9da6b3f371941f6de02f1c59c\"",
+"last-modified": "Sun, 27 Dec 2026 08:27:50 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"6281a7ac26",
+"5dd2ec8577",
+"83e3b1e7e5"
+]
+},
+{
+"id": "a1772360235",
+"apple": 1772360235,
+"name": "TBPN",
+"by": "John Coogan & Jordi Hays",
+"kind": "Startups",
+"ini": "TB",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/da/6f/83/da6f83ce-5d6e-e4e6-42e8-906e085d2431/mza_7970262893223688744.jpg/400x400bb.jpg",
+"homepage": "https://tbpn.com",
+"feed": "https://feeds.transistor.fm/technology-brother",
+"tag": {
+"etag": "W/\"9e27dce899c01265c8708286cd57b035\"",
+"last-modified": "Fri, 18 Dec 2026 23:26:27 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"fe35c7559b",
+"01087621f7",
+"dce3920d56"
+]
+},
+{
+"id": "a1821055332",
+"apple": 1821055332,
+"name": "Cheeky Pint",
+"by": "Stripe",
+"kind": "Startups",
+"ini": "CP",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/39/58/7b/39587b37-a6e1-e96b-593d-621d5ec5292a/mza_6705197557754043928.jpg/400x400bb.jpg",
+"feed": "https://feeds.transistor.fm/cheeky-pint-with-john-collison",
+"tag": {
+"etag": "W/\"ca7a35879f51841dd71af479164db17f\"",
+"last-modified": "Mon, 07 Dec 2026 22:03:14 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"a647b7233b",
+"4375e84e23",
+"41f6b2d6d4"
+]
+},
+{
+"id": "a1469759170",
+"apple": 1469759170,
+"name": "My First Million",
+"by": "Hubspot Media",
+"kind": "Startups",
+"ini": "MF",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2a/5e/4d/2a5e4df0-8f2f-c5c7-1be9-4d220778f967/mza_12868536899493151042.jpeg/400x400bb.jpg",
+"homepage": "https://www.mfmpod.com/",
+"feed": "https://feeds.megaphone.fm/HS2300184645",
+"tag": {
+"last-modified": "Wed, 23 Dec 2026 12:33:48 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"957f94bd11",
+"83ccf314e8",
+"3ca6e12d3d"
+]
+},
+{
+"id": "a1150510297",
+"apple": 1150510297,
+"name": "How I Built This with Guy Raz",
+"by": "Guy Raz | Vox Media",
+"kind": "Startups",
+"ini": "HI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/15/96/f6/1596f64d-347f-87b6-b5f2-04dcc079a598/mza_10725073278164213531.jpeg/400x400bb.jpg",
+"homepage": "https://podcasts.voxmedia.com/show/how-i-built-this-with-guy-raz?sid=644861",
+"feed": "https://feeds.megaphone.fm/VMP2035168248",
+"tag": {
+"last-modified": "Sun, 27 Dec 2026 18:02:03 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"ad34531b7a",
+"5c5fc87046",
+"58acf40c67"
+]
+},
+{
+"id": "a1227971746",
+"apple": 1227971746,
+"name": "Masters of Scale",
+"by": "WaitWhat",
+"kind": "Startups",
+"ini": "MS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/13/4b/81/134b8173-d713-cbb2-2d3b-4a8692bd87c0/mza_996010941061703843.jpeg/400x400bb.jpg",
+"homepage": "http://www.mastersofscale.com",
+"feed": "https://rss.art19.com/masters-of-scale",
+"tag": {
+"last-modified": "Thu, 24 Dec 2026 10:00:02 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"c8aaab21c5",
+"f3f4ac7ba0",
+"151deb06a5"
+]
+},
+{
+"id": "a1141877104",
+"apple": 1141877104,
+"name": "Founders",
+"by": "David Senra",
+"kind": "Startups",
+"ini": "FO",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ed/71/4f/ed714f67-f095-a4ef-f38e-d8c02300666a/mza_11432355988627368701.jpg/400x400bb.jpg",
+"homepage": "https://www.founderspodcast.com/",
+"feed": "https://feeds.megaphone.fm/DSLLC6297708582",
+"tag": {
+"last-modified": "Thu, 24 Dec 2026 17:03:31 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"0bceb66d7b",
+"e2d1ce9b0b",
+"470ceab3ef"
+]
+},
+{
+"id": "a1593424985",
+"apple": 1593424985,
+"name": "The Startup Ideas Podcast",
+"by": "Greg Isenberg",
+"kind": "Startups",
+"ini": "SI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d3/d7/fa/d3d7fab7-d7af-47a4-c985-32ea10f0ae67/mza_16751416052578985439.jpg/400x400bb.jpg",
+"homepage": "https://www.gregisenberg.com/",
+"feed": "https://rss2.flightcast.com/ordbkg8yojpehffas7vr7qpc.xml",
+"tag": {
+"etag": "W/\"ordbkg8yojpehffas7vr7qpc-5994790\""
+},
+"ok": "2026-12-28",
+"tested": [
+"15d27b6a6a",
+"67ccf9892d",
+"f7bdfc34b4"
+]
+},
+{
+"id": "a366931951",
+"apple": 366931951,
+"name": "Startups For the Rest of Us",
+"by": "Rob Walling",
+"kind": "Startups",
+"ini": "SF",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/93/25/c5/9325c5e1-dab6-d45e-b216-f991a0ee1eb4/mza_2098135419115921329.png/400x400bb.jpg",
+"homepage": "https://www.startupsfortherestofus.com/",
+"feed": "https://feeds.castos.com/mqv6",
+"tag": {
+"etag": "W/\"9364ee0abf7d4865ec8adf1fa8d4d08c-br\""
+},
+"ok": "2026-12-28",
+"tested": [
+"1d83308e5c",
+"bc0bb59561",
+"24261b492e"
+]
+},
+{
+"id": "a1154105909",
+"apple": 1154105909,
+"name": "Invest Like the Best with Patrick O'Shaughnessy",
+"by": "Colossus | Investing & Business Podcasts",
+"kind": "Startups",
+"ini": "IL",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/61/ae/be/61aebe7a-06e8-7390-3ae5-f2fc5889e36c/mza_10827489189939068066.jpg/400x400bb.jpg",
+"homepage": "https://colossus.com/",
+"feed": "https://feeds.megaphone.fm/CLS2859450455",
+"tag": {
+"last-modified": "Wed, 23 Dec 2026 06:22:01 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"828316b58e",
+"cde4848482",
+"cb0e34dc11"
+]
+},
+{
+"id": "a290783428",
+"apple": 290783428,
+"name": "Planet Money",
+"by": "NPR",
+"kind": "Startups",
+"ini": "PM",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/85/df/53/85df5334-0fae-28a9-2bc4-b97b81061d0e/mza_10839245066228881011.jpg/400x400bb.jpg",
+"homepage": "https://www.npr.org/podcasts/510289/planet-money",
+"feed": "https://feeds.npr.org/510289/podcast.xml",
+"tag": {
+"etag": "W/\"21ee35-DH3SMfmZ2Lco/qN5j4BAoIuHWi4\""
+},
+"ok": "2026-12-28",
+"tested": [
+"92c78ac313",
+"41bc87646c",
+"0a90579882"
+]
+},
+{
+"id": "a1056200096",
+"apple": 1056200096,
+"name": "Odd Lots",
+"by": "Bloomberg",
+"kind": "Startups",
+"ini": "OL",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f3/99/6a/f3996a52-e4a4-bf0d-b7d6-e376c4058568/mza_15550359494736224565.jpg/400x400bb.jpg",
+"homepage": "https://bloomberg.com/podcasts/odd_lots",
+"feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss",
+"tag": {
+"etag": "W/\"eb910f8e0fed5861099ce1e57db8dc940fec90d8\""
+},
+"ok": "2026-12-28",
+"tested": [
+"33dc752c81",
+"1c8f5b5951",
+"5c7a2f6637"
+]
+},
+{
+"id": "a1480059697",
+"apple": 1480059697,
+"name": "Morning Brew Daily",
+"by": "Morning Brew",
+"kind": "Startups",
+"ini": "MB",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/db/85/0b/db850bcb-d650-aab2-900f-31897e318d13/mza_1081398170013439534.jpeg/400x400bb.jpg",
+"homepage": "https://mbdailyshow.com",
+"feed": "https://feeds.megaphone.fm/MOBI8777994188",
+"tag": {
+"last-modified": "Fri, 25 Dec 2026 12:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"2ea78c834c",
+"d285e786fe",
+"2e033ec1f2"
+]
+},
+{
+"id": "a201853034",
+"apple": 201853034,
+"name": "Marketplace",
+"by": "Marketplace",
+"kind": "Startups",
+"ini": "MA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/90/34/b4/9034b43b-0a18-3ed4-1f69-c18dc001c891/mza_2187886854309824642.jpg/400x400bb.jpg",
+"homepage": "https://www.marketplace.org/",
+"feed": "https://feeds.publicradio.org/public_feeds/marketplace",
+"tag": {
+"etag": "W/\"861a33f0f6c936bc83c0dcc7d3c51624\""
+},
+"ok": "2026-12-28",
+"tested": [
+"0b3ddd811b",
+"44c3935967",
+"7fd956de5f"
+]
+},
+{
+"id": "a1694440669",
+"apple": 1694440669,
+"name": "The Peel with Turner Novak",
+"by": "Turner Novak",
+"kind": "Startups",
+"ini": "PT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/31/47/f0/3147f02e-ffc2-cf55-8eb5-8a9c3a215bc8/mza_11891416232950716023.jpg/400x400bb.jpg",
+"homepage": "https://www.thepeel.show",
+"feed": "https://anchor.fm/s/e231a4ec/podcast/rss",
+"tag": {
+"etag": "W/\"15ee03-xu8nMtBw3X/NgjirRs26je3P6p0\""
+},
+"ok": "2026-12-28",
+"tested": [
+"4260fc40a5",
+"d2a0ccb4b7",
+"f3df254732"
+]
+},
+{
+"id": "a1296350485",
+"apple": 1296350485,
+"name": "Darknet Diaries",
+"by": "Jack Rhysider",
+"kind": "Security",
+"ini": "DD",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/3a/80/a7/3a80a7db-5620-f77b-9935-016e61cc2fbc/mza_9399859904175514567.jpg/400x400bb.jpg",
+"homepage": "https://darknetdiaries.com/",
+"feed": "https://podcast.darknetdiaries.com",
+"tag": {
+"etag": "\"3b745217c581a6e09d855daca79807d4\"",
+"last-modified": "Thu, 17 Dec 2026 01:33:49 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"0de2f44787",
+"050d7ceaeb",
+"06341076b2"
+]
+},
+{
+"id": "a79016499",
+"apple": 79016499,
+"name": "Security Now",
+"by": "TWiT",
+"kind": "Security",
+"ini": "SN",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/a1/be/2b/a1be2b5b-416d-eb8b-f008-dbf8f4dad378/mza_13520720204623959175.jpg/400x400bb.jpg",
+"homepage": "https://twit.tv/shows/security-now",
+"feed": "https://rss.pdrl.fm/f84ea4/feeds.twit.tv/sn.xml",
+"tag": {
+"etag": "\"6b30c5b6-36583\"",
+"last-modified": "Sun, 27 Dec 2026 08:00:54 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"9adcbe558e",
+"cc69759fb4",
+"5bfc68a10e"
+]
+},
+{
+"id": "a1195001633",
+"apple": 1195001633,
+"name": "Smashing Security",
+"by": "Graham Cluley",
+"kind": "Security",
+"ini": "SS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c5/d7/a8/c5d7a894-f886-7dee-8814-18204dabad46/mza_16440597878419294581.jpeg/400x400bb.jpg",
+"homepage": "https://www.smashingsecurity.com",
+"feed": "https://feeds.redcircle.com/c478d684-038f-4b13-8507-bc32af486a2c",
+"ok": "2026-12-28",
+"tested": [
+"77261ded41",
+"13ddcf6ebc",
+"3027f19e84"
+]
+},
+{
+"id": "a1071831261",
+"apple": 1071831261,
+"name": "CyberWire Daily",
+"by": "N2K Networks",
+"kind": "Security",
+"ini": "CD",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1d/66/6e/1d666ea1-3a60-2f08-5f33-289a9fd2c615/mza_12772964251805831040.jpeg/400x400bb.jpg",
+"homepage": "https://thecyberwire.com/podcasts/daily-podcast",
+"feed": "https://rss.pdrl.fm/85df76/feeds.megaphone.fm/cyberwire-daily-podcast",
+"tag": {
+"last-modified": "Sun, 27 Dec 2026 06:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"038e4a89a6",
+"c3d8ca1d41",
+"1a2e4c01bd"
+]
+},
+{
+"id": "a304863991",
+"apple": 304863991,
+"name": "SANS Stormcast",
+"by": "Jesse La Grew",
+"kind": "Security",
+"ini": "SS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d4/9c/81/d49c8165-a577-c73c-2bd9-4639ae957f61/mza_487580744484205315.jpg/400x400bb.jpg",
+"homepage": "https://isc.sans.edu/podcast.html#stormcast",
+"feed": "https://www.dshield.org/dailypodcast.xml",
+"tag": {
+"etag": "\"5b4bc5-663436edc258e\"",
+"last-modified": "Wed, 23 Dec 2026 01:58:54 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"4c8d07280f",
+"e334d64aed",
+"630d249951"
+]
+},
+{
+"id": "a1225077306",
+"apple": 1225077306,
+"name": "Click Here",
+"by": "Recorded Future News",
+"kind": "Security",
+"ini": "CH",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d3/bc/89/d3bc89f7-caa1-7a3a-a5c5-95a7f55879c7/mza_1452941213107848601.png/400x400bb.jpg",
+"homepage": "http://www.recordedfuture.com/podcast",
+"feed": "https://publicfeeds.net/f/8376/clickhere",
+"tag": {
+"etag": "\"6c7123e104c3c8293b131e0a28a0419c\"",
+"last-modified": "Fri, 25 Dec 2026 08:01:22 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"67394ea9ae",
+"d82592a597",
+"3002f98635"
+]
+},
+{
+"id": "a1363182054",
+"apple": 1363182054,
+"name": "Cybersecurity Today",
+"by": "David Shipley",
+"kind": "Security",
+"ini": "CT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d6/ad/2b/d6ad2bdf-d739-c810-41c6-9512c93eb8d4/mza_3638339808842230987.jpg/400x400bb.jpg",
+"homepage": "https://www.technewsday.ca",
+"feed": "https://cybersecuritytoday.libsyn.com/rss",
+"tag": {
+"etag": "\"aed954bb3b71cadcc04ad8f016581057\"",
+"last-modified": "Sun, 27 Dec 2026 20:05:19 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"a40bb28905",
+"b380715c0c",
+"c8821fc12a"
+]
+},
+{
+"id": "a1527478719",
+"apple": 1527478719,
+"name": "Cybersecurity Headlines",
+"by": "CISO Series",
+"kind": "Security",
+"ini": "CH",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/51/59/18/515918e0-6e89-bc97-de9c-46949332e64b/mza_16136370076935043765.jpg/400x400bb.jpg",
+"homepage": "http://cisoseries.com/",
+"feed": "https://rss.libsyn.com/shows/289580/destinations/2260670.xml",
+"tag": {
+"etag": "\"a11847c91519ddf74a7aa857d10a10d1\"",
+"last-modified": "Sun, 27 Dec 2026 16:19:17 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"870d14fab4",
+"c972231af9",
+"5328d2aa3f"
+]
+},
+{
+"id": "a1049420219",
+"apple": 1049420219,
+"name": "Hacked",
+"by": "Hacked",
+"kind": "Security",
+"ini": "HA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/56/95/a9/5695a926-d458-6989-66ff-771b0a97709a/mza_9421401877585416019.jpeg/400x400bb.jpg",
+"homepage": "https://www.hackedpodcast.com",
+"feed": "https://feeds.megaphone.fm/hackedpodcast",
+"tag": {
+"last-modified": "Fri, 18 Dec 2026 22:10:18 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"487a861c6f",
+"ad36bbd8a2",
+"97cd48d136"
+]
+},
+{
+"id": "a1649541362",
+"apple": 1649541362,
+"name": "Hacker And The Fed",
+"by": "Chris Tarbell & Hector Monsegur",
+"kind": "Security",
+"ini": "HF",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/82/9f/a7/829fa74f-a3f4-b827-611a-be7fb14c7ae1/mza_9342334153968033385.jpg/400x400bb.jpg",
+"feed": "https://feeds.megaphone.fm/CON9079456418",
+"tag": {
+"last-modified": "Thu, 24 Dec 2026 10:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"7af10fe9c9",
+"61481b23dc",
+"7f49e0f614"
+]
+},
+{
+"id": "a1500049667",
+"apple": 1500049667,
+"name": "Lock and Code",
+"by": "Malwarebytes",
+"kind": "Security",
+"ini": "LC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/66/9e/2b669ea5-e0fd-50ec-9aca-ced2ac569d15/mza_7543129577431843981.png/400x400bb.jpg",
+"homepage": "https://www.malwarebytes.com/blog/category/podcast",
+"feed": "https://feeds.captivate.fm/lock-and-code/",
+"tag": {
+"etag": "\"14598a-663a153e610ad\"",
+"last-modified": "Sun, 27 Dec 2026 18:00:08 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"4799ddc454",
+"0d3935830a",
+"97dde492dc"
+]
+},
+{
+"id": "a91472687",
+"apple": 91472687,
+"name": "Security Weekly Podcast Network",
+"by": "Security Weekly Productions",
+"kind": "Security",
+"ini": "SW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/21/24/da/2124da32-e388-a00b-a290-61e23f999468/mza_8994141881401579387.png/400x400bb.jpg",
+"homepage": "http://securityweekly.com/",
+"feed": "https://sites.libsyn.com/18678/rss",
+"tag": {
+"last-modified": "Fri, 25 Dec 2026 22:06:49 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"a56828b3b1",
+"c62e183152",
+"5e22a58d55"
+]
+},
+{
+"id": "a1099711235",
+"apple": 1099711235,
+"name": "Unsupervised Learning",
+"by": "Daniel Miessler",
+"kind": "Security",
+"ini": "UL",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/15/2c/ed/152ced8d-428c-bdcf-a854-03724d2ac71d/mza_11867746614911997581.jpg/400x400bb.jpg",
+"homepage": "https://danielmiessler.com/podcast/",
+"feed": "https://www.omnycontent.com/d/playlist/070af456-729b-4a0f-9c09-a6c100397b59/3b159371-276d-429e-ae86-a6c1003b01c4/7b61d4e1-bd3d-4d3f-97c2-a6c1003b01c9/podcast.rss",
+"tag": {
+"etag": "W/\"59ceca207b064f2777d41f68b607e9382a6cc3e4\""
+},
+"ok": "2026-12-28",
+"tested": [
+"92bd2586c7",
+"f6fa9b3270",
+"d21ddc09d0"
+]
+},
+{
+"id": "a341623264",
+"apple": 341623264,
+"name": "The Changelog",
+"by": "Changelog Media",
+"kind": "Coding",
+"ini": "CH",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/b5/b1/43/b5b14333-7cbe-123d-c444-0204e5d08102/mza_311421542997449775.png/400x400bb.jpg",
+"homepage": "https://changelog.com/podcast",
+"feed": "https://changelog.com/podcast/feed",
+"tag": {
+"etag": "W/\"b1243a8858b82c37b96c570142896c98\"",
+"last-modified": "Fri, 18 Dec 2026 20:03:27 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"351985e1ca",
+"ddfe8c838b",
+"6e7068b0d5"
+]
+},
+{
+"id": "a1253186678",
+"apple": 1253186678,
+"name": "Syntax",
+"by": "Wes Bos, Scott Tolinski & CJ Reynolds",
+"kind": "Coding",
+"ini": "SY",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/14/0a/50/140a50d8-f974-6542-e6d5-8362701cde23/mza_16091458091864441720.jpeg/400x400bb.jpg",
+"homepage": "https://syntax.fm",
+"feed": "https://feeds.megaphone.fm/FSI1483080183",
+"tag": {
+"last-modified": "Wed, 23 Dec 2026 12:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"a8342405ad",
+"03ee35055d",
+"bd03b2835a"
+]
+},
+{
+"id": "a1019576853",
+"apple": 1019576853,
+"name": "Software Engineering Daily",
+"by": "Software Engineering Daily",
+"kind": "Coding",
+"ini": "SE",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/36/a1/dd/36a1dd7e-52ed-78f7-e13f-4261a65cfc58/mza_12039623462681143710.png/400x400bb.jpg",
+"homepage": "https://softwareengineeringdaily.com/",
+"feed": "https://softwareengineeringdaily.com/feed/podcast/",
+"tag": {
+"etag": "W/\"b3e13b869176861772357719abcfd11f\"",
+"last-modified": "Sun, 27 Dec 2026 14:42:36 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"74e4e9f60b",
+"6a2f83f5ad",
+"1e834133aa"
+]
+},
+{
+"id": "a120906714",
+"apple": 120906714,
+"name": "Software Engineering Radio",
+"by": "team@se-radio.net (SE-Radio Team)",
+"kind": "Coding",
+"ini": "SE",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/cf/da/b9/cfdab986-4a2c-61c4-42a5-ec511eea0b1a/mza_8712856294784819153.png/400x400bb.jpg",
+"homepage": "https://www.se-radio.net",
+"feed": "https://rss.libsyn.com/shows/21070/destinations/23379.xml",
+"tag": {
+"etag": "\"d60f2c41e35cbfe3f18c8e2e7b73f68f\"",
+"last-modified": "Wed, 16 Dec 2026 23:36:37 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"21305b05e2",
+"f2e28474b7",
+"54db14e8d8"
+]
+},
+{
+"id": "a979020229",
+"apple": 979020229,
+"name": "Talk Python To Me",
+"by": "Michael Kennedy",
+"kind": "Coding",
+"ini": "TP",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7f/ee/d3/7feed322-e0d8-0868-a6f2-afcd25832018/mza_14034932616368773461.jpg/400x400bb.jpg",
+"homepage": "https://talkpython.fm/",
+"feed": "https://talkpython.fm/episodes/rss",
+"tag": {
+"etag": "W/\"80d57aa864a8084c870b49c751b147b7\""
+},
+"ok": "2026-12-28",
+"tested": [
+"e6f28fc5de",
+"6050ebd414",
+"02d764de68"
+]
+},
+{
+"id": "a1173690032",
+"apple": 1173690032,
+"name": "Python Bytes",
+"by": "Michael Kennedy and Calvin Hendryx-Parker",
+"kind": "Coding",
+"ini": "PB",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/30/f9/a7/30f9a7ca-3868-720d-0de8-c2fdeead9ae5/mza_3229621282139207112.jpg/400x400bb.jpg",
+"homepage": "https://pythonbytes.fm/",
+"feed": "https://pythonbytes.fm/episodes/rss",
+"ok": "2026-12-28",
+"tested": [
+"777b934c7c",
+"109bcd1cf1",
+"4611f2043f"
+]
+},
+{
+"id": "a1501905538",
+"apple": 1501905538,
+"name": "The Real Python Podcast",
+"by": "Real Python",
+"kind": "Coding",
+"ini": "RP",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/3b/e2/6e/3be26e50-eb10-aee7-fd82-63d351127c77/mza_3921033404436162939.png/400x400bb.jpg",
+"homepage": "https://realpython.com/podcasts/rpp/",
+"feed": "https://realpython.com/podcasts/rpp/feed",
+"tag": {
+"last-modified": "Mon, 28 Dec 2026 05:45:27 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"4edbe83a08",
+"fef0d95295",
+"54e2a6070c"
+]
+},
+{
+"id": "a1483510527",
+"apple": 1483510527,
+"name": "The Stack Overflow Podcast",
+"by": "The Stack Overflow Podcast",
+"kind": "Coding",
+"ini": "SO",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/55/78/76/55787604-0089-bc34-46b4-f742279678be/mza_13765887344024280673.jpeg/400x400bb.jpg",
+"homepage": "https://art19.com/shows/the-stack-overflow-podcast",
+"feed": "https://rss.art19.com/the-stack-overflow-podcast",
+"tag": {
+"last-modified": "Fri, 25 Dec 2026 05:00:01 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"99731c7020",
+"bf8097746e",
+"e9585f5aa8"
+]
+},
+{
+"id": "a130068596",
+"apple": 130068596,
+"name": ".NET Rocks!",
+"by": "Carl Franklin and Richard Campbell",
+"kind": "Coding",
+"ini": "NR",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/54/24/3c/54243ce3-9852-4103-9107-7702c6aaa92a/mza_15490608823975013175.jpg/400x400bb.jpg",
+"homepage": "https://www.spreaker.com/show/net-rocks_1",
+"feed": "http://feeds.feedburner.com/netRocksFullMp3Downloads",
+"tag": {
+"last-modified": "Mon, 28 Dec 2026 05:26:35 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"ad1435571a",
+"28e16f9749",
+"048b75d3ec"
+]
+},
+{
+"id": "a687598126",
+"apple": 687598126,
+"name": "LINUX Unplugged",
+"by": "Jupiter Broadcasting",
+"kind": "Coding",
+"ini": "LU",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/ee/92/e7/ee92e7ec-41bf-e302-0fb0-4550fd5c7ae2/mza_1280668358667393986.jpg/400x400bb.jpg",
+"homepage": "https://linuxunplugged.com",
+"feed": "https://feeds.jupiterbroadcasting.com/lup",
+"tag": {
+"etag": "\"d612fcf805f41fa7dc88eff520270513\"",
+"last-modified": "Sun, 27 Dec 2026 10:58:01 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"565c3a2506",
+"ae36d08b56",
+"ba2668f3b5"
+]
+},
+{
+"id": "a1625932222",
+"apple": 1625932222,
+"name": "Oxide and Friends",
+"by": "Oxide Computer Company",
+"kind": "Coding",
+"ini": "OF",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/4c/53/20/4c53201c-e7c7-bb4a-ea2b-9670640b73cf/mza_7061185541732410222.jpg/400x400bb.jpg",
+"homepage": "http://oxide.computer",
+"feed": "https://feeds.transistor.fm/oxide-and-friends",
+"tag": {
+"etag": "W/\"292097dbf2ed2a0d1a24098347125e3a\"",
+"last-modified": "Wed, 23 Dec 2026 15:01:28 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"9d902227db",
+"24c813791b",
+"0562a59589"
+]
+},
+{
+"id": "a1528917129",
+"apple": 1528917129,
+"name": "Signals and Threads",
+"by": "Jane Street",
+"kind": "Coding",
+"ini": "ST",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/b8/fe/29/b8fe29d0-e6fa-165c-e005-10c199af2587/mza_15015618166344408110.jpg/400x400bb.jpg",
+"homepage": "https://signals-threads.simplecast.com",
+"feed": "https://feeds.simplecast.com/L9810DOa",
+"tag": {
+"etag": "\"25351e0e34807aca3bd667b0c61813d2\"",
+"last-modified": "Fri, 13 Nov 2026 19:34:11 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"f7d60cf7d6",
+"ec3b2126d9",
+"f7b6e4834c"
+]
+},
+{
+"id": "a1091341048",
+"apple": 1091341048,
+"name": "Soft Skills Engineering",
+"by": "Jamison Dance and Dave Smith",
+"kind": "Coding",
+"ini": "SS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/0b/f3/56/0bf356ed-1a9e-570f-b7c2-c2f8519759f3/mza_16637652720340476334.png/400x400bb.jpg",
+"homepage": "https://softskills.audio/",
+"feed": "https://softskills.audio/feed.xml",
+"tag": {
+"etag": "W/\"6b2926fd-295eb4\"",
+"last-modified": "Mon, 21 Dec 2026 13:17:49 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"43927a4eb3",
+"270ea6b542",
+"7c49d6c1f0"
+]
+},
+{
+"id": "a1447083316",
+"apple": 1447083316,
+"name": "The Cloud Pod",
+"by": "Justin Brodley, Jonathan Baker, Ryan Lucas and Matt Kohn | Cloud Computing & AI News",
+"kind": "Coding",
+"ini": "CP",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8e/f9/85/8ef98584-a1b3-5b09-4fb0-ce73dd5b39e5/mza_18160420701835799060.png/400x400bb.jpg",
+"homepage": "https://www.thecloudpod.net/series/tcp-show/",
+"feed": "https://www.thecloudpod.net/feed/podcast/the-cloud-pod/",
+"tag": {
+"etag": "\"5f3dfccdc510a790070dc0ea04a4e752\"",
+"last-modified": "Fri, 18 Dec 2026 21:02:03 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"2ce1b51a81",
+"d24190fc35",
+"284c73fe6d"
+]
+},
+{
+"id": "a1777363835",
+"apple": 1777363835,
+"name": "The Peterman Pod",
+"by": "Ryan Peterman",
+"kind": "Coding",
+"ini": "PP",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/39/59/5a/39595a76-5de4-be44-1e59-290885144b80/mza_15577888025774747923.jpg/400x400bb.jpg",
+"homepage": "https://creators.spotify.com/pod/show/peterman-pod",
+"feed": "https://anchor.fm/s/106346b90/podcast/rss",
+"tag": {
+"etag": "W/\"dcd0d-IzH5h/3U2oB+N9kcG0F91WCBrN8\""
+},
+"ok": "2026-12-28",
+"tested": [
+"c2301c3339",
+"0bc2170d82",
+"1251632e4d"
+]
+},
+{
+"id": "a1602572955",
+"apple": 1602572955,
+"name": "Software Unscripted",
+"by": "Richard Feldman",
+"kind": "Coding",
+"ini": "SU",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/95/3c/0a/953c0a41-0740-16ef-a95a-7790c936d06a/mza_7310709930937832253.jpg/400x400bb.jpg",
+"homepage": "https://feeds.acast.com/public/shows/software-unscripted",
+"feed": "https://feeds.acast.com/public/shows/664fde3eda02bb0012bad909",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTgyNTk5MTQ3NzU=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"d82868ec48",
+"d355f8d1c3",
+"5fae89c416"
+]
+},
+{
+"id": "a1752181924",
+"apple": 1752181924,
+"name": "Cloud Computing Insider",
+"by": "David Linthicum",
+"kind": "Coding",
+"ini": "CC",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ab/44/1a/ab441ae2-88f2-f491-509c-0b3fd615ffb3/mza_4932373276807015036.jpg/400x400bb.jpg",
+"homepage": "https://sites.libsyn.com/534447",
+"feed": "https://rss.libsyn.com/shows/534447/destinations/4598462.xml",
+"tag": {
+"etag": "\"398cfa68d21f06976f72c78afefd54a5\"",
+"last-modified": "Tue, 22 Dec 2026 13:27:46 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"2cff04369f",
+"ecf6a73635",
+"dffa4db53d"
+]
+},
+{
+"id": "a1509561572",
+"apple": 1509561572,
+"name": "2.5 Admins",
+"by": "The Late Night Linux Family",
+"kind": "Coding",
+"ini": "25",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/07/f1/65/07f16591-9ec1-a9d3-f170-2a186a969f80/mza_11752484326417983040.jpg/400x400bb.jpg",
+"homepage": "https://2.5admins.com",
+"feed": "https://2.5admins.com/feed/podcast",
+"tag": {
+"etag": "\"9e93f21ba1ce3819657a46b4a06bad20\"",
+"last-modified": "Thu, 24 Dec 2026 17:52:43 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"d9ae73ee45",
+"eaae8eaeda",
+"dde6a57cfd"
+]
+},
+{
+"id": "a135067274",
+"apple": 135067274,
+"name": "Global News Podcast",
+"by": "BBC World Service",
+"kind": "World affairs",
+"ini": "GN",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f1/4f/d1/f14fd1cf-7b5c-0bb7-683d-325c83bb089e/mza_17540730169954302156.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/p02nq0gn",
+"feed": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss",
+"tag": {
+"etag": "\"40153a56842d5994a4b03d7cd1c90c49\"",
+"last-modified": "Mon, 28 Dec 2026 05:36:31 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"03feb6615b",
+"8ff2bfc1c7",
+"3cd41c763e"
+]
+},
+{
+"id": "a356157099",
+"apple": 356157099,
+"name": "Newshour",
+"by": "BBC World Service",
+"kind": "World affairs",
+"ini": "NE",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/60/6d/79/606d7992-2e59-3374-579f-83d3010f25bd/mza_15128963149149619329.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/p002vsnk",
+"feed": "https://podcasts.files.bbci.co.uk/p002vsnk.rss",
+"tag": {
+"etag": "\"a854e5606b8a258b4d34d12ddbf05c4e\"",
+"last-modified": "Sun, 27 Dec 2026 22:23:54 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"0fb08c45c4",
+"84441139cc",
+"6b3a1263a4"
+]
+},
+{
+"id": "a1715473158",
+"apple": 1715473158,
+"name": "The Global Story",
+"by": "BBC World Service",
+"kind": "World affairs",
+"ini": "GS",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/04/79/45/047945a2-bc30-0f9f-a4c2-9d27b1761fd2/mza_3986113186933533816.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/w13xtvsd",
+"feed": "https://podcasts.files.bbci.co.uk/w13xtvsd.rss",
+"tag": {
+"etag": "\"f8557aa6585aaa0f44c6764db6bdccda\"",
+"last-modified": "Fri, 25 Dec 2026 10:00:07 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"ee40046f55",
+"4eb5c45ce7",
+"0e0805808e"
+]
+},
+{
+"id": "a278196007",
+"apple": 278196007,
+"name": "The World",
+"by": "PRX",
+"kind": "World affairs",
+"ini": "WO",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/46/9a/e6/469ae607-80b8-163d-9173-1b9a4263d496/mza_4950847779691596668.png/400x400bb.jpg",
+"homepage": "https://theworld.org/programs/the-world",
+"feed": "https://latest-edition.feed.theworld.org/",
+"tag": {
+"etag": "\"970fea90781658fc5665e913f5b4e11d\"",
+"last-modified": "Fri, 25 Dec 2026 21:01:39 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"ca3457680c",
+"37e50a0d3e",
+"d92b396788"
+]
+},
+{
+"id": "a1665219519",
+"apple": 1665219519,
+"name": "Reuters World News",
+"by": "Reuters",
+"kind": "World affairs",
+"ini": "RW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/37/79/ed/3779ed28-900c-fe28-3fd4-177873c3bba4/mza_6421898793909046859.jpg/400x400bb.jpg",
+"homepage": "https://www.reuters.com/podcasts/",
+"feed": "https://feeds.megaphone.fm/reutersworldnews",
+"tag": {
+"last-modified": "Sun, 27 Dec 2026 16:22:27 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"3fe87dc4a2",
+"f66e084c20",
+"09266633c9"
+]
+},
+{
+"id": "a151230264",
+"apple": 151230264,
+"name": "Economist Podcasts",
+"by": "The Economist",
+"kind": "World affairs",
+"ini": "EP",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/37/6e/6f/376e6f90-6694-48d4-32cf-cda596a2e95d/mza_17201510968398707530.png/400x400bb.jpg",
+"homepage": "http://www.economist.com/podcasts",
+"feed": "https://access.acast.com/rss/ec380acc-fe13-46a0-991f-a1e508d126f8",
+"tag": {
+"etag": "\"ZGpFdU1pNHdPakUzT1RneU56VTJNemswTkRJPTo6c2F4ZXNz\""
+},
+"ok": "2026-12-28",
+"tested": [
+"284bd34a50",
+"25184b9b77",
+"9e68fe07de"
+]
+},
+{
+"id": "a1584397047",
+"apple": 1584397047,
+"name": "Ones and Tooze",
+"by": "Foreign Policy",
+"kind": "World affairs",
+"ini": "OT",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4c/f4/f9/4cf4f9c9-0b54-76a9-110b-3f917077d8cd/mza_14899266276960930053.jpeg/400x400bb.jpg",
+"homepage": "https://foreignpolicy.com/podcasts/ones-and-tooze/",
+"feed": "https://feeds.megaphone.fm/FGP6717686883",
+"tag": {
+"last-modified": "Thu, 24 Dec 2026 11:00:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"8383ebc1e8",
+"f73ec830f1",
+"2d912a27a8"
+]
+},
+{
+"id": "a593535863",
+"apple": 593535863,
+"name": "Global Dispatches",
+"by": "Global Dispatches",
+"kind": "World affairs",
+"ini": "GD",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/7f/ac/b6/7facb67d-7385-5aa7-94f2-6e9da931ad1b/mza_17215320525054465166.jpg/400x400bb.jpg",
+"homepage": "https://www.globaldispatches.org/",
+"feed": "https://rss.libsyn.com/shows/41455/destinations/125334.xml",
+"tag": {
+"etag": "\"0862107c6fa5ed3a4e077e404a5bb26e\"",
+"last-modified": "Mon, 28 Dec 2026 03:28:23 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"d9d269ea45",
+"2b5f97dfb0",
+"29479cc3db"
+]
+},
+{
+"id": "a852773346",
+"apple": 852773346,
+"name": "Asia Geopolitics",
+"by": "The Diplomat",
+"kind": "World affairs",
+"ini": "AG",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/0b/34/5b/0b345b9e-8ac8-58fb-2c1f-6b8c971ff20e/mza_5638776425413734615.jpg/400x400bb.jpg",
+"homepage": "https://thediplomat.com/category/asia-geopolitics",
+"feed": "https://anchor.fm/s/10bd6f2ac/podcast/rss",
+"tag": {
+"etag": "W/\"4d3b6-1VfVuiANKPHlwOfZVirQSt38v2Q\""
+},
+"ok": "2026-12-28",
+"tested": [
+"07a7417d7f",
+"3ea4559dc4",
+"644bebbb03"
+]
+},
+{
+"id": "a1192847456",
+"apple": 1192847456,
+"name": "Talking Geopolitics",
+"by": "Geopolitical Futures - Geopolitics from George Friedman and his team at GPF",
+"kind": "World affairs",
+"ini": "TG",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/65/cd/73/65cd736e-cd20-6451-a3c3-b60c48c65ce1/mza_8925813325169895103.png/400x400bb.jpg",
+"homepage": "https://geopoliticalfutures.com/podcast",
+"feed": "https://rss.libsyn.com/shows/106657/destinations/576122.xml",
+"tag": {
+"etag": "\"13352d259d02d813fedb0b2d56512658\"",
+"last-modified": "Thu, 17 Dec 2026 17:00:38 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"3a47bd597e",
+"b891ebcaed",
+"1c0f22aec8"
+]
+},
+{
+"id": "a263570559",
+"apple": 263570559,
+"name": "Focus on Africa",
+"by": "BBC World Service",
+"kind": "World affairs",
+"ini": "FO",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/76/8e/63/768e6315-efaf-59d2-8be0-5d743347b013/mza_6780276621127398191.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/p00gbjvb",
+"feed": "https://podcasts.files.bbci.co.uk/p00gbjvb.rss",
+"tag": {
+"etag": "\"8d8ee4dfe9156367caab1d04c6d93807\"",
+"last-modified": "Sat, 26 Dec 2026 14:48:55 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"f0de17f2b0",
+"5703ba91e7",
+"e15f25bded"
+]
+},
+{
+"id": "a73802620",
+"apple": 73802620,
+"name": "The Documentary Podcast",
+"by": "BBC World Service",
+"kind": "World affairs",
+"ini": "DO",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e7/8b/5f/e78b5fcb-579d-82d0-dd2f-9d145e1c2f2f/mza_779123451913038707.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/p02nq0lx",
+"feed": "https://podcasts.files.bbci.co.uk/p02nq0lx.rss",
+"tag": {
+"etag": "\"2dbd18f76e9fa7240a4bbd62f2294343\"",
+"last-modified": "Mon, 28 Dec 2026 01:30:33 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"64f0e44e60",
+"2d7109e30b",
+"f50e7e0ead"
+]
+},
+{
+"id": "a1746352576",
+"apple": 1746352576,
+"name": "The Economics Show with Soumaya Keynes",
+"by": "Financial Times",
+"kind": "World affairs",
+"ini": "ES",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/4c/90/62/4c9062e0-4914-7fc2-c12a-ce7e4107dff0/mza_3187692489049767548.jpeg/400x400bb.jpg",
+"homepage": "https://shows.acast.com/the-economics-show-with-soumaya-keynes",
+"feed": "https://feeds.acast.com/public/shows/664394a442f6710013618119",
+"tag": {
+"etag": "\"djEuMi4wOjE3OTgyNjQ0MTQ2NjA=\""
+},
+"ok": "2026-12-28",
+"tested": [
+"42355fa52b",
+"2429eca2e0",
+"6ca6289da6"
+]
+},
+{
+"id": "a484409506",
+"apple": 484409506,
+"name": "The China in Africa Podcast",
+"by": "The China-Global South Project",
+"kind": "World affairs",
+"ini": "CI",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/09/45/d3/0945d330-eb42-995a-14ce-56224d82fe5c/mza_15241109597838849426.png/400x400bb.jpg",
+"homepage": "https://sites.libsyn.com/500353",
+"feed": "https://feeds.libsyn.com/500353/rss",
+"tag": {
+"etag": "\"760a1fb23bac8c7462fe96bb305f3e5b\"",
+"last-modified": "Fri, 18 Dec 2026 13:03:11 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"8c1e302d8a",
+"d29386cfcc",
+"cbf27c96a3"
+]
+},
+{
+"id": "a1643612360",
+"apple": 1643612360,
+"name": "The China-Global South Podcast",
+"by": "The China-Global South Project",
+"kind": "World affairs",
+"ini": "CG",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/af/48/a2/af48a293-96ba-1154-0523-7727cd5b27b0/mza_13981984095786224489.png/400x400bb.jpg",
+"homepage": "https://sites.libsyn.com/500733",
+"feed": "https://rss.libsyn.com/shows/500733/destinations/4287628.xml",
+"tag": {
+"etag": "\"ca2303839a32220af92f8499a1f991a4\"",
+"last-modified": "Fri, 18 Dec 2026 13:21:00 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"dcde393070",
+"c9156b099c",
+"9cf69b4da3"
+]
+},
+{
+"id": "a1173544870",
+"apple": 1173544870,
+"name": "Trending Globally: Politics and Policy",
+"by": "The Watson School",
+"kind": "World affairs",
+"ini": "TG",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ff/3f/d2/ff3fd209-e5d0-eb9f-d483-c17123642ef5/mza_15436130622462693047.png/400x400bb.jpg",
+"homepage": "https://trending-globally.captivate.fm",
+"feed": "https://feeds.captivate.fm/trending-globally/",
+"tag": {
+"etag": "\"defaf-6639211f49f89\"",
+"last-modified": "Sat, 26 Dec 2026 23:47:57 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"99c929190b",
+"2b671b5c40",
+"ef2b81dc7b"
+]
+},
+{
+"id": "a152016440",
+"apple": 152016440,
+"name": "WSJ What’s News",
+"by": "The Wall Street Journal",
+"kind": "World affairs",
+"ini": "WW",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1d/24/b0/1d24b0c2-4412-a301-bc4f-71bb99a8b0de/mza_17463252986028945340.jpg/400x400bb.jpg",
+"homepage": "https://www.wsj.com/podcasts/whats-news",
+"feed": "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20wall%20street%20journal%20whats%20news/feed",
+"tag": {
+"etag": "W/\"32c887-nZ/K3Yq1oKLZq+BC/PnAkG2OVYw\""
+},
+"ok": "2026-12-28",
+"tested": [
+"0f8208ecdb",
+"c7e5a2c93d",
+"d59cb43c3d"
+]
+},
+{
+"id": "a1200361736",
+"apple": 1200361736,
+"name": "The Daily",
+"by": "The New York Times",
+"kind": "World affairs",
+"ini": "DA",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ab/64/66/ab6466a9-9a7d-e20e-7a3d-bc5be37d29ce/mza_15084852813176276273.jpg/400x400bb.jpg",
+"homepage": "https://www.nytimes.com/the-daily",
+"feed": "https://feeds.simplecast.com/Sl5CSM3S",
+"tag": {
+"etag": "\"c0985784a16cae870c0c57f26c25e9a3\"",
+"last-modified": "Sun, 27 Dec 2026 11:00:19 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"4767771f59",
+"f95e0a4d61",
+"7f0c409192"
+]
+},
+{
+"id": "a1469394914",
+"apple": 1469394914,
+"name": "The Journal.",
+"by": "The Wall Street Journal & Spotify Studios",
+"kind": "World affairs",
+"ini": "JO",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/91/0e/ca/910eca32-75a3-48b6-9be7-f45799ef5f2f/mza_9869666721903280546.jpg/400x400bb.jpg",
+"homepage": "https://www.wsj.com/podcasts/the-journal",
+"feed": "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20journal/feed",
+"tag": {
+"etag": "W/\"4fdd30-Lr+w0metmHafVtEeT0KI9Io8Qak\""
+},
+"ok": "2026-12-28",
+"tested": [
+"c7e2651cce",
+"a396e1e10a",
+"1e1b313fe6"
+]
+},
+{
+"id": "a634849197",
+"apple": 634849197,
+"name": "The History Hour",
+"by": "BBC World Service",
+"kind": "World affairs",
+"ini": "HH",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e7/a1/a0/e7a1a033-8d25-b13e-932f-51d601d7020b/mza_11329919168108699974.jpg/400x400bb.jpg",
+"homepage": "http://www.bbc.co.uk/programmes/p016tmg1",
+"feed": "https://podcasts.files.bbci.co.uk/p016tmg1.rss",
+"tag": {
+"etag": "\"61963f69dcc7956a6118bab75984af63\"",
+"last-modified": "Sat, 26 Dec 2026 07:00:05 GMT"
+},
+"ok": "2026-12-28",
+"tested": [
+"7385bc0c8a",
+"efd75657a2",
+"22824e663c"
+]
 }
 ]
 }
