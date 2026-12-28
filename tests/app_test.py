@@ -123,6 +123,8 @@ async def named_lists(b):
     pg = await open_app(ctx)
     check("lists row hidden outside Favs", not await pg.is_visible("#favLists"))
     await nav(pg, "favs")
+    await nav(pg, "explore"); await pg.click('#chips .chip:has-text("All countries")'); await pg.wait_for_timeout(250); check("All countries opens the filters on that list", await pg.is_visible("#fpanel") and await pg.evaluate("document.activeElement.id") == "cc" and await pg.get_attribute("#kFilt", "aria-expanded") == "true"); await pg.keyboard.press("Escape")
+    await pg.click('#chips .chip:has-text("All genres")'); check("All genres too", await pg.evaluate("document.activeElement.id") == "tag"); await pg.keyboard.press("Escape"); await pg.click("#kFilt"); check("the filter key closes them", not await pg.is_visible("#fpanel")); await nav(pg, "favs")
     check("Favs shows My favorites + Tech & AI (bad entries dropped)", await chips(pg, "#flists") == ["*My favorites", "Tech & AI (4)"], await chips(pg, "#flists"))
     check("no kinds row for My favorites", not await pg.is_visible("#fcats"))
     await pg.click('#flists .chip:has-text("Tech")'); await pg.wait_for_timeout(250)

@@ -125,12 +125,13 @@ HOOK = "window.__csp=[];document.addEventListener('securitypolicyviolation',e=>_
 
 SIZES = eval(os.environ.get("SIZES", "()"))
 LOOKS = ("atlas", "warm", "pulse")
-DIR = {"down": False}
+DIR = {"down": False, "calls": []}
 PHONE = dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, service_workers="block")
 DESK = dict(viewport={"width": 1440, "height": 900}, service_workers="block")
 
 
 async def dir3(route):
+    DIR["calls"].append(route.request.url)
     if DIR["down"]: return await route.abort()
     await directory(route)
 
@@ -140,7 +141,7 @@ def send(body):
     return h
 
 
-async def open_new(ctx, look="", topics=TOPICS, pods=PODS, real=False, hash="", isl=True):
+async def open_new(ctx, look="", topics=TOPICS, pods=PODS, real=False, hash="", isl=True, places=True):
     pg = await ctx.new_page(); pg.errs = []; pg.on("pageerror", lambda e: pg.errs.append(str(e)))
     await pg.add_init_script(HOOK); await ctx.route(lambda u: not u.startswith(B), lambda r: r.abort())
     await ctx.route("**/*radio-browser.info/**", dir3); await ctx.route("https://s.test/**", stream); await ctx.route("https://pod.test/**", pod_audio); await ctx.route("https://itunes.apple.com/**", apple)
@@ -148,6 +149,7 @@ async def open_new(ctx, look="", topics=TOPICS, pods=PODS, real=False, hash="", 
     else:
         for name, body in (("topics", topics), ("podcasts", pods)):
             await ctx.route(f"**/data/{name}.json", send(body))
+        if not places: await ctx.route("**/data/places.json", lambda r: r.fulfill(status=404, body=""))
         if not isl: await ctx.route("**/data/islamic.json", lambda r: r.fulfill(status=404, body=""))
     await pg.goto(f"{B}/next/" + (f"?look={look}" if look else "") + hash); await pg.wait_for_timeout(1500)
     return pg
@@ -175,7 +177,7 @@ async def every_look(b):
             await tap(pg, "#bar .big"); check(T + "pause", await pg.evaluate("__au.paused") and await txt(pg, "#bar .st") == "Paused"); await tap(pg, "#bar .big"); check(T + "play again", await state(pg, "live"))
             await tap(pg, "#bar .id"); check(T + "full player opens", await pg.is_visible("#now h2") and pg.url.endswith("#now")); a = await pg.evaluate("document.querySelector('#now .wave').toDataURL()"); await pg.wait_for_timeout(400); check(T + "wave moves", a != await pg.evaluate("document.querySelector('#now .wave').toDataURL()"))
             await pg.go_back(); await pg.wait_for_timeout(300); check(T + "Back closes it, app stays", not await pg.is_visible("#now") and "/next/" in pg.url and await state(pg, "live", 1))
-            links = await pg.evaluate("[...new Set([...document.querySelectorAll('#tabs a,.hic a,.topnav a,#side a[data-r]')].filter(a=>a.offsetParent).map(a=>a.dataset.r))]"); check(T + "every section can be reached", len(set(links)) == 8, links)
+            links = await pg.evaluate("[...new Set([...document.querySelectorAll('#tabs a,.hic a,.topnav a,#side a[data-r]')].filter(a=>a.offsetParent).map(a=>a.dataset.r))]"); check(T + "every section can be reached", set(links) - {"countries"} == {"home", "radio", "podcasts", "islamic", "tech", "favorites", "recent", "settings"}, links)
             for r in ("radio", "podcasts", "islamic", "tech", "favorites", "recent", "settings", "home"):
                 e = pg.locator(f"#tabs a[data-r={r}]:visible,.hic a[data-r={r}]:visible,.topnav a[data-r={r}]:visible,#side a[data-r={r}]:visible").first; await e.click(); await pg.wait_for_timeout(150)
                 if await pg.evaluate("route") != r: check(T + f"opens {r}", False, await pg.evaluate("route"))
@@ -295,6 +297,45 @@ async def library(b):
     ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "pulse", pods=pod_lib()); await pg.evaluate("localStorage.setItem('wr.podFollow','[null,5,{\"id\":\"a1 b\"},{\"id\":\"a502\",\"name\":\"Q\"}]');localStorage.setItem('wr.podOut','{\"a502\":5,\"a777\":{\"t\":1,\"eps\":[null,{}]}}');localStorage.setItem('wr.podFrom','{\"x\":1}')"); await pg.reload(); await pg.wait_for_timeout(1300); await nav(pg, "podcasts"); check("damaged saved data is ignored", len(await names(pg)) == 60 and not pg.errs, pg.errs); await ctx.close()
 
 
+async def browse(b):
+    real = json.load(open(os.path.join(ROOT, "data", "places.json"))); N = len(real["cc"]); flags = {f[:-4].upper() for f in os.listdir(os.path.join(ROOT, "next", "flags"))}
+    check("every country in the list has its flag", N > 200 and not set(real["cc"]) - flags, set(real["cc"]) - flags)
+    cards = lambda pg, sel="#brw": pg.eval_on_selector_all(f"{sel} li b", "e=>e.map(x=>x.textContent)")
+    async def find(pg, q, ms=350): await pg.fill('[data-sb="brw"] input', q); await pg.wait_for_timeout(ms); return await cards(pg)
+    for lk in LOOKS:
+        ctx = await b.new_context(**PHONE); pg = await open_new(ctx, lk); T = lk + ": "; bx = await pg.locator(".tiles.cc .every").bounding_box()
+        check(T + "Home offers all countries, in sight without scrolling sideways", f"All {N}" == await txt(pg, ".tiles.cc .every") and bx["x"] >= 0 and bx["x"] + bx["width"] <= 390 and bx["y"] < 700, (await txt(pg, ".tiles.cc .every"), bx)); await tap(pg, ".tiles.cc .every"); n = await cards(pg)
+        check(T + "every country is there, yours first", len(n) == N + 5 and n[:5] == ["Somalia", "Kenya", "Tanzania", "US", "UK"], (len(n), n[:6])); check(T + "Radio is lit in the menu", await pg.locator('#tabs [aria-current=page]:visible').count() == 1 and await txt(pg, "#tabs [aria-current=page]") in ("Radio", "Live")); await pg.go_back(); await pg.wait_for_timeout(300); check(T + "Back returns Home", await pg.evaluate("route") == "home"); await ctx.close()
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "atlas", hash="#countries"); check("numbers under the flags", f'{real["cc"]["KE"][0]} stations' in await txt(pg, "#brw .ctys"), await txt(pg, "#brw .ctys"))
+    await tap(pg, '.chip[data-v="Africa"]'); n = await cards(pg); check("one part of the world", 50 <= len(n) < 62 and {"Somalia", "Kenya", "Tanzania", "Egypt", "Ethiopia"} <= set(n) and "Yemen" not in n, (len(n), n)); await tap(pg, '.chip[data-v="Middle East"]'); check("Middle East", {"Yemen", "Saudi Arabia", "UAE", "Türkiye"} <= set(await cards(pg)), await cards(pg)); await tap(pg, '.chip[data-a=breg][data-v=""]')
+    for q, want in (("uae", "UAE"), ("dubai", "UAE"), ("ivory", "Côte d’Ivoire"), ("zanzibar", "Tanzania"), ("somaliland", "Somalia"), ("england", "UK"), ("cote d", "Côte d’Ivoire"), ("usa", "US"), ("ethiopia", "Ethiopia")): n = await find(pg, q); check(f"find “{q}”", want in n[:2], n[:4])
+    await find(pg, "blue <i>"); check("nothing by that name: offers the station search", "blue <i>" in await txt(pg, "#brw") and await pg.locator("#brw i:not(.gl)").count() == 0, await txt(pg, "#brw")); await tap(pg, "[data-a=brall]"); await pg.wait_for_timeout(500); check("...and takes the words along", await pg.evaluate("route") == "radio" and await pg.evaluate("F.q") == "blue <i>")
+    # a country's page, and back to the same spot
+    await pg.evaluate("U.brQ='';location.hash='countries'"); await pg.wait_for_timeout(400); k = pg.locator('.cty:has-text("Kenya") .hit').nth(1); await k.scroll_into_view_if_needed(); await pg.wait_for_timeout(200); y = await pg.evaluate("scrollY"); await k.click(); await pg.wait_for_timeout(800); n = await names(pg, "#found .row")
+    check("a flag opens that country's stations", await txt(pg, "#rh h1") == "Kenya" and await pg.evaluate("scrollY") == 0 and n and set(await pg.evaluate("LISTS.found.map(s=>s.countrycode)")) == {"KE"} and "Kenya" in await txt(pg, "#count") and "Kenya" in await pg.title(), (await txt(pg, "#rh h1"), n, await txt(pg, "#count"))); check("stations come first there: no shortcuts in the way", not await pg.is_visible(".v-radio .quick") and (await pg.locator("#found .row").first.bounding_box())["y"] < 560, await pg.locator("#found .row").first.bounding_box())
+    await tap(pg, "[data-a=goback]"); await pg.wait_for_timeout(400); check("Back: the same spot among the flags", await pg.evaluate("route") == "countries" and abs(await pg.evaluate("scrollY") - y) < 40, (y, await pg.evaluate("scrollY")))
+    # choose what is on Home
+    DIR["calls"].clear(); await pg.locator('.pin[data-v="EG"]').first.click(); await pg.wait_for_timeout(500); check("add a country to Home", (await ls(pg, "myCC"))[-1] == "EG" and "Egypt is on your Home" in await txt(pg, "#toast") and await pg.locator('.pin[data-v="EG"]').first.get_attribute("aria-pressed") == "true" and any("countrycode=EG" in u for u in DIR["calls"]), (await ls(pg, "myCC"), await txt(pg, "#toast")))
+    await nav(pg, "home"); check("it is on Home", await pg.eval_on_selector_all(".tiles.cc [data-f]", "e=>e.map(x=>x.dataset.n)") == ["Somalia", "Kenya", "Tanzania", "US", "UK", "Egypt"]); await tap(pg, '.tile[data-n="Egypt"]'); await pg.wait_for_timeout(500); check("shortcut opens it, button says On Home", await txt(pg, "#rh h1") == "Egypt" and await txt(pg, "#rh .fol span") == "On Home" and await pg.is_visible(".v-radio .quick")); await tap(pg, "#rh .fol"); check("take it off from there", "EG" not in await ls(pg, "myCC") and await txt(pg, "#rh .fol span") == "Add to Home" and await pg.locator('.tile[data-n="Egypt"]').count() == 0)
+    await pg.reload(); await pg.wait_for_timeout(1200); await pg.evaluate("location.hash='countries'"); await pg.wait_for_timeout(300)
+    for c in ("ET", "UG", "SA", "IN", "FR", "DE"): await pg.locator(f'.pin[data-v="{c}"]').first.click()
+    await pg.locator('.pin[data-v="IT"]').first.click(); await pg.wait_for_timeout(200); check("room for eleven, then it says so", len(await ls(pg, "myCC")) == 11 and "room for 11" in await txt(pg, "#toast"), await txt(pg, "#toast")); code = await pg.evaluate("packUp()")
+    # languages and genres
+    await tap(pg, '.v-brw a.chip:has-text("Languages")'); n = await cards(pg); t = await txt(pg, "#brw"); check("languages, with their own names", await pg.evaluate("location.hash") == "#languages" and len(n) > 130 and "Soomaali" in t and "العربية" in t and "Kiswahili" in t, len(n)); n = await find(pg, "soom"); check("find by its own name", n == ["Somali"], n); await tap(pg, "#brw .hit"); await pg.wait_for_timeout(500); check("a language opens its stations", await pg.evaluate("F.lang") == "somali" and await txt(pg, "#rh h1") == "Somali", await txt(pg, "#rh h1")); await pg.go_back(); await pg.wait_for_timeout(400); check("Back to languages", await pg.evaluate("route") == "languages")
+    await tap(pg, '.v-brw a.chip:has-text("Genres")'); n = await pg.eval_on_selector_all("#brw .chip", "e=>e.map(x=>x.firstChild.textContent)"); check("genres by family", len(n) > 150 and {"News", "Quran", "Jazz", "Afrobeats", "R&B", "AI"} <= set(n) and len(n) == len(set(n)), (len(n), [x for x in n if n.count(x) > 1])); await pg.fill('[data-sb="brw"] input', "jaz"); await pg.wait_for_timeout(300); await tap(pg, "#brw .chip"); await pg.wait_for_timeout(500); check("a genre opens its stations", await pg.evaluate("F.tag") == "jazz" and "Jazz" in await txt(pg, "#rh h1")); await tap(pg, "[data-a=clearf]"); await pg.wait_for_timeout(400); check("Clear all", await txt(pg, "#rh h1") == "Live radio" and await pg.is_visible(".v-radio .quick"))
+    # the same places in the other search boxes
+    await nav(pg, "home"); await pg.fill("#main .sb input", "keny"); await pg.wait_for_timeout(800); check("typing a country anywhere finds it", "Country" in await txt(pg, ".sug li:first-child") and "Kenya" in await txt(pg, ".sug li:first-child"), await txt(pg, ".sug li:first-child")); await tap(pg, ".sug li:first-child button"); await pg.wait_for_timeout(500); check("...and opens it", await txt(pg, "#rh h1") == "Kenya" and await pg.evaluate("F.q") == ""); await pg.fill(".v-radio .sb input", "tanza"); await pg.wait_for_timeout(1000); await tap(pg, "#hits .plc"); await pg.wait_for_timeout(600); check("the same on Live radio", await txt(pg, "#rh h1") == "Tanzania" and await pg.input_value(".v-radio .sb input") == "", await txt(pg, "#rh h1"))
+    # more on Home
+    await nav(pg, "home"); await pg.evaluate("homeList=Array.from({length:30},(_,i)=>({...homeList[0],stationuuid:'h'+i,name:'H'+i}));render()"); n = len(await names(pg)); await tap(pg, "[data-a=hmore]"); m = len(await names(pg)); await tap(pg, "[data-a=hmore]"); check("Home: more stations on demand", (n, m, len(await names(pg)), await pg.locator("[data-a=hmore]").count()) == (8, 20, 30, 0), (n, m)); check("no errors, nothing blocked", not pg.errs and not await pg.evaluate("__csp.filter(x=>!/img-src/.test(x))"), (pg.errs, await pg.evaluate("__csp"))); await ctx.close()
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "warm", hash="#settings"); await tap(pg, "[data-a=pastecode]"); await pg.fill("#mvT", code); await tap(pg, "[data-a=usecode]"); await pg.wait_for_timeout(3000); check("the moving code carries your countries", len(await ls(pg, "myCC")) == 11, await ls(pg, "myCC")); await pg.evaluate("localStorage.setItem('wr.myCC','[1,null,\"kenya\",\"KE\",\"KE\"]');localStorage.setItem('wr.secure2','true')"); await pg.reload(); await pg.wait_for_timeout(1200); await pg.evaluate("location.hash='countries'"); await pg.wait_for_timeout(300)
+    check("damaged choice is repaired; numbers count only what can play", (await cards(pg))[0] == "Kenya" and len(await cards(pg)) >= 200 and f'{real["cc"]["KE"][1]} stations' in await txt(pg, "#brw .ctys") and not pg.errs, (await txt(pg, "#brw .ctys"), pg.errs)); await ctx.close()
+    # the counts file missing, then everything missing
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "pulse", hash="#countries", places=False); check("counts file missing: asks the directory", "Kenya" in await cards(pg) and "57 stations" in await txt(pg, "#brw"), await txt(pg, "#brw .ctys")); await ctx.close()
+    DIR["down"] = True; ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "pulse", hash="#countries", places=False); await pg.wait_for_timeout(1500); n = await cards(pg); check("no numbers at all: every country is still there", len(n) > 230 and "Somalia" in n and "stations" not in await txt(pg, "#brw"), len(n)); await tap(pg, '.v-brw a.chip:has-text("Genres")'); check("...and genres say why they are missing", "couldn't be loaded" in await txt(pg, "#brw"), await txt(pg, "#brw")); DIR["down"] = False; await ctx.close()
+    # podcasts: a subject to try
+    ctx = await b.new_context(**PHONE); pg = await open_new(ctx, "atlas", pods=pod_lib(), hash="#podcasts"); await tap(pg, '.chip[data-v="browse"]'); await tap(pg, '#psubj .chip[data-v="History"]'); await pg.wait_for_timeout(900); check("podcast subjects search for you", await pg.input_value('[data-sb="pods"] input') == "History" and "The History <b>Hour</b>" in await pg.eval_on_selector_all("#shows .shc b", "e=>e.map(x=>x.textContent)") and not await pg.is_visible("#psubj") and not pg.errs, pg.errs); await tap(pg, '[data-sb="pods"] .sx'); check("...and are back when you clear it", await pg.is_visible("#psubj")); await ctx.close()
+
+
 async def colours(b):
     css = lambda pg, v: pg.evaluate("v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()", v)
     link = lambda pg, r: pg.evaluate("r=>document.querySelector(`link[rel=${r}]`).getAttribute('href')", r)
@@ -352,9 +393,10 @@ async def sizes(b):
     for lk in LOOKS:
         for w, h in SIZES or ((320, 568), (375, 667), (390, 844), (430, 932), (768, 1024), (844, 390), (1024, 768), (1440, 900), (1920, 1080)):
             ctx = await b.new_context(viewport={"width": w, "height": h}, service_workers="block"); pg = await open_new(ctx, lk, real=True); await pg.evaluate("setFavs(homeList.slice(0,3));play(podPick()[0],podPick(),0)"); await pg.wait_for_timeout(500); out = []
-            for r in ("home", "radio", "podcasts", "shows", "search", "show", "islamic", "tech", "favorites", "recent", "settings", "now"):
+            for r in ("home", "radio", "podcasts", "shows", "search", "show", "countries", "languages", "genres", "country", "islamic", "tech", "favorites", "recent", "settings", "now"):
                 if r == "now": await pg.evaluate("location.hash='now'")
                 elif r in ("shows", "search"): await pg.evaluate("q=>{asked.length=0;U.podTab='browse';U.podQ=q;go('podcasts')}", "quantum" if r == "search" else ""); await pg.wait_for_timeout(500)
+                elif r == "country": await pg.evaluate("U.podTab='new';go('countries');setTimeout(()=>document.querySelector('.cty .hit').click(),250)"); await pg.wait_for_timeout(900)
                 elif r == "show": await pg.evaluate("asked.length=0;U.podQ='';U.podTab='new';location.hash='show-a9001'"); await pg.wait_for_timeout(700)
                 else: await nav(pg, r)
                 await pg.wait_for_timeout(250)
@@ -366,7 +408,7 @@ async def sizes(b):
                 if axe and w in (390, 1440):
                     await pg.evaluate(open(axe).read()); v = await pg.evaluate("axe.run(document,{runOnly:['color-contrast','button-name','link-name','label','select-name','aria-valid-attr-value','aria-required-children','aria-allowed-attr','aria-allowed-role','duplicate-id','list','listitem','image-alt','nested-interactive','aria-hidden-focus']}).then(r=>[...new Set(r.violations.flatMap(v=>v.nodes.map(n=>v.id+' '+n.html.slice(0,90)+' '+(n.any[0]||{message:''}).message.slice(36,130))))].slice(0,6))"); out += [f"{r} AXE {x}" for x in v]
                 if shot: await pg.screenshot(path=f"{shot}/{lk}-{w}-{r}.png")
-            check(f"{lk} {w}x{h}: all twelve screens fit", not out and not pg.errs, (out, pg.errs)); await ctx.close()
+            check(f"{lk} {w}x{h}: all sixteen screens fit", not out and not pg.errs, (out, pg.errs)); await ctx.close()
 
 
 async def offline(b):
@@ -377,10 +419,10 @@ async def offline(b):
 
 
 async def main():
-    only = os.environ.get("ONLY", "looks stations podcasts library colours trouble sizes offline").split()
+    only = os.environ.get("ONLY", "looks stations podcasts library browse colours trouble sizes offline").split()
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--autoplay-policy=no-user-gesture-required"])
-        for k, f in (("looks", every_look), ("stations", stations), ("podcasts", podcasts), ("library", library), ("colours", colours), ("trouble", trouble), ("sizes", sizes), ("offline", offline)):
+        for k, f in (("looks", every_look), ("stations", stations), ("podcasts", podcasts), ("library", library), ("browse", browse), ("colours", colours), ("trouble", trouble), ("sizes", sizes), ("offline", offline)):
             if k in only: await f(b)
         await b.close()
     print(f"\n{passed} passed, {len(fails)} failed", fails)

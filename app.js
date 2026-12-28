@@ -11,7 +11,7 @@ const I={
 };
 const LIM=40,WEB=location.protocol==='https:';
 const LON=Object.fromEntries('US-98 CA-106 MX-102 GT-90 CU-79 JM-77 DO-70 CO-74 VE-66 EC-78 PE-76 BO-64 BR-52 PY-58 UY-56 AR-64 CL-71 GB-2 IE-8 IS-19 FR2 DE10 ES-4 PT-8 IT12 NL5 BE4 LU6 CH8 AT14 PL19 CZ15 SK19 HU19 RO25 MD28 BG25 GR22 AL20 MK21 RS21 ME19 BA18 HR15 SI15 UA31 BY28 LT24 LV25 EE25 FI26 SE16 NO9 DK10 RU60 TR35 CY33 GE43 AM45 AZ48 IL35 PS35 LB36 JO36 SY38 IQ44 IR53 KW48 SA45 BH50 QA51 AE54 OM57 YE48 EG30 LY17 TN9 DZ3 MA-7 MR-11 SN-14 GM-15 ML-4 BF-2 GH-1 CI-5 LR-9 SL-12 GN-11 NG8 NE8 TD19 CM12 CF21 CD24 CG15 GA11 AO18 SD30 SS31 ET40 ER39 DJ43 SO46 KE38 UG32 RW30 BI30 TZ35 MW34 MZ35 ZM28 ZW30 BW24 NA18 ZA24 MG47 MU57 PK69 AF66 IN79 LK81 NP84 BD90 MM96 TH101 LA103 KH105 VN108 MY102 SG104 ID118 PH122 CN104 HK114 TW121 KR128 JP138 MN104 KZ67 UZ64 TM59 KG75 TJ71 AU134 NZ174 FJ178 PG145'.split(' ').map(p=>{const m=p.match(/^([A-Z]{2})(-?\d+)$/);return[m[1],+m[2]]}));
-const CHIPS=[['Top worldwide',{}],['Somalia',{cc:'SO'}],['Kenya',{cc:'KE'}],['Tanzania',{cc:'TZ'}],['United States',{cc:'US'}],['United Kingdom',{cc:'GB'}],['News',{tag:'news'}],['Talk',{tag:'talk'}],['Quran',{tag:'quran'}],['Pop',{tag:'pop'}],['Hip hop',{tag:'hip hop'}],['Afrobeats',{tag:'afrobeat'}],['Jazz',{tag:'jazz'}],['Classical',{tag:'classical'}],['Lo-fi',{tag:'lofi'}],['Sports',{tag:'sport'}],['Somali',{lang:'somali'}],['Swahili',{lang:'swahili'}],['Arabic',{lang:'arabic'}]];
+const CHIPS=[['Top worldwide',{}],['Somalia',{cc:'SO'}],['Kenya',{cc:'KE'}],['Tanzania',{cc:'TZ'}],['United States',{cc:'US'}],['United Kingdom',{cc:'GB'}],['All countries…',{open:'cc'}],['News',{tag:'news'}],['Talk',{tag:'talk'}],['Quran',{tag:'quran'}],['Pop',{tag:'pop'}],['Hip hop',{tag:'hip hop'}],['Afrobeats',{tag:'afrobeat'}],['Jazz',{tag:'jazz'}],['Classical',{tag:'classical'}],['Lo-fi',{tag:'lofi'}],['Sports',{tag:'sport'}],['All genres…',{open:'tag'}],['Somali',{lang:'somali'}],['Swahili',{lang:'swahili'}],['Arabic',{lang:'arabic'}],['All languages…',{open:'lang'}]];
 
 const sv=store.get('filters',{});
 const S={tab:'explore',q:sv.q||'',cc:sv.cc||'',lang:sv.lang||'',tag:sv.tag||'',order:sv.order||'clickcount',secure:sv.secure??WEB,
@@ -395,7 +395,7 @@ $('#order').addEventListener('change',e=>{S.order=e.target.value;saveF();load(tr
 $('#secure').addEventListener('change',e=>{S.secure=e.target.checked;saveF();load(true);refill();islAuto=null;islFrom='';buildIsl();loadIsl()});
 $('#chips').innerHTML=CHIPS.map(([l],i)=>`<button class="chip" type="button" data-c="${i}">${l}</button>`).join('');
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const f=CHIPS[+b.dataset.c][1],k=Object.keys(f)[0];
- if(!k)return apply({});S[k]=S[k]===f[k]?'':f[k];sync();saveF();load(true)});
+ if(!k)return apply({});if(k==='open')return openFilter(f.open);S[k]=S[k]===f[k]?'':f[k];sync();saveF();load(true)});
 const HASH={radio:'',explore:'explore',islamic:'islamic',favs:'favorites',recent:'recent'};
 /* Back (Android button, swipe back) works inside the app: Radio is home, every other tab is one step away,
    and an open panel closes first. Only Back on the Radio screen leaves the app. */
@@ -441,7 +441,10 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitRadio);
 
 /* Filters key: country, language, genre and sort stay folded away */
 function filtBadge(){const n=[S.cc,S.lang,S.tag].filter(Boolean).length+(S.order!=='clickcount'?1:0);const b=$('#fbadge');b.textContent=n;b.hidden=!n}
-$('#kFilt').onclick=()=>{const p=$('#fpanel'),open=p.hidden;p.hidden=!open;$('#kFilt').setAttribute('aria-expanded',String(open));$('#kFilt').classList.toggle('lit',open)};
+function filtOpen(open){$('#fpanel').hidden=!open;$('#kFilt').setAttribute('aria-expanded',String(open));$('#kFilt').classList.toggle('lit',open)}
+$('#kFilt').onclick=()=>filtOpen($('#fpanel').hidden);
+/* "All countries…" and its two sisters: open the filters with that list dropped down */
+function openFilter(id){filtOpen(true);const e=$('#'+id);e.scrollIntoView({block:'center'});e.focus({preventScroll:true});try{if(e.showPicker)e.showPicker()}catch(x){}}
 
 /* Info sheet: station details, links and playback settings */
 function openSheet(){const s=S.cur;

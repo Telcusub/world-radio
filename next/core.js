@@ -40,7 +40,7 @@ function fav(s){
  if(isEp(s)){podSaved=on?podSaved.filter(x=>x.stationuuid!==s.stationuuid):[slim(s),...podSaved].slice(0,200);store.set('podSaved',podSaved);bus.emit('favs');return on?'Removed from saved episodes':'Episode saved. Find it in Podcasts › Saved.'}
  setFavs(on?favs.filter(f=>f.stationuuid!==s.stationuuid):[...favs,slim(s)]);
  return on?'Removed from favorites':favs.length<=8?`Saved as quick preset ${favs.length}`:'Saved to favorites'}
-function addRecent(s){recent=[slim(s),...recent.filter(x=>x.stationuuid!==s.stationuuid)].slice(0,50);store.set('recent',recent);store.set('last',slim(s));bus.emit('recent')}
+function addRecent(s){recent=[slim(s),...recent.filter(x=>x.stationuuid!==s.stationuuid)].slice(0,200);store.set('recent',recent);store.set('last',slim(s));bus.emit('recent')}
 
 /* ---------- Radio Browser directory, with its other servers as fallback ---------- */
 const MIRRORS=['de1.api.radio-browser.info','de2.api.radio-browser.info','fi1.api.radio-browser.info','nl1.api.radio-browser.info'];
@@ -104,13 +104,13 @@ function newSearch(f){
    s.off+=r.length;if(r.length<LIM)s.done=true;const got=add(r);s.busy=false;if(s.done)ours();else if(!got.length)return s.more()}
   catch(e){s.busy=false;s.err=true;ours()}};
  return s}
-/* Home: a mix from the countries in the shortcuts, most listened first */
-const HOME=['SO','KE','TZ','GB','US'];
+/* Home: a mix from your countries (see browse.js), most listened first */
 let homeList=stList('home2');
 async function loadHome(){
- const per=await Promise.all(HOME.map(async cc=>{let a=[];try{a=await api('stations/search?'+new URLSearchParams({countrycode:cc,limit:8,hidebroken:'true',order:'clickcount',reverse:'true',...(secureOnly()?{is_https:'true'}:{})}))}catch(e){}
-  return[...(Array.isArray(a)?a:[]).filter(okId).map(slim),...reg.filter(x=>x.countrycode===cc).slice(0,8)]}));
- const out=[],seen=new Set();for(let i=0;i<8;i++)for(const a of per){const x=a[i];if(x&&!seen.has(ukey(x))&&out.length<24){seen.add(ukey(x));out.push(x)}}
+ const cs=myCC.length?myCC:CCS,n=Math.max(6,Math.ceil(48/cs.length)),per=await Promise.all(cs.map(async cc=>{let a=[];try{a=await api('stations/search?'+new URLSearchParams({countrycode:cc,limit:n,hidebroken:'true',order:'clickcount',reverse:'true',...(secureOnly()?{is_https:'true'}:{})}))}catch(e){}
+  return[...(Array.isArray(a)?a:[]).filter(okId).map(slim),...reg.filter(x=>x.countrycode===cc).slice(0,n)]}));
+ if(cs.join()!==(myCC.length?myCC:CCS).join())return;   // chosen countries changed meanwhile: the newer call counts
+ const out=[],seen=new Set();for(let i=0;i<2*n;i++)for(const a of per){const x=a[i];if(x&&!seen.has(ukey(x))&&out.length<48){seen.add(ukey(x));out.push(x)}}
  if(out.length){homeList=out;store.set('home2',out)}bus.emit('home')}
 let pool=[];
 async function refill(){try{const p=new URLSearchParams({order:'random',limit:'30',hidebroken:'true'});if(secureOnly())p.set('is_https','true');pool=(await api('stations/search?'+p)).filter(okId).map(slim)}catch(e){pool=[]}}
@@ -186,7 +186,7 @@ function podPick(){const n={},st=new Set(pods.shows.filter(x=>x.start).map(x=>x.
 const showHits=(q,n=6)=>{const k=norm(q);return k.length<2?[]:pods.shows.filter(x=>norm(x.name+' '+x.by).includes(k)).slice(0,n)};
 
 /* ---------- a code that moves everything to another phone or icon ---------- */
-const MOVE=['favs','recent','last','islMine','islHide','filters','vol','light','tint','tintVars','waveMove','resume','skip','lists','podPos','podSaved','podFollow','podRate','look','accent','icon'];
+const MOVE=['favs','recent','last','islMine','islHide','filters','vol','light','tint','tintVars','waveMove','resume','skip','lists','podPos','podSaved','podFollow','podRate','look','accent','icon','myCC'];
 const okSt=x=>okId(x)&&typeof urlOf(x)==='string';
 function packUp(){const o={};for(const k of MOVE){const v=store.get(k,null);if(v!=null)o[k]=v}return'WR1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 function unpack(t){const m=String(t||'').replace(/\s+/g,'').match(/WR1:([A-Za-z0-9+/=]+)/);if(!m)return null;
@@ -194,7 +194,7 @@ function unpack(t){const m=String(t||'').replace(/\s+/g,'').match(/WR1:([A-Za-z0
 function restore(o){
  const list=k=>Array.isArray(o[k])?o[k].filter(okSt).map(slim):[],ids=a=>new Set(a.map(x=>x.stationuuid));
  const cur=stList('favs'),have=ids(cur),add=list('favs').filter(x=>!have.has(x.stationuuid)&&have.add(x.stationuuid));store.set('favs',[...cur,...add]);
- const rb=list('recent'),rid=ids(rb);store.set('recent',[...rb,...stList('recent').filter(x=>!rid.has(x.stationuuid))].slice(0,50));
+ const rb=list('recent'),rid=ids(rb);store.set('recent',[...rb,...stList('recent').filter(x=>!rid.has(x.stationuuid))].slice(0,200));
  if(okSt(o.last))store.set('last',slim(o.last));
  const im=stList('islMine'),iid=ids(im);store.set('islMine',[...list('islMine').filter(x=>!iid.has(x.stationuuid)),...im]);
  if(Array.isArray(o.islHide))store.set('islHide',[...new Set([...[].concat(store.get('islHide',[])),...o.islHide.filter(x=>typeof x==='string')])]);
@@ -207,6 +207,7 @@ function restore(o){
  if(obj(o.podPos)){for(const[k,x]of Object.entries(o.podPos))if(/^pod-[\w-]{1,90}$/.test(k)&&Array.isArray(x)&&x.length>=4&&x.every(n=>typeof n==='number'&&isFinite(n))&&(!podPos[k]||podPos[k][2]<x[2]))podPos[k]=x.slice(0,4);store.set('podPos',podPos)}
  const ps=new Set(podSaved.map(x=>x.stationuuid));store.set('podSaved',[...podSaved,...list('podSaved').filter(x=>isEp(x)&&typeof x.show==='string'&&!ps.has(x.stationuuid))].slice(0,200));
  if(Array.isArray(o.podFollow)){const a=follows(),fi=new Set(a.map(x=>x.id));store.set('podFollow',[...a,...o.podFollow.filter(okShow).map(slimShow).filter(x=>!fi.has(x.id))].slice(0,300))}
+ if(goodCC(o.myCC))store.set('myCC',goodCC(o.myCC));
  if([.75,1,1.25,1.5,2].includes(o.podRate))store.set('podRate',o.podRate);
  for(const k of['waveMove','resume','skip'])if(typeof o[k]==='boolean')store.set(k,o[k]);
  return add.length}

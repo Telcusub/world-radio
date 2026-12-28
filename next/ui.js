@@ -11,8 +11,8 @@ const root=document.documentElement;let look=LOOKS[root.dataset.look]?root.datas
 const icon=(n,c='')=>`<svg class="i${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]||''}</svg>`;
 const LISTS={},put=(k,a)=>{LISTS[k]=a;return a};   // every list on screen, so a tap knows its neighbours
 const F={q:'',cc:'',lang:'',tag:'',order:store.get('order2','clickcount')};
-const U={homeTab:'radio',islQ:'',islCat:'',islCC:'',techCat:'',podTab:'new',podFrom:str(store.get('podFrom','')),podKind:'',podQ:'',podMax:60,show:'',showMax:40,showOld:false,edit:false,stations:0};
-const OPT={cc:[],lang:[],tag:[]};
+const U={homeTab:'radio',islQ:'',islCat:'',islCC:'',techCat:'',podTab:'new',podFrom:str(store.get('podFrom','')),podKind:'',podQ:'',podMax:60,show:'',showMax:40,showOld:false,edit:false,stations:0,brQ:'',brR:'',brw:false,homeMax:8};
+const OPT={cc:[],lang:[],tag:[],t:0};
 const ORDERS=[['clickcount','Most listened'],['clicktrend','Trending now'],['votes','Most liked'],['bitrate','Best sound'],['name','A to Z'],['random','Random mix']];
 
 /* ---------- toast ---------- */
@@ -44,12 +44,13 @@ const empty=(ic,t,b='')=>`<div class="empty">${icon(ic)}<p>${t}</p>${b}</div>`;
 const skel=n=>`<ul class="rows sk" aria-hidden="true">${'<li class="row"><span class="th"></span><span class="tx"><b></b><small></small></span></li>'.repeat(n)}</ul>`;
 const searchBox=(id,ph)=>`<form class="sb" role="search" data-sb="${id}">${icon('search')}<input type="search" value="${esc(F.q)}" placeholder="${esc(ph)}" aria-label="${esc(ph)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="sx" type="button" data-a="sx" aria-label="Clear search"${F.q?'':' hidden'}>${icon('x')}</button><div class="sug" hidden></div></form>`;
 /* shortcuts: countries, then kinds of talk and languages, then music */
-const CCS=['SO','KE','TZ','US','GB'],TOPICS=[['News','newspaper',{tag:'news'}],['Talk','mic',{tag:'talk'}],['Quran','moon-star',{tag:'quran'}],['Somali','Aa',{lang:'somali'}],['Swahili','Aa',{lang:'swahili'}],['Arabic','ع',{lang:'arabic'}]],
- MUSIC=[['Pop',{tag:'pop'}],['Hip hop',{tag:'hip hop'}],['Afrobeats',{tag:'afrobeat'}],['Jazz',{tag:'jazz'}],['Classical',{tag:'classical'}],['Lo-fi',{tag:'lofi'}],['Sports',{tag:'sport'}]].map(([n,f])=>[n,n==='Sports'?'radio':'music',f]);
+const TOPICS=[['News','newspaper',{tag:'news'}],['Talk','mic',{tag:'talk'}],['Quran','moon-star',{tag:'quran'}],['Sports','gauge',{tag:'sports'}],['Somali','Aa',{lang:'somali'}],['Swahili','Aa',{lang:'swahili'}],['Arabic','ع',{lang:'arabic'}]],
+ MUSIC=[['Pop',{tag:'pop'}],['Hip hop',{tag:'hip hop'}],['Afrobeats',{tag:'afrobeat'}],['Jazz',{tag:'jazz'}],['Classical',{tag:'classical'}],['Lo-fi',{tag:'lofi'}]].map(([n,f])=>[n,'music',f]);
 const isOn=f=>Object.entries(f).every(([k,v])=>F[k]===v);
 const tile=(n,ic,f,cc)=>`<button class="tile${isOn(f)?' on':''}" type="button" data-a="quick" data-f="${esc(JSON.stringify(f))}" aria-pressed="${isOn(f)}" data-n="${esc(n)}"><span class="ti">${cc?`<b class="flag" style="background-image:url(flags/${cc.toLowerCase()}.svg)"></b>`:ICON[ic]?icon(ic):`<i class="gl">${ic}</i>`}</span>${esc(n)}</button>`;
-const quick=more=>`<div class="quick"><div class="tiles cc">${CCS.map(c=>tile(ccName(c),'',{cc:c},c)).join('')}</div><div class="tiles tp">${[...TOPICS,...(more?MUSIC:[])].map(([n,i,f])=>tile(n,i,f)).join('')}</div></div>`;
-const sel=(k,all,lab)=>{const a=OPT[k],v=F[k],f=x=>k==='cc'?x.toUpperCase():x.toLowerCase();return`<label class="sel"><span>${lab}</span><select data-f="${k}" aria-label="${lab}"><option value="">${all}</option>${(v&&!a.some(o=>f(o[0])===f(v))?[[v,k==='cc'?ccName(v):cap(v)],...a]:a).map(([x,t,n])=>`<option value="${esc(x)}"${v&&f(x)===f(v)?' selected':''}>${esc(t)}${n?` (${fmt(n)})`:''}</option>`).join('')}</select>${icon('chevron-down')}</label>`};
+const allTile=(r,n,t,ic)=>`<a class="tile every" href="#${r}" data-a="go" data-r="${r}" aria-label="${t}"><span class="ti">${icon(ic)}</span>${n}</a>`;
+const quick=more=>`<div class="quick"><div class="tiles cc">${myCC.map(c=>tile(ccName(c),'',{cc:c},c)).join('')}${allTile('countries',`All ${fmt(allCC().length)}`,'All countries','globe')}</div><div class="tiles tp">${[...TOPICS,...(more?MUSIC:[])].map(([n,i,f])=>tile(n,i,f)).join('')}${allTile('genres','More','All languages and genres','plus')}</div></div>`;
+const sel=(k,all,lab)=>{const a=k==='tag'?OPT.tag.slice(0,300):k==='lang'?OPT.lang.filter(x=>x[2]>2):OPT[k],v=F[k],f=x=>k==='cc'?x.toUpperCase():x.toLowerCase();return`<label class="sel"><span>${lab}</span><select data-f="${k}" aria-label="${lab}"><option value="">${all}</option>${(v&&!a.some(o=>f(o[0])===f(v))?[[v,k==='cc'?ccName(v):cap(v)],...a]:a).map(([x,t,n])=>`<option value="${esc(x)}"${v&&f(x)===f(v)?' selected':''}>${esc(t)}${n?` (${fmt(n)})`:''}</option>`).join('')}</select>${icon('chevron-down')}</label>`};
 const anyF=()=>!!(F.cc||F.lang||F.tag);
 const filters=()=>`<div class="filters" role="group" aria-label="Filters"><h2>${icon('sliders-horizontal')}Filters</h2>${sel('cc','All countries','Country')}${sel('lang','All languages','Language')}${sel('tag','All genres','Genre')}<label class="sel ord"><span>Sort by</span><select data-f="order" aria-label="Sort by">${ORDERS.map(([v,t])=>`<option value="${v}"${F.order===v?' selected':''}>${t}</option>`).join('')}</select>${icon('chevron-down')}</label><button class="lnk" type="button" data-a="clearf"${anyF()||F.q?'':' hidden'}>Clear all</button></div>`;
 function presets(){
@@ -60,41 +61,45 @@ function presets(){
 /* ---------- Home, arranged for each look ---------- */
 const picCard=(r,cls,t,d,ic)=>`<a class="pic ${cls}" href="#${r}" data-a="go" data-r="${r}"><span class="pi">${icon(ic)}</span><span><b>${t}</b><small>${d}</small></span>${icon('chevron-right','go')}</a>`;
 const PICS=[['islamic','is','Islamic','Quran, lectures, nasheed and live from mosques','moon-star'],['tech','te','Tech & AI','Talk radio on technology, AI and the future','cpu'],['podcasts','po','Podcasts','Hundreds of shows, and a search for all the rest','headphones']];
-const liveList=(n,f)=>homeList.length?f(put('home',homeList.slice(0,n))):skel(5);
+const liveList=f=>homeList.length?f(put('home',homeList.slice(0,U.homeMax)))+(homeList.length>U.homeMax?'<div class="more"><button class="btn" type="button" data-a="hmore">Show more stations</button></div>':''):skel(5);
 const total=()=>U.stations?`${fmt(U.stations)} live stations`:'50,000+ live stations';
 const HOMES={
  atlas:()=>`<section class="hero"><div><h1>Live Radio <span>from Around the World</span></h1><p>Radio stations, Islamic channels, news, talk and podcasts, from Somalia to the world.</p>${searchBox('home','Search stations, podcasts, shows')}</div></section>${quick()}
-  <div class="grid3">${filters()}<section class="stations"><div class="hd"><h2>${icon('radio')}Stations for you</h2><a class="all" href="#radio" data-a="go" data-r="radio"><span class="dt">${total()}</span><span class="mb">View all</span>${icon('arrow-right')}</a></div>${liveList(8,a=>`<ul class="rows">${a.map((s,i)=>row(s,'home',i)).join('')}</ul>`)}</section>
+  <div class="grid3">${filters()}<section class="stations"><div class="hd"><h2>${icon('radio')}Stations for you</h2><a class="all" href="#radio" data-a="go" data-r="radio"><span class="dt">${total()}</span><span class="mb">View all</span>${icon('arrow-right')}</a></div>${liveList(a=>`<ul class="rows">${a.map((s,i)=>row(s,'home',i)).join('')}</ul>`)}</section>
   <div class="sidec">${PICS.map(p=>picCard(...p)).join('')}${presets()}</div></div>${pods.eps.length?`<section class="ne">${head('New podcast episodes','headphones','podcasts')}${shelf('shelf',podPick())}</section>`:''}`,
  warm:()=>`<section class="hero"><div><h1><span class="dt">World Radio</span><span class="mb">Listen to the world</span></h1><p><span class="dt">Radio from every corner of the world</span><span class="mb">Live radio, Islamic stations, podcasts and more</span></p><p class="dt s">News, talk, Islamic, podcasts, tech &amp; AI, all in one place.</p></div></section>${searchBox('home','Search stations, podcasts or shows')}${quick()}${filters()}
-  ${presets()}<section>${head('Live Radio','radio-tower','radio')}${liveList(8,a=>`<ul class="cards">${a.map((s,i)=>card(s,'home',i)).join('')}</ul>`)}</section>
+  ${presets()}<section>${head('Live Radio','radio-tower','radio')}${liveList(a=>`<ul class="cards">${a.map((s,i)=>card(s,'home',i)).join('')}</ul>`)}</section>
   <div class="pics">${PICS.map(p=>picCard(...p)).join('')}</div>${pods.eps.length?`<section class="ne">${head('New episodes','headphones','podcasts')}${shelf('shelf',podPick())}</section>`:''}`,
  pulse:()=>{const t=tech(),tab=(v,n)=>`<button type="button" role="tab" data-a="htab" data-v="${v}" aria-selected="${U.homeTab===v}">${n}</button>`,p=(v,h,b)=>`<section class="panel p-${v}${U.homeTab===v?' on':''}">${h}${b}</section>`,q=islAll.filter(s=>s.category==='Quran'||s.category==='Mosque live'),pick=[...extra.add.filter(s=>s.category==='Mosque live'),...q.filter(s=>(s.clickcount||0)>0||s.countrycode)].slice(0,6);
   return`${searchBox('home','Search stations, podcasts, shows…')}<section class="hero"><div><h1>World <span>Radio</span></h1><p>Live radio <i></i> Podcasts <i></i> News <i></i> Islam <i></i> Tech &amp; AI</p></div></section>${quick()}${filters()}
   <div class="htabs" role="tablist" aria-label="Home lists">${tab('radio','Live radio')}${tab('islamic','Islamic')}${tab('tech','Tech & AI')}${tab('podcasts','Podcasts')}</div>
-  <div class="panels">${p('radio',head('Live stations','radio-tower','radio'),liveList(8,a=>`<ul class="rows">${a.map((s,i)=>row(s,'home',i)).join('')}</ul>`))}
+  <div class="panels">${p('radio',head('Live stations','radio-tower','radio'),liveList(a=>`<ul class="rows">${a.map((s,i)=>row(s,'home',i)).join('')}</ul>`))}
   ${p('islamic',head('Islamic','moon-star','islamic'),islAll.length?`<ul class="rows">${rows('hisl',pick)}</ul>`:skel(4))}
   ${p('tech',head('Tech & AI','cpu','tech'),t?`<ul class="rows">${rows('htech',namedAll(t).slice(0,6),true)}</ul>`:skel(4))}
   ${p('podcasts',head('Podcasts','headphones','podcasts'),pods.eps.length?`<ul class="rows">${rows('hpod',podPick().slice(0,6))}</ul>`:skel(3))}</div>${presets()}`}};
 
 /* ---------- Live radio: search, filters, results ---------- */
 let found=null,qt=0;
-const words=()=>[F.cc&&ccName(F.cc),F.lang&&cap(F.lang),F.tag&&cap(F.tag)].filter(Boolean).join(', ');
+const words=()=>[F.cc&&ccName(F.cc),F.lang&&cap(F.lang),F.tag&&tagName(F.tag)].filter(Boolean).join(', ');
+const only=()=>U.brw&&anyF()&&!F.q;   // came from the Browse screens: the shortcuts would only be in the way
+const radioHead=()=>{const c=F.cc,on=myCC.includes(c),o=only(),pin=c?`<button class="fol${on?' is':''}" type="button" data-a="pinc" data-v="${esc(c)}" aria-pressed="${on}" aria-label="Show ${esc(ccName(c))} on Home">${icon('plus')}${icon('check')}<span>${on?'On Home':'Add to Home'}</span></button>`:'';
+ return`<div class="rh" id="rh">${o?`<div><button class="btn back" type="button" data-a="goback">${icon('chevron-left')}Back</button>${pin}</div>`:''}<div>${c?flagPic(c):''}<h1>${esc(words()||'Live radio')}</h1>${o?'':pin}</div></div>`};
 function vRadio(){if(!found)found=newSearch(F);
- return`<div class="v-radio"><h1>Live radio</h1>${searchBox('radio','Search stations, podcasts, shows')}${quick(true)}<div class="grid2">${filters()}<section><p class="count" id="count" aria-live="polite"></p><div id="hits"></div><ul class="rows" id="found"></ul><div class="more"><button class="btn" type="button" data-a="more" hidden>Load more stations</button></div></section></div></div>`}
+ return`<div class="v-radio${only()?' only':''}">${radioHead()}${searchBox('radio','Search stations, podcasts, shows')}${quick(true)}<div class="grid2">${filters()}<section><p class="count" id="count" aria-live="polite"></p><div id="hits"></div><ul class="rows" id="found"></ul><div class="more"><button class="btn" type="button" data-a="more" hidden>Load more stations</button></div></section></div></div>`}
 function drawFound(from=0){
  const s=found,ul=$('#found');if(!s||!ul)return;put('found',s.list);s.drawn=s.list.length;
  const h=s.list.slice(from).map((x,i)=>row(x,'found',from+i)).join('');if(from)ul.insertAdjacentHTML('beforeend',h);else ul.innerHTML=s.busy&&!s.list.length?skel(6).replace(/^<ul[^>]*>|<\/ul>$/g,''):h;
- const ep=F.q?epHits(F.q):[];$('#hits').innerHTML=F.q?`<button class="btn" type="button" data-a="podq">${icon('headphones')}Search podcasts for “${esc(F.q)}”</button>${ep.length?`${head('Podcast episodes','headphones')}<ul class="rows">${rows('hits',ep)}</ul>${head('Stations','radio')}`:''}`:'';
+ const ep=F.q?epHits(F.q):[];$('#hits').innerHTML=F.q?`${placeHits(F.q).map(x=>`<button class="btn plc" type="button" data-a="quick" data-f="${ff(x.f)}">${x.p}<span>${esc(x.t)}</span><em>${esc(x.s)}</em></button>`).join('')}<button class="btn" type="button" data-a="podq">${icon('headphones')}Search podcasts for “${esc(F.q)}”</button>${ep.length?`${head('Podcast episodes','headphones')}<ul class="rows">${rows('hits',ep)}</ul>${head('Stations','radio')}`:''}`:'';
  const n=s.list.length,w=words(),st=n===1?'station':'stations',c=$('#count');
- c.textContent=s.busy&&!n?'Searching…':s.err?(n?`${fmt(n)} ${st}. The main station directory can't be reached right now, so some may be missing.`:"Couldn't reach the station directory. Check your connection, then try again."):!n?`No station matches ${F.q?`“${F.q}”`:'that'}${w?` in ${w}`:''}.`
+ c.textContent=s.busy&&!n?'Searching…':s.err?(n?`${fmt(n)} ${st}. The main station directory can't be reached right now, so some may be missing.`:"Couldn't reach the station directory. Check your connection, then try again."):!n?F.q?`No station matches “${F.q}”${w?` in ${w}`:''}.`:`No station found${w?` for ${w}`:''}.`
   :s.wide?`Nothing called “${F.q}” in ${w}, so here ${n===1?'is':'are'} ${fmt(n)} from everywhere.`:`${fmt(n)} ${st}${F.q?` for “${F.q}”`:''}${w?` in ${w}`:''}${s.done?'':', more as you scroll'}`;
  const b=$('[data-a=more]');b.hidden=s.done&&!s.err;b.textContent=s.err?'Try again':'Load more stations';paint()}
 async function more(){const s=found;if(!s||s.busy)return;const p=s.more();if(!s.drawn)drawFound();await p;if(found===s&&$('#found'))drawFound(s.drawn&&$('#found').children.length===s.drawn&&!s.sorted?s.drawn:0)}   // new ones go below, without rebuilding the list
 function research(){found=newSearch(F);if(route==='radio'){syncF();more()}else go('radio')}
 function syncF(){   // filters, tiles and search boxes show what is active, without rebuilding the screen under your fingers
+ const rh=$('#rh');if(rh){rh.outerHTML=radioHead();$('.v-radio').classList.toggle('only',only())}
  $$('.filters').forEach(e=>{const h=document.activeElement,k=e.contains(h)&&h.dataset?h.dataset.f:'';e.outerHTML=filters();if(k){const x=$(`.filters select[data-f=${k}]`);if(x)x.focus({preventScroll:true})}});
- $$('.tile').forEach(b=>{const on=isOn(JSON.parse(b.dataset.f));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ $$('.tile[data-f]').forEach(b=>{const on=isOn(JSON.parse(b.dataset.f));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  $$('.sb').forEach(f=>{const i=$('input',f);if(i!==document.activeElement)i.value=F.q;$('.sx',f).hidden=!i.value})}
 const seer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&route==='radio'&&found&&!found.done&&!found.err&&found.list.length)more()},{rootMargin:'700px 0px'});
 
@@ -102,7 +107,7 @@ const seer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&route=
 let sugN=0;
 async function suggest(form,q){
  const box=$('.sug',form),n=++sugN,draw=(a,wait)=>{const ep=epHits(q,3),all=put('sug',[...a.slice(0,6),...ep]);
-  box.innerHTML=`<ul>${showHits(q,2).map(x=>{SHOWS.set(x.id,x);return`<li><button type="button" data-a="open" data-v="${esc(x.id)}">${showPic(x)}<span><b>${esc(x.name)}</b><small>Podcast · ${esc(x.by)}</small></span></button></li>`}).join('')}${all.map((s,i)=>`<li data-u="${esc(s.stationuuid)}"><button type="button" data-a="play" data-l="sug" data-i="${i}">${thumb(s)}<span><b>${esc(nm(s))}</b><small>${esc(meta(s))}</small></span></button></li>`).join('')}${wait&&!all.length?'<li class="wt">Searching…</li>':!all.length&&!showHits(q,1).length?'<li class="wt">No match yet</li>':''}</ul><button type="button" class="sa" data-a="sall">${icon('search')}Stations for “${esc(q)}”</button><button type="button" class="sa" data-a="podq">${icon('headphones')}Podcasts about “${esc(q)}”</button>`;box.hidden=false;paint()};
+  const pl=placeHits(q);box.innerHTML=`<ul>${pl.map(x=>`<li><button type="button" data-a="quick" data-f="${ff(x.f)}">${x.p}<span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button></li>`).join('')}${showHits(q,2).map(x=>{SHOWS.set(x.id,x);return`<li><button type="button" data-a="open" data-v="${esc(x.id)}">${showPic(x)}<span><b>${esc(x.name)}</b><small>Podcast · ${esc(x.by)}</small></span></button></li>`}).join('')}${all.map((s,i)=>`<li data-u="${esc(s.stationuuid)}"><button type="button" data-a="play" data-l="sug" data-i="${i}">${thumb(s)}<span><b>${esc(nm(s))}</b><small>${esc(meta(s))}</small></span></button></li>`).join('')}${wait&&!all.length?'<li class="wt">Searching…</li>':!all.length&&!pl.length&&!showHits(q,1).length?'<li class="wt">No match yet</li>':''}</ul><button type="button" class="sa" data-a="sall">${icon('search')}Stations for “${esc(q)}”</button><button type="button" class="sa" data-a="podq">${icon('headphones')}Podcasts about “${esc(q)}”</button>`;box.hidden=false;paint()};
  if(q.length<2){box.hidden=true;return}
  const mine=localHits(q,6);draw(mine,true);
  try{const p=new URLSearchParams({name:q,limit:8,hidebroken:'true',order:'clickcount',reverse:'true',...(secureOnly()?{is_https:'true'}:{})}),r=await api('stations/search?'+p);if(n!==sugN||box.hidden)return;
@@ -111,12 +116,13 @@ const closeSug=()=>{sugN++;$$('.sug').forEach(x=>x.hidden=true)};
 document.addEventListener('input',e=>{const t=e.target;
  if(t.matches('.sb input')){const f=t.closest('form'),q=t.value.trim();$('.sx',f).hidden=!t.value;clearTimeout(qt);
   if(f.dataset.sb==='isl'){U.islQ=q;qt=setTimeout(drawIsl,120);return}
+  if(f.dataset.sb==='brw'){U.brQ=q;qt=setTimeout(drawBrowse,90);return}
   if(f.dataset.sb==='pods'){qt=setTimeout(()=>{if(q!==U.podQ){U.podQ=q;drawShows()}},600);return}
   if(route==='radio'){qt=setTimeout(()=>{if(q!==F.q&&q.length!==1){F.q=q;research()}},500);return}
   if(q.length<2)return closeSug();qt=setTimeout(()=>suggest(f,q),220)}
  else if(t.matches('.fine input'))setAccent(fromFine(),false);
  else if(t.matches('.vol input')){au.volume=+t.value;store.set('vol',au.volume);volUI()}});
-document.addEventListener('submit',e=>{const f=e.target.closest('.sb');if(!f)return;e.preventDefault();const i=$('input',f);i.blur();const q=i.value.trim();if(f.dataset.sb==='pods'){clearTimeout(qt);if(q!==U.podQ){U.podQ=q;drawShows()}}else if(f.dataset.sb!=='isl')submitQ(q)});
+document.addEventListener('submit',e=>{const f=e.target.closest('.sb');if(!f)return;e.preventDefault();const i=$('input',f);i.blur();const q=i.value.trim();if(f.dataset.sb==='pods'){clearTimeout(qt);if(q!==U.podQ){U.podQ=q;drawShows()}}else if(f.dataset.sb==='brw'){U.brQ=q;drawBrowse()}else if(f.dataset.sb!=='isl')submitQ(q)});
 function submitQ(q){clearTimeout(qt);closeSug();F.q=q;if(route!=='radio'){F.cc=F.lang=F.tag=''}research()}
 
 /* ---------- Islamic ---------- */
@@ -150,17 +156,18 @@ const showPic=(x,c)=>thumb({kind:'episode',name:x.name,show:x.name,ini:x.ini||in
 const showCard=x=>{SHOWS.set(x.id,x);return`<li class="shc"><button class="hit" type="button" data-a="open" data-v="${esc(x.id)}">${showPic(x)}<b>${esc(x.name)}</b><small>${esc(x.by)}</small></button>${folBtn(x)}</li>`};
 function vPods(){
  const from=U.podFrom==='*'||pods.kinds.includes(U.podFrom)?U.podFrom:'',kindOf=new Map(pods.shows.map(x=>[x.id,x.kind])),st=epStarted(),tabs=[['new','New'],['browse','All shows',libN()],['started','Unfinished',st.length],['saved','Saved',podSaved.length]],top=`<h1>${icon('headphones')}Podcasts</h1><div class="chips" role="group" aria-label="Lists">${tabs.map(([v,t,n])=>chip('ptab',v,t,U.podTab===v,n)).join('')}</div>`;
- if(U.podTab==='browse')return`<div class="v-pods">${top}${searchBox('pods','Search every podcast').replace(/value="[^"]*"/,`value="${esc(U.podQ)}"`)}<div class="chips" id="pkinds" role="group" aria-label="Topics">${chip('pkind','','All topics',!U.podKind)}${chip('pkind','*','Following',U.podKind==='*',follows().length)}${pods.kinds.map(k=>chip('pkind',k,k,U.podKind===k,pods.shows.filter(x=>x.kind===k).length)).join('')}</div><div id="shows" aria-live="polite"></div></div>`;
+ if(U.podTab==='browse')return`<div class="v-pods">${top}${searchBox('pods','Search every podcast').replace(/value="[^"]*"/,`value="${esc(U.podQ)}"`)}<div class="chips" id="pkinds" role="group" aria-label="Topics">${chip('pkind','','All topics',!U.podKind)}${chip('pkind','*','Following',U.podKind==='*',follows().length)}${pods.kinds.map(k=>chip('pkind',k,k,U.podKind===k,pods.shows.filter(x=>x.kind===k).length)).join('')}</div><div class="subj" id="psubj"><h2>${icon('search')}Or search a subject</h2><div class="chips" role="group" aria-label="Subjects">${SUBJ.map(t=>chip('subj',t,t,false)).join('')}</div></div><div id="shows" aria-live="polite"></div></div>`;
  if(!pods.eps.length&&U.podTab==='new')return`<div class="v-pods">${top}${pods.t?empty('headphones','No new episodes could be loaded. You can still search every podcast under “All shows”.'):skel(6)}</div>`;
  const src=U.podTab==='started'?st:U.podTab==='saved'?podSaved.map(e=>pods.by.get(e.stationuuid)||e):!from?pods.eps:from==='*'?epNew():pods.eps.filter(e=>kindOf.get(e.sid)===from),a=put('pods',src.slice(0,U.podMax));let last='';
  const list=a.map((e,i)=>{const h=U.podTab==='new'?dayName(e.at):'',t=h===last?'':`<li class="lt"><h2>${h}</h2></li>`;last=h;return t+row(e,'pods',i)}).join('');
  return`<div class="v-pods">${top}${U.podTab==='new'?`<div class="bar2"><p class="count">${fmt(src.length)} episode${src.length===1?'':'s'} from ${fmt(new Set(src.map(e=>e.show)).size)} show${new Set(src.map(e=>e.show)).size===1?'':'s'}</p><label class="sel"><span>Episodes from</span><select data-f="pfrom" aria-label="Episodes from"><option value="">All ${fmt(libN())} shows</option><option value="*"${from==='*'?' selected':''}>Shows you follow</option>${pods.kinds.map(k=>`<option${from===k?' selected':''}>${esc(k)}</option>`).join('')}</select>${icon('chevron-down')}</label></div>`:''}
  ${list?`<ul class="rows">${list}</ul>${src.length>U.podMax?'<div class="more"><button class="btn" type="button" data-a="pmore">Show more episodes</button></div>':''}`:empty(U.podTab==='saved'?'star':'headphones',U.podTab==='saved'?'No saved episodes yet. Tap the star on any episode to keep it here.':U.podTab==='new'?'No new episodes from shows you follow. Open “All shows” and tap Follow on the ones you like.':'Nothing unfinished. Episodes you start will wait for you here.')}</div>`}
+const SUBJ=['Islam','Quran','Somalia','Kenya','Africa','History','Business','Money','Health','Psychology','Self improvement','Philosophy','Books','Learn English','Engineering','Medicine','Law','Politics','Marketing','Real estate','Farming','Parenting','Food','Travel','Nature','Climate','Cars','Football','Comedy','True crime','Movies','Music','Design','Education','Kids stories'];
 /* Find shows: our library by topic; type, and the whole directory is searched as well */
 let podN=0;
 async function drawShows(){
  const box=$('#shows');if(!box)return;const q=U.podQ,n=++podN,mine=q.length<2?pods.shows.filter(x=>!U.podKind||U.podKind==='*'||x.kind===U.podKind):showHits(q,24),lib=U.podKind==='*'&&q.length<2?follows().map(x=>showById(x.id)||x):mine,grid=a=>`<ul class="shows">${a.map(showCard).join('')}</ul>`;
- $('#pkinds').hidden=q.length>1;
+ $('#pkinds').hidden=$('#psubj').hidden=q.length>1;
  if(q.length<2){box.innerHTML=lib.length?grid(lib):empty('headphones',U.podKind==='*'?'You follow no shows yet. Tap Follow on any show.':'The library could not be loaded. Search still works.');return}
  const draw=(shows,eps,wait,err)=>{const ids=new Set(lib.map(x=>x.id)),more=shows.filter(x=>!ids.has(x.id));
   box.innerHTML=`${lib.length?head('In the library','bookmark')+grid(lib):''}${more.length?head('All other podcasts','globe')+grid(more):''}${eps.length?head('Episodes','headphones')+`<ul class="rows">${rows('peps',eps)}</ul>`:''}${wait?`<p class="count">${wait}</p>${lib.length||more.length?'':skel(3)}`:err?empty('info',busyMsg(err),'<button class="btn" type="button" data-a="pretry">Try again</button>'):!lib.length&&!more.length&&!eps.length?empty('search',`No podcast found for “${esc(q)}”.`):''}`;paint()};
@@ -206,32 +213,32 @@ const vSettings=()=>`<div class="v-set"><h1>${icon('settings')}Settings</h1>
  <section class="box"><h2>${icon('info')}About</h2><p>Stations come from <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>, a free community directory. More Tanzanian and Somali stations are gathered from <a href="https://onlineradiobox.com" target="_blank" rel="noopener">OnlineRadioBox</a> and <a href="https://zeno.fm" target="_blank" rel="noopener">Zeno.fm</a>, and Quran reciters from <a href="https://mp3quran.net" target="_blank" rel="noopener">mp3quran.net</a>. Audio plays straight from each station or show. No account, no ads: your lists stay on this device.</p><p><a href="../">${icon('external-link')}Open the classic World Radio</a></p></section></div>`;
 
 /* ---------- moving around ---------- */
-const VIEWS={home:()=>HOMES[look](),radio:vRadio,islamic:vIslamic,tech:vTech,podcasts:vPods,favorites:vFavs,recent:vRecent,settings:vSettings,show:vShow};
+const VIEWS={home:()=>HOMES[look](),radio:vRadio,islamic:vIslamic,tech:vTech,podcasts:vPods,favorites:vFavs,recent:vRecent,settings:vSettings,show:vShow,countries:vBrowse,languages:vBrowse,genres:vBrowse};
 const spots={};let tapped=false,hops=0;   // hops: screens opened since the app started, so Back never leaves it
 const to=h=>{if(location.hash==='#now')location.replace(h);else location.hash=h};   // a screen opened from the player takes the player's place, so Back skips it
 function go(r,keep){closeSug();const h=r==='home'?'':'#'+r;if(r===route&&$('#now').hidden){if(!keep)scrollTo(0,0);return render()}tapped=true;if(h)to(h);else{history.pushState(null,'',location.pathname+location.search);onHash()}}
 const OLD={explore:'radio',favorites:'favorites',main:null};
 function onHash(){const h=decodeURIComponent(location.hash.slice(1));if(h==='main'){$('#main').focus();return}
  if(h==='now'){if(P.cur)openNow();else history.replaceState(null,'',location.pathname+location.search);return}
- const wasNow=!$('#now').hidden;closeNow();const sh=/^show-([\w-]{1,40})$/.exec(h),r=sh?'show':OLD[h]||(VIEWS[h]&&h!=='show'?h:'home'),other=sh&&sh[1]!==U.show;if(other){U.show=sh[1];U.showMax=40;U.showOld=false}
+ const wasNow=!$('#now').hidden;closeNow();const sh=/^show-([\w-]{1,40})$/.exec(h),r=sh?'show':OLD[h]||(Object.keys(VIEWS).includes(h)&&h!=='show'?h:'home'),other=sh&&sh[1]!==U.show;if(other){U.show=sh[1];U.showMax=40;U.showOld=false}
  if(r===route&&shownRoute&&wasNow&&!other){tapped=false;return}
  if(shownRoute){spots[route]=scrollY;hops+=tapped?1:-1}const back=!tapped;tapped=false;route=r;if(r!=='favorites')U.edit=false;render();scrollTo(0,back?spots[r]||0:0)}
 addEventListener('hashchange',onHash);addEventListener('popstate',()=>{if(!location.hash)onHash()});
 try{history.scrollRestoration='manual'}catch(e){}
 function frame(){
- const L=LOOKS[look],at=route==='show'?'podcasts':route,a=(r,cls='')=>`<a href="#${r}" data-a="go" data-r="${r}"${cls?` class="${cls}"`:''}${at===r?' aria-current="page"':''}>${icon(ROUTES[r][0])}<span>${esc(ROUTES[r][1])}</span></a>`;
+ const L=LOOKS[look],at=route==='show'?'podcasts':BROWSE[route]?'radio':route,a=(r,cls='')=>`<a href="#${r}" data-a="go" data-r="${r}"${cls?` class="${cls}"`:''}${at===r?' aria-current="page"':''}>${icon(ROUTES[r][0])}<span>${esc(ROUTES[r][1])}</span></a>`;
  const brand=`<a class="brand" href="./" data-a="go" data-r="home" aria-label="World Radio, home">${look==='pulse'?icon('radio-tower','lg'):`<span class="lgw">${icon('globe','lg')}</span>`}<b>World <span>Radio</span></b></a>`;
  if($('#top').dataset.k!==look){$('#top').dataset.k=look;$('#top').innerHTML=`<div>${brand}${L.top.length?`<nav class="topnav" aria-label="Main"></nav>`:''}${look==='pulse'?searchBox('top','Search stations, podcasts, shows…'):''}<nav class="hic" aria-label="Shortcuts"></nav></div>`}
  if(L.top.length)$('.topnav').innerHTML=L.top.map(r=>a(r)).join('');$('.hic').innerHTML=L.head.map(r=>a(r)).join('');
  $('#tabs').innerHTML=L.tabs.map(r=>`<a href="#${r}" data-a="go" data-r="${r}"${at===r?' aria-current="page"':''}>${icon(ROUTES[r][0])}<span>${esc(look==='warm'&&r==='radio'?'Live':TABNAME[r]||ROUTES[r][1])}</span></a>`).join('');
  $('#side').innerHTML=look==='pulse'?`<nav aria-label="Main">${Object.keys(ROUTES).map(r=>a(r)).join('')}</nav><i class="tower" aria-hidden="true"></i>`
-  :look==='warm'?`<nav aria-label="Your radio"><h2>Your radio</h2>${['favorites','recent'].map(r=>a(r)).join('')}<a href="#podcasts" data-a="saved">${icon('bookmark')}<span>Saved episodes</span></a><a href="#podcasts" data-a="unfinished">${icon('rotate-ccw')}<span>Unfinished episodes</span></a>${a('settings')}<h2>Listen from</h2>${CCS.map(c=>`<a href="#radio" data-a="quick" data-f="${esc(JSON.stringify({cc:c}))}"><b class="flag" style="background-image:url(flags/${c.toLowerCase()}.svg)"></b><span>${ccName(c)}</span></a>`).join('')}</nav>${standalone()?'':`<button class="inst" type="button" data-a="goinstall">${icon('download')}<span><b>Install app</b><small>Open it full screen, like any other app</small></span></button>`}`:''}
-const titled=()=>(route==='home'?'':route==='show'?(showById(U.show)||{name:'Podcast'}).name+' · ':ROUTES[route][1]+' · ')+'World Radio';
+  :look==='warm'?`<nav aria-label="Your radio"><h2>Your radio</h2>${['favorites','recent'].map(r=>a(r)).join('')}<a href="#podcasts" data-a="saved">${icon('bookmark')}<span>Saved episodes</span></a><a href="#podcasts" data-a="unfinished">${icon('rotate-ccw')}<span>Unfinished episodes</span></a>${a('settings')}<h2>Listen from</h2>${myCC.map(c=>`<a href="#radio" data-a="quick" data-f="${esc(JSON.stringify({cc:c}))}"><b class="flag" style="background-image:url(flags/${c.toLowerCase()}.svg)"></b><span>${ccName(c)}</span></a>`).join('')}<a href="#countries" data-a="go" data-r="countries"${BROWSE[route]?' aria-current="page"':''}>${icon('globe')}<span>All countries</span></a></nav>${standalone()?'':`<button class="inst" type="button" data-a="goinstall">${icon('download')}<span><b>Install app</b><small>Open it full screen, like any other app</small></span></button>`}`:''}
+const titled=()=>(route==='home'?'':route==='show'?(showById(U.show)||{name:'Podcast'}).name+' · ':(BROWSE[route]||[])[0]?BROWSE[route][0]+' · ':route==='radio'&&words()?words()+' · ':ROUTES[route][1]+' · ')+'World Radio';
 function render(){
  frame();const m=$('#main');m.dataset.r=route;m.innerHTML=(VIEWS[route]||VIEWS.home)();shownRoute=route;
  document.title=titled();
  if(route==='home')put('favs',favs);
- if(route==='islamic')drawIsl();if(route==='settings')colourUI();if(route==='podcasts'&&U.podTab==='browse')drawShows();if(route==='show')openShow();if(route==='radio'){if(found.list.length||found.done)drawFound();else more();seer.disconnect();seer.observe($('.more'))}
+ if(route==='islamic')drawIsl();if(route==='settings')colourUI();if(route==='podcasts'&&U.podTab==='browse')drawShows();if(route==='show')openShow();if(BROWSE[route])drawBrowse();if(route==='radio'){if(found.list.length||found.done)drawFound();else more();seer.disconnect();seer.observe($('.more'))}
  paint()}
 function setLook(k){if(!LOOKS[k])return;look=k;root.dataset.look=k;store.set('look',k);applyAccent(accent,k,true);$('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg2').trim()||LOOKS[k].bg;barFor='';nowFor='';render();waveKick()}
 
@@ -291,6 +298,7 @@ bus.on('player',paint);
 bus.on('favs',()=>{$$('.star[data-s]').forEach(b=>{const s=(LISTS[b.dataset.l]||[])[+b.dataset.i];if(!s||s.stationuuid!==b.dataset.s)return;const on=isFav(s);b.classList.toggle('is',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',`${starTip(s,on)}: ${nm(s)}`)});
  if(route==='favorites'||(route==='podcasts'&&U.podTab==='saved'))render();else{const p=$('#presets');put('favs',favs);if(p)p.outerHTML=presets();paint()}});
 bus.on('follow',()=>{$$('.fol').forEach(b=>{const on=isFollow(b.dataset.v);b.classList.toggle('is',on);b.setAttribute('aria-pressed',on);$('span',b).textContent=on?'Following':'Follow'});if(route==='podcasts'&&U.podTab==='new'&&U.podFrom==='*')render()});
+bus.on('cc',()=>{$$('[data-a=pinc]').forEach(b=>{const on=myCC.includes(b.dataset.v);b.classList.toggle('is',on);b.setAttribute('aria-pressed',on);const t=$('span',b);if(t)t.textContent=on?'On Home':'Add to Home'});if(look==='warm')frame();if(route==='radio'){const q=$('.quick');if(q)q.outerHTML=quick(true)}loadHome()});
 bus.on('recent',()=>{if(route==='recent'){const y=scrollY;render();scrollTo(0,y)}});
 bus.on('lists',()=>{if((['home','islamic','tech'].includes(route)||(route==='podcasts'&&!(U.podTab==='browse'&&U.podQ)))&&!$('.sug:not([hidden])')){const y=scrollY;render();scrollTo(0,y)}else drawNow()});
 bus.on('home',()=>{if(route==='home'&&!$('.sug:not([hidden])')&&!$('#main .stations .row[data-u],#main .cards .card,#main .p-radio .row[data-u]')){render()}});
@@ -300,7 +308,7 @@ const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok);re
 function moveFav(i,d){const a=favs.slice(),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];setFavs(a);const b=$(`[data-a=${d<0?'up':'down'}][data-i="${j}"]`);if(b)b.focus()}
 function useCode(t){const o=unpack(t);if(!o){toast('That is not a World Radio code. Copy it again from the other phone.');return}const n=restore(o);toast(`Restored: ${n} new favorite${n===1?'':'s'} and your settings. Reloading…`);setTimeout(()=>location.reload(),1500)}
 const ACT={
- go:b=>go(b.dataset.r),
+ go:b=>{const r=b.dataset.r;if(r==='radio')U.brw=false;if(BROWSE[r]){if(BROWSE[route]&&r!==route){U.brQ='';closeSug();tapped=false;history.replaceState(null,'','#'+r);route=r;render();scrollTo(0,0);return}U.brQ='';U.brR=''}go(r)},
  play:b=>{const a=LISTS[b.dataset.l]||[],i=+b.dataset.i,s=a[i];if(!s)return;closeSug();if(P.cur&&P.cur.stationuuid===s.stationuuid)return toggle();play(s,a,i)},
  fav:b=>{const s=(LISTS[b.dataset.l]||[])[+b.dataset.i];if(s)toast(fav(s))},
  slot:()=>{const s=P.cur;if(!s)toast('Play a station first, then tap an empty preset to save it.');else if(isEp(s))toast('Presets are for stations. Use the star to save this episode.');else if(isFav(s))toast('This station is already in your favorites.');else toast(fav(s))},
@@ -308,9 +316,11 @@ const ACT={
  sleep:b=>{const m=+b.dataset.v;setSleep(m);toast(m?`The sound stops in ${m} minutes`:'Sleep timer off')},
  now:()=>{if(!P.cur)return;if(location.hash!=='#now')location.hash='now';else openNow()},close:shut,
  isl:()=>{toast(toggleIsl(P.cur));drawNow()},tec:()=>{toast(toggleNamed(tech(),P.cur));drawNow()},copylink:()=>{const u=streamUrl(P.cur);copy(u,'Link copied').then(ok=>ok||toast(u))},
- quick:b=>{const f=JSON.parse(b.dataset.f),on=isOn(f)&&route==='radio';F.q='';if(route!=='radio')F.cc=F.lang=F.tag='';for(const k in f)F[k]=on?'':f[k];research()},
- clearf:()=>{F.q=F.cc=F.lang=F.tag='';research()},more:()=>{if(found&&found.err)found.err=false;more()},
- sx:b=>{const f=b.closest('form'),i=$('input',f);i.value='';b.hidden=true;closeSug();i.focus();if(f.dataset.sb==='isl'){U.islQ='';drawIsl()}else if(f.dataset.sb==='pods'){clearTimeout(qt);U.podQ='';drawShows()}else if(F.q){F.q='';if(route==='radio')research()}},
+ quick:b=>{const f=JSON.parse(b.dataset.f);closeSug();clearTimeout(qt);if(route!=='radio')U.brw=!!BROWSE[route];const on=isOn(f)&&route==='radio';F.q='';if(route!=='radio')F.cc=F.lang=F.tag='';for(const k in f)F[k]=on?'':f[k];research()},
+ clearf:()=>{F.q=F.cc=F.lang=F.tag='';U.brw=false;research()},hmore:()=>{const y=scrollY;U.homeMax+=12;render();scrollTo(0,y)},pinc:b=>toast(toggleCC(b.dataset.v)),brall:()=>submitQ(U.brQ),
+ breg:b=>{U.brR=b.dataset.v;$$('[data-a=breg]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});drawBrowse()},
+ subj:b=>{U.podQ=b.dataset.v;const i=$('[data-sb=pods] input');i.value=U.podQ;$('[data-sb=pods] .sx').hidden=false;drawShows();scrollTo(0,0)},more:()=>{if(found&&found.err)found.err=false;more()},
+ sx:b=>{const f=b.closest('form'),i=$('input',f);i.value='';b.hidden=true;closeSug();i.focus();if(f.dataset.sb==='isl'){U.islQ='';drawIsl()}else if(f.dataset.sb==='brw'){U.brQ='';drawBrowse()}else if(f.dataset.sb==='pods'){clearTimeout(qt);U.podQ='';drawShows()}else if(F.q){F.q='';if(route==='radio')research()}},
  sall:b=>submitQ($('input',b.closest('form')).value.trim()),
  icat:b=>{U.islCat=b.dataset.v;$$('[data-a=icat]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('select[data-f=icc]').innerHTML=islCountries();drawIsl()},
  lt:b=>{const e=$('#lt'+b.dataset.v);if(e)e.scrollIntoView({block:'start'})},starall:starAll,
@@ -331,7 +341,7 @@ const ACT={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!e.target.closest('.sb'))closeSug();if(!b)return;if(b.tagName==='A'){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault()}const f=ACT[b.dataset.a];if(f)f(b)});
 document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.f;if(t.matches('.fine input')){setAccent(fromFine(),true);return}
  if(k==='icc'){U.islCC=t.value;drawIsl()}else if(k==='pfrom'){U.podFrom=t.value;store.set('podFrom',U.podFrom);U.podMax=60;render()}else if(k==='eord'){U.showOld=!!t.value;U.showMax=40;drawShow()}else if(k){F[k]=t.value;if(k==='order')store.set('order2',t.value);if(route!=='radio')F.q='';research()}
- else if(t.dataset&&t.dataset.k){store.set(t.dataset.k,t.checked);if(t.dataset.k==='waveMove')waveKick();if(t.dataset.k==='secure2'){found=null;pool=[];loadHome()}if(t.dataset.k==='resume'&&!t.checked){resumeAfter=false;store.set('resumeOnOpen',0)}}});
+ else if(t.dataset&&t.dataset.k){store.set(t.dataset.k,t.checked);if(t.dataset.k==='waveMove')waveKick();if(t.dataset.k==='secure2'){found=null;pool=[];loadHome();loadOptions()}if(t.dataset.k==='resume'&&!t.checked){resumeAfter=false;store.set('resumeOnOpen',0)}}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if($('.sug:not([hidden])'))closeSug();else if(!$('#now').hidden)shut();return}
  if(e.key==='Tab'&&!$('#now').hidden){const a=$$('#now button:not([disabled]),#now a,#now input,#now [tabindex="0"]').filter(x=>x.offsetParent&&x.tabIndex>=0),i=a.indexOf(document.activeElement);if(a.length&&(i<0||(e.shiftKey?i===0:i===a.length-1))){e.preventDefault();a[e.shiftKey?a.length-1:0].focus()}return}
@@ -353,15 +363,17 @@ function waveStep(now){W.raf=0;if(!waves().length){W.last=0;return}if(W.last&&no
 function waveKick(){if(!opt('waveMove')){cancelAnimationFrame(W.raf);W.raf=0;W.last=0;W.t=1.3;W.env=P.k==='live'&&P.want?.6:.08;waveDraw();return}if(!W.raf)W.raf=requestAnimationFrame(waveStep)}
 document.addEventListener('visibilitychange',waveKick);addEventListener('resize',()=>{waveDraw();waveKick()});
 
-/* ---------- counts of countries, languages and genres for the filters ---------- */
+/* ---------- how many stations each country, language and genre has: counted every day (data/places.json), else asked live ---------- */
 async function loadOptions(){
  api('stats').then(s=>{if(s&&s.stations){U.stations=s.stations;$$('.stations .all').forEach(a=>a.firstChild.textContent=total())}}).catch(()=>{});
- const web=f=>f.catch(()=>[]),[c,l,t]=await Promise.all([web(api('countries?hidebroken=true')),web(api('languages?order=stationcount&reverse=true&hidebroken=true&limit=400')),web(api('tags?order=stationcount&reverse=true&hidebroken=true&limit=300'))]);
- const m=new Map();for(const x of Array.isArray(c)?c:[]){const k=String(x.iso_3166_1||'').toUpperCase();if(/^[A-Z]{2}$/.test(k)&&x.stationcount)m.set(k,(m.get(k)||0)+x.stationcount)}for(const s of reg)m.set(s.countrycode,(m.get(s.countrycode)||0)+1);
- OPT.cc=[...m].map(([k,n])=>[k,ccName(k),n]).sort((a,b)=>a[1].localeCompare(b[1]));
- OPT.lang=(Array.isArray(l)?l:[]).filter(x=>x.name&&x.stationcount>=3).map(x=>[x.name,cap(x.name),x.stationcount]).sort((a,b)=>a[1].localeCompare(b[1]));
- OPT.tag=(Array.isArray(t)?t:[]).filter(x=>x.name&&x.name.length<30).map(x=>[x.name,cap(x.name),x.stationcount]);
- if($('.filters')&&!(document.activeElement&&document.activeElement.closest('.filters')))syncF()}
+ const i=secureOnly()?1:0,tab=(o,ok)=>Object.entries(obj(o)?o:{}).filter(([k,n])=>ok(k)&&Array.isArray(n)&&n[i]>0).map(([k,n])=>[k,n[i]]);let cc=[],lang=[],tag=[];
+ try{const j=await getJson(DATA+'places.json');cc=tab(j.cc,k=>/^[A-Z]{2}$/.test(k));lang=tab(j.lang,k=>k);tag=tab(j.tag,k=>k)}catch(e){}
+ if(!cc.length||!tag.length){const web=(p,k)=>api(p).then(a=>a.filter(x=>x&&x[k]&&x.stationcount).map(x=>[String(x[k]),x.stationcount])).catch(()=>[]);
+  [cc,lang,tag]=await Promise.all([web('countries?hidebroken=true','iso_3166_1'),web('languages?order=stationcount&reverse=true&hidebroken=true&limit=400','name'),web('tags?order=stationcount&reverse=true&hidebroken=true&limit=600','name')]);cc=cc.map(([k,n])=>[k.toUpperCase(),n]).filter(x=>/^[A-Z]{2}$/.test(x[0]))}
+ const az=(a,b)=>a[1].localeCompare(b[1]);
+ OPT.cc=cc.map(([k,n])=>[k,ccName(k),n]).sort(az);OPT.lang=lang.filter(x=>x[1]>1||LANGS.has(x[0])).map(([k,n])=>[k,k.split(' ').map(cap).join(' '),n]).sort(az);OPT.tag=tag.filter(x=>x[0].length<30).map(([k,n])=>[k,cap(k),n]).sort((a,b)=>b[2]-a[2]);OPT.t=Date.now();
+ if($('.filters')&&!(document.activeElement&&document.activeElement.closest('.filters')))syncF();$$('.tiles.cc .every').forEach(a=>a.lastChild.textContent=`All ${fmt(allCC().length)}`);
+ if(BROWSE[route]){if(document.activeElement&&document.activeElement.closest('.sb'))drawBrowse();else{const y=scrollY;render();scrollTo(0,y)}}}
 
 /* ---------- start ---------- */
 {const last=store.get('last',null);if(okId(last)){P.cur=last;P.queue=[last];P.idx=0;const cut=store.get('resumeOnOpen',0);P.t=cut&&opt('resume')&&Date.now()-cut<DAY?'Interrupted. Tap play to carry on.':'Tap play to pick up where you left off'}}
