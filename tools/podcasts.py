@@ -74,6 +74,11 @@ def seconds(t):
     return sum(int(float(x)) * 60 ** i for i, x in enumerate(reversed(p))) if 2 <= len(p) <= 3 and all(re.fullmatch(r"\d+(?:\.\d+)?", x) for x in p) else 0
 
 
+def secure(url):
+    """the same file over https; BBC addresses also say inside which way the file itself is sent"""
+    return re.sub(r"^http://", "https://", url).replace("/proto/http/", "/proto/https/")
+
+
 def read_feed(xml, show, now):
     """(website, newest episodes). show: {"name", "author" (a pattern, for shows found by name), "keep"}"""
     ch = ET.fromstring(xml).find("channel")
@@ -100,7 +105,7 @@ def read_feed(xml, show, now):
         name = re.sub(r"^(?:" + re.escape(show["name"]) + r"|TWiT|IM|TNW|HOAI)\s*#?\d*\s*[:\-–]\s*", "", name, flags=re.I) or name
         guid = (it.findtext("guid") or enc.get("url")).strip()
         eps.append({"id": hashlib.sha1(guid.encode()).hexdigest()[:10], "title": name[:160], "at": at.strftime("%Y-%m-%dT%H:%MZ"), "dur": dur,
-                    "url": re.sub(r"^http://", "https://", enc.get("url").strip()), "link": (it.findtext("link") or "").strip()})
+                    "url": secure(enc.get("url").strip()), "link": (it.findtext("link") or "").strip()})
     eps.sort(key=lambda e: e["at"], reverse=True)
     if eps and (now - datetime.datetime.strptime(eps[0]["at"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)).days > QUIET:
         raise ValueError("no new episode since " + eps[0]["at"][:10])
