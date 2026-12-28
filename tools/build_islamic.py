@@ -17,10 +17,11 @@ with sync_playwright() as p:
     pg.fill('[data-sb="pods"] input', "ancient history"); pg.wait_for_timeout(5000); say("search", pg.locator("#shows .shc b").all_inner_texts()[:12], "of", pg.locator("#shows .shc").count(), "episodes", pg.locator("#shows .row").count()); shot("search")
     pg.locator("#shows .shc .hit").first.click(); pg.wait_for_timeout(4000); say("show", pg.locator(".shh h1").inner_text(), pg.locator("#eps .count").first.inner_text(), pg.locator("#eps .row b").all_inner_texts()[:3]); shot("show")
     pg.locator("[data-a=playnew]").click(); pg.wait_for_timeout(9000); say("plays", pg.evaluate("[P.k,__au.currentTime,__au.paused,__au.src.slice(0,120)]")); shot("playing")
-    for q in ("somalia", "stoicism"):
+    for q in ():
         pg.evaluate("q=>{U.podTab='browse';U.podQ=q;go('podcasts')}", q); pg.wait_for_timeout(5000); say(q, pg.locator("#shows .shc b").all_inner_texts()[:8])
         if pg.locator("#shows .row .hit").count(): pg.locator("#shows .row .hit").first.click(); pg.wait_for_timeout(9000); say("  episode", pg.evaluate("[P.k,__au.currentTime,__au.src.slice(0,120)]"))
     say("errors", errs[:8]); c.close()
-    c = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1); pg = c.new_page(); pg.goto(U); pg.wait_for_timeout(5000); say("first app", pg.evaluate("[pods.eps.length,new Set(pods.eps.map(e=>e.show)).size,podPick(pods.eps).map(e=>e.show).join(', ')]")); b.close()
+    c = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1); pg = c.new_page(); pg.goto(U); pg.add_init_script("const _p=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__au=this;return _p.apply(this,arguments)}"); pg.reload(); pg.wait_for_timeout(5000); pg.locator('[data-v="favs"]').first.click(); pg.wait_for_timeout(500); pg.locator('#flists .chip:has-text("Tech")').click(); pg.wait_for_timeout(600); say("first app strip", pg.locator("#podRow .pcard .btm small:first-child").all_inner_texts()); shot("first")
+    pg.locator("#podAll").click(); pg.wait_for_timeout(800); say("first app list", pg.locator("#list .st").count()); shot("firstlist"); pg.locator("#list .st .hit").nth(3).click(); pg.wait_for_timeout(9000); say("first app plays", pg.evaluate("[__au.currentTime,__au.paused,__au.src.slice(0,100)]")); b.close()
 for n, s in shots.items():
     for i in range(0, len(s), 8000): print("##%s %04d %s" % (n, i // 8000, s[i:i + 8000]))
