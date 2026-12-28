@@ -11,7 +11,7 @@ Manners are those of tools/regional.py: robots.txt obeyed, honest user agent, sl
 """
 import concurrent.futures as cf, datetime, json, os, re, time, urllib.parse
 import regional as R
-import find_streams as F
+import find_streams_real as F
 
 APP_OUT = os.path.join(R.ROOT, "data", "topics.json")
 REPORT = os.path.join(R.ROOT, "data", "report", "topics.json")
