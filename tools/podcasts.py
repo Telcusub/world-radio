@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""Podcast episodes for the Tech & AI list.
+"""Podcasts: a hand-picked library of English shows on AI, technology, science, the future and the world.
 
-For each show in tools/podcasts-seeds.json: find its official feed (given, or looked up in Apple's public podcast
-directory by name AND maker, because copycat shows use similar names), read the newest episodes, and test that the
-audio plays: https all the way, really audio, and seekable. The app plays each episode from the show's own address,
-so its makers still count the play. A feed that fails keeps the episodes it had.
+tools/podcasts-seeds.json names the shows by their number in Apple's public podcast directory. Every day one or two
+requests there give each show's current feed, maker and cover. Then each show's own feed is read (only if it changed),
+and new episodes are tested: https all the way, really audio, and seekable. The app plays every episode from the show's
+own address, so its makers still count the play. A show that fails keeps the episodes it had for two weeks.
+
+The app itself can open every other podcast, and every older episode, straight from the directory (see next/core.js).
 
 Writes data/podcasts.json (what the app loads) and data/report/podcasts.json.
 """
-import concurrent.futures as cf, datetime, email.utils, hashlib, json, os, re, time, urllib.parse, urllib.request
+import concurrent.futures as cf, datetime, email.utils, hashlib, json, os, random, re, time, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 import regional as R
 
 APP_OUT = os.path.join(R.ROOT, "data", "podcasts.json")
 REPORT = os.path.join(R.ROOT, "data", "report", "podcasts.json")
 SEEDS = os.path.join(R.ROOT, "tools", "podcasts-seeds.json")
-KEEP = 10              # newest episodes per show
-MAX_AGE = 200          # days
-SHORTEST = 240         # seconds: shorter ones are adverts and trailers
+KEEP, KEEP_START = 3, 10   # newest episodes in the daily list: per show, and for the shows people follow from the start
+MAX_AGE, QUIET = 200, 120  # days: oldest episode listed, and when a show counts as stopped
+FAILING = 14               # days a failing show keeps its place
+SHORTEST = 240             # seconds: shorter ones are adverts and trailers
+BUDGET = 300               # seconds for all feeds together; what is left over keeps yesterday's episodes
 IT = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 
 
@@ -34,19 +38,32 @@ def get(url, n=30_000_000, timeout=40, headers=None):
         return r.geturl(), r.status, {k.lower(): v for k, v in r.headers.items()}, r.read(n), hops
 
 
-def look_up(show):
-    """(feed address, small cover picture) from Apple's public podcast directory"""
-    q = urllib.parse.urlencode({"media": "podcast", "entity": "podcast", "limit": 25, "country": "US", "term": show["name"]})
-    rows = json.loads(get("https://itunes.apple.com/search?" + q, timeout=25)[3])["results"]
-    want = R.norm(show["name"])
-    for exact in (True, False):
-        for r in rows:
-            t, a = r.get("collectionName") or "", r.get("artistName") or ""
-            if r.get("feedUrl") and re.search(show["author"], a, re.I) and not re.search(r"\(video\)", t, re.I) \
-                    and (R.norm(re.sub(r"\((?:audio)\)", "", t, flags=re.I)) == want if exact else t.lower().startswith(show["name"].lower())):
+def directory(ids):
+    """{number: details} from Apple's public podcast directory, up to 150 shows a request"""
+    out = {}
+    for i in range(0, len(ids), 150):
+        q = urllib.parse.urlencode({"id": ",".join(map(str, ids[i:i + 150])), "country": "US", "media": "podcast", "entity": "podcast"})
+        for r in json.loads(get("https://itunes.apple.com/lookup?" + q, timeout=40)[3])["results"]:
+            if r.get("kind") == "podcast" and re.match(r"https?://", r.get("feedUrl") or ""):
                 art = re.sub(r"/\d+x\d+bb\.", "/400x400bb.", r.get("artworkUrl600") or r.get("artworkUrl100") or "")
-                return r["feedUrl"], art if re.match(r"https://[\w.-]+\.mzstatic\.com/", art) else ""
-    return "", ""
+                out[r["collectionId"]] = {"name": R.clean_name(r.get("collectionName") or ""), "by": R.clean_name(r.get("artistName") or ""), "feed": r["feedUrl"],
+                                          "art": art if re.match(r"https://[\w.-]+\.mzstatic\.com/", art) else ""}
+    return out
+
+
+def short(name):
+    """the show's name without the search words many add to it"""
+    name = re.sub(r"\s*\((?:audio|video)\)", "", name, flags=re.I).strip()
+    for cut in (r"\s+[|｜]\s+", r":\s+", r"\s+(?:–|—|--?)\s+"):
+        if len(name) > 38:
+            head = re.split(cut, name)[0].strip()
+            name = head if len(head) >= 4 else name
+    return name[:70]
+
+
+def initials(name):
+    w = [x for x in re.findall(r"[^\W_]+", re.sub(r"['’]s\b", "", name)) if x.lower() not in ("the", "a", "an", "of", "and", "with", "podcast")] or [name]
+    return (w[0][:2] if len(w) == 1 else w[0][0] + w[1][0]).upper()
 
 
 def seconds(t):
@@ -58,11 +75,16 @@ def seconds(t):
 
 
 def read_feed(xml, show, now):
+    """(website, newest episodes). show: {"name", "author" (a pattern, for shows found by name), "keep"}"""
     ch = ET.fromstring(xml).find("channel")
     title = (ch.findtext("title") or "").strip()
-    who = " ".join([ch.findtext(IT + "author") or "", ch.findtext("copyright") or "", ch.findtext(IT + "owner/" + IT + "name") or "", title])
-    if not re.search(show["author"], who, re.I) or R.norm(show["name"]) not in R.norm(title):
-        raise ValueError(f"feed is for another show: {title} / {who[:80]}")
+    if show.get("author"):
+        who = " ".join([ch.findtext(IT + "author") or "", ch.findtext("copyright") or "", ch.findtext(IT + "owner/" + IT + "name") or "", title])
+        if not re.search(show["author"], who, re.I) or R.norm(show["name"]) not in R.norm(title):
+            raise ValueError(f"feed is for another show: {title} / {who[:80]}")
+    lang = (ch.findtext("language") or "en").strip().lower()
+    if not lang.startswith("en"):
+        raise ValueError("not in English: " + lang)
     eps = []
     for it in ch.findall("item"):
         enc, when = it.find("enclosure"), it.findtext("pubDate")
@@ -80,7 +102,9 @@ def read_feed(xml, show, now):
         eps.append({"id": hashlib.sha1(guid.encode()).hexdigest()[:10], "title": name[:160], "at": at.strftime("%Y-%m-%dT%H:%MZ"), "dur": dur,
                     "url": re.sub(r"^http://", "https://", enc.get("url").strip()), "link": (it.findtext("link") or "").strip()})
     eps.sort(key=lambda e: e["at"], reverse=True)
-    return title, (ch.findtext("link") or "").strip(), eps[:KEEP]
+    if eps and (now - datetime.datetime.strptime(eps[0]["at"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)).days > QUIET:
+        raise ValueError("no new episode since " + eps[0]["at"][:10])
+    return (ch.findtext("link") or "").strip(), eps[:show["keep"]]
 
 
 def playable(ep):
@@ -99,27 +123,28 @@ def playable(ep):
 
 
 PAGE = """<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; media-src https:"><script>
-const L=__LIST__,wait=(f,ms)=>new Promise(ok=>{const t0=Date.now(),t=setInterval(()=>{const v=f();if(v||Date.now()-t0>ms){clearInterval(t);ok(!!v)}},100)});
-(async()=>{const out=[];for(const [id,u] of L){const a=new Audio();a.muted=true;let r='';
+const L=__LIST__,wait=(f,ms)=>new Promise(ok=>{const t0=Date.now(),t=setInterval(()=>{const v=f();if(v||Date.now()-t0>ms){clearInterval(t);ok(!!v)}},100)}),out=[];
+async function one(id,u){const a=new Audio();a.muted=true;let r='';
  try{a.src=u;await Promise.race([a.play(),new Promise((_,no)=>setTimeout(()=>no(new Error('no sound after 30 s')),30000))]);
-  if(!await wait(()=>a.currentTime>1,20000))r='does not start';else{a.currentTime=200;if(!await wait(()=>a.currentTime>202&&!a.seeking,25000))r='does not jump, at '+a.currentTime;else r='plays, '+Math.round(a.duration)+' s'}}
+  if(!await wait(()=>a.currentTime>1,20000))r='does not start';else{a.currentTime=200;if(!await wait(()=>a.currentTime>202&&!a.seeking,25000))r='does not jump, at '+a.currentTime;else r='plays'}}
  catch(e){r='fails: '+(a.error?'media error '+a.error.code+' '+a.error.message:e.message)}a.pause();a.removeAttribute('src');a.load();out.push([id,r])}
+(async()=>{const q=L.slice(),end=Date.now()+__MS__;await Promise.all(Array.from({length:8},async()=>{while(q.length&&Date.now()<end)await one(...q.shift())}));
  await fetch('/done',{method:'POST',body:JSON.stringify(out)})})()</script>"""
 
 
-def browser_check(shows):
-    """play the newest episode of each show in a real Chrome and jump inside it (manual runs only)"""
+def browser_check(shows, limit=180):
+    """play the newest episode of each show in a real Chrome and jump inside it: {show id: what happened}"""
     import http.server, shutil, subprocess, tempfile, threading
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
     if not chrome:
-        return
+        return {}
     todo, got, done = [[s["id"], s["episodes"][0]["url"]] for s in shows if s["episodes"]], {}, threading.Event()
 
     class H(http.server.BaseHTTPRequestHandler):
         def log_message(self, *a): pass
         def do_GET(self):
             self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers()
-            self.wfile.write(PAGE.replace("__LIST__", json.dumps(todo).replace("<", "\\u003c")).encode() if self.path == "/" else b"")
+            self.wfile.write(PAGE.replace("__MS__", str(limit * 1000)).replace("__LIST__", json.dumps(todo).replace("<", "\\u003c")).encode() if self.path == "/" else b"")
         def do_POST(self):
             got.update(json.loads(self.rfile.read(int(self.headers["Content-Length"])))); self.send_response(204); self.end_headers(); done.set()
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
@@ -127,75 +152,87 @@ def browser_check(shows):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         p = subprocess.Popen([chrome, "--headless=new", "--no-sandbox", "--autoplay-policy=no-user-gesture-required", "--user-data-dir=" + d, f"http://127.0.0.1:{srv.server_port}/"],
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        done.wait(200); p.terminate()
+        done.wait(limit + 90); p.terminate()
         try:
             p.wait(10)
         except subprocess.TimeoutExpired:
             p.kill()
     srv.shutdown()
-    for s in shows:
-        if s["episodes"]:
-            s["browser"] = got.get(s["id"], "no answer")
+    return got
 
 
-def run():
-    now = datetime.datetime.now(datetime.timezone.utc)
-    conf = R.load_json(SEEDS, {})
+def run(budget=BUDGET):
+    now, end = datetime.datetime.now(datetime.timezone.utc), time.monotonic() + budget
+    today, conf = now.strftime("%Y-%m-%d"), R.load_json(SEEDS, {})
     prev = {s["id"]: s for s in R.load_json(REPORT, {}).get("shows", [])}
+    had = {s["id"]: s for s in R.load_json(APP_OUT, {}).get("shows", [])}
+    names = conf.get("names", {})
+    plan = [{**s, "start": True, "keep": KEEP_START} for s in conf.get("starters", [])]
+    plan += [{"id": f"a{n}", "apple": n, "kind": k, "keep": KEEP} for k in conf["kinds"] for n in conf["shows"].get(k, [])]
+    notes = []
+    try:
+        info = directory([s["apple"] for s in plan if s.get("apple")])
+    except Exception as e:                                # the directory is down: go by yesterday's addresses
+        info = {}
+        notes.append(f"directory: {type(e).__name__}: {str(e)[:120]}")
 
     def one(show):
-        old = prev.get(show["id"], {})
-        out = {k: show[k] for k in ("id", "name", "about", "ini")}
-        tested = {e["id"]: e for e in old.get("episodes", [])}
-        out.update(feed=show.get("feed") or old.get("feed") or "", art=old.get("art", ""), homepage=old.get("homepage", ""), episodes=old.get("episodes", []), notes=[])
-        for attempt in range(2):
-            try:
-                if not out["feed"] or not out["art"]:
-                    try:
-                        feed, out["art"] = look_up(show)
-                    except Exception as e:                # the cover is a nicety: a known feed works without it
-                        feed = ""
-                        out["notes"].append(f"directory: {type(e).__name__}: {str(e)[:80]}")
-                    out["feed"] = out["feed"] or feed
-                if not out["feed"]:
-                    raise ValueError("no feed found")
-                title, home, eps = read_feed(get(out["feed"])[3], show, now)
-                good = []
-                for e in eps:
-                    t = tested.get(e["id"])
-                    why = "" if t and t.get("url") == e["url"] else playable(e)
-                    if "HTTP Error 403" in why:         # this server turns our checker away: leave the show alone
-                        raise ValueError(why)
-                    if why:
-                        out["notes"].append(f"{e['title'][:50]}: {why}")
-                    else:
-                        good.append(e)
-                if not good:
-                    raise ValueError("no playable episodes")
-                out.update(title=title, homepage=home, episodes=good, ok=now.strftime("%Y-%m-%d"))
-                return out
-            except Exception as e:
-                out["notes"].append(f"{out['feed'] or 'directory'}: {type(e).__name__}: {str(e)[:120]}")
-                out["feed"] = ""                        # moved? look it up again
-        out["feed"], out["ok"] = old.get("feed", ""), old.get("ok", "")
-        return out
-    with cf.ThreadPoolExecutor(4) as ex:
-        shows = list(ex.map(one, conf.get("shows", [])))
-    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        old, was, d = prev.get(show["id"], {}), had.get(show["id"], {}), info.get(show.get("apple"), {})
+        name = names.get(str(show.get("apple"))) or show.get("name") or short(d.get("name") or old.get("name") or "")
+        out = {"id": show["id"], "apple": show.get("apple"), "name": name, "by": d.get("by") or old.get("by", ""), "kind": show["kind"], "ini": show.get("ini") or initials(name),
+               "start": bool(show.get("start")), "art": d.get("art") or old.get("art", ""), "homepage": old.get("homepage", ""), "feed": show.get("feed") or d.get("feed") or old.get("feed", ""),
+               "tag": old.get("tag", {}), "ok": old.get("ok", ""), "tested": old.get("tested", []), "notes": [], "episodes": was.get("episodes", [])}
         try:
-            browser_check(shows)
+            if not out["feed"]:
+                raise ValueError("no feed found")
+            if time.monotonic() > end:
+                raise TimeoutError("no time left today")
+            hd = {}
+            if out["episodes"] and old.get("feed") == out["feed"] and old.get("ok"):       # ask for it only if it changed
+                hd = {k: v for k, v in (("If-None-Match", out["tag"].get("etag")), ("If-Modified-Since", out["tag"].get("last-modified"))) if v}
+            try:
+                _, _, head, xml, _ = get(out["feed"], timeout=30, headers=hd)
+            except urllib.error.HTTPError as e:
+                if e.code != 304:
+                    raise
+                out["ok"] = today
+                return out
+            home, eps = read_feed(xml, {**show, "name": name}, now)
+            good, tested = [], set(out["tested"])
+            for e in eps:
+                why = "" if e["id"] in tested else playable(e)
+                if "HTTP Error 403" in why:              # this server turns our checker away: leave the show alone
+                    raise ValueError(why)
+                if why:
+                    out["notes"].append(f"{e['title'][:50]}: {why}")
+                else:
+                    good.append(e)
+            if not good:
+                raise ValueError("no playable episodes" if eps else "no recent episodes")
+            out.update(homepage=home, ok=today, tested=[e["id"] for e in good], tag={k: head[k] for k in ("etag", "last-modified") if head.get(k)},
+                       episodes=[{k: e[k] for k in ("id", "title", "at", "dur", "url") + (("link",) if show.get("start") else ()) if e.get(k)} for e in good])
         except Exception as e:
-            print("browser check failed:", repr(e))
+            out["notes"].append(f"{type(e).__name__}: {str(e)[:200]}")
+            if out["episodes"] and (not out["ok"] or (now.date() - datetime.date.fromisoformat(out["ok"])).days > FAILING):
+                out["episodes"] = []
+        return out
+    with cf.ThreadPoolExecutor(12) as ex:
+        shows = list(ex.map(one, plan))
     listed = [s for s in shows if s["episodes"]]
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and listed:
+        try:                                              # manual runs: a real Chrome plays the first shows and a few others
+            rest = [s for s in listed if not s["start"]]
+            for k, v in browser_check([s for s in listed if s["start"]] + random.sample(rest, min(len(rest), 16)), 90).items():
+                next(s for s in shows if s["id"] == k)["browser"] = v
+        except Exception as e:
+            notes.append(f"browser check: {e!r}")
     if listed:
         with open(APP_OUT, "w", encoding="utf-8") as f:
-            json.dump({"generated": now.isoformat(timespec="seconds"), "list": conf["list"], "shows": [
-                {"id": s["id"], "name": s["name"], "about": s["about"], "ini": s["ini"], "homepage": s["homepage"], "art": s["art"],
-                 "episodes": [{k: e[k] for k in ("id", "title", "at", "dur", "url", "link") if e.get(k)} for e in s["episodes"]]} for s in listed]},
-                f, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"generated": now.isoformat(timespec="seconds"), "list": conf["list"], "kinds": [k for k in conf["kinds"] if any(s["kind"] == k for s in listed)], "shows": [
+                {k: s[k] for k in ("id", "apple", "name", "by", "kind", "ini", "start", "art", "homepage", "episodes") if s.get(k)} for s in listed]}, f, ensure_ascii=False, separators=(",", ":"))
     with open(REPORT, "w", encoding="utf-8") as f:
-        json.dump({"generated": now.isoformat(timespec="seconds"), "shows": shows}, f, ensure_ascii=False, indent=0)
-    print("podcasts:", [(s["name"], len(s["episodes"]), s.get("browser", ""), s["notes"][:3]) for s in shows])
+        json.dump({"generated": now.isoformat(timespec="seconds"), "notes": notes, "shows": [{k: v for k, v in s.items() if k != "episodes" and v not in ("", [], {}, None, False)} for s in shows]}, f, ensure_ascii=False, indent=0)
+    print(f"podcasts: {len(listed)} of {len(shows)} shows, {sum(len(s['episodes']) for s in listed)} episodes;", notes, [(s["name"], s["notes"][:1]) for s in shows if s["notes"]][:40])
 
 
 if __name__ == "__main__":
