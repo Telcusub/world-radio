@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-28T06:50:23+00:00",
+"generated": "2026-12-28T11:30:58+00:00",
 "stations": [
 {
 "name": "DX Today Radio",
@@ -729,12 +729,7 @@
 "about": "Irish public radio: news, documentaries, talk",
 "tags": "general,news,talk",
 "says": "",
-"tried": [
-[
-"https://liveaudio.rte.ie/hls-radio/radio1/chunklist.m3u8",
-"plays True, allowed in pages False"
-]
-],
+"tried": [],
 "play": "https://icecast.rte.ie/radio1",
 "codec": "MP3",
 "bitrate": 160,
@@ -968,7 +963,12 @@
 "about": "News and talk from Qatar",
 "tags": "news,talk",
 "says": "",
-"tried": [],
+"tried": [
+[
+"https://live.kwikmotion.com/qmcqbsradiolive/qbsradio/playlist.m3u8",
+"IncompleteRead: IncompleteRead(137 bytes read)"
+]
+],
 "play": "https://live.kwikmotion.com/qmcqbsradiolive/qbsradio/playlist.m3u8",
 "codec": "AAC",
 "bitrate": 128,
@@ -1367,7 +1367,7 @@
 "tried": [],
 "play": "https://stream.wbez.org/wbez64-web.aac",
 "codec": "AAC",
-"bitrate": 64,
+"bitrate": 63,
 "hls": 0,
 "last_ok": "2026-12-28",
 "listed": true
