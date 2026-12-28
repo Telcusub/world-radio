@@ -249,6 +249,15 @@ def topic_lists(stations):
         print("topic list failed:", repr(e))
 
 
+def place_counts(stations, regional):
+    """Stations per country, language and genre (tools/places.py). A failure there never stops this build."""
+    try:
+        import places
+        places.run(stations, regional)
+    except Exception as e:
+        print("counts failed:", repr(e))
+
+
 def podcast_episodes():
     """New episodes for the Tech & AI list (tools/podcasts.py). A failure there never stops this build."""
     try:
@@ -267,6 +276,7 @@ def main():
         regional_stations(None)
         return
     regional = regional_stations(stations)
+    place_counts(stations, regional)
     report = {"generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
               "directory_total": len(stations)}
     report["app_before_https"] = old_app_count(stations)
