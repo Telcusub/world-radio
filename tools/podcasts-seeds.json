@@ -1,6 +1,6 @@
 {"list": "tech",
  "kinds": ["AI", "Tech news", "Big ideas", "Science", "Space", "Startups", "Security", "Coding", "World affairs"],
- "names": {"1302281912": "What Next: TBD", "842818711": "The a16z Show", "1476316441": "Google DeepMind Podcast"},
+ "names": {"1302281912": "What Next: TBD", "842818711": "The a16z Show", "1476316441": "Google DeepMind Podcast", "1669813431": "The Cognitive Revolution", "1668002688": "No Priors", "1510472996": "Machine Learning Street Talk", "304863991": "SANS Stormcast", "1502871393": "All-In", "1253186678": "Syntax", "1877109372": "AI News & Strategy Daily", "1116303051": "The TWIML AI Podcast"},
  "starters": [
   {"id": "adb", "apple": 1680633614, "name": "The AI Daily Brief", "author": "Whittemore", "kind": "AI", "ini": "AI"},
   {"id": "hf", "apple": 1528594034, "name": "Hard Fork", "author": "New York Times", "kind": "Tech news", "ini": "HF"},
@@ -8,7 +8,7 @@
   {"id": "a1648228034", "apple": 1648228034, "name": "Moonshots", "kind": "Big ideas", "ini": "MO"},
   {"id": "twit", "apple": 73329404, "name": "This Week in Tech", "author": "TWiT", "kind": "Tech news", "ini": "TW"},
   {"id": "im", "apple": 326120877, "name": "Intelligent Machines", "author": "TWiT", "kind": "AI", "ini": "IM"},
-  {"id": "tnw", "name": "Tech News Weekly", "author": "TWiT", "kind": "Tech news", "ini": "TN", "feed": "https://feeds.twit.tv/tnw.xml"},
+  {"id": "tnw", "name": "Tech News Weekly", "by": "TWiT", "author": "TWiT", "kind": "Tech news", "ini": "TN", "feed": "https://feeds.twit.tv/tnw.xml"},
   {"id": "hoa", "apple": 6807922106, "name": "Hands-On AI", "author": "TWiT", "kind": "AI", "ini": "HA"}],
  "shows": {
   "AI": [1668002688, 1669813431, 1502782720, 1406537385, 1510472996, 1116303051, 1682409647, 1683401861, 1809663079, 1186480811, 1476316441, 1548733275, 1671087656, 1701165010, 1741574582, 1460030305, 1170991978, 1245002988, 1839942885, 670771965, 1476885647, 1763085968, 1533115958, 1163599059, 1336150688, 890348705, 1719789201, 1736359687, 1783154139, 1630783021, 1676634678, 1669799110, 1877109372, 1669990482],

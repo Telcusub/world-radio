@@ -184,7 +184,7 @@ def run(budget=BUDGET):
     def one(show):
         old, was, d = prev.get(show["id"], {}), had.get(show["id"], {}), info.get(show.get("apple"), {})
         name = names.get(str(show.get("apple"))) or show.get("name") or short(d.get("name") or old.get("name") or "")
-        out = {"id": show["id"], "apple": show.get("apple"), "name": name, "by": d.get("by") or old.get("by", ""), "kind": show["kind"], "ini": show.get("ini") or initials(name),
+        out = {"id": show["id"], "apple": show.get("apple"), "name": name, "by": show.get("by") or d.get("by") or old.get("by", ""), "kind": show["kind"], "ini": show.get("ini") or initials(name),
                "start": bool(show.get("start")), "art": d.get("art") or old.get("art", ""), "homepage": old.get("homepage", ""), "feed": show.get("feed") or d.get("feed") or old.get("feed", ""),
                "tag": old.get("tag", {}), "ok": old.get("ok", ""), "tested": old.get("tested", []), "notes": [], "episodes": was.get("episodes", [])}
         try:
