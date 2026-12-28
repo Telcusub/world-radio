@@ -1,6 +1,7 @@
 """Side branch: use the live app like a person would, in a real Chrome, with the real podcast directory. Prints only."""
 import subprocess, sys, base64, json
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "playwright", "pillow"], check=True)
+import site; sys.path.append(site.getusersitepackages())
 from playwright.sync_api import sync_playwright
 U = "https://telcusub.github.io/world-radio/"
 def say(*a): print("@@", *[str(x)[:600] for x in a])
