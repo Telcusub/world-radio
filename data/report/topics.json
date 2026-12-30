@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-29T10:59:34+00:00",
+"generated": "2026-12-30T10:46:06+00:00",
 "stations": [
 {
 "name": "DX Today Radio",
@@ -16,7 +16,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -33,7 +33,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 1,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -51,7 +51,7 @@
 "codec": "MP3",
 "bitrate": 64,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -69,7 +69,7 @@
 "codec": "MP3",
 "bitrate": 96,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -87,7 +87,7 @@
 "codec": "MP3",
 "bitrate": 192,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -105,7 +105,7 @@
 "codec": "MP3",
 "bitrate": 64,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -123,7 +123,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -141,7 +141,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -159,7 +159,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -177,7 +177,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 1,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -195,7 +195,7 @@
 "codec": "AAC",
 "bitrate": 56,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -213,7 +213,7 @@
 "codec": "AAC",
 "bitrate": 31,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -231,7 +231,7 @@
 "codec": "MP3",
 "bitrate": 32,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -249,7 +249,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -267,7 +267,7 @@
 "codec": "AAC",
 "bitrate": 70,
 "hls": 1,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -285,7 +285,7 @@
 "codec": "MP3",
 "bitrate": 56,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -303,7 +303,7 @@
 "codec": "MP3",
 "bitrate": 192,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -321,7 +321,7 @@
 "codec": "AAC",
 "bitrate": 48,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -339,7 +339,7 @@
 "codec": "AAC",
 "bitrate": 64,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -357,7 +357,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 1,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -375,7 +375,7 @@
 "codec": "MP3",
 "bitrate": 96,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -392,7 +392,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -410,7 +410,7 @@
 "codec": "MP3",
 "bitrate": 192,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -428,7 +428,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -446,7 +446,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -464,7 +464,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -482,7 +482,7 @@
 "codec": "AAC",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -500,7 +500,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -518,7 +518,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -536,7 +536,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -554,7 +554,7 @@
 "codec": "AAC",
 "bitrate": 115,
 "hls": 1,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -572,7 +572,7 @@
 "codec": "AAC",
 "bitrate": 115,
 "hls": 1,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -590,7 +590,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 1,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -608,7 +608,7 @@
 "codec": "AAC",
 "bitrate": 48,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -626,7 +626,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -644,7 +644,7 @@
 "codec": "MP3",
 "bitrate": 64,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -662,7 +662,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 1,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -680,7 +680,7 @@
 "codec": "AAC",
 "bitrate": 130,
 "hls": 1,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -698,7 +698,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -716,7 +716,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -734,7 +734,7 @@
 "codec": "MP3",
 "bitrate": 160,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -752,7 +752,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 1,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -770,7 +770,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -788,7 +788,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -806,7 +806,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 1,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -824,7 +824,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 1,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -842,7 +842,7 @@
 "codec": "MP3",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -860,7 +860,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -878,7 +878,7 @@
 "codec": "AAC",
 "bitrate": 32,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -896,7 +896,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -914,7 +914,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -932,7 +932,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -950,7 +950,7 @@
 "codec": "MP3",
 "bitrate": 56,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -963,7 +963,12 @@
 "about": "News and talk from Qatar",
 "tags": "news,talk",
 "says": "",
-"tried": [],
+"tried": [
+[
+"https://live.kwikmotion.com/qmcqbsradiolive/qbsradio/playlist.m3u8",
+"IncompleteRead: IncompleteRead(137 bytes read)"
+]
+],
 "play": "https://live.kwikmotion.com/qmcqbsradiolive/qbsradio/playlist.m3u8",
 "codec": "AAC",
 "bitrate": 128,
@@ -986,7 +991,7 @@
 "codec": "AAC",
 "bitrate": 112,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1004,7 +1009,7 @@
 "codec": "AAC",
 "bitrate": 0,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1022,7 +1027,7 @@
 "codec": "AAC",
 "bitrate": 32,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1040,7 +1045,7 @@
 "codec": "AAC",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1058,7 +1063,7 @@
 "codec": "AAC",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1076,7 +1081,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1094,7 +1099,7 @@
 "codec": "MP3",
 "bitrate": 112,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1112,7 +1117,7 @@
 "codec": "MP3",
 "bitrate": 96,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1130,7 +1135,7 @@
 "codec": "AAC",
 "bitrate": 256,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1148,7 +1153,7 @@
 "codec": "MP3",
 "bitrate": 192,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1166,7 +1171,7 @@
 "codec": "AAC",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1184,7 +1189,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1202,7 +1207,7 @@
 "codec": "MP3",
 "bitrate": 96,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1220,7 +1225,7 @@
 "codec": "AAC",
 "bitrate": 63,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1238,7 +1243,7 @@
 "codec": "MP3",
 "bitrate": 64,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1254,9 +1259,9 @@
 "tried": [],
 "play": "https://ais-sa1.streamon.fm/7891_96k.mp3",
 "codec": "MP3",
-"bitrate": 97,
+"bitrate": 102,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1274,7 +1279,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1292,7 +1297,7 @@
 "codec": "AAC",
 "bitrate": 64,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1310,7 +1315,7 @@
 "codec": "MP3",
 "bitrate": 40,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1328,7 +1333,7 @@
 "codec": "MP3",
 "bitrate": 48,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1346,7 +1351,7 @@
 "codec": "AAC",
 "bitrate": 65,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1362,9 +1367,9 @@
 "tried": [],
 "play": "https://stream.wbez.org/wbez64-web.aac",
 "codec": "AAC",
-"bitrate": 63,
+"bitrate": 64,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1382,7 +1387,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1400,7 +1405,7 @@
 "codec": "AAC",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1418,7 +1423,7 @@
 "codec": "AAC",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1436,7 +1441,7 @@
 "codec": "AAC",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1454,7 +1459,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1472,7 +1477,7 @@
 "codec": "MP3",
 "bitrate": 64,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1490,7 +1495,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1508,7 +1513,7 @@
 "codec": "MP3",
 "bitrate": 64,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1526,7 +1531,7 @@
 "codec": "MP3",
 "bitrate": 96,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1544,7 +1549,7 @@
 "codec": "MP3",
 "bitrate": 96,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1562,7 +1567,7 @@
 "codec": "MP3",
 "bitrate": 56,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1580,7 +1585,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1598,7 +1603,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1616,7 +1621,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1634,7 +1639,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1652,7 +1657,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 },
 {
@@ -1670,7 +1675,7 @@
 "codec": "MP3",
 "bitrate": 128,
 "hls": 0,
-"last_ok": "2026-12-29",
+"last_ok": "2026-12-30",
 "listed": true
 }
 ],

@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-29T10:58:57+00:00",
+"generated": "2026-12-30T10:45:23+00:00",
 "notes": [],
 "shows": [
 {
@@ -14,10 +14,11 @@
 "homepage": "https://aidailybrief.ai/",
 "feed": "https://anchor.fm/s/f7cac464/podcast/rss",
 "tag": {
-"etag": "W/\"8ce517-dnKehO79MEZf+53iRHr11M6RrpQ\""
+"etag": "W/\"8d3819-L/WlLX6heXFqxLBBKvCNSAPdZxU\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"9757e43fc8",
 "89d550d774",
 "a13f29d44e",
 "77c9563586",
@@ -26,8 +27,7 @@
 "ba58d1a67a",
 "455ed39671",
 "558e2ca2ed",
-"78db2d439b",
-"beca16e388"
+"78db2d439b"
 ]
 },
 {
@@ -45,7 +45,7 @@
 "etag": "\"5fc464436a7bb63f3cf2e2b237b9f53e\"",
 "last-modified": "Sat, 26 Dec 2026 03:33:22 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "6cfbc17c39",
 "696414700e",
@@ -65,11 +65,12 @@
 "homepage": "https://www.latent.space/podcast",
 "feed": "https://podcast.latent.space/feed.xml",
 "tag": {
-"etag": "\"fb0170c4bce73038c73e505d94a03c7b\"",
-"last-modified": "Mon, 28 Dec 2026 05:00:35 GMT"
+"etag": "\"8336caca402871512e619a9c8a5dcd62\"",
+"last-modified": "Wed, 30 Dec 2026 10:00:34 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"587efd4224",
 "2d18103d1c",
 "710a1bd1fe",
 "9ee63580c3",
@@ -78,8 +79,7 @@
 "e79c42021d",
 "78c289dfcf",
 "3bb1dfa7e0",
-"f413becf85",
-"14a6de2977"
+"f413becf85"
 ]
 },
 {
@@ -96,7 +96,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 16:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "2e13d16e62",
 "afa55a2376",
@@ -122,11 +122,12 @@
 "homepage": "https://twit.tv/shows/this-week-in-tech",
 "feed": "https://rss.pdrl.fm/acfcd4/feeds.twit.tv/twit.xml",
 "tag": {
-"etag": "\"6b3368c6-3efc6\"",
-"last-modified": "Tue, 29 Dec 2026 08:01:10 GMT"
+"etag": "\"6b34ba42-3d9e2\"",
+"last-modified": "Wed, 30 Dec 2026 08:01:06 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"0d30f09028",
 "37b8b10ff6",
 "98a1f1d3e8",
 "aceab93b92",
@@ -135,8 +136,7 @@
 "81a0cda40d",
 "9f366c60c2",
 "edf9fb99ca",
-"1a7690df9d",
-"da7abb5721"
+"1a7690df9d"
 ]
 },
 {
@@ -151,11 +151,12 @@
 "homepage": "https://twit.tv/shows/intelligent-machines",
 "feed": "https://rss.pdrl.fm/bef096/feeds.twit.tv/twig.xml",
 "tag": {
-"etag": "\"6b3368a8-3c75a\"",
-"last-modified": "Tue, 29 Dec 2026 08:00:40 GMT"
+"etag": "\"6b34ba25-3bacb\"",
+"last-modified": "Wed, 30 Dec 2026 08:00:37 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"5f45d6d395",
 "0bd3a357f9",
 "11dcbefdfd",
 "390b191358",
@@ -164,8 +165,7 @@
 "386ad115ca",
 "350a7a6bf9",
 "53236dae4e",
-"5515f9ed85",
-"adf088073e"
+"5515f9ed85"
 ]
 },
 {
@@ -178,11 +178,12 @@
 "homepage": "https://twit.tv/shows/tech-news-weekly",
 "feed": "https://feeds.twit.tv/tnw.xml",
 "tag": {
-"etag": "\"6b3368bf-345ff\"",
-"last-modified": "Tue, 29 Dec 2026 08:01:03 GMT"
+"etag": "\"6b34ba3b-33f46\"",
+"last-modified": "Wed, 30 Dec 2026 08:00:59 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"7e24b3f796",
 "1eca6754c9",
 "8e9a28fa41",
 "3e6a176fb7",
@@ -191,8 +192,7 @@
 "79c22aa356",
 "49e4045ae3",
 "6bf74bb501",
-"20b5bb2b9c",
-"659033344b"
+"20b5bb2b9c"
 ]
 },
 {
@@ -207,10 +207,10 @@
 "homepage": "https://twit.tv/shows/hands-on-ai",
 "feed": "https://rss.pdrl.fm/8ccbba/feeds.twit.tv/hoai.xml",
 "tag": {
-"etag": "\"6b336898-1a7c6\"",
-"last-modified": "Tue, 29 Dec 2026 08:00:24 GMT"
+"etag": "\"6b34ba17-1a7c6\"",
+"last-modified": "Wed, 30 Dec 2026 08:00:23 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "2611f9b74a",
 "c3f39f21ee",
@@ -236,7 +236,7 @@
 "tag": {
 "last-modified": "Tue, 22 Dec 2026 11:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "24f270918e",
 "78b0368f15",
@@ -256,7 +256,7 @@
 "tag": {
 "last-modified": "Tue, 29 Dec 2026 10:30:08 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "f92b36851c",
 "8d71976bd5",
@@ -276,7 +276,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 08:11:38 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "da3a1cba1d",
 "c57df9a8be",
@@ -297,7 +297,7 @@
 "etag": "W/\"383b67e28a9b65e97cf63cb0c335cefd\"",
 "last-modified": "Thu, 17 Dec 2026 16:46:16 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "b1f28f5e56",
 "57a7efc6b7",
@@ -317,7 +317,7 @@
 "tag": {
 "etag": "W/\"2129b6-IDRz9KIg9pU7bOdj+QooWZMIJVg\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "708d96a021",
 "0d641fecf1",
@@ -337,7 +337,7 @@
 "tag": {
 "last-modified": "Wed, 16 Dec 2026 15:39:58 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "c46fb7a723",
 "0033855366",
@@ -358,7 +358,7 @@
 "etag": "\"7b93e9ca8c702005bc13ffb59a08753a\"",
 "last-modified": "Fri, 18 Dec 2026 11:11:18 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "a2977035f3",
 "7caab526ab",
@@ -379,7 +379,7 @@
 "etag": "\"a7cae3e5fe8292e42377c1b4625b4009\"",
 "last-modified": "Tue, 15 Dec 2026 03:59:24 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "d09f89d319",
 "a2b1755c35",
@@ -399,7 +399,7 @@
 "tag": {
 "etag": "W/\"18b780-1vg7qernyGIPkIOVetW7HH87r/U\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "b1ff60db7c",
 "c369a70217",
@@ -419,7 +419,7 @@
 "tag": {
 "last-modified": "Thu, 17 Dec 2026 11:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "3e68b55987",
 "fb6477700b",
@@ -440,7 +440,7 @@
 "etag": "\"c61a97958edb3cad5d849d5fa046d1cf\"",
 "last-modified": "Thu, 03 Dec 2026 18:24:24 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "f46822afdf",
 "1a4ac83c6f",
@@ -461,7 +461,7 @@
 "etag": "\"1d2755-663360bb06e98\"",
 "last-modified": "Tue, 22 Dec 2026 10:00:35 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "21c822da7d",
 "1a8a4a80ba",
@@ -482,7 +482,7 @@
 "etag": "W/\"ccebab437350da315eeb624ae339ee5f\"",
 "last-modified": "Fri, 04 Dec 2026 04:25:31 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "568070382c",
 "1b9be3ed4a",
@@ -500,13 +500,13 @@
 "homepage": "https://beginnersguideto.ai",
 "feed": "https://feeds.acast.com/public/shows/6953b9ead0c0aeaf12bcbd70",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTgzOTA4Mzk0NDQ=\""
+"etag": "\"djEuMi4wOjE3OTg1ODEzOTU0NzM=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"46f6ace2a6",
 "cdbe0df65a",
-"2205fb7c3c",
-"e647c4c7e5"
+"2205fb7c3c"
 ]
 },
 {
@@ -522,7 +522,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTM2ODIwNDAzNTM=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "836dc06303",
 "3d02341d36"
@@ -542,7 +542,7 @@
 "etag": "\"5b1715b66810fc38c96a8b8826d2530b\"",
 "last-modified": "Thu, 17 Dec 2026 10:00:28 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "28f89e9cb5",
 "377ce3fade",
@@ -563,7 +563,7 @@
 "etag": "W/\"b57fe95775f73088765ded879b6e69f0\"",
 "last-modified": "Fri, 18 Dec 2026 13:19:06 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "d6aa146dcf",
 "4c4c46db5c",
@@ -584,7 +584,7 @@
 "etag": "W/\"baa4deefeef772fdd44071d7424b2008\"",
 "last-modified": "Wed, 23 Dec 2026 17:23:22 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "76689ec39f",
 "f35a674464",
@@ -603,7 +603,7 @@
 "tag": {
 "last-modified": "Tue, 22 Dec 2026 18:42:22 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "3b3e2a2fcb",
 "5a3317443e",
@@ -621,14 +621,14 @@
 "homepage": "http://emerj.com",
 "feed": "https://rss.libsyn.com/shows/45920/destinations/151434.xml",
 "tag": {
-"etag": "\"35adfaddc7376a04dda2198c6517f98d\"",
-"last-modified": "Tue, 29 Dec 2026 07:05:51 GMT"
+"etag": "\"dcfbc0f26af968373656d2c09685bde3\"",
+"last-modified": "Wed, 30 Dec 2026 07:08:55 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"88ffbabedc",
 "a7c8ff04e0",
-"6689303834",
-"5bf3d5ae70"
+"6689303834"
 ]
 },
 {
@@ -645,7 +645,7 @@
 "etag": "\"1de8ebd51a2d8927a91ac116446513b1\"",
 "last-modified": "Mon, 28 Dec 2026 14:05:08 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "4ab312a687",
 "cb85bf1ec6",
@@ -663,13 +663,13 @@
 "homepage": "https://art19.com/shows/pioneers-of-ai",
 "feed": "https://rss.art19.com/pioneers-of-ai",
 "tag": {
-"last-modified": "Wed, 23 Dec 2026 10:00:00 GMT"
+"last-modified": "Wed, 30 Dec 2026 10:00:06 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"c9d6bb9b9d",
 "4c4748a323",
-"39e3420809",
-"85b3858cf9"
+"39e3420809"
 ]
 },
 {
@@ -685,7 +685,7 @@
 "tag": {
 "last-modified": "Tue, 22 Dec 2026 18:43:42 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "02c9f1f753",
 "835dc6e47a",
@@ -703,13 +703,13 @@
 "homepage": "https://www.superdatascience.com/podcast",
 "feed": "https://feeds.megaphone.fm/SUPERDATASCIENCEPTYLTD9836501887",
 "tag": {
-"last-modified": "Tue, 29 Dec 2026 10:44:19 GMT"
+"last-modified": "Tue, 29 Dec 2026 12:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"a152db820f",
 "785b4dd157",
-"2e915390f5",
-"074fa7230b"
+"2e915390f5"
 ]
 },
 {
@@ -726,7 +726,7 @@
 "etag": "\"1f5d4a-663aebd4a8ac2\"",
 "last-modified": "Mon, 28 Dec 2026 10:00:11 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "c2b3d67fb9",
 "8e1d8076a9",
@@ -744,14 +744,14 @@
 "homepage": "https://dataskeptic.com",
 "feed": "https://rss.libsyn.com/shows/54799/destinations/201630.xml",
 "tag": {
-"etag": "\"756b2afa53623b0ace7bc7a0112434fa\"",
-"last-modified": "Tue, 22 Dec 2026 15:20:05 GMT"
+"etag": "\"f449ac02bd4573e84430026db16d7ecd\"",
+"last-modified": "Tue, 29 Dec 2026 17:22:50 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"311c8a9721",
 "87969f96f6",
-"32583ba831",
-"d1e61f1d26"
+"32583ba831"
 ]
 },
 {
@@ -765,9 +765,9 @@
 "homepage": "https://every.to/",
 "feed": "https://rss2.flightcast.com/vh1lt5f2oeh4a5hn5jglgpzg.xml",
 "tag": {
-"etag": "W/\"vh1lt5f2oeh4a5hn5jglgpzg-5995139\""
+"etag": "W/\"vh1lt5f2oeh4a5hn5jglgpzg-5995425\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "141c914b56",
 "068cf33e9e",
@@ -787,7 +787,7 @@
 "tag": {
 "etag": "W/\"945bc-8J9gVrJJaYaNPUM1z0Hp0VOKV14\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "941b40ac31",
 "beb321c77f",
@@ -807,7 +807,7 @@
 "tag": {
 "last-modified": "Wed, 23 Dec 2026 10:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "dc7a57559d",
 "0e2c3d1471",
@@ -825,14 +825,14 @@
 "homepage": "https://sites.libsyn.com/421877",
 "feed": "https://rss.buzzsprout.com/2037297.rss",
 "tag": {
-"etag": "\"065b5bfbf951af69ca68fe40ce5cf12c\"",
-"last-modified": "Mon, 28 Dec 2026 10:20:49 GMT"
+"etag": "\"3676cc6c07e9341e3dbda4af3269289b\"",
+"last-modified": "Tue, 29 Dec 2026 20:35:35 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
-"423fff2ae7",
-"3101212ad5",
-"4ac285977f"
+"784160b234",
+"6b6c040a44",
+"423fff2ae7"
 ]
 },
 {
@@ -849,7 +849,7 @@
 "etag": "\"ebd373977bd6a585a8b58d7d9f1b97bc\"",
 "last-modified": "Tue, 22 Dec 2026 10:05:07 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "5b0e2e740e",
 "c1bac694f4",
@@ -870,7 +870,7 @@
 "etag": "\"41eb42f263da0d8f6dad8d9f5f869353\"",
 "last-modified": "Mon, 28 Dec 2026 17:00:23 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "a418b0d9c3",
 "f6fb1a17ed",
@@ -888,13 +888,13 @@
 "homepage": "https://natesnewsletter.substack.com/",
 "feed": "https://feeds.acast.com/public/shows/69ab3b7c7036d739021982df",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTgzODcyMzkzNjU=\""
+"etag": "\"djEuMi4wOjE3OTg1NzcyMDI4NDU=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"b26e7c9a94",
 "26bf30ff85",
-"dd5834eca8",
-"5fce62cde6"
+"dd5834eca8"
 ]
 },
 {
@@ -911,7 +911,7 @@
 "etag": "\"423bbce924712b90496be2ac5931473e\"",
 "last-modified": "Sat, 26 Dec 2026 22:43:15 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "156ca731cd",
 "c3af97309d",
@@ -931,7 +931,7 @@
 "tag": {
 "last-modified": "Sat, 26 Dec 2026 11:01:45 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "b394d1bc74",
 "fa2feebf5f",
@@ -951,7 +951,7 @@
 "tag": {
 "last-modified": "Sat, 26 Dec 2026 11:01:35 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "1e2f8406af",
 "6e878798c0",
@@ -969,13 +969,13 @@
 "homepage": "https://www.ridehome.info/show/techmeme-ride-home/",
 "feed": "https://feeds.megaphone.fm/ridehome",
 "tag": {
-"last-modified": "Mon, 28 Dec 2026 16:29:14 GMT"
+"last-modified": "Tue, 29 Dec 2026 17:23:49 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"0c552a8dcf",
 "574d190e8f",
-"2de8807d8f",
-"554a75b478"
+"2de8807d8f"
 ]
 },
 {
@@ -989,13 +989,13 @@
 "homepage": "http://www.dailytechnewsshow.com/",
 "feed": "https://feeds.acast.com/public/shows/69874998-717b-4db3-9857-c07cf9597f55",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTg0NzcyMzk1OTI=\""
+"etag": "\"djEuMi4wOjE3OTg1NzA4Mzk0MzI=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"e61c3a331b",
 "5102009115",
-"ffda2b01a7",
-"baeb79f674"
+"ffda2b01a7"
 ]
 },
 {
@@ -1009,13 +1009,13 @@
 "homepage": "https://play.acast.com/s/dth",
 "feed": "https://feeds.acast.com/public/shows/30ae66f3-cf9b-4b0b-8f96-9f360b545ece",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTg0Nzc5NzQ5ODU=\""
+"etag": "\"djEuMi4wOjE3OTg1NzUyMDM1Njg=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"d18a098703",
 "463c670918",
-"d4e098f7bf",
-"1d29268426"
+"d4e098f7bf"
 ]
 },
 {
@@ -1029,13 +1029,13 @@
 "homepage": "https://techcrunch.com",
 "feed": "https://feeds.megaphone.fm/techcrunch-daily-crunch",
 "tag": {
-"last-modified": "Tue, 29 Dec 2026 05:12:21 GMT"
+"last-modified": "Wed, 30 Dec 2026 04:52:10 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"e346ee1f85",
 "52e2327389",
-"c8775ec48a",
-"39dc61de3d"
+"c8775ec48a"
 ]
 },
 {
@@ -1049,12 +1049,12 @@
 "homepage": "https://www.wsj.com/podcasts/tech-news-briefing",
 "feed": "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20wall%20street%20journal%20tech%20talk/feed",
 "tag": {
-"etag": "W/\"1a5039-VNAznCkPKCFQWbsF6bDQW0FtOGw\""
+"etag": "W/\"1a5522-JZFlYtzR8WE+WWaPGq4B+fV8bwU\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"60f529eeab",
 "0b9c23a1e0",
-"b3d4b15e68",
 "8c5e502b45"
 ]
 },
@@ -1071,7 +1071,7 @@
 "tag": {
 "etag": "W/\"851c3422e34227cad6107a7f22cc84e85284f2ab\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "3dca9f678c",
 "d7f39b7299",
@@ -1091,7 +1091,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 11:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "0aad39b597",
 "68822f8b93",
@@ -1111,7 +1111,7 @@
 "tag": {
 "last-modified": "Fri, 25 Dec 2026 16:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "d7c973bb72",
 "d3567c220b",
@@ -1131,7 +1131,7 @@
 "tag": {
 "last-modified": "Sat, 26 Dec 2026 11:01:25 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "e47cf5f032",
 "6dc7c5e827",
@@ -1149,13 +1149,13 @@
 "homepage": "https://www.wired.com/",
 "feed": "https://feeds.megaphone.fm/CNE6423132305",
 "tag": {
-"last-modified": "Tue, 22 Dec 2026 11:00:00 GMT"
+"last-modified": "Tue, 29 Dec 2026 11:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"df2860bb71",
 "bdac2db19b",
-"9ecbc355dc",
-"4dd03af572"
+"9ecbc355dc"
 ]
 },
 {
@@ -1169,14 +1169,14 @@
 "homepage": "http://www.bbc.co.uk/programmes/p01plr2p",
 "feed": "https://podcasts.files.bbci.co.uk/p01plr2p.rss",
 "tag": {
-"etag": "\"3e6682a3de361fdc42214f34150751bb\"",
-"last-modified": "Tue, 22 Dec 2026 22:30:03 GMT"
+"etag": "\"15a80c72726a53117579dae7135a43a2\"",
+"last-modified": "Tue, 29 Dec 2026 20:30:09 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"3355d7cac2",
 "d5438dd837",
-"dc3e11de3f",
-"ac4cbd4a28"
+"dc3e11de3f"
 ]
 },
 {
@@ -1192,7 +1192,7 @@
 "tag": {
 "etag": "\"3c34995935f89e306b8e702993fcaffb\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "5e3bbfd2c0",
 "fe3574f42c",
@@ -1212,7 +1212,7 @@
 "tag": {
 "last-modified": "Fri, 25 Dec 2026 05:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "4a90fb988e",
 "b9bae67157",
@@ -1232,7 +1232,7 @@
 "tag": {
 "last-modified": "Fri, 18 Dec 2026 10:00:08 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "8f82b0c5a3",
 "fb0a255518",
@@ -1250,13 +1250,13 @@
 "homepage": "http://www.ft.com",
 "feed": "https://feeds.acast.com/public/shows/125ef5a6-6c61-4024-b70e-3487a971a26c",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTc4NzMwODcwNzU=\""
+"etag": "\"djEuMi4wOjE3OTg2MDY4Mzk3Mzc=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"70d6423a82",
 "b79c932d31",
-"053e4f62cb",
-"50dae580fa"
+"053e4f62cb"
 ]
 },
 {
@@ -1273,7 +1273,7 @@
 "etag": "\"2c582f92cd21aba617a310eb74b00faa\"",
 "last-modified": "Thu, 24 Dec 2026 15:54:12 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "6a04050c1a",
 "c6610b6c75",
@@ -1294,7 +1294,7 @@
 "etag": "W/\"5c3f63f1515740b9eda7232c3dd805e2-gzip\"",
 "last-modified": "Sat, 19 Dec 2026 03:55:38 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "66a249a7cd",
 "14406799ca",
@@ -1314,7 +1314,7 @@
 "tag": {
 "etag": "W/\"2c98bd6e060b966c0b28a006df79f364a6871085\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "184d6a5778",
 "143b57421b",
@@ -1334,7 +1334,7 @@
 "tag": {
 "last-modified": "Sat, 26 Dec 2026 08:59:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "99f737f409",
 "d39bd72905",
@@ -1352,14 +1352,14 @@
 "homepage": "https://www.iheart.com/podcast/105-techstuff-26941194/",
 "feed": "https://rss.introcast.io/282795787/www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/d02e7811-037c-4b4c-ba2d-ae2b00350ef0/659ad4ad-c26b-48a7-bb34-ae2b00350f07/podcast.rss",
 "tag": {
-"etag": "\"67a79d2161dded1df9deb058a92d3856-2\"",
-"last-modified": "Sun, 27 Dec 2026 12:04:37 GMT"
+"etag": "\"afba20797276d1b1fb3b5b2274bc742b-2\"",
+"last-modified": "Wed, 30 Dec 2026 10:33:02 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"d22bdb2d6b",
 "4afbf02807",
-"a43520bbfb",
-"acdfd3b2ed"
+"a43520bbfb"
 ]
 },
 {
@@ -1376,7 +1376,7 @@
 "etag": "\"e546a49058de19560e391806ceb58333\"",
 "last-modified": "Thu, 24 Dec 2026 08:05:08 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "1ec0b0add7",
 "22a1bfa41e",
@@ -1396,7 +1396,7 @@
 "tag": {
 "etag": "W/\"6de855319d0e56e2f5bcae71c1b0923d7df1a23d\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "8c68881894",
 "71b8580a85",
@@ -1416,7 +1416,7 @@
 "tag": {
 "last-modified": "Sat, 26 Dec 2026 11:01:20 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "c4007c7700",
 "f3e827128f",
@@ -1434,10 +1434,10 @@
 "homepage": "https://appleinsider.com/podcast/appleinsider-podcast",
 "feed": "https://feeds.transistor.fm/appleinsider",
 "tag": {
-"etag": "W/\"db9770a5155241de697604fed836eac5\"",
-"last-modified": "Mon, 28 Dec 2026 11:43:15 GMT"
+"etag": "W/\"027162d83c99917d47e8a253c4f152b7\"",
+"last-modified": "Tue, 29 Dec 2026 15:48:12 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "9a23eb6c79",
 "23ac24498e",
@@ -1455,10 +1455,10 @@
 "homepage": "https://www.9to5mac.com",
 "feed": "https://feedpress.me/9to5macdaily",
 "tag": {
-"etag": "\"6b338d2e-cca05\"",
-"last-modified": "Tue, 29 Dec 2026 10:36:30 GMT"
+"etag": "\"6b34dfdb-cc91f\"",
+"last-modified": "Wed, 30 Dec 2026 10:41:31 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "528060c6d7",
 "6fb449f068",
@@ -1479,7 +1479,7 @@
 "etag": "W/\"016cbdf9dbd93f04dc2f3cebf168eb96\"",
 "last-modified": "Fri, 18 Dec 2026 17:24:30 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "086dbfcd7b",
 "fb3d700ada",
@@ -1499,7 +1499,7 @@
 "tag": {
 "last-modified": "Wed, 23 Dec 2026 03:45:15 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "d96db98c9c",
 "c54fec1438",
@@ -1517,14 +1517,14 @@
 "homepage": "http://www.ev.news",
 "feed": "https://audioboom.com/channels/5051980.rss",
 "tag": {
-"etag": "W/\"2263f2f0323e0c834d0216bb9f8cb4af\"",
-"last-modified": "Tue, 29 Dec 2026 01:45:43 GMT"
+"etag": "W/\"2742465b38da2197e1e173cfb07245e3\"",
+"last-modified": "Wed, 30 Dec 2026 03:01:40 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
-"deab46b50f",
-"fe57a9aa39",
-"40fdf292bd"
+"cd9379332a",
+"9d8c52d91b",
+"af798a344a"
 ]
 },
 {
@@ -1541,7 +1541,7 @@
 "etag": "W/\"57c918716a7570d247c5123a90f9f807\"",
 "last-modified": "Wed, 23 Dec 2026 18:26:18 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "c2b1ab012c",
 "244bedaafb",
@@ -1562,7 +1562,7 @@
 "etag": "\"887bb33e22a7f50c2c863059bd3b351c\"",
 "last-modified": "Sun, 27 Dec 2026 08:00:12 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "220c35b45f",
 "70fb6a7b48",
@@ -1582,7 +1582,7 @@
 "tag": {
 "etag": "W/\"122c931225f6fd6fbddb7cf68af75a117bc09096\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "46d2cade25",
 "1fd6db9f19",
@@ -1602,7 +1602,7 @@
 "tag": {
 "last-modified": "Wed, 23 Dec 2026 05:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "c95c4c6c56",
 "5c169c68ab",
@@ -1622,7 +1622,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 05:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "5cc116916e",
 "1c48a91503",
@@ -1640,13 +1640,13 @@
 "homepage": "http://nymag.com/pivot",
 "feed": "https://feeds.megaphone.fm/pivot",
 "tag": {
-"last-modified": "Sat, 26 Dec 2026 11:01:37 GMT"
+"last-modified": "Tue, 29 Dec 2026 11:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"3b9a17bf63",
 "f8890ab27c",
-"8f6c222fd5",
-"ec8cd93452"
+"8f6c222fd5"
 ]
 },
 {
@@ -1662,7 +1662,7 @@
 "tag": {
 "etag": "W/\"76842-nhnltxaiuMFvDFC/Nz+r+NCvenM\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "418a75c6a8",
 "4407c40bf8",
@@ -1682,7 +1682,7 @@
 "tag": {
 "last-modified": "Thu, 24 Dec 2026 00:49:55 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "632d4db784",
 "f348990c9d",
@@ -1702,7 +1702,7 @@
 "tag": {
 "etag": "W/\"ee197-tzLv19NPcYxr4iM38FV+AUByJAc\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "946cb4a707",
 "89a369ae8d",
@@ -1723,7 +1723,7 @@
 "etag": "\"dac020581fef788741be793829b6fb59\"",
 "last-modified": "Mon, 28 Dec 2026 08:00:26 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "fad81ac441",
 "0d7fb0d851",
@@ -1743,7 +1743,7 @@
 "tag": {
 "last-modified": "Sun, 27 Dec 2026 14:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "47816d6c99",
 "a835ab5d79",
@@ -1764,7 +1764,7 @@
 "etag": "\"cc595750c80530863df4e70e34d30ccc\"",
 "last-modified": "Fri, 25 Dec 2026 15:00:36 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "64ede720f8",
 "e1116ecbb5",
@@ -1782,10 +1782,10 @@
 "homepage": "https://lexfridman.com/",
 "feed": "https://lexfridman.com/feed/podcast/",
 "tag": {
-"etag": "\"2039d3-6631c28064e80\"",
-"last-modified": "Mon, 21 Dec 2026 03:07:22 GMT"
+"etag": "\"2039d3-663ce0ebdda80\"",
+"last-modified": "Tue, 29 Dec 2026 23:22:02 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "2064ef067c",
 "f1291de0a0",
@@ -1805,7 +1805,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTgxNzQ4Mzk4OTc=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "dcdbdb251a",
 "d32c60995f",
@@ -1823,13 +1823,13 @@
 "homepage": "https://www.possible.fm/",
 "feed": "https://feeds.megaphone.fm/possible",
 "tag": {
-"last-modified": "Wed, 23 Dec 2026 08:01:00 GMT"
+"last-modified": "Wed, 30 Dec 2026 08:01:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"5eb0cba3d6",
 "9337b017df",
-"a0302fbcac",
-"f55cefa14a"
+"a0302fbcac"
 ]
 },
 {
@@ -1846,7 +1846,7 @@
 "etag": "\"2446bcfd576864c4d9e046863673e0b6\"",
 "last-modified": "Mon, 21 Dec 2026 16:32:08 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "53faaa9833",
 "3ee8711809",
@@ -1867,7 +1867,7 @@
 "etag": "\"dbfeb1a58b63b8bccb401dbbbaa2d51b\"",
 "last-modified": "Wed, 23 Dec 2026 12:07:41 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "222a2d84e5",
 "027888be04",
@@ -1888,7 +1888,7 @@
 "etag": "\"9568b63c3e67b4c821c2865c5d8bd3fc\"",
 "last-modified": "Mon, 28 Dec 2026 11:30:12 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "9bdf6f999a",
 "1d4e2cfefb",
@@ -1906,13 +1906,13 @@
 "homepage": "https://www.ted.com",
 "feed": "https://feeds.acast.com/public/shows/67587e77c705e441797aff96",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTg0NzM2Mzk1MjI=\""
+"etag": "\"djEuMi4wOjE3OTg1NjAwMzk1NzA=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"c01a79cf26",
 "32d288340a",
-"fa66887ca2",
-"9bed2d3ae5"
+"fa66887ca2"
 ]
 },
 {
@@ -1929,7 +1929,7 @@
 "etag": "\"39bc2e1f0def51f2edebb5d724057627\"",
 "last-modified": "Fri, 18 Dec 2026 13:36:40 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "613a565153",
 "5103e70a38",
@@ -1950,7 +1950,7 @@
 "etag": "\"a5d47ca967e33d44a4eaffbf0ffc9597\"",
 "last-modified": "Thu, 24 Dec 2026 23:47:44 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "54324ea503",
 "de733c4a96",
@@ -1970,7 +1970,7 @@
 "tag": {
 "last-modified": "Tue, 22 Dec 2026 15:44:44 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "149895d5db",
 "f3b19c1ace",
@@ -1988,13 +1988,13 @@
 "homepage": "https://shows.acast.com/outrage-optimism",
 "feed": "https://feeds.acast.com/public/shows/6781112bec40818e0b501b6a",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTgwMDU2Mzk1NjQ=\""
+"etag": "\"djEuMi4wOjE3OTg2MTA0Mzk2NjI=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"f81ee90eee",
 "6a20a12b97",
-"d18bd840f2",
-"6e20287670"
+"d18bd840f2"
 ]
 },
 {
@@ -2008,13 +2008,13 @@
 "homepage": "https://www.ppfideas.com/",
 "feed": "https://feeds.megaphone.fm/ARML2708405200",
 "tag": {
-"last-modified": "Tue, 29 Dec 2026 06:13:20 GMT"
+"last-modified": "Wed, 30 Dec 2026 06:09:40 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"46a64b8379",
 "ca4267136a",
-"7039e37c6c",
-"75b8877c7e"
+"7039e37c6c"
 ]
 },
 {
@@ -2028,14 +2028,14 @@
 "homepage": "https://archive.org/details/future-knowledge",
 "feed": "https://feeds.transistor.fm/futureknowledge",
 "tag": {
-"etag": "W/\"b3829f0dcc7abd7c759ed707b3fdc9ae\"",
-"last-modified": "Wed, 16 Dec 2026 09:02:01 GMT"
+"etag": "W/\"b4145b2e6f6a4b75bd644548eec9b289\"",
+"last-modified": "Wed, 30 Dec 2026 09:01:52 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"ed84c21a26",
 "1137475673",
-"2f756b4193",
-"5d4ed31692"
+"2f756b4193"
 ]
 },
 {
@@ -2049,13 +2049,13 @@
 "homepage": "https://www.pushkin.fm/",
 "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/32c25e85-1667-4acb-99fd-ae3c0021f33e/beacef48-19d2-4f52-b9e8-ae3c0021f347/podcast.rss",
 "tag": {
-"etag": "W/\"ed732e6de5763987460899badf27f34232f59e39\""
+"etag": "W/\"a170ceb06c35d2c1f6f2a6fb0d3647b98b639875\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"f4ec977744",
 "cebae0c358",
-"de0ae160d0",
-"a95e5ffddd"
+"de0ae160d0"
 ]
 },
 {
@@ -2069,10 +2069,10 @@
 "homepage": "https://freakonomics.com",
 "feed": "https://feeds.simplecast.com/Y8lFbOT4",
 "tag": {
-"etag": "\"9c39ae94d3992ee2c50f5b9a635f4bf1\"",
-"last-modified": "Fri, 25 Dec 2026 11:01:23 GMT"
+"etag": "\"d63425019b5c99954da20ab2ad652886\"",
+"last-modified": "Wed, 30 Dec 2026 01:01:16 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "b061a0a5d3",
 "0bcba3d504",
@@ -2093,7 +2093,7 @@
 "etag": "\"bfc692638e33fb49aa83a39c51852799\"",
 "last-modified": "Sat, 26 Dec 2026 01:00:35 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "a3a624a0cf",
 "a12080c605",
@@ -2111,13 +2111,13 @@
 "homepage": "https://www.iheart.com/podcast/105-stuff-you-should-know-26940277/",
 "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/44710ecc-10bb-48d1-93c7-ae270180c33e/podcast.rss",
 "tag": {
-"etag": "W/\"9617b5a5059331e99a17f930becc24eef2e6f505\""
+"etag": "W/\"6b306227c7e2139d76d392cbf3f863b3e8312aec\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"f48c6f2080",
 "32750f4edf",
-"c27731ee89",
-"959fa347cf"
+"c27731ee89"
 ]
 },
 {
@@ -2134,7 +2134,7 @@
 "etag": "\"b81e88e7b16601d564a98849171eedf9\"",
 "last-modified": "Thu, 24 Dec 2026 13:17:35 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "6557ddc7ad",
 "6cc3be2f12",
@@ -2154,7 +2154,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 11:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "68f865d672",
 "9108130019",
@@ -2172,9 +2172,9 @@
 "homepage": "https://shows.acast.com/reasonably-optimistic",
 "feed": "https://podcast.posttv.com/itunes/impromptu.xml",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTgxOTY0Mzk1NTE=\""
+"etag": "\"djEuMi4wOjE3OTg1ODk4ODg0MjY=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "a8008620fe",
 "d38b474f03",
@@ -2192,10 +2192,10 @@
 "homepage": "https://www.radiolab.org",
 "feed": "https://feeds.simplecast.com/EmVW7VGp",
 "tag": {
-"etag": "\"baac39ba9d31be880d0fb899974d1218\"",
-"last-modified": "Fri, 25 Dec 2026 15:00:49 GMT"
+"etag": "\"c90ad3ce6d33301bd4cf016d3baf1ea6\"",
+"last-modified": "Tue, 29 Dec 2026 19:29:43 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "dd30aa3a02",
 "5ba4eca718",
@@ -2213,14 +2213,14 @@
 "homepage": "https://www.wnycstudios.org/podcasts/science-friday",
 "feed": "https://feeds.simplecast.com/h18ZIZD_",
 "tag": {
-"etag": "\"6d9cb5a330fafa7d098d16902c1716d6\"",
-"last-modified": "Mon, 28 Dec 2026 11:00:44 GMT"
+"etag": "\"0bb66e8342b30dda71319803f2b2c9b8\"",
+"last-modified": "Tue, 29 Dec 2026 11:01:38 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"edc37153df",
 "141d2d4378",
-"816ed23d6d",
-"0202f0a9a3"
+"816ed23d6d"
 ]
 },
 {
@@ -2234,13 +2234,13 @@
 "homepage": "https://www.npr.org/podcasts/510351/short-wave",
 "feed": "https://feeds.npr.org/510351/podcast.xml",
 "tag": {
-"etag": "W/\"5e3b87-xrofApEMx31kZxF68DXZwnlDPNQ\""
+"etag": "W/\"5e4c96-G/BKZnU5Ta4LZ8ln4Mu5R6jOQhA\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"9fb4b94d88",
 "f78c86a670",
-"70250c07d3",
-"bf4368fffa"
+"70250c07d3"
 ]
 },
 {
@@ -2256,7 +2256,7 @@
 "tag": {
 "last-modified": "Fri, 18 Dec 2026 20:48:02 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "cb4b61721a",
 "892313b3fa",
@@ -2275,7 +2275,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 09:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "a940c55f00",
 "01a2229d82",
@@ -2295,7 +2295,7 @@
 "tag": {
 "last-modified": "Sun, 27 Dec 2026 23:00:12 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "c766e3aa79",
 "d633376f27",
@@ -2315,7 +2315,7 @@
 "tag": {
 "etag": "W/\"cc7bce24eca8c4fe1a2641afe5cdc487d266cb42\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "32b42a93a5",
 "29930e7686",
@@ -2332,7 +2332,7 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/67/41/94/674194e3-6dbf-0c26-4ceb-24768f2157b1/mza_15453640237823412516.png/400x400bb.jpg",
 "homepage": "https://www.theskepticsguide.org/podcast/sgu",
 "feed": "https://feed.theskepticsguide.org/feed/rss.aspx?feed=sgu",
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "cd32e7512b",
 "0f035a9884",
@@ -2352,7 +2352,7 @@
 "tag": {
 "last-modified": "Thu, 24 Dec 2026 19:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "9916342a95",
 "177aeea6dd",
@@ -2370,9 +2370,9 @@
 "homepage": "https://www.sciencequickly.com",
 "feed": "https://www.scientificamerican.com/sciam/xml/iTunes.cfm?id=science-quickly",
 "tag": {
-"last-modified": "Mon, 28 Dec 2026 10:50:00 GMT"
+"last-modified": "Tue, 29 Dec 2026 17:39:10 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "12da341132",
 "88f81e0f01",
@@ -2392,7 +2392,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTgyMTQ0Mzk0NzI=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "7a43435aa5",
 "a80df1ad3d",
@@ -2413,7 +2413,7 @@
 "etag": "\"d2fc7eb1a0201eac94aa5cfdcd5b767c\"",
 "last-modified": "Tue, 22 Dec 2026 11:01:15 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "2ac6153d4c",
 "dc505f656d",
@@ -2434,7 +2434,7 @@
 "etag": "\"361d29ab32fadef51968dd2e10c9a804\"",
 "last-modified": "Thu, 12 Nov 2026 11:01:29 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "50b165b9e7",
 "0706da61b5",
@@ -2454,7 +2454,7 @@
 "tag": {
 "last-modified": "Thu, 24 Dec 2026 01:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "1264ab2f5e",
 "02ef0fff17",
@@ -2475,7 +2475,7 @@
 "etag": "\"0c071955a189d7d57eb514e7d7fcd89a\"",
 "last-modified": "Thu, 24 Dec 2026 21:00:05 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "d4dcb2f713",
 "b82b844c2d",
@@ -2496,7 +2496,7 @@
 "etag": "\"094074bb2cfebd539ee8f136acd18088\"",
 "last-modified": "Fri, 25 Dec 2026 20:55:05 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "010d3ff208",
 "5e6aec1160",
@@ -2517,7 +2517,7 @@
 "etag": "\"57d2ab586ee81c930210742ddee68884\"",
 "last-modified": "Thu, 17 Dec 2026 11:48:34 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "01d9e9fecd",
 "8cb9cd6b80",
@@ -2534,7 +2534,7 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8c/a5/9a/8ca59ae4-a596-7ff1-a939-074bd85d5513/mza_9730644779736703088.jpg/400x400bb.jpg",
 "homepage": "https://www.theguardian.com/science/series/science",
 "feed": "https://www.theguardian.com/science/series/science/podcast.xml",
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "435efbd189",
 "7861bf18eb",
@@ -2554,7 +2554,7 @@
 "tag": {
 "last-modified": "Tue, 22 Dec 2026 08:41:26 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "155a2d4faa",
 "9996212fa6",
@@ -2574,7 +2574,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 05:05:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "86e5a7cb92",
 "8d53104988",
@@ -2592,14 +2592,14 @@
 "homepage": "https://www.leakeyfoundation.org/originstories",
 "feed": "https://rss.libsyn.com/shows/65014/destinations/258524.xml",
 "tag": {
-"etag": "\"34c84b3c578dededa5c435a45c08632f\"",
-"last-modified": "Sat, 26 Dec 2026 19:24:34 GMT"
+"etag": "\"9aa683ab4000924bb3fd646d851d4bd0\"",
+"last-modified": "Wed, 30 Dec 2026 02:26:23 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"28633e5cf8",
 "29b8e56944",
-"76eb1a2aae",
-"5684c73c40"
+"76eb1a2aae"
 ]
 },
 {
@@ -2628,7 +2628,7 @@
 "tag": {
 "etag": "W/\"9307b053467bebd811ceded744f112196acacea5\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "27acca4f2f",
 "d151e54f05",
@@ -2649,7 +2649,7 @@
 "etag": "\"b785d38201c5ba2731c63e11f027d520\"",
 "last-modified": "Mon, 28 Dec 2026 15:00:46 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "90499b7db4",
 "b62f51391c",
@@ -2667,9 +2667,9 @@
 "homepage": "https://youtube.com/TheoriesOfEverything",
 "feed": "https://feeds.megaphone.fm/theoriesofeverything",
 "tag": {
-"last-modified": "Mon, 28 Dec 2026 15:34:26 GMT"
+"last-modified": "Wed, 30 Dec 2026 08:42:05 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "aaa925e9d4",
 "0c5179d9c2",
@@ -2687,10 +2687,10 @@
 "homepage": "https://physicsworld.com/a/nuclear-clockmakers-meet-the-winners-of-the-physics-world-breakthrough-of-the-year/",
 "feed": "https://physicsworld.com/feed/podcast-weekly/",
 "tag": {
-"etag": "W/\"6c9cd725fd72be23192e4928ab5f7ff8\"",
-"last-modified": "Tue, 29 Dec 2026 10:00:50 GMT"
+"etag": "W/\"83d02a5f44935bfb8aae747d73815d1b\"",
+"last-modified": "Tue, 29 Dec 2026 14:23:37 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "f610c42059",
 "10199080c5",
@@ -2708,10 +2708,10 @@
 "homepage": "https://www.newquantumera.com/podcast/",
 "feed": "https://feeds.transistor.fm/the-new-quantum-era",
 "tag": {
-"etag": "W/\"9da013b093d7fc793cbd19a212be3f09\"",
-"last-modified": "Tue, 29 Dec 2026 05:02:39 GMT"
+"etag": "W/\"2d2e7517acae97ac9808f8e81ec87117\"",
+"last-modified": "Wed, 30 Dec 2026 05:02:12 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "52f503a6ce",
 "96481855ac",
@@ -2729,9 +2729,9 @@
 "homepage": "https://geologybites.com",
 "feed": "https://anchor.fm/s/80e7bb4/podcast/rss",
 "tag": {
-"etag": "W/\"6ce77-KfVScNJIZn+m/Mxup/NW6A8Vopw\""
+"etag": "W/\"6d221-UCYjTEDJquUM8E+MNGJ8o7MMEfg\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "8c2242d38e",
 "9cbf2699c1",
@@ -2752,7 +2752,7 @@
 "etag": "W/\"d748914442b57efb0f10ac826a93fffa\"",
 "last-modified": "Mon, 28 Dec 2026 22:56:21 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "d61a49de76",
 "d1dd37a94c",
@@ -2773,7 +2773,7 @@
 "etag": "\"da068f8d9aa81a8ef43a40cec6a3ebe8-2\"",
 "last-modified": "Mon, 28 Dec 2026 09:01:44 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "e8f6311181",
 "a1ecf58f87",
@@ -2790,14 +2790,11 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c9/f2/b7/c9f2b724-c281-8c35-8abc-d67f7494d099/mza_17080243363837095423.jpg/400x400bb.jpg",
 "homepage": "https://www.abc.net.au/listen/programs/scienceshow/",
 "feed": "https://www.abc.net.au/feeds/13868682/podcast.xml",
-"ok": "2026-12-28",
+"ok": "2026-12-30",
 "tested": [
+"dedd3b9792",
 "2db7917c5e",
-"8c04c8243e",
-"a0c916a411"
-],
-"notes": [
-"HTTPError: HTTP Error 403: Forbidden"
+"8c04c8243e"
 ]
 },
 {
@@ -2813,7 +2810,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 00:06:47 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "6fd19c2678",
 "1177248e01",
@@ -2833,7 +2830,7 @@
 "tag": {
 "etag": "\"b11e3384b2fd8549fd46a4324b9c80e3\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "9a8adaf4a7",
 "475b56661e",
@@ -2854,7 +2851,7 @@
 "etag": "\"b5cc638e3cb321ce7d040165b67f4e8b\"",
 "last-modified": "Fri, 25 Dec 2026 10:00:06 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "5a21f16ced",
 "5c749ca193",
@@ -2875,7 +2872,7 @@
 "etag": "\"d10d52b332ab65a4c128c80ce9c2d83f\"",
 "last-modified": "Wed, 02 Dec 2026 14:31:52 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "adbbb2f429",
 "7a46cbeff3",
@@ -2896,7 +2893,7 @@
 "etag": "\"395fe84a32c4a757b18c7701c84d7e84\"",
 "last-modified": "Mon, 28 Dec 2026 12:14:57 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "6a03dba5d9",
 "4abad792ae",
@@ -2917,7 +2914,7 @@
 "etag": "\"ad37d6807ce3cb1b752875ab9665c9a2\"",
 "last-modified": "Wed, 23 Dec 2026 18:15:11 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "a1c7f1fcca",
 "bdb7a91856",
@@ -2938,7 +2935,7 @@
 "etag": "\"e9bdfd51d2a30f641174b11fca2227e6\"",
 "last-modified": "Tue, 29 Dec 2026 06:00:54 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "f6abe96586",
 "6f874fbaeb",
@@ -2952,10 +2949,10 @@
 "by": "Fraser Cain",
 "kind": "Space",
 "ini": "UT",
-"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/da/d1/9ddad1d0-0fe2-8920-84c5-be44d60da9ac/mza_18224578741291508246.jpg/400x400bb.jpg",
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/5b/5e/1b/5b5e1b4d-26e3-8fc5-80cc-fd01c66867d9/mza_474540727534533252.jpg/400x400bb.jpg",
 "homepage": "https://www.patreon.com/collection/1744036",
 "feed": "https://www.patreon.com/rss/75186?show=1744036",
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "2fa3cade89",
 "fd459e3b6f",
@@ -2975,7 +2972,7 @@
 "tag": {
 "etag": "W/\"7aaee37c16102fa328d5c7972299688eae820ded\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "40b6556695",
 "db83147677",
@@ -2995,7 +2992,7 @@
 "tag": {
 "last-modified": "Tue, 22 Dec 2026 17:36:13 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "53de45c785",
 "fd548aa9dc",
@@ -3015,7 +3012,7 @@
 "tag": {
 "last-modified": "Fri, 18 Dec 2026 14:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "4351260fea",
 "346c211b41",
@@ -3036,7 +3033,7 @@
 "etag": "\"c6db8af11eed6d0e58e9e4e726fccfcb\"",
 "last-modified": "Mon, 21 Dec 2026 21:07:08 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "cad87c4278",
 "2a4992510b",
@@ -3057,7 +3054,7 @@
 "etag": "\"995ff05b30be08f319269730c05e833f\"",
 "last-modified": "Tue, 29 Dec 2026 08:30:46 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "d349fb6db1",
 "5320688cd0",
@@ -3075,10 +3072,10 @@
 "homepage": "https://twit.tv/shows/this-week-in-space",
 "feed": "https://feeds.twit.tv/twis.xml",
 "tag": {
-"etag": "\"6b336ae1-87598\"",
-"last-modified": "Tue, 29 Dec 2026 08:10:09 GMT"
+"etag": "\"6b34bc6e-87598\"",
+"last-modified": "Wed, 30 Dec 2026 08:10:22 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "01674d9de9",
 "086898dfb0",
@@ -3099,7 +3096,7 @@
 "etag": "\"620862f5721141c558315efddfe42d9d\"",
 "last-modified": "Thu, 24 Dec 2026 09:01:11 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "46367d4026",
 "aa1507887c",
@@ -3119,7 +3116,7 @@
 "tag": {
 "etag": "W/\"5fc56-OAk6ikPtg52RbQpv0uvb4dzlkGk\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "bfa6937335",
 "990a58b647",
@@ -3140,7 +3137,7 @@
 "etag": "\"e10d54db4b2f1987ec794dc2c7474033\"",
 "last-modified": "Mon, 07 Dec 2026 18:12:23 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "0dff8e593c",
 "ed8a5f798d",
@@ -3160,7 +3157,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTcyOTI4Mzk2NDU=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "d79e8116ec",
 "d8d0aa68d9",
@@ -3181,7 +3178,7 @@
 "etag": "\"e31d3e05dd488ad6a6cb478259d13ff0\"",
 "last-modified": "Sat, 26 Dec 2026 20:32:13 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "bb344526e0",
 "d5c5cf3b17",
@@ -3201,7 +3198,7 @@
 "tag": {
 "etag": "\"8cacb5f4517c755747c2983c441f1492\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "bb774bbe99",
 "b9fb2dcf6a",
@@ -3221,7 +3218,7 @@
 "tag": {
 "etag": "W/\"b53ae-BjsCyYOeqsMIZiT6tYE91kYkesU\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "2079d08a35",
 "1cebce4f39",
@@ -3242,7 +3239,7 @@
 "etag": "\"2bc4bd2996c9148a26c8c02660cb099f\"",
 "last-modified": "Mon, 30 Nov 2026 13:05:08 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "547fe55d2f",
 "5c54b5bbba",
@@ -3263,7 +3260,7 @@
 "etag": "W/\"eaacc0bd44dd24494088a58de0460457\"",
 "last-modified": "Fri, 18 Dec 2026 21:38:16 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "1c8623c543",
 "008d80485c",
@@ -3284,7 +3281,7 @@
 "etag": "\"667512902c2f50e5b6c2d9465cb7e63b\"",
 "last-modified": "Thu, 24 Dec 2026 04:09:09 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "dac9e89ecf",
 "a7863a5af4",
@@ -3302,14 +3299,14 @@
 "homepage": "https://a16z.simplecast.com",
 "feed": "https://feeds.simplecast.com/JGE3yC0V",
 "tag": {
-"etag": "\"a3390912934407d697a937ebe1bd2321\"",
-"last-modified": "Mon, 28 Dec 2026 11:00:54 GMT"
+"etag": "\"cba837c408d8b7a6807b6c35616a6cfb\"",
+"last-modified": "Tue, 29 Dec 2026 11:00:51 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"0d5e0a4cc7",
 "5dffae0b07",
-"3c470c350d",
-"e890fdffd5"
+"3c470c350d"
 ]
 },
 {
@@ -3325,7 +3322,7 @@
 "tag": {
 "etag": "W/\"1030e0-agZh1AE3l19pJ2bWTCJ44vMObM8\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "0690e18968",
 "d46edb0778",
@@ -3345,7 +3342,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 19:22:15 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "ac5770c85c",
 "4c3a3a2b6d",
@@ -3366,7 +3363,7 @@
 "etag": "\"55559458a5c914ec78253839bd1d9f18\"",
 "last-modified": "Mon, 28 Dec 2026 07:14:55 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "bd2d33413b",
 "6281a7ac26",
@@ -3387,7 +3384,7 @@
 "etag": "W/\"9e27dce899c01265c8708286cd57b035\"",
 "last-modified": "Fri, 18 Dec 2026 23:26:27 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "fe35c7559b",
 "01087621f7",
@@ -3407,7 +3404,7 @@
 "etag": "W/\"ca7a35879f51841dd71af479164db17f\"",
 "last-modified": "Mon, 07 Dec 2026 22:03:14 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "a647b7233b",
 "4375e84e23",
@@ -3427,7 +3424,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 13:43:57 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "bc346298a7",
 "957f94bd11",
@@ -3445,9 +3442,9 @@
 "homepage": "https://podcasts.voxmedia.com/show/how-i-built-this-with-guy-raz?sid=644861",
 "feed": "https://feeds.megaphone.fm/VMP2035168248",
 "tag": {
-"last-modified": "Mon, 28 Dec 2026 08:10:00 GMT"
+"last-modified": "Tue, 29 Dec 2026 15:40:48 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "12da33fa8a",
 "ad34531b7a",
@@ -3467,7 +3464,7 @@
 "tag": {
 "last-modified": "Tue, 29 Dec 2026 10:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "343acd35da",
 "c8aaab21c5",
@@ -3487,7 +3484,7 @@
 "tag": {
 "last-modified": "Thu, 24 Dec 2026 17:03:31 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "0bceb66d7b",
 "e2d1ce9b0b",
@@ -3505,9 +3502,9 @@
 "homepage": "https://www.gregisenberg.com/",
 "feed": "https://rss2.flightcast.com/ordbkg8yojpehffas7vr7qpc.xml",
 "tag": {
-"etag": "W/\"ordbkg8yojpehffas7vr7qpc-5995139\""
+"etag": "W/\"ordbkg8yojpehffas7vr7qpc-5995425\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "00ee68933b",
 "15d27b6a6a",
@@ -3527,7 +3524,7 @@
 "tag": {
 "etag": "W/\"f3909cb99a8f7697d93cdf0267e2b13f-br\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "d7e4879b53",
 "1d83308e5c",
@@ -3545,13 +3542,13 @@
 "homepage": "https://colossus.com/",
 "feed": "https://feeds.megaphone.fm/CLS2859450455",
 "tag": {
-"last-modified": "Tue, 29 Dec 2026 10:40:41 GMT"
+"last-modified": "Tue, 29 Dec 2026 13:11:34 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"7670228927",
 "828316b58e",
-"cde4848482",
-"cb0e34dc11"
+"cde4848482"
 ]
 },
 {
@@ -3565,13 +3562,13 @@
 "homepage": "https://www.npr.org/podcasts/510289/planet-money",
 "feed": "https://feeds.npr.org/510289/podcast.xml",
 "tag": {
-"etag": "W/\"21ee35-DH3SMfmZ2Lco/qN5j4BAoIuHWi4\""
+"etag": "W/\"21fe93-+8/D7SAqpcIRrHvZGspiIsNDsNM\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"de56271071",
 "92c78ac313",
-"41bc87646c",
-"0a90579882"
+"41bc87646c"
 ]
 },
 {
@@ -3587,7 +3584,7 @@
 "tag": {
 "etag": "W/\"7752a3b9656aabef85b8fb27cf23e7f69f319f2c\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "4cfc2c2098",
 "33dc752c81",
@@ -3605,13 +3602,13 @@
 "homepage": "https://mbdailyshow.com",
 "feed": "https://feeds.megaphone.fm/MOBI8777994188",
 "tag": {
-"last-modified": "Mon, 28 Dec 2026 12:00:00 GMT"
+"last-modified": "Tue, 29 Dec 2026 12:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"61422ddbf6",
 "d7485879ec",
-"2ea78c834c",
-"d285e786fe"
+"2ea78c834c"
 ]
 },
 {
@@ -3625,13 +3622,13 @@
 "homepage": "https://www.marketplace.org/",
 "feed": "https://feeds.publicradio.org/public_feeds/marketplace",
 "tag": {
-"etag": "W/\"738293f2f3bb58ca735e524a3ac2b7a4\""
+"etag": "W/\"1e0fc89c2103c45a95531728e1c75d0e\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"caf3cff814",
 "3900d3ebda",
-"0b3ddd811b",
-"44c3935967"
+"0b3ddd811b"
 ]
 },
 {
@@ -3647,7 +3644,7 @@
 "tag": {
 "etag": "W/\"15ee03-xu8nMtBw3X/NgjirRs26je3P6p0\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "4260fc40a5",
 "d2a0ccb4b7",
@@ -3668,7 +3665,7 @@
 "etag": "\"3b745217c581a6e09d855daca79807d4\"",
 "last-modified": "Thu, 17 Dec 2026 01:33:49 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "0de2f44787",
 "050d7ceaeb",
@@ -3686,14 +3683,14 @@
 "homepage": "https://twit.tv/shows/security-now",
 "feed": "https://rss.pdrl.fm/f84ea4/feeds.twit.tv/sn.xml",
 "tag": {
-"etag": "\"6b3368b7-36583\"",
-"last-modified": "Tue, 29 Dec 2026 08:00:55 GMT"
+"etag": "\"6b34ba33-35eb4\"",
+"last-modified": "Wed, 30 Dec 2026 08:00:51 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"1e905d752b",
 "9adcbe558e",
-"cc69759fb4",
-"5bfc68a10e"
+"cc69759fb4"
 ]
 },
 {
@@ -3706,7 +3703,7 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c5/d7/a8/c5d7a894-f886-7dee-8814-18204dabad46/mza_16440597878419294581.jpeg/400x400bb.jpg",
 "homepage": "https://www.smashingsecurity.com",
 "feed": "https://feeds.redcircle.com/c478d684-038f-4b13-8507-bc32af486a2c",
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "77261ded41",
 "13ddcf6ebc",
@@ -3724,13 +3721,13 @@
 "homepage": "https://thecyberwire.com/podcasts/daily-podcast",
 "feed": "https://rss.pdrl.fm/85df76/feeds.megaphone.fm/cyberwire-daily-podcast",
 "tag": {
-"last-modified": "Tue, 29 Dec 2026 06:00:00 GMT"
+"last-modified": "Wed, 30 Dec 2026 08:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"7ac72d7bd1",
 "66b4c43af8",
-"608de38c69",
-"038e4a89a6"
+"608de38c69"
 ]
 },
 {
@@ -3744,14 +3741,14 @@
 "homepage": "https://isc.sans.edu/podcast.html#stormcast",
 "feed": "https://www.dshield.org/dailypodcast.xml",
 "tag": {
-"etag": "\"5b4bc5-663436edc258e\"",
-"last-modified": "Wed, 23 Dec 2026 01:58:54 GMT"
+"etag": "\"5b58b6-663c794a7aa83\"",
+"last-modified": "Tue, 29 Dec 2026 15:38:23 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"2847f52124",
 "4c8d07280f",
-"e334d64aed",
-"630d249951"
+"e334d64aed"
 ]
 },
 {
@@ -3768,7 +3765,7 @@
 "etag": "\"6694c76693b21436858f74fa5eb3f2da\"",
 "last-modified": "Tue, 29 Dec 2026 08:01:26 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "912f80989a",
 "67394ea9ae",
@@ -3786,14 +3783,14 @@
 "homepage": "https://www.technewsday.ca",
 "feed": "https://cybersecuritytoday.libsyn.com/rss",
 "tag": {
-"etag": "\"aed954bb3b71cadcc04ad8f016581057\"",
-"last-modified": "Sun, 27 Dec 2026 20:05:19 GMT"
+"etag": "\"b3801fbe3cc6a871e4091a279afa1b5f\"",
+"last-modified": "Wed, 30 Dec 2026 01:05:28 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"84a8512d84",
 "a40bb28905",
-"b380715c0c",
-"c8821fc12a"
+"b380715c0c"
 ]
 },
 {
@@ -3807,14 +3804,14 @@
 "homepage": "http://cisoseries.com/",
 "feed": "https://rss.libsyn.com/shows/289580/destinations/2260670.xml",
 "tag": {
-"etag": "\"3b20f7c463bbfe54edeb32681016bbba\"",
-"last-modified": "Tue, 29 Dec 2026 08:06:27 GMT"
+"etag": "\"1f70041281bc60b28c8daa0df0aeeebb\"",
+"last-modified": "Wed, 30 Dec 2026 08:10:04 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"8b57b1c2c6",
 "29da89e0c9",
-"8c4edf64c3",
-"870d14fab4"
+"8c4edf64c3"
 ]
 },
 {
@@ -3828,9 +3825,9 @@
 "homepage": "https://www.hackedpodcast.com",
 "feed": "https://feeds.megaphone.fm/hackedpodcast",
 "tag": {
-"last-modified": "Fri, 18 Dec 2026 22:10:18 GMT"
+"last-modified": "Tue, 29 Dec 2026 15:14:10 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "487a861c6f",
 "ad36bbd8a2",
@@ -3847,9 +3844,9 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/82/9f/a7/829fa74f-a3f4-b827-611a-be7fb14c7ae1/mza_9342334153968033385.jpg/400x400bb.jpg",
 "feed": "https://feeds.megaphone.fm/CON9079456418",
 "tag": {
-"last-modified": "Thu, 24 Dec 2026 10:00:00 GMT"
+"last-modified": "Tue, 29 Dec 2026 16:52:52 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "7af10fe9c9",
 "61481b23dc",
@@ -3870,7 +3867,7 @@
 "etag": "\"14598a-663a153e610ad\"",
 "last-modified": "Sun, 27 Dec 2026 18:00:08 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "4799ddc454",
 "0d3935830a",
@@ -3888,13 +3885,13 @@
 "homepage": "http://securityweekly.com/",
 "feed": "https://sites.libsyn.com/18678/rss",
 "tag": {
-"last-modified": "Tue, 29 Dec 2026 10:08:43 GMT"
+"last-modified": "Wed, 30 Dec 2026 10:05:21 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
-"6ff4a296a8",
-"fa424ad21c",
-"a56828b3b1"
+"adfe664298",
+"58d1efea43",
+"6ff4a296a8"
 ]
 },
 {
@@ -3908,9 +3905,9 @@
 "homepage": "https://danielmiessler.com/podcast/",
 "feed": "https://www.omnycontent.com/d/playlist/070af456-729b-4a0f-9c09-a6c100397b59/3b159371-276d-429e-ae86-a6c1003b01c4/7b61d4e1-bd3d-4d3f-97c2-a6c1003b01c9/podcast.rss",
 "tag": {
-"etag": "W/\"7c29603279939a56d8118c3144fe943f168e4eab\""
+"etag": "W/\"dcfdddac07741263a935f7a9b30ee51e938e225a\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "92bd2586c7",
 "f6fa9b3270",
@@ -3931,7 +3928,7 @@
 "etag": "W/\"b1243a8858b82c37b96c570142896c98\"",
 "last-modified": "Fri, 18 Dec 2026 20:03:27 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "351985e1ca",
 "ddfe8c838b",
@@ -3951,7 +3948,7 @@
 "tag": {
 "last-modified": "Wed, 23 Dec 2026 12:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "a8342405ad",
 "03ee35055d",
@@ -3972,7 +3969,7 @@
 "etag": "W/\"0f5d62f61be716c3e8c3d784edcf51c3\"",
 "last-modified": "Tue, 29 Dec 2026 10:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "9b042157ad",
 "74e4e9f60b",
@@ -3993,7 +3990,7 @@
 "etag": "\"d60f2c41e35cbfe3f18c8e2e7b73f68f\"",
 "last-modified": "Wed, 16 Dec 2026 23:36:37 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "21305b05e2",
 "f2e28474b7",
@@ -4013,7 +4010,7 @@
 "tag": {
 "etag": "W/\"80d57aa864a8084c870b49c751b147b7\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "e6f28fc5de",
 "6050ebd414",
@@ -4030,7 +4027,7 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/30/f9/a7/30f9a7ca-3868-720d-0de8-c2fdeead9ae5/mza_3229621282139207112.jpg/400x400bb.jpg",
 "homepage": "https://pythonbytes.fm/",
 "feed": "https://pythonbytes.fm/episodes/rss",
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "777b934c7c",
 "109bcd1cf1",
@@ -4047,7 +4044,7 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/3b/e2/6e/3be26e50-eb10-aee7-fd82-63d351127c77/mza_3921033404436162939.png/400x400bb.jpg",
 "homepage": "https://realpython.com/podcasts/rpp/",
 "feed": "https://realpython.com/podcasts/rpp/feed",
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "4edbe83a08",
 "fef0d95295",
@@ -4067,7 +4064,7 @@
 "tag": {
 "last-modified": "Tue, 29 Dec 2026 05:00:01 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "80e8f168b8",
 "99731c7020",
@@ -4085,9 +4082,9 @@
 "homepage": "https://www.spreaker.com/show/net-rocks_1",
 "feed": "http://feeds.feedburner.com/netRocksFullMp3Downloads",
 "tag": {
-"last-modified": "Tue, 29 Dec 2026 10:13:34 GMT"
+"last-modified": "Wed, 30 Dec 2026 09:52:47 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "ad1435571a",
 "28e16f9749",
@@ -4108,7 +4105,7 @@
 "etag": "\"d612fcf805f41fa7dc88eff520270513\"",
 "last-modified": "Sun, 27 Dec 2026 10:58:01 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "565c3a2506",
 "ae36d08b56",
@@ -4129,7 +4126,7 @@
 "etag": "W/\"292097dbf2ed2a0d1a24098347125e3a\"",
 "last-modified": "Wed, 23 Dec 2026 15:01:28 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "9d902227db",
 "24c813791b",
@@ -4150,7 +4147,7 @@
 "etag": "\"25351e0e34807aca3bd667b0c61813d2\"",
 "last-modified": "Fri, 13 Nov 2026 19:34:11 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "f7d60cf7d6",
 "ec3b2126d9",
@@ -4168,10 +4165,10 @@
 "homepage": "https://softskills.audio/",
 "feed": "https://softskills.audio/feed.xml",
 "tag": {
-"etag": "W/\"6b327ee4-296c49\"",
-"last-modified": "Mon, 28 Dec 2026 15:23:16 GMT"
+"etag": "W/\"6b33f19f-296c49\"",
+"last-modified": "Tue, 29 Dec 2026 17:45:03 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "1077cb53da",
 "43927a4eb3",
@@ -4189,10 +4186,10 @@
 "homepage": "https://www.thecloudpod.net/series/tcp-show/",
 "feed": "https://www.thecloudpod.net/feed/podcast/the-cloud-pod/",
 "tag": {
-"etag": "\"5f3dfccdc510a790070dc0ea04a4e752\"",
-"last-modified": "Fri, 18 Dec 2026 21:02:03 GMT"
+"etag": "\"2847cfc9d002797071a5951d5db2531f\"",
+"last-modified": "Tue, 29 Dec 2026 23:02:46 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "2ce1b51a81",
 "d24190fc35",
@@ -4212,7 +4209,7 @@
 "tag": {
 "etag": "W/\"e15e4-FI2sKrFXV9sRv8nlOXa0BUPPAzI\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "3ab8b5656c",
 "c2301c3339",
@@ -4232,7 +4229,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTgyNTk5MTQ3NzU=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "d82868ec48",
 "d355f8d1c3",
@@ -4250,10 +4247,10 @@
 "homepage": "https://sites.libsyn.com/534447",
 "feed": "https://rss.libsyn.com/shows/534447/destinations/4598462.xml",
 "tag": {
-"etag": "\"8ceb54960ec3b5127541d3ac6dca5aef\"",
-"last-modified": "Mon, 28 Dec 2026 18:06:21 GMT"
+"etag": "\"7cfabd407f90ee5872fe9a1cfe7793b9\"",
+"last-modified": "Tue, 29 Dec 2026 18:23:24 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "2cff04369f",
 "ecf6a73635",
@@ -4274,7 +4271,7 @@
 "etag": "\"9e93f21ba1ce3819657a46b4a06bad20\"",
 "last-modified": "Thu, 24 Dec 2026 17:52:43 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "d9ae73ee45",
 "eaae8eaeda",
@@ -4292,14 +4289,14 @@
 "homepage": "http://www.bbc.co.uk/programmes/p02nq0gn",
 "feed": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss",
 "tag": {
-"etag": "\"8764be33af5fff8de6f30a1b240bfb46\"",
-"last-modified": "Tue, 29 Dec 2026 06:03:14 GMT"
+"etag": "\"dba0a8ae9740fd6cb57878d541f18397\"",
+"last-modified": "Wed, 30 Dec 2026 05:20:12 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
-"c3357119f6",
-"b7dced588b",
-"03feb6615b"
+"9547cd979b",
+"07c80d8612",
+"c3357119f6"
 ]
 },
 {
@@ -4313,14 +4310,14 @@
 "homepage": "http://www.bbc.co.uk/programmes/p002vsnk",
 "feed": "https://podcasts.files.bbci.co.uk/p002vsnk.rss",
 "tag": {
-"etag": "\"416a45b992293e7d7d2af8d400680e3e\"",
-"last-modified": "Mon, 28 Dec 2026 22:29:03 GMT"
+"etag": "\"2a35746c587764068ca781b34fdfb106\"",
+"last-modified": "Tue, 29 Dec 2026 22:27:02 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
-"b3393d1b2b",
-"e8538eaa8c",
-"0fb08c45c4"
+"6d4d857f3a",
+"59c06e7de6",
+"b3393d1b2b"
 ]
 },
 {
@@ -4334,14 +4331,14 @@
 "homepage": "http://www.bbc.co.uk/programmes/w13xtvsd",
 "feed": "https://podcasts.files.bbci.co.uk/w13xtvsd.rss",
 "tag": {
-"etag": "\"f5735bfa3310c131677014e182d3d550\"",
-"last-modified": "Tue, 29 Dec 2026 10:00:07 GMT"
+"etag": "\"51f92571b9c0e20403f37bc52c3197f4\"",
+"last-modified": "Wed, 30 Dec 2026 10:00:09 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"1decfb2c8e",
 "8084579bfb",
-"68d565b23c",
-"ee40046f55"
+"68d565b23c"
 ]
 },
 {
@@ -4355,14 +4352,14 @@
 "homepage": "https://theworld.org/programs/the-world",
 "feed": "https://latest-edition.feed.theworld.org/",
 "tag": {
-"etag": "\"62d498e6b047fe84c193bd6827d3699f\"",
-"last-modified": "Mon, 28 Dec 2026 22:13:51 GMT"
+"etag": "\"7c5039fcbafe4f8dde903e1f703c78bb\"",
+"last-modified": "Tue, 29 Dec 2026 21:46:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"bb6bd1e8b2",
 "a2552f0ff9",
-"ca3457680c",
-"37e50a0d3e"
+"ca3457680c"
 ]
 },
 {
@@ -4376,13 +4373,13 @@
 "homepage": "https://www.reuters.com/podcasts/",
 "feed": "https://feeds.megaphone.fm/reutersworldnews",
 "tag": {
-"last-modified": "Mon, 28 Dec 2026 13:45:20 GMT"
+"last-modified": "Wed, 30 Dec 2026 10:36:04 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"b0ae1b452e",
 "4cf669cd1d",
-"3fe87dc4a2",
-"f66e084c20"
+"3fe87dc4a2"
 ]
 },
 {
@@ -4396,13 +4393,13 @@
 "homepage": "http://www.economist.com/podcasts",
 "feed": "https://access.acast.com/rss/ec380acc-fe13-46a0-991f-a1e508d126f8",
 "tag": {
-"etag": "\"ZGpFdU1pNHdPakUzT1RnME5UY3lOakE1TnpBPTo6c2F4ZXNz\""
+"etag": "\"ZGpFdU1pNHdPakUzT1RnMU5qY3lNemswTkRBPTo6c2F4ZXNz\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"616ae9b430",
 "ee1f604aef",
-"284bd34a50",
-"25184b9b77"
+"284bd34a50"
 ]
 },
 {
@@ -4418,7 +4415,7 @@
 "tag": {
 "last-modified": "Thu, 24 Dec 2026 11:00:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "8383ebc1e8",
 "f73ec830f1",
@@ -4439,7 +4436,7 @@
 "etag": "\"0862107c6fa5ed3a4e077e404a5bb26e\"",
 "last-modified": "Mon, 28 Dec 2026 03:28:23 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "d9d269ea45",
 "2b5f97dfb0",
@@ -4459,7 +4456,7 @@
 "tag": {
 "etag": "W/\"4dec8-/okTegMlsCFPOx694NRgaOafhms\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "b0e0291011",
 "07a7417d7f",
@@ -4480,7 +4477,7 @@
 "etag": "\"13352d259d02d813fedb0b2d56512658\"",
 "last-modified": "Thu, 17 Dec 2026 17:00:38 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "3a47bd597e",
 "b891ebcaed",
@@ -4498,14 +4495,14 @@
 "homepage": "http://www.bbc.co.uk/programmes/p00gbjvb",
 "feed": "https://podcasts.files.bbci.co.uk/p00gbjvb.rss",
 "tag": {
-"etag": "\"2ab678094fcfc42e0dfe64e3c409da99\"",
-"last-modified": "Mon, 28 Dec 2026 15:00:08 GMT"
+"etag": "\"0f7e4095efd9cfef00dda191d8d877f8\"",
+"last-modified": "Tue, 29 Dec 2026 15:40:05 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"96a224bf3e",
 "ba536a1099",
-"f0de17f2b0",
-"5703ba91e7"
+"f0de17f2b0"
 ]
 },
 {
@@ -4519,14 +4516,14 @@
 "homepage": "http://www.bbc.co.uk/programmes/p02nq0lx",
 "feed": "https://podcasts.files.bbci.co.uk/p02nq0lx.rss",
 "tag": {
-"etag": "\"8394792108802bbb63b4eba6bbf3a8b1\"",
-"last-modified": "Tue, 29 Dec 2026 01:30:35 GMT"
+"etag": "\"dfeed3d84265f902cdcc7939f936e747\"",
+"last-modified": "Wed, 30 Dec 2026 01:30:34 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"48ca88aa70",
 "2a599bcb96",
-"64f0e44e60",
-"2d7109e30b"
+"64f0e44e60"
 ]
 },
 {
@@ -4542,7 +4539,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTg0NzEwODU4MjY=\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "42355fa52b",
 "2429eca2e0",
@@ -4563,7 +4560,7 @@
 "etag": "\"760a1fb23bac8c7462fe96bb305f3e5b\"",
 "last-modified": "Fri, 18 Dec 2026 13:03:11 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "8c1e302d8a",
 "d29386cfcc",
@@ -4584,7 +4581,7 @@
 "etag": "\"ca2303839a32220af92f8499a1f991a4\"",
 "last-modified": "Fri, 18 Dec 2026 13:21:00 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "dcde393070",
 "c9156b099c",
@@ -4605,7 +4602,7 @@
 "etag": "\"defaf-6639211f49f89\"",
 "last-modified": "Sat, 26 Dec 2026 23:47:57 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "99c929190b",
 "2b671b5c40",
@@ -4623,13 +4620,13 @@
 "homepage": "https://www.wsj.com/podcasts/whats-news",
 "feed": "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20wall%20street%20journal%20whats%20news/feed",
 "tag": {
-"etag": "W/\"32c9c5-+w7KjJ7CjHDpKZKflkjxxrmntsc\""
+"etag": "W/\"32c6d3-Y0ertVzV6VacdgOMd2hrMcEWkf0\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"631688b2d6",
 "e235df4e4b",
-"0f8208ecdb",
-"c7e5a2c93d"
+"0f8208ecdb"
 ]
 },
 {
@@ -4643,10 +4640,10 @@
 "homepage": "https://www.nytimes.com/the-daily",
 "feed": "https://feeds.simplecast.com/Sl5CSM3S",
 "tag": {
-"etag": "\"16587b2e3e7ea5f199c06f5cd0abdbf9\"",
-"last-modified": "Tue, 29 Dec 2026 10:45:18 GMT"
+"etag": "\"42b9f295469dc85864330a5134374075\"",
+"last-modified": "Tue, 29 Dec 2026 12:22:42 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "a03fb657a2",
 "e1c4057eda",
@@ -4664,13 +4661,13 @@
 "homepage": "https://www.wsj.com/podcasts/the-journal",
 "feed": "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20journal/feed",
 "tag": {
-"etag": "W/\"4fe5f9-8o4mB+g25U3i7Iry3nkPUtHWOjw\""
+"etag": "W/\"4ff172-pxSVpU7gikX4oF/C5iFfx/bW72Q\""
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
+"74bbe0d5c4",
 "531d57f89f",
-"c7e2651cce",
-"a396e1e10a"
+"c7e2651cce"
 ]
 },
 {
@@ -4687,7 +4684,7 @@
 "etag": "\"61963f69dcc7956a6118bab75984af63\"",
 "last-modified": "Sat, 26 Dec 2026 07:00:05 GMT"
 },
-"ok": "2026-12-29",
+"ok": "2026-12-30",
 "tested": [
 "7385bc0c8a",
 "efd75657a2",
