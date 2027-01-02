@@ -1,5 +1,5 @@
 {
-"generated": "2027-01-01T11:05:50+00:00",
+"generated": "2027-01-02T10:23:48+00:00",
 "notes": [],
 "shows": [
 {
@@ -14,9 +14,9 @@
 "homepage": "https://aidailybrief.ai/",
 "feed": "https://anchor.fm/s/f7cac464/podcast/rss",
 "tag": {
-"etag": "W/\"8de242-SL0ctRAf5d6v7RfvnP+fYgU68yE\""
+"etag": "W/\"8de242-QUwxEcy0XrzD6Rp1bQxe9zNmPgQ\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "559dedc5ff",
 "98552a168b",
@@ -45,7 +45,7 @@
 "etag": "\"ae675687726d4ac4b4351be31dbc272e\"",
 "last-modified": "Fri, 01 Jan 2027 11:00:17 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "1bc49ea42d",
 "6cfbc17c39",
@@ -69,7 +69,7 @@
 "etag": "\"2e8084b6b6e355fed615382edd2fb5cc\"",
 "last-modified": "Fri, 01 Jan 2027 11:00:43 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "b16c2e995a",
 "bcee84122e",
@@ -97,7 +97,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 16:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "2e13d16e62",
 "afa55a2376",
@@ -123,10 +123,10 @@
 "homepage": "https://twit.tv/shows/this-week-in-tech",
 "feed": "https://rss.pdrl.fm/acfcd4/feeds.twit.tv/twit.xml",
 "tag": {
-"etag": "\"6b375d4a-3d9e2\"",
-"last-modified": "Fri, 01 Jan 2027 08:01:14 GMT"
+"etag": "\"6b38aebf-3d9e2\"",
+"last-modified": "Sat, 02 Jan 2027 08:01:03 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "0d30f09028",
 "37b8b10ff6",
@@ -152,10 +152,10 @@
 "homepage": "https://twit.tv/shows/intelligent-machines",
 "feed": "https://rss.pdrl.fm/bef096/feeds.twit.tv/twig.xml",
 "tag": {
-"etag": "\"6b375d26-3bacb\"",
-"last-modified": "Fri, 01 Jan 2027 08:00:38 GMT"
+"etag": "\"6b38aea2-3bacb\"",
+"last-modified": "Sat, 02 Jan 2027 08:00:34 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "5f45d6d395",
 "0bd3a357f9",
@@ -179,10 +179,10 @@
 "homepage": "https://twit.tv/shows/tech-news-weekly",
 "feed": "https://feeds.twit.tv/tnw.xml",
 "tag": {
-"etag": "\"6b375d3f-33f46\"",
-"last-modified": "Fri, 01 Jan 2027 08:01:03 GMT"
+"etag": "\"6b38aeb8-33f46\"",
+"last-modified": "Sat, 02 Jan 2027 08:00:56 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "7e24b3f796",
 "1eca6754c9",
@@ -208,10 +208,10 @@
 "homepage": "https://twit.tv/shows/hands-on-ai",
 "feed": "https://rss.pdrl.fm/8ccbba/feeds.twit.tv/hoai.xml",
 "tag": {
-"etag": "\"6b375d18-1a7c6\"",
-"last-modified": "Fri, 01 Jan 2027 08:00:24 GMT"
+"etag": "\"6b38ae96-1a7c6\"",
+"last-modified": "Sat, 02 Jan 2027 08:00:22 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "2611f9b74a",
 "c3f39f21ee",
@@ -237,7 +237,7 @@
 "tag": {
 "last-modified": "Tue, 22 Dec 2026 11:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "24f270918e",
 "78b0368f15",
@@ -257,7 +257,7 @@
 "tag": {
 "last-modified": "Wed, 30 Dec 2026 17:00:06 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "a58cc9c183",
 "f92b36851c",
@@ -277,7 +277,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 08:11:38 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "da3a1cba1d",
 "c57df9a8be",
@@ -298,7 +298,7 @@
 "etag": "W/\"383b67e28a9b65e97cf63cb0c335cefd\"",
 "last-modified": "Thu, 17 Dec 2026 16:46:16 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "b1f28f5e56",
 "57a7efc6b7",
@@ -316,13 +316,13 @@
 "homepage": "https://podcasters.spotify.com/pod/show/machinelearningstreettalk",
 "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
 "tag": {
-"etag": "W/\"2129b6-dFzjcqB2fvpFiESUWC17r0rjoso\""
+"etag": "W/\"2152de-vvDNC2qyYOafBWIat/HvSMhV9y8\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"ecef16a67f",
 "708d96a021",
-"0d641fecf1",
-"8cfaa3495d"
+"0d641fecf1"
 ]
 },
 {
@@ -338,7 +338,7 @@
 "tag": {
 "last-modified": "Wed, 16 Dec 2026 15:39:58 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "c46fb7a723",
 "0033855366",
@@ -359,7 +359,7 @@
 "etag": "\"7b93e9ca8c702005bc13ffb59a08753a\"",
 "last-modified": "Fri, 18 Dec 2026 11:11:18 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "a2977035f3",
 "7caab526ab",
@@ -377,10 +377,10 @@
 "homepage": "https://youreverydayai.com/",
 "feed": "https://rss.buzzsprout.com/2175779.rss",
 "tag": {
-"etag": "\"a7cae3e5fe8292e42377c1b4625b4009\"",
-"last-modified": "Tue, 15 Dec 2026 03:59:24 GMT"
+"etag": "\"909a4cf84bd0bddb6bf1d51daf335636\"",
+"last-modified": "Sat, 02 Jan 2027 01:25:40 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d09f89d319",
 "a2b1755c35",
@@ -400,7 +400,7 @@
 "tag": {
 "etag": "W/\"18b780-dZj5IiO45MXG6aDluM/pn6WOt8c\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "b1ff60db7c",
 "c369a70217",
@@ -420,7 +420,7 @@
 "tag": {
 "last-modified": "Thu, 17 Dec 2026 11:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "3e68b55987",
 "fb6477700b",
@@ -441,7 +441,7 @@
 "etag": "\"c61a97958edb3cad5d849d5fa046d1cf\"",
 "last-modified": "Thu, 03 Dec 2026 18:24:24 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "f46822afdf",
 "1a4ac83c6f",
@@ -462,7 +462,7 @@
 "etag": "\"1d2755-663360bb06e98\"",
 "last-modified": "Tue, 22 Dec 2026 10:00:35 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "21c822da7d",
 "1a8a4a80ba",
@@ -483,7 +483,7 @@
 "etag": "W/\"ccebab437350da315eeb624ae339ee5f\"",
 "last-modified": "Fri, 04 Dec 2026 04:25:31 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "568070382c",
 "1b9be3ed4a",
@@ -501,13 +501,13 @@
 "homepage": "https://beginnersguideto.ai",
 "feed": "https://feeds.acast.com/public/shows/6953b9ead0c0aeaf12bcbd70",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTg1ODEzOTU0NzM=\""
+"etag": "\"djEuMi4wOjE3OTg4MzUxODkwMjM=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"acac11c67c",
 "46f6ace2a6",
-"cdbe0df65a",
-"2205fb7c3c"
+"cdbe0df65a"
 ]
 },
 {
@@ -523,7 +523,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTM2ODIwNDAzNTM=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "836dc06303",
 "3d02341d36"
@@ -543,7 +543,7 @@
 "etag": "\"5b1715b66810fc38c96a8b8826d2530b\"",
 "last-modified": "Thu, 17 Dec 2026 10:00:28 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "28f89e9cb5",
 "377ce3fade",
@@ -564,7 +564,7 @@
 "etag": "W/\"b57fe95775f73088765ded879b6e69f0\"",
 "last-modified": "Fri, 18 Dec 2026 13:19:06 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d6aa146dcf",
 "4c4c46db5c",
@@ -582,14 +582,14 @@
 "homepage": "https://80000hours.org/podcast/",
 "feed": "https://feeds.transistor.fm/80000-hours-podcast",
 "tag": {
-"etag": "W/\"baa4deefeef772fdd44071d7424b2008\"",
-"last-modified": "Wed, 23 Dec 2026 17:23:22 GMT"
+"etag": "W/\"f6d7d1e3663cd49d3e6d27c294fa258e\"",
+"last-modified": "Fri, 01 Jan 2027 18:38:41 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"8a60a98ce9",
 "76689ec39f",
-"f35a674464",
-"876cee45b6"
+"f35a674464"
 ]
 },
 {
@@ -604,7 +604,7 @@
 "tag": {
 "last-modified": "Tue, 22 Dec 2026 18:42:22 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "3b3e2a2fcb",
 "5a3317443e",
@@ -625,7 +625,7 @@
 "etag": "\"dcfbc0f26af968373656d2c09685bde3\"",
 "last-modified": "Wed, 30 Dec 2026 07:08:55 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "88ffbabedc",
 "a7c8ff04e0",
@@ -646,7 +646,7 @@
 "etag": "\"b1b88d4c481203a841a7bb7cdbecf72f\"",
 "last-modified": "Wed, 30 Dec 2026 14:05:07 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "4ab312a687",
 "cb85bf1ec6",
@@ -666,7 +666,7 @@
 "tag": {
 "last-modified": "Wed, 30 Dec 2026 10:00:06 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "c9d6bb9b9d",
 "4c4748a323",
@@ -686,7 +686,7 @@
 "tag": {
 "last-modified": "Tue, 22 Dec 2026 18:43:42 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "02c9f1f753",
 "835dc6e47a",
@@ -704,13 +704,13 @@
 "homepage": "https://www.superdatascience.com/podcast",
 "feed": "https://feeds.megaphone.fm/SUPERDATASCIENCEPTYLTD9836501887",
 "tag": {
-"last-modified": "Thu, 31 Dec 2026 19:20:04 GMT"
+"last-modified": "Fri, 01 Jan 2027 12:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"87f7e6fbb8",
 "a152db820f",
-"785b4dd157",
-"2e915390f5"
+"785b4dd157"
 ]
 },
 {
@@ -727,7 +727,7 @@
 "etag": "\"1f754e-663d805034b05\"",
 "last-modified": "Wed, 30 Dec 2026 11:15:08 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "bd018cd3b8",
 "c2b3d67fb9",
@@ -748,7 +748,7 @@
 "etag": "\"f449ac02bd4573e84430026db16d7ecd\"",
 "last-modified": "Tue, 29 Dec 2026 17:22:50 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "311c8a9721",
 "87969f96f6",
@@ -766,9 +766,9 @@
 "homepage": "https://every.to/",
 "feed": "https://rss2.flightcast.com/vh1lt5f2oeh4a5hn5jglgpzg.xml",
 "tag": {
-"etag": "W/\"vh1lt5f2oeh4a5hn5jglgpzg-5996005\""
+"etag": "W/\"vh1lt5f2oeh4a5hn5jglgpzg-5996284\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "36fda49340",
 "141c914b56",
@@ -788,7 +788,7 @@
 "tag": {
 "etag": "W/\"945bc-u+pCC+5m+7kzA84j9TE8tIrKU+o\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "941b40ac31",
 "beb321c77f",
@@ -808,7 +808,7 @@
 "tag": {
 "last-modified": "Wed, 23 Dec 2026 10:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "dc7a57559d",
 "0e2c3d1471",
@@ -826,14 +826,14 @@
 "homepage": "https://sites.libsyn.com/421877",
 "feed": "https://rss.buzzsprout.com/2037297.rss",
 "tag": {
-"etag": "\"ed20b37ec913905602732909c264570d\"",
-"last-modified": "Thu, 31 Dec 2026 16:03:32 GMT"
+"etag": "\"f104177ef190a407c03756a197f41ade\"",
+"last-modified": "Sat, 02 Jan 2027 08:50:33 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
-"c4cc69f9c1",
-"a1ee52500b",
-"a12c267619"
+"821e5a74dd",
+"580bd6e6e5",
+"c4cc69f9c1"
 ]
 },
 {
@@ -850,7 +850,7 @@
 "etag": "\"ebd373977bd6a585a8b58d7d9f1b97bc\"",
 "last-modified": "Tue, 22 Dec 2026 10:05:07 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "5b0e2e740e",
 "c1bac694f4",
@@ -871,7 +871,7 @@
 "etag": "\"7cf5733c3b9ecf5c9b69a2e9746b9368\"",
 "last-modified": "Wed, 30 Dec 2026 17:00:31 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d94b0a90b0",
 "a418b0d9c3",
@@ -889,9 +889,9 @@
 "homepage": "https://natesnewsletter.substack.com/",
 "feed": "https://feeds.acast.com/public/shows/69ab3b7c7036d739021982df",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTg3MjkyMzk3MzE=\""
+"etag": "\"djEuMi4wOjE3OTg4NTIyNDkwOTk=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "c5ee0b8d03",
 "b26e7c9a94",
@@ -912,7 +912,7 @@
 "etag": "\"8ad44c258d36bce292c7087212e0a52b\"",
 "last-modified": "Thu, 31 Dec 2026 14:17:29 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "203cb438f0",
 "156ca731cd",
@@ -932,7 +932,7 @@
 "tag": {
 "last-modified": "Sat, 26 Dec 2026 11:01:45 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "b394d1bc74",
 "fa2feebf5f",
@@ -952,7 +952,7 @@
 "tag": {
 "last-modified": "Sat, 26 Dec 2026 11:01:35 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "1e2f8406af",
 "6e878798c0",
@@ -972,7 +972,7 @@
 "tag": {
 "last-modified": "Thu, 31 Dec 2026 14:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "67682f0da5",
 "bdf938560f",
@@ -990,9 +990,9 @@
 "homepage": "http://www.dailytechnewsshow.com/",
 "feed": "https://feeds.acast.com/public/shows/69874998-717b-4db3-9857-c07cf9597f55",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTg3NDM2MzkzNTM=\""
+"etag": "\"djEuMi4wOjE3OTg4MjE0MjQ1Njg=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "8723d19a60",
 "77bff7d252",
@@ -1012,7 +1012,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTg3NDI5NzM4MDg=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "e3b62d6872",
 "b24076453e",
@@ -1030,13 +1030,13 @@
 "homepage": "https://techcrunch.com",
 "feed": "https://feeds.megaphone.fm/techcrunch-daily-crunch",
 "tag": {
-"last-modified": "Fri, 01 Jan 2027 04:31:30 GMT"
+"last-modified": "Fri, 01 Jan 2027 12:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"c07cfdd516",
 "469f8885a1",
-"5c26da0b37",
-"e346ee1f85"
+"5c26da0b37"
 ]
 },
 {
@@ -1052,7 +1052,7 @@
 "tag": {
 "etag": "W/\"1a51bd-Gw/B0LrItSDa1RwLo3gqbiX4IgI\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "1b07919d47",
 "60f529eeab",
@@ -1072,7 +1072,7 @@
 "tag": {
 "etag": "W/\"2958ad6e507def1debe2604cd51fe826046ee291\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "3dca9f678c",
 "d7f39b7299",
@@ -1093,7 +1093,7 @@
 "etag": "W/\"116467-5V+XfpMzcPWmh9+SvuP1TUYixio\"",
 "last-modified": "Thu, 31 Dec 2026 22:28:25 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "70475a571a",
 "0aad39b597",
@@ -1111,13 +1111,13 @@
 "homepage": "https://www.bigtechnology.com/",
 "feed": "https://feeds.megaphone.fm/LI3617121267",
 "tag": {
-"last-modified": "Wed, 30 Dec 2026 11:00:00 GMT"
+"last-modified": "Fri, 01 Jan 2027 16:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"9e6549e822",
 "cc3fbf5036",
-"d7c973bb72",
-"d3567c220b"
+"d7c973bb72"
 ]
 },
 {
@@ -1133,7 +1133,7 @@
 "tag": {
 "last-modified": "Sat, 26 Dec 2026 11:01:25 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "e47cf5f032",
 "6dc7c5e827",
@@ -1153,7 +1153,7 @@
 "tag": {
 "last-modified": "Tue, 29 Dec 2026 11:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "df2860bb71",
 "bdac2db19b",
@@ -1174,7 +1174,7 @@
 "etag": "\"15a80c72726a53117579dae7135a43a2\"",
 "last-modified": "Tue, 29 Dec 2026 20:30:09 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "3355d7cac2",
 "d5438dd837",
@@ -1194,7 +1194,7 @@
 "tag": {
 "etag": "\"2574343b11e102e8813557db6cfdfec9\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "7986f6a311",
 "5e3bbfd2c0",
@@ -1214,7 +1214,7 @@
 "tag": {
 "last-modified": "Fri, 01 Jan 2027 05:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "dad897b100",
 "4a90fb988e",
@@ -1234,7 +1234,7 @@
 "tag": {
 "last-modified": "Fri, 18 Dec 2026 10:00:08 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "8f82b0c5a3",
 "fb0a255518",
@@ -1254,7 +1254,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTg2MDY4Mzk3Mzc=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "70d6423a82",
 "b79c932d31",
@@ -1275,7 +1275,7 @@
 "etag": "\"f5c1b4ac8ae4b1200c7ee37cd451a476\"",
 "last-modified": "Thu, 31 Dec 2026 20:20:13 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "60b4ca16d3",
 "6a04050c1a",
@@ -1296,7 +1296,7 @@
 "etag": "W/\"5c3f63f1515740b9eda7232c3dd805e2-gzip\"",
 "last-modified": "Sat, 19 Dec 2026 03:55:38 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "66a249a7cd",
 "14406799ca",
@@ -1316,7 +1316,7 @@
 "tag": {
 "etag": "W/\"2c98bd6e060b966c0b28a006df79f364a6871085\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "184d6a5778",
 "143b57421b",
@@ -1334,13 +1334,13 @@
 "homepage": "https://www.komando.com",
 "feed": "https://feeds.megaphone.fm/WSMM3014080557",
 "tag": {
-"last-modified": "Thu, 31 Dec 2026 19:42:13 GMT"
+"last-modified": "Sat, 02 Jan 2027 08:59:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"1933f9add0",
 "99f737f409",
-"d39bd72905",
-"0e29fdff78"
+"d39bd72905"
 ]
 },
 {
@@ -1357,7 +1357,7 @@
 "etag": "\"4706a7670da985c6d336f23d5ca5d808-2\"",
 "last-modified": "Fri, 01 Jan 2027 11:03:46 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "3e505903da",
 "d22bdb2d6b",
@@ -1378,7 +1378,7 @@
 "etag": "\"2a932df8924814cf2b3b7bfd0ad7f6a6\"",
 "last-modified": "Thu, 31 Dec 2026 08:05:08 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "107f3f3e48",
 "1ec0b0add7",
@@ -1398,7 +1398,7 @@
 "tag": {
 "etag": "W/\"cbed97e9cde11a6d1da5dd8a4045ba4dd8772a9e\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "8c68881894",
 "71b8580a85",
@@ -1418,7 +1418,7 @@
 "tag": {
 "last-modified": "Sat, 26 Dec 2026 11:01:20 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "c4007c7700",
 "f3e827128f",
@@ -1436,10 +1436,10 @@
 "homepage": "https://appleinsider.com/podcast/appleinsider-podcast",
 "feed": "https://feeds.transistor.fm/appleinsider",
 "tag": {
-"etag": "W/\"e00e7d7873657e35bb861d1afa860b06\"",
-"last-modified": "Fri, 01 Jan 2027 10:56:40 GMT"
+"etag": "W/\"94a269da6572142a2821e7a6eba7b3f3\"",
+"last-modified": "Sat, 02 Jan 2027 01:13:49 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "0d6c5c0f53",
 "9a23eb6c79",
@@ -1457,10 +1457,10 @@
 "homepage": "https://www.9to5mac.com",
 "feed": "https://feedpress.me/9to5macdaily",
 "tag": {
-"etag": "\"6b3785c3-cc753\"",
-"last-modified": "Fri, 01 Jan 2027 10:53:55 GMT"
+"etag": "\"6b38cf56-cc66d\"",
+"last-modified": "Sat, 02 Jan 2027 10:20:06 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "528060c6d7",
 "6fb449f068",
@@ -1481,7 +1481,7 @@
 "etag": "W/\"016cbdf9dbd93f04dc2f3cebf168eb96\"",
 "last-modified": "Fri, 18 Dec 2026 17:24:30 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "086dbfcd7b",
 "fb3d700ada",
@@ -1501,7 +1501,7 @@
 "tag": {
 "last-modified": "Wed, 23 Dec 2026 03:45:15 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d96db98c9c",
 "c54fec1438",
@@ -1517,16 +1517,16 @@
 "ini": "EN",
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d4/4c/3f/d44c3f6e-ef9e-c439-e6b6-ea7992933166/mza_5244605699570952013.png/400x400bb.jpg",
 "homepage": "http://www.ev.news",
-"feed": "https://audioboom.com/channels/5051980.rss?page=1",
+"feed": "https://audioboom.com/channels/5051980.rss",
 "tag": {
-"etag": "W/\"16a851e7b122872ca9e2cc1436aa9427\"",
-"last-modified": "Fri, 01 Jan 2027 00:16:40 GMT"
+"etag": "W/\"a6868704bf238c44824660c9a745a594\"",
+"last-modified": "Sat, 02 Jan 2027 02:26:43 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
-"3a05321435",
-"f043e67d7a",
-"5b626bdc2f"
+"5ff031c80e",
+"4ce6da0656",
+"615f76e6eb"
 ]
 },
 {
@@ -1543,7 +1543,7 @@
 "etag": "W/\"3f73ca94985f373e2ec6693e8dfba564\"",
 "last-modified": "Wed, 30 Dec 2026 12:02:09 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "e8c0585a2c",
 "c2b1ab012c",
@@ -1564,7 +1564,7 @@
 "etag": "\"887bb33e22a7f50c2c863059bd3b351c\"",
 "last-modified": "Sun, 27 Dec 2026 08:00:12 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "220c35b45f",
 "70fb6a7b48",
@@ -1584,7 +1584,7 @@
 "tag": {
 "etag": "W/\"7e6c8a74ea16c37f05c2e0101f2344bec4fcb3e7\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "46d2cade25",
 "1fd6db9f19",
@@ -1604,7 +1604,7 @@
 "tag": {
 "last-modified": "Wed, 23 Dec 2026 05:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "c95c4c6c56",
 "5c169c68ab",
@@ -1624,7 +1624,7 @@
 "tag": {
 "last-modified": "Thu, 31 Dec 2026 10:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "8ef5177f54",
 "5cc116916e",
@@ -1644,7 +1644,7 @@
 "tag": {
 "last-modified": "Tue, 29 Dec 2026 11:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "3b9a17bf63",
 "f8890ab27c",
@@ -1662,9 +1662,9 @@
 "homepage": "http://www.pjvogt.com",
 "feed": "https://rss.amperwave.net/v2/feed/audacynetwork/search-engine",
 "tag": {
-"etag": "W/\"76842-nhnltxaiuMFvDFC/Nz+r+NCvenM\""
+"etag": "W/\"76842-FpP4NGrstpuBJjXsBFB1YU7PnFI\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "418a75c6a8",
 "4407c40bf8",
@@ -1684,7 +1684,7 @@
 "tag": {
 "last-modified": "Wed, 30 Dec 2026 11:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "0965cb87ce",
 "632d4db784",
@@ -1702,9 +1702,9 @@
 "homepage": "https://www.npr.org/podcasts/510298/ted-radio-hour",
 "feed": "https://feeds.npr.org/510298/podcast.xml",
 "tag": {
-"etag": "W/\"ee5e1-ZIqP2EN+1E5bFXKL7cgGIspHsa0\""
+"etag": "W/\"ee5e1-hUXFLVBmwgONRjddkxMjkN/n1bA\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "c675ac5911",
 "946cb4a707",
@@ -1725,7 +1725,7 @@
 "etag": "\"dac020581fef788741be793829b6fb59\"",
 "last-modified": "Mon, 28 Dec 2026 08:00:26 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "fad81ac441",
 "0d7fb0d851",
@@ -1745,7 +1745,7 @@
 "tag": {
 "last-modified": "Fri, 01 Jan 2027 05:30:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "15267bd4c6",
 "fe7f2386c3",
@@ -1763,14 +1763,14 @@
 "homepage": "https://engineering.stanford.edu/news/collection/future-everything-podcast",
 "feed": "https://feeds.simplecast.com/Y8_HoeNW",
 "tag": {
-"etag": "\"cc595750c80530863df4e70e34d30ccc\"",
-"last-modified": "Fri, 25 Dec 2026 15:00:36 GMT"
+"etag": "\"6d9049c1fe08d8972e65e78045bca80b\"",
+"last-modified": "Fri, 01 Jan 2027 15:00:42 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"b292a9a884",
 "64ede720f8",
-"e1116ecbb5",
-"cc3e964f72"
+"e1116ecbb5"
 ]
 },
 {
@@ -1787,7 +1787,7 @@
 "etag": "\"204d1c-663f842fa40c0\"",
 "last-modified": "Fri, 01 Jan 2027 01:43:07 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "4e21956feb",
 "2064ef067c",
@@ -1807,7 +1807,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTg3Nzk2Mzk4MTg=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "ebdb1fc935",
 "dcdbdb251a",
@@ -1827,7 +1827,7 @@
 "tag": {
 "last-modified": "Wed, 30 Dec 2026 08:01:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "5eb0cba3d6",
 "9337b017df",
@@ -1848,7 +1848,7 @@
 "etag": "\"11bf0538669233ecf8c8f6e965dc611c\"",
 "last-modified": "Wed, 30 Dec 2026 19:14:47 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "53faaa9833",
 "3ee8711809",
@@ -1869,7 +1869,7 @@
 "etag": "\"dbfeb1a58b63b8bccb401dbbbaa2d51b\"",
 "last-modified": "Wed, 23 Dec 2026 12:07:41 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "222a2d84e5",
 "027888be04",
@@ -1890,7 +1890,7 @@
 "etag": "\"9568b63c3e67b4c821c2865c5d8bd3fc\"",
 "last-modified": "Mon, 28 Dec 2026 11:30:12 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "9bdf6f999a",
 "1d4e2cfefb",
@@ -1910,7 +1910,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTg3ODcxOTk0MTE=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "2d474c1e13",
 "0a27da680d",
@@ -1931,7 +1931,7 @@
 "etag": "\"39bc2e1f0def51f2edebb5d724057627\"",
 "last-modified": "Fri, 18 Dec 2026 13:36:40 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "613a565153",
 "5103e70a38",
@@ -1952,7 +1952,7 @@
 "etag": "\"a5d47ca967e33d44a4eaffbf0ffc9597\"",
 "last-modified": "Thu, 24 Dec 2026 23:47:44 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "54324ea503",
 "de733c4a96",
@@ -1972,7 +1972,7 @@
 "tag": {
 "last-modified": "Wed, 30 Dec 2026 11:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "aaf5d16927",
 "149895d5db",
@@ -1992,7 +1992,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTg2MTA0Mzk2NjI=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "f81ee90eee",
 "6a20a12b97",
@@ -2012,7 +2012,7 @@
 "tag": {
 "last-modified": "Fri, 01 Jan 2027 06:08:22 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "5bba5b0ed3",
 "52b209cb26",
@@ -2033,7 +2033,7 @@
 "etag": "W/\"b4145b2e6f6a4b75bd644548eec9b289\"",
 "last-modified": "Wed, 30 Dec 2026 09:01:52 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "ed84c21a26",
 "1137475673",
@@ -2053,7 +2053,7 @@
 "tag": {
 "etag": "W/\"52f65c0bf6a9d6cbf9948aaa87b9604a60503fb0\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "f4ec977744",
 "cebae0c358",
@@ -2074,13 +2074,10 @@
 "etag": "\"535a8e6a6850dc2a5ac199d9c2c6839b\"",
 "last-modified": "Fri, 01 Jan 2027 11:01:46 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "b061a0a5d3",
 "0bcba3d504"
-],
-"notes": [
-"Whose \"Messiah\" Is It Anyway? (Update): URLError: <urlopen error _ssl.c:1063: The handshake operation timed out> at mgln.ai (https://mgln.ai/e/2/pdst.fm/e/dts.podtrac.com/redirect.mp3/stitcher.simplecastaudio.com/2be48404-a43c-4fa8-a32c-760a3216272e/episodes/e87e1f1f-4e04-4f23-bd63-51dca097d703/audio/128/default.mp3?aid=rss)"
 ]
 },
 {
@@ -2094,14 +2091,14 @@
 "homepage": "https://www.siriusxm.com",
 "feed": "https://feeds.simplecast.com/rP60Wf24",
 "tag": {
-"etag": "\"bfc692638e33fb49aa83a39c51852799\"",
-"last-modified": "Sat, 26 Dec 2026 01:00:35 GMT"
+"etag": "\"bd0c452d27e799a290a4384ca027140c\"",
+"last-modified": "Sat, 02 Jan 2027 01:00:46 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"ab35b04b88",
 "a3a624a0cf",
-"a12080c605",
-"c7050201b1"
+"a12080c605"
 ]
 },
 {
@@ -2115,13 +2112,13 @@
 "homepage": "https://www.iheart.com/podcast/105-stuff-you-should-know-26940277/",
 "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/44710ecc-10bb-48d1-93c7-ae270180c33e/podcast.rss",
 "tag": {
-"etag": "W/\"6b75c10fff3d8efe5821e2b23c36382a6edf9122\""
+"etag": "W/\"c4788c690919bff260d4f91db715d1a14fa02372\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"1106109a70",
 "23a0b90e91",
-"f48c6f2080",
-"32750f4edf"
+"f48c6f2080"
 ]
 },
 {
@@ -2138,7 +2135,7 @@
 "etag": "\"7d3c4ed0b16686e719442359852a0c93\"",
 "last-modified": "Thu, 31 Dec 2026 13:19:53 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d2c1eafcb6",
 "6557ddc7ad",
@@ -2158,7 +2155,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 11:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "68f865d672",
 "9108130019",
@@ -2176,13 +2173,13 @@
 "homepage": "https://shows.acast.com/reasonably-optimistic",
 "feed": "https://podcast.posttv.com/itunes/impromptu.xml",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTg3NTY3Nzk4MjE=\""
+"etag": "\"djEuMi4wOjE3OTg4MDEyMzk2NTE=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"b83637b4d1",
 "fdee83fad6",
-"a8008620fe",
-"d38b474f03"
+"a8008620fe"
 ]
 },
 {
@@ -2196,14 +2193,14 @@
 "homepage": "https://www.radiolab.org",
 "feed": "https://feeds.simplecast.com/EmVW7VGp",
 "tag": {
-"etag": "\"c90ad3ce6d33301bd4cf016d3baf1ea6\"",
-"last-modified": "Tue, 29 Dec 2026 19:29:43 GMT"
+"etag": "\"5d867bbcba0cdbc597fc709a370cf54a\"",
+"last-modified": "Fri, 01 Jan 2027 15:01:08 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"95db76f4e6",
 "dd30aa3a02",
-"5ba4eca718",
-"69ec05adb5"
+"5ba4eca718"
 ]
 },
 {
@@ -2220,7 +2217,7 @@
 "etag": "\"976e152e22419b60cf6b0b3b91a95adc\"",
 "last-modified": "Fri, 01 Jan 2027 11:01:05 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "9d51223910",
 "cbeab6b5a3",
@@ -2240,7 +2237,7 @@
 "tag": {
 "etag": "W/\"5e61e2-GCChFB9WuNQFG6EY7iK+oZQQPJA\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "2228913f46",
 "9fb4b94d88",
@@ -2260,7 +2257,7 @@
 "tag": {
 "last-modified": "Fri, 18 Dec 2026 20:48:02 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "cb4b61721a",
 "892313b3fa",
@@ -2279,7 +2276,7 @@
 "tag": {
 "last-modified": "Mon, 28 Dec 2026 09:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "a940c55f00",
 "01a2229d82",
@@ -2299,7 +2296,7 @@
 "tag": {
 "last-modified": "Thu, 31 Dec 2026 01:00:12 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "18514504ef",
 "c766e3aa79",
@@ -2319,7 +2316,7 @@
 "tag": {
 "etag": "W/\"9d01ac4c90a4825d42ea498cc748fd36ffea12a4\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "026042a2eb",
 "32b42a93a5",
@@ -2336,7 +2333,7 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/67/41/94/674194e3-6dbf-0c26-4ceb-24768f2157b1/mza_15453640237823412516.png/400x400bb.jpg",
 "homepage": "https://www.theskepticsguide.org/podcast/sgu",
 "feed": "https://feed.theskepticsguide.org/feed/rss.aspx?feed=sgu",
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "cd32e7512b",
 "0f035a9884",
@@ -2356,7 +2353,7 @@
 "tag": {
 "last-modified": "Thu, 24 Dec 2026 19:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "9916342a95",
 "177aeea6dd",
@@ -2376,7 +2373,7 @@
 "tag": {
 "last-modified": "Fri, 01 Jan 2027 10:50:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "3235518cac",
 "d08a024c66",
@@ -2394,13 +2391,13 @@
 "homepage": "http://www.nature.com/nature/podcast",
 "feed": "https://feeds.acast.com/public/shows/0185cea5-9e3b-4b82-a887-26f91f92765f",
 "tag": {
-"etag": "\"djEuMi4wOjE3OTg2NDY0Mzk0ODE=\""
+"etag": "\"djEuMi4wOjE3OTg4MTkyMzk2MTI=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"0d2184b42a",
 "78f8150074",
-"7a43435aa5",
-"a80df1ad3d"
+"7a43435aa5"
 ]
 },
 {
@@ -2417,7 +2414,7 @@
 "etag": "\"d2fc7eb1a0201eac94aa5cfdcd5b767c\"",
 "last-modified": "Tue, 22 Dec 2026 11:01:15 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "2ac6153d4c",
 "dc505f656d",
@@ -2438,7 +2435,7 @@
 "etag": "\"361d29ab32fadef51968dd2e10c9a804\"",
 "last-modified": "Thu, 12 Nov 2026 11:01:29 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "50b165b9e7",
 "0706da61b5",
@@ -2458,7 +2455,7 @@
 "tag": {
 "last-modified": "Fri, 01 Jan 2027 01:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d4dc30fe23",
 "1264ab2f5e",
@@ -2479,7 +2476,7 @@
 "etag": "\"ba42e631a4461d2e5861c43dac4a8a51\"",
 "last-modified": "Thu, 31 Dec 2026 21:00:09 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "b7050909fd",
 "0cd1207cf5",
@@ -2497,14 +2494,14 @@
 "homepage": "http://www.bbc.co.uk/programmes/p04d42rc",
 "feed": "https://podcasts.files.bbci.co.uk/p04d42rc.rss",
 "tag": {
-"etag": "\"094074bb2cfebd539ee8f136acd18088\"",
-"last-modified": "Fri, 25 Dec 2026 20:55:05 GMT"
+"etag": "\"bf5215e544ee5097ae0d757c3fd9ed1d\"",
+"last-modified": "Fri, 01 Jan 2027 21:00:05 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"3bfa15bbca",
 "010d3ff208",
-"5e6aec1160",
-"9b64217602"
+"5e6aec1160"
 ]
 },
 {
@@ -2521,7 +2518,7 @@
 "etag": "\"57d2ab586ee81c930210742ddee68884\"",
 "last-modified": "Thu, 17 Dec 2026 11:48:34 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "01d9e9fecd",
 "8cb9cd6b80",
@@ -2538,7 +2535,7 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8c/a5/9a/8ca59ae4-a596-7ff1-a939-074bd85d5513/mza_9730644779736703088.jpg/400x400bb.jpg",
 "homepage": "https://www.theguardian.com/science/series/science",
 "feed": "https://www.theguardian.com/science/series/science/podcast.xml",
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "edd3601941",
 "435efbd189",
@@ -2558,7 +2555,7 @@
 "tag": {
 "last-modified": "Tue, 22 Dec 2026 08:41:26 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "155a2d4faa",
 "9996212fa6",
@@ -2576,9 +2573,9 @@
 "homepage": "http://bigpicturescience.org",
 "feed": "https://feeds.megaphone.fm/ADV9362943796",
 "tag": {
-"last-modified": "Mon, 28 Dec 2026 05:05:00 GMT"
+"last-modified": "Fri, 01 Jan 2027 17:33:09 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "86e5a7cb92",
 "8d53104988",
@@ -2599,7 +2596,7 @@
 "etag": "\"9aa683ab4000924bb3fd646d851d4bd0\"",
 "last-modified": "Wed, 30 Dec 2026 02:26:23 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "28633e5cf8",
 "29b8e56944",
@@ -2632,7 +2629,7 @@
 "tag": {
 "etag": "W/\"a05bf194e218da6b874569fccd59140bb1fb26cf\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "27acca4f2f",
 "d151e54f05",
@@ -2653,7 +2650,7 @@
 "etag": "\"b785d38201c5ba2731c63e11f027d520\"",
 "last-modified": "Mon, 28 Dec 2026 15:00:46 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "90499b7db4",
 "b62f51391c",
@@ -2671,9 +2668,9 @@
 "homepage": "https://youtube.com/TheoriesOfEverything",
 "feed": "https://feeds.megaphone.fm/theoriesofeverything",
 "tag": {
-"last-modified": "Fri, 01 Jan 2027 01:28:37 GMT"
+"last-modified": "Fri, 01 Jan 2027 15:16:09 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "aaa925e9d4",
 "0c5179d9c2",
@@ -2694,7 +2691,7 @@
 "etag": "W/\"15070563fc1bb47af9dea658bf7bef3d\"",
 "last-modified": "Thu, 31 Dec 2026 16:00:07 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "f610c42059",
 "10199080c5",
@@ -2715,7 +2712,7 @@
 "etag": "W/\"cbac786c8076613a2456fa5fa56a9597\"",
 "last-modified": "Fri, 01 Jan 2027 05:03:04 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "52f503a6ce",
 "96481855ac",
@@ -2735,7 +2732,7 @@
 "tag": {
 "etag": "W/\"6d221-PuGKTv+QBz/vuZPpEiY3I9Ecu3Y\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "8c2242d38e",
 "9cbf2699c1",
@@ -2756,7 +2753,7 @@
 "etag": "W/\"d748914442b57efb0f10ac826a93fffa\"",
 "last-modified": "Mon, 28 Dec 2026 22:56:21 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d61a49de76",
 "d1dd37a94c",
@@ -2777,7 +2774,7 @@
 "etag": "\"53cfae0d0075ea78ff9dbc25c4cc1b22-2\"",
 "last-modified": "Thu, 31 Dec 2026 11:51:05 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "e8f6311181",
 "a1ecf58f87",
@@ -2794,11 +2791,11 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c9/f2/b7/c9f2b724-c281-8c35-8abc-d67f7494d099/mza_17080243363837095423.jpg/400x400bb.jpg",
 "homepage": "https://www.abc.net.au/listen/programs/scienceshow/",
 "feed": "https://www.abc.net.au/feeds/13868682/podcast.xml",
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"aa89cfd436",
 "dedd3b9792",
-"2db7917c5e",
-"8c04c8243e"
+"2db7917c5e"
 ]
 },
 {
@@ -2814,7 +2811,7 @@
 "tag": {
 "last-modified": "Fri, 01 Jan 2027 00:06:05 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "6fd19c2678",
 "1177248e01",
@@ -2834,7 +2831,7 @@
 "tag": {
 "etag": "\"34e7fd51a8b7d8b87d2eed18aea347b2\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "bf688d8a9a",
 "9a8adaf4a7",
@@ -2855,7 +2852,7 @@
 "etag": "\"025146dfc0972cda1259db06aa4aed40\"",
 "last-modified": "Fri, 01 Jan 2027 10:00:08 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "34583d46f6",
 "5a21f16ced",
@@ -2876,7 +2873,7 @@
 "etag": "\"d10d52b332ab65a4c128c80ce9c2d83f\"",
 "last-modified": "Wed, 02 Dec 2026 14:31:52 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "adbbb2f429",
 "7a46cbeff3",
@@ -2897,7 +2894,7 @@
 "etag": "\"395fe84a32c4a757b18c7701c84d7e84\"",
 "last-modified": "Mon, 28 Dec 2026 12:14:57 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "6a03dba5d9",
 "4abad792ae",
@@ -2918,7 +2915,7 @@
 "etag": "\"c10269130ff69839c70ed5be0057ca98\"",
 "last-modified": "Wed, 30 Dec 2026 16:34:07 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "a167f8f5b4",
 "a1c7f1fcca",
@@ -2939,7 +2936,7 @@
 "etag": "\"e9bdfd51d2a30f641174b11fca2227e6\"",
 "last-modified": "Tue, 29 Dec 2026 06:00:54 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "f6abe96586",
 "6f874fbaeb",
@@ -2956,7 +2953,7 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/5b/5e/1b/5b5e1b4d-26e3-8fc5-80cc-fd01c66867d9/mza_474540727534533252.jpg/400x400bb.jpg",
 "homepage": "https://www.patreon.com/collection/1744036",
 "feed": "https://www.patreon.com/rss/75186?show=1744036",
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "a6bfe7caae",
 "3d818e9171",
@@ -2976,7 +2973,7 @@
 "tag": {
 "etag": "W/\"d9a196f7fcb9d969fbdb4c4bea28e9b2fa48a211\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "10a02d0e78",
 "40b6556695",
@@ -2996,7 +2993,7 @@
 "tag": {
 "last-modified": "Tue, 22 Dec 2026 17:36:13 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "53de45c785",
 "fd548aa9dc",
@@ -3016,7 +3013,7 @@
 "tag": {
 "last-modified": "Fri, 18 Dec 2026 14:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "4351260fea",
 "346c211b41",
@@ -3037,7 +3034,7 @@
 "etag": "\"c6db8af11eed6d0e58e9e4e726fccfcb\"",
 "last-modified": "Mon, 21 Dec 2026 21:07:08 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "cad87c4278",
 "2a4992510b",
@@ -3058,7 +3055,7 @@
 "etag": "\"447d0e775b48c462ac6c54fa9c5009db\"",
 "last-modified": "Thu, 31 Dec 2026 11:35:15 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "7f9faf5d2a",
 "d349fb6db1",
@@ -3076,10 +3073,10 @@
 "homepage": "https://twit.tv/shows/this-week-in-space",
 "feed": "https://feeds.twit.tv/twis.xml",
 "tag": {
-"etag": "\"6b375fa2-86811\"",
-"last-modified": "Fri, 01 Jan 2027 08:11:14 GMT"
+"etag": "\"6b38b113-86811\"",
+"last-modified": "Sat, 02 Jan 2027 08:10:59 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "01674d9de9",
 "086898dfb0",
@@ -3100,7 +3097,7 @@
 "etag": "\"620862f5721141c558315efddfe42d9d\"",
 "last-modified": "Thu, 24 Dec 2026 09:01:11 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "46367d4026",
 "aa1507887c",
@@ -3120,7 +3117,7 @@
 "tag": {
 "etag": "W/\"5fc56-iVmkPMSLG4/TQlTLH04LUhUxOqw\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "bfa6937335",
 "990a58b647",
@@ -3141,7 +3138,7 @@
 "etag": "\"e10d54db4b2f1987ec794dc2c7474033\"",
 "last-modified": "Mon, 07 Dec 2026 18:12:23 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "0dff8e593c",
 "ed8a5f798d",
@@ -3161,7 +3158,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTcyOTI4Mzk2NDU=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d79e8116ec",
 "d8d0aa68d9",
@@ -3182,7 +3179,7 @@
 "etag": "\"e31d3e05dd488ad6a6cb478259d13ff0\"",
 "last-modified": "Sat, 26 Dec 2026 20:32:13 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "bb344526e0",
 "d5c5cf3b17",
@@ -3202,7 +3199,7 @@
 "tag": {
 "etag": "\"8cacb5f4517c755747c2983c441f1492\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "bb774bbe99",
 "b9fb2dcf6a",
@@ -3222,7 +3219,7 @@
 "tag": {
 "etag": "W/\"b5f3c-KTaUATv2wG7v68Vg07wNxUGxqoI\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "de12ef61f9",
 "2079d08a35",
@@ -3243,7 +3240,7 @@
 "etag": "\"2bc4bd2996c9148a26c8c02660cb099f\"",
 "last-modified": "Mon, 30 Nov 2026 13:05:08 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "547fe55d2f",
 "5c54b5bbba",
@@ -3264,7 +3261,7 @@
 "etag": "W/\"554927c3a804bb9e4e55fdf0901d7d72\"",
 "last-modified": "Fri, 01 Jan 2027 08:01:50 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "1c8623c543",
 "008d80485c",
@@ -3285,7 +3282,7 @@
 "etag": "\"07742f42da90b46febcf83af975c18fe\"",
 "last-modified": "Wed, 30 Dec 2026 20:26:50 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "b04ae14f3f",
 "dac9e89ecf",
@@ -3303,14 +3300,14 @@
 "homepage": "https://a16z.simplecast.com",
 "feed": "https://feeds.simplecast.com/JGE3yC0V",
 "tag": {
-"etag": "\"30b655d6fa316575fdf9a00101a7d7af\"",
-"last-modified": "Thu, 31 Dec 2026 11:00:53 GMT"
+"etag": "\"73e97a3e1f185057d2fc5770646d3901\"",
+"last-modified": "Fri, 01 Jan 2027 23:04:57 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"1b9558113f",
 "f538f20e0f",
-"0a9966a452",
-"0d5e0a4cc7"
+"0a9966a452"
 ]
 },
 {
@@ -3326,7 +3323,7 @@
 "tag": {
 "etag": "W/\"1030e0-ZzyriEa0u8WGpMVSctbx+IxR7J8\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "0690e18968",
 "d46edb0778",
@@ -3346,7 +3343,7 @@
 "tag": {
 "last-modified": "Wed, 30 Dec 2026 17:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "1b43a12908",
 "ac5770c85c",
@@ -3364,14 +3361,14 @@
 "homepage": "http://www.thetwentyminutevc.com/",
 "feed": "https://rss.libsyn.com/shows/61840/destinations/240976.xml",
 "tag": {
-"etag": "\"55559458a5c914ec78253839bd1d9f18\"",
-"last-modified": "Mon, 28 Dec 2026 07:14:55 GMT"
+"etag": "\"055c8713471384c854c480f30f37384e\"",
+"last-modified": "Sat, 02 Jan 2027 07:16:22 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"d3a678034a",
 "bd2d33413b",
-"6281a7ac26",
-"5dd2ec8577"
+"6281a7ac26"
 ]
 },
 {
@@ -3388,7 +3385,7 @@
 "etag": "W/\"9e27dce899c01265c8708286cd57b035\"",
 "last-modified": "Fri, 18 Dec 2026 23:26:27 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "fe35c7559b",
 "01087621f7",
@@ -3408,7 +3405,7 @@
 "etag": "W/\"ca7a35879f51841dd71af479164db17f\"",
 "last-modified": "Mon, 07 Dec 2026 22:03:14 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "a647b7233b",
 "4375e84e23",
@@ -3426,13 +3423,13 @@
 "homepage": "https://www.mfmpod.com/",
 "feed": "https://feeds.megaphone.fm/HS2300184645",
 "tag": {
-"last-modified": "Wed, 30 Dec 2026 12:42:49 GMT"
+"last-modified": "Fri, 01 Jan 2027 14:12:25 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"cd8f2e9d14",
 "32472381ad",
-"bc346298a7",
-"957f94bd11"
+"bc346298a7"
 ]
 },
 {
@@ -3448,7 +3445,7 @@
 "tag": {
 "last-modified": "Thu, 31 Dec 2026 08:10:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "f23d6694fa",
 "12da33fa8a",
@@ -3468,7 +3465,7 @@
 "tag": {
 "last-modified": "Thu, 31 Dec 2026 10:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d285e889ec",
 "343acd35da",
@@ -3486,13 +3483,13 @@
 "homepage": "https://www.founderspodcast.com/",
 "feed": "https://feeds.megaphone.fm/DSLLC6297708582",
 "tag": {
-"last-modified": "Thu, 24 Dec 2026 17:03:31 GMT"
+"last-modified": "Sat, 02 Jan 2027 03:11:54 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"ea4e651e78",
 "0bceb66d7b",
-"e2d1ce9b0b",
-"470ceab3ef"
+"e2d1ce9b0b"
 ]
 },
 {
@@ -3506,9 +3503,9 @@
 "homepage": "https://www.gregisenberg.com/",
 "feed": "https://rss2.flightcast.com/ordbkg8yojpehffas7vr7qpc.xml",
 "tag": {
-"etag": "W/\"ordbkg8yojpehffas7vr7qpc-5996005\""
+"etag": "W/\"ordbkg8yojpehffas7vr7qpc-5996284\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "8271c63db5",
 "00ee68933b",
@@ -3528,7 +3525,7 @@
 "tag": {
 "etag": "W/\"b09f11816484163680f7250cf568e837-br\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d7e4879b53",
 "1d83308e5c",
@@ -3548,7 +3545,7 @@
 "tag": {
 "last-modified": "Tue, 29 Dec 2026 13:11:34 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "7670228927",
 "828316b58e",
@@ -3566,13 +3563,13 @@
 "homepage": "https://www.npr.org/podcasts/510289/planet-money",
 "feed": "https://feeds.npr.org/510289/podcast.xml",
 "tag": {
-"etag": "W/\"21fe93-+8/D7SAqpcIRrHvZGspiIsNDsNM\""
+"etag": "W/\"220144-BOjglywIIvq+l9y2hUmhsxyQ2a8\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"0c94279388",
 "de56271071",
-"92c78ac313",
-"41bc87646c"
+"92c78ac313"
 ]
 },
 {
@@ -3588,7 +3585,7 @@
 "tag": {
 "etag": "W/\"2e80648614f37a908f38d1fca4498a687fc5f8ff\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "39ef58b0a1",
 "0599d1a64f",
@@ -3606,13 +3603,13 @@
 "homepage": "https://mbdailyshow.com",
 "feed": "https://feeds.megaphone.fm/MOBI8777994188",
 "tag": {
-"last-modified": "Thu, 31 Dec 2026 12:00:00 GMT"
+"last-modified": "Fri, 01 Jan 2027 12:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"abba0f7dd0",
 "7a8ba25de3",
-"41d0380028",
-"61422ddbf6"
+"41d0380028"
 ]
 },
 {
@@ -3626,13 +3623,13 @@
 "homepage": "https://www.marketplace.org/",
 "feed": "https://feeds.publicradio.org/public_feeds/marketplace",
 "tag": {
-"etag": "W/\"1b5be1d9800c3d1102c229ff620965c2\""
+"etag": "W/\"e5444537853efb221d4c16bf326115fd\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"c6d5018264",
 "8dda411a04",
-"997f24cac7",
-"caf3cff814"
+"997f24cac7"
 ]
 },
 {
@@ -3648,7 +3645,7 @@
 "tag": {
 "etag": "W/\"15ee03-l4wH6FWMeGv7eGFcziFo9+MTAUg\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "4260fc40a5",
 "d2a0ccb4b7",
@@ -3666,10 +3663,10 @@
 "homepage": "https://darknetdiaries.com/",
 "feed": "https://podcast.darknetdiaries.com",
 "tag": {
-"etag": "\"3b745217c581a6e09d855daca79807d4\"",
-"last-modified": "Thu, 17 Dec 2026 01:33:49 GMT"
+"etag": "\"e7c3ff82c85d0f3af16d7d8180860a79\"",
+"last-modified": "Fri, 01 Jan 2027 15:24:40 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "0de2f44787",
 "050d7ceaeb",
@@ -3687,10 +3684,10 @@
 "homepage": "https://twit.tv/shows/security-now",
 "feed": "https://rss.pdrl.fm/f84ea4/feeds.twit.tv/sn.xml",
 "tag": {
-"etag": "\"6b375d36-35eb4\"",
-"last-modified": "Fri, 01 Jan 2027 08:00:54 GMT"
+"etag": "\"6b38aeb0-35eb4\"",
+"last-modified": "Sat, 02 Jan 2027 08:00:48 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "1e905d752b",
 "9adcbe558e",
@@ -3707,7 +3704,7 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c5/d7/a8/c5d7a894-f886-7dee-8814-18204dabad46/mza_16440597878419294581.jpeg/400x400bb.jpg",
 "homepage": "https://www.smashingsecurity.com",
 "feed": "https://feeds.redcircle.com/c478d684-038f-4b13-8507-bc32af486a2c",
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "77261ded41",
 "13ddcf6ebc",
@@ -3725,9 +3722,9 @@
 "homepage": "https://thecyberwire.com/podcasts/daily-podcast",
 "feed": "https://rss.pdrl.fm/85df76/feeds.megaphone.fm/cyberwire-daily-podcast",
 "tag": {
-"last-modified": "Fri, 01 Jan 2027 06:00:00 GMT"
+"last-modified": "Sat, 02 Jan 2027 08:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "a749a025d1",
 "7ac72d7bd1",
@@ -3748,7 +3745,7 @@
 "etag": "\"5b58b6-663c794a7aa83\"",
 "last-modified": "Tue, 29 Dec 2026 15:38:23 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "2847f52124",
 "4c8d07280f",
@@ -3769,7 +3766,7 @@
 "etag": "\"ca8d63484df95bfd3e275212be7167d8\"",
 "last-modified": "Fri, 01 Jan 2027 08:01:47 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "ef7fd9d923",
 "912f80989a",
@@ -3787,14 +3784,14 @@
 "homepage": "https://www.technewsday.ca",
 "feed": "https://cybersecuritytoday.libsyn.com/rss",
 "tag": {
-"etag": "\"b3801fbe3cc6a871e4091a279afa1b5f\"",
-"last-modified": "Wed, 30 Dec 2026 01:05:28 GMT"
+"etag": "\"62d78e35e66ae1b19059561f8d988abe\"",
+"last-modified": "Sat, 02 Jan 2027 02:37:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
-"84a8512d84",
-"a40bb28905",
-"b380715c0c"
+"862139f982",
+"f48b1a98a3",
+"84a8512d84"
 ]
 },
 {
@@ -3808,14 +3805,14 @@
 "homepage": "http://cisoseries.com/",
 "feed": "https://rss.libsyn.com/shows/289580/destinations/2260670.xml",
 "tag": {
-"etag": "\"0ad156a2fa7121059187c697544a9367\"",
-"last-modified": "Fri, 01 Jan 2027 08:06:21 GMT"
+"etag": "\"4e4c1cd274e65ce6bd6e8255cb47b376\"",
+"last-modified": "Fri, 01 Jan 2027 21:08:36 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"8214e258c2",
 "de44ef9a9c",
-"3848b72d9a",
-"8b57b1c2c6"
+"3848b72d9a"
 ]
 },
 {
@@ -3829,13 +3826,13 @@
 "homepage": "https://www.hackedpodcast.com",
 "feed": "https://feeds.megaphone.fm/hackedpodcast",
 "tag": {
-"last-modified": "Tue, 29 Dec 2026 15:14:10 GMT"
+"last-modified": "Fri, 01 Jan 2027 22:00:10 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"6e914d4a23",
 "487a861c6f",
-"ad36bbd8a2",
-"97cd48d136"
+"ad36bbd8a2"
 ]
 },
 {
@@ -3850,7 +3847,7 @@
 "tag": {
 "last-modified": "Thu, 31 Dec 2026 10:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "9940cdfa82",
 "7af10fe9c9",
@@ -3871,7 +3868,7 @@
 "etag": "\"14598a-663a153e610ad\"",
 "last-modified": "Sun, 27 Dec 2026 18:00:08 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "4799ddc454",
 "0d3935830a",
@@ -3889,13 +3886,13 @@
 "homepage": "http://securityweekly.com/",
 "feed": "https://sites.libsyn.com/18678/rss",
 "tag": {
-"last-modified": "Thu, 31 Dec 2026 22:05:02 GMT"
+"last-modified": "Fri, 01 Jan 2027 22:07:10 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"9d8117194c",
 "56c339258e",
-"adfe664298",
-"58d1efea43"
+"adfe664298"
 ]
 },
 {
@@ -3911,7 +3908,7 @@
 "tag": {
 "etag": "W/\"1b1329b757d57dacfa91554e33c20ab46bd2ee88\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "92bd2586c7",
 "26933ee297",
@@ -3932,7 +3929,7 @@
 "etag": "W/\"b1243a8858b82c37b96c570142896c98\"",
 "last-modified": "Fri, 18 Dec 2026 20:03:27 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "351985e1ca",
 "ddfe8c838b",
@@ -3952,7 +3949,7 @@
 "tag": {
 "last-modified": "Wed, 23 Dec 2026 12:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "a8342405ad",
 "03ee35055d",
@@ -3973,7 +3970,7 @@
 "etag": "W/\"2473cd83f4385ed427dddce84e651270\"",
 "last-modified": "Thu, 31 Dec 2026 10:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "08d4c618c3",
 "9b042157ad",
@@ -3994,7 +3991,7 @@
 "etag": "\"d60f2c41e35cbfe3f18c8e2e7b73f68f\"",
 "last-modified": "Wed, 16 Dec 2026 23:36:37 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "21305b05e2",
 "f2e28474b7",
@@ -4012,9 +4009,9 @@
 "homepage": "https://talkpython.fm/",
 "feed": "https://talkpython.fm/episodes/rss",
 "tag": {
-"etag": "W/\"b12b93100b859ad7739266eaf1ad4bf1\""
+"etag": "W/\"38adddef8eb65d7cae3c88a94c3e6ac3\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d5733e148b",
 "e6f28fc5de",
@@ -4031,7 +4028,7 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/30/f9/a7/30f9a7ca-3868-720d-0de8-c2fdeead9ae5/mza_3229621282139207112.jpg/400x400bb.jpg",
 "homepage": "https://pythonbytes.fm/",
 "feed": "https://pythonbytes.fm/episodes/rss",
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "b417e1e94a",
 "777b934c7c",
@@ -4048,7 +4045,7 @@
 "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/3b/e2/6e/3be26e50-eb10-aee7-fd82-63d351127c77/mza_3921033404436162939.png/400x400bb.jpg",
 "homepage": "https://realpython.com/podcasts/rpp/",
 "feed": "https://realpython.com/podcasts/rpp/feed",
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "4edbe83a08",
 "fef0d95295",
@@ -4068,7 +4065,7 @@
 "tag": {
 "last-modified": "Fri, 01 Jan 2027 05:00:01 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "602da11d71",
 "80e8f168b8",
@@ -4086,9 +4083,9 @@
 "homepage": "https://www.spreaker.com/show/net-rocks_1",
 "feed": "http://feeds.feedburner.com/netRocksFullMp3Downloads",
 "tag": {
-"last-modified": "Fri, 1 Jan 2027 10:39:35 GMT"
+"last-modified": "Sat, 2 Jan 2027 10:03:45 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "e9563065c9",
 "ad1435571a",
@@ -4109,7 +4106,7 @@
 "etag": "\"d612fcf805f41fa7dc88eff520270513\"",
 "last-modified": "Sun, 27 Dec 2026 10:58:01 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "565c3a2506",
 "ae36d08b56",
@@ -4130,7 +4127,7 @@
 "etag": "W/\"292097dbf2ed2a0d1a24098347125e3a\"",
 "last-modified": "Wed, 23 Dec 2026 15:01:28 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "9d902227db",
 "24c813791b",
@@ -4151,7 +4148,7 @@
 "etag": "\"25351e0e34807aca3bd667b0c61813d2\"",
 "last-modified": "Fri, 13 Nov 2026 19:34:11 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "f7d60cf7d6",
 "ec3b2126d9",
@@ -4172,7 +4169,7 @@
 "etag": "W/\"6b33f19f-296c49\"",
 "last-modified": "Tue, 29 Dec 2026 17:45:03 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "1077cb53da",
 "43927a4eb3",
@@ -4193,7 +4190,7 @@
 "etag": "\"2847cfc9d002797071a5951d5db2531f\"",
 "last-modified": "Tue, 29 Dec 2026 23:02:46 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "2ce1b51a81",
 "d24190fc35",
@@ -4213,7 +4210,7 @@
 "tag": {
 "etag": "W/\"e15e4-FI2sKrFXV9sRv8nlOXa0BUPPAzI\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "3ab8b5656c",
 "c2301c3339",
@@ -4233,7 +4230,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTgyNTk5MTQ3NzU=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d82868ec48",
 "d355f8d1c3",
@@ -4251,10 +4248,10 @@
 "homepage": "https://sites.libsyn.com/534447",
 "feed": "https://rss.libsyn.com/shows/534447/destinations/4598462.xml",
 "tag": {
-"etag": "\"8188539775279c24ffa905a3987b4d23\"",
-"last-modified": "Thu, 31 Dec 2026 13:07:23 GMT"
+"etag": "\"26040d2ec24c9c00a2a320d3eaea50e1\"",
+"last-modified": "Fri, 01 Jan 2027 22:23:42 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "847b260a9d",
 "2cff04369f",
@@ -4275,7 +4272,7 @@
 "etag": "\"a2ce180fabab2a63005c39e244a92377\"",
 "last-modified": "Thu, 31 Dec 2026 17:52:37 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "3e63fb73e0",
 "d9ae73ee45",
@@ -4293,14 +4290,14 @@
 "homepage": "http://www.bbc.co.uk/programmes/p02nq0gn",
 "feed": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss",
 "tag": {
-"etag": "\"e21d0779c239b02ac1176e7abf416b8d\"",
-"last-modified": "Fri, 01 Jan 2027 05:46:12 GMT"
+"etag": "\"8de434c165beaa553fd41a9142ecf2d9\"",
+"last-modified": "Sat, 02 Jan 2027 06:03:46 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
-"68bf6fb7ef",
-"87338af97c",
-"4f3676046f"
+"69ebb8c7df",
+"03c243a7b7",
+"68bf6fb7ef"
 ]
 },
 {
@@ -4314,14 +4311,14 @@
 "homepage": "http://www.bbc.co.uk/programmes/p002vsnk",
 "feed": "https://podcasts.files.bbci.co.uk/p002vsnk.rss",
 "tag": {
-"etag": "\"c7dbaf4cfb41278322fc706d172a42e2\"",
-"last-modified": "Thu, 31 Dec 2026 22:17:52 GMT"
+"etag": "\"2f2653d068d5b37db6bb3a695bdfe6bf\"",
+"last-modified": "Fri, 01 Jan 2027 22:12:40 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
-"27b67cb43c",
-"69892bd873",
-"fd1eb3ae93"
+"da8723072d",
+"c48b33e67e",
+"27b67cb43c"
 ]
 },
 {
@@ -4338,7 +4335,7 @@
 "etag": "\"a939e030fe1fd54823639343ce1384fe\"",
 "last-modified": "Fri, 01 Jan 2027 10:00:07 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "4df2e127a9",
 "1decfb2c8e",
@@ -4356,14 +4353,14 @@
 "homepage": "https://theworld.org/programs/the-world",
 "feed": "https://latest-edition.feed.theworld.org/",
 "tag": {
-"etag": "\"3bff260d14fc1698096991b422340257\"",
-"last-modified": "Thu, 31 Dec 2026 21:02:48 GMT"
+"etag": "\"972e1e2f843c2bed34b502c5be577b46\"",
+"last-modified": "Fri, 01 Jan 2027 21:04:57 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"4988a30625",
 "c506f25634",
-"2cf91009e5",
-"bb6bd1e8b2"
+"2cf91009e5"
 ]
 },
 {
@@ -4377,13 +4374,13 @@
 "homepage": "https://www.reuters.com/podcasts/",
 "feed": "https://feeds.megaphone.fm/reutersworldnews",
 "tag": {
-"last-modified": "Thu, 31 Dec 2026 11:52:47 GMT"
+"last-modified": "Sat, 02 Jan 2027 10:03:54 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"6dd91822c6",
 "1f4f2848eb",
-"16db53f6b6",
-"b0ae1b452e"
+"16db53f6b6"
 ]
 },
 {
@@ -4397,9 +4394,9 @@
 "homepage": "http://www.economist.com/podcasts",
 "feed": "https://access.acast.com/rss/ec380acc-fe13-46a0-991f-a1e508d126f8",
 "tag": {
-"etag": "\"ZGpFdU1pNHdPakUzT1RnM09UUXpPREUzT1RJPTo6c2F4ZXNz\""
+"etag": "\"ZGpFdU1pNHdPakUzT1RnNE9ESXlNemt5TmpZPTo6c2F4ZXNz\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "f3e872f3ef",
 "4346505c06",
@@ -4419,7 +4416,7 @@
 "tag": {
 "last-modified": "Thu, 24 Dec 2026 11:00:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "8383ebc1e8",
 "f73ec830f1",
@@ -4440,7 +4437,7 @@
 "etag": "\"0862107c6fa5ed3a4e077e404a5bb26e\"",
 "last-modified": "Mon, 28 Dec 2026 03:28:23 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "d9d269ea45",
 "2b5f97dfb0",
@@ -4458,9 +4455,9 @@
 "homepage": "https://thediplomat.com/category/asia-geopolitics",
 "feed": "https://anchor.fm/s/10bd6f2ac/podcast/rss",
 "tag": {
-"etag": "W/\"4dec8-/okTegMlsCFPOx694NRgaOafhms\""
+"etag": "W/\"4dec8-hqZwCsDPyCgzFZGqO/q/OQ0g3eM\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "b0e0291011",
 "07a7417d7f",
@@ -4481,7 +4478,7 @@
 "etag": "\"13352d259d02d813fedb0b2d56512658\"",
 "last-modified": "Thu, 17 Dec 2026 17:00:38 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "3a47bd597e",
 "b891ebcaed",
@@ -4499,14 +4496,14 @@
 "homepage": "http://www.bbc.co.uk/programmes/p00gbjvb",
 "feed": "https://podcasts.files.bbci.co.uk/p00gbjvb.rss",
 "tag": {
-"etag": "\"9f84f958dc1990aaf0c645fef7f5f1f9\"",
-"last-modified": "Thu, 31 Dec 2026 15:47:15 GMT"
+"etag": "\"d9353112e1ececbf418012392229773d\"",
+"last-modified": "Fri, 01 Jan 2027 18:00:11 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"fb7d5f0cb6",
 "cc77fa6d47",
-"0cff51ee06",
-"96a224bf3e"
+"0cff51ee06"
 ]
 },
 {
@@ -4520,14 +4517,14 @@
 "homepage": "http://www.bbc.co.uk/programmes/p02nq0lx",
 "feed": "https://podcasts.files.bbci.co.uk/p02nq0lx.rss",
 "tag": {
-"etag": "\"f91ebd41475eff95bb43555acec5053e\"",
-"last-modified": "Fri, 01 Jan 2027 01:30:34 GMT"
+"etag": "\"db6436bea50ea620cd6bf22602d66235\"",
+"last-modified": "Sat, 02 Jan 2027 01:30:33 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"0d70f08e7c",
 "0d017592ac",
-"8e90c417ca",
-"48ca88aa70"
+"8e90c417ca"
 ]
 },
 {
@@ -4543,7 +4540,7 @@
 "tag": {
 "etag": "\"djEuMi4wOjE3OTg2OTMyMzk5ODY=\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "dc4bdc1dde",
 "42355fa52b",
@@ -4564,7 +4561,7 @@
 "etag": "\"760a1fb23bac8c7462fe96bb305f3e5b\"",
 "last-modified": "Fri, 18 Dec 2026 13:03:11 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "8c1e302d8a",
 "d29386cfcc",
@@ -4585,7 +4582,7 @@
 "etag": "\"ca2303839a32220af92f8499a1f991a4\"",
 "last-modified": "Fri, 18 Dec 2026 13:21:00 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "dcde393070",
 "c9156b099c",
@@ -4606,7 +4603,7 @@
 "etag": "\"defaf-6639211f49f89\"",
 "last-modified": "Sat, 26 Dec 2026 23:47:57 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "99c929190b",
 "2b671b5c40",
@@ -4626,7 +4623,7 @@
 "tag": {
 "etag": "W/\"32bcc3-UtpSSnZpa7cDRY0g3a+kmh3a+5E\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "a27a2f12d9",
 "b90a5e0db4",
@@ -4647,7 +4644,7 @@
 "etag": "\"c84888cd1e3a572d8f4df232641b326d\"",
 "last-modified": "Thu, 31 Dec 2026 12:19:14 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "045050f253",
 "e3e9f2ad9f",
@@ -4667,7 +4664,7 @@
 "tag": {
 "etag": "W/\"4ff172-0tV/DJePwoEGQoJ8UYTFRBOUHqQ\""
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
 "74bbe0d5c4",
 "531d57f89f",
@@ -4685,14 +4682,14 @@
 "homepage": "http://www.bbc.co.uk/programmes/p016tmg1",
 "feed": "https://podcasts.files.bbci.co.uk/p016tmg1.rss",
 "tag": {
-"etag": "\"61963f69dcc7956a6118bab75984af63\"",
-"last-modified": "Sat, 26 Dec 2026 07:00:05 GMT"
+"etag": "\"bfd5213baa3ec42d0bdfb7678978f953\"",
+"last-modified": "Sat, 02 Jan 2027 07:00:05 GMT"
 },
-"ok": "2027-01-01",
+"ok": "2027-01-02",
 "tested": [
+"1e2e565ec2",
 "7385bc0c8a",
-"efd75657a2",
-"22824e663c"
+"efd75657a2"
 ]
 }
 ]
